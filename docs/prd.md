@@ -30,25 +30,26 @@ Serves 2-5 test users.
 - **E-06. Empty e-book.**
 - **E-07. Multiple variants of a single e-book.**
 - **E-08. E-book grouping.**
+- **E-09. Interface customization.**
 
 #### 4.2. Extended e-book tool
 
 The default changes: files are stored on the user's device and synchronized through the user's own cloud storage. Storage in the service remains available as a separate premium option.
 Serves 2-10 test users.
 
-- **E-09. Metadata import from external catalogs.**
-- **E-10. Word analysis.**
-- **E-11. Conversion.**
-- **E-12. E-book content editing.**
-- **E-13. Built-in e-book reader.**
-- **E-14. Local working environment.**
-- **E-15. Synchronization with the user's own cloud storage (Google Drive, Dropbox).**
-- **E-16. Regular and Premium users.**
+- **E-10. Metadata import from external catalogs.**
+- **E-11. Word analysis.**
+- **E-12. Conversion.**
+- **E-13. E-book content editing.**
+- **E-14. Built-in e-book reader.**
+- **E-15. Local working environment.**
+- **E-16. Synchronization with the user's own cloud storage (Google Drive, Dropbox).**
+- **E-17. Regular and Premium users.**
 
 #### 4.3. Application for full-fledged work with learning resources
 
-- **E-17. MCP connector.**
-- **E-18. Other material types: YouTube, videos, articles.**
+- **E-18. MCP connector.**
+- **E-19. Other material types: YouTube, videos, articles.**
 
 
 ## 5. Features
@@ -58,7 +59,7 @@ Serves 2-10 test users.
 - Sign up with Google Auth
 - Reset the password
 - Log in and log out
-- Add several emails and one Google account to an existing account
+- NOTE: adding several email addresses and one Google account to an existing user account moves to stage 4.2.
 
 #### E-02. E-book CRUD
 - Create an e-book by uploading a file in a supported format
@@ -94,12 +95,15 @@ Serves 2-10 test users.
 - When attaching a file, choose between the metadata already saved and the metadata of the attached file
 
 #### E-07. Multiple variants of a single e-book
-- Create a base e-book (with no file)
-- Add one or several sub-books under it (e.g. in different languages, translations or file formats)
+- Add one or several sub-books under base e-book (e.g. in different languages, translations or file formats)
 - Choose which metadata is inherited from the base e-book
 - Edit the sub-book metadata that is not inherited
-- NOTE: complete this section
+- NOTE: complete this section after 4.1.
 
 #### E-08. E-book grouping
-- Choose how a book series is shown: each volume as a separate e-book, or the whole series as a single item in the catalog
-- NOTE: complete this section
+- NOTE: complete this section after 4.1.
+
+#### E-09. Interface customization
+- Choose the theme: light, dark, or system
+- Choose the interface language: English or Latin
+- Both choices are not synchronized between devices
