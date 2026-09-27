@@ -1,0 +1,30 @@
+{
+  "name": "@coorpus/prisma-client",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/client.js",
+  "types": "./dist/client.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --build --force",
+    "db:generate": "prisma generate --schema ../../apps/api/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "7.10.0"
+  },
+  "devDependencies": {
+    "@coorpus/tsconfig": "workspace:*",
+    "@types/node": "26.6.3",
+    "prisma": "7.10.0",
+    "typescript": "catalog:"
+  }
+}

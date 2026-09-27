@@ -1,1 +1,14 @@
 CLAUDE.local.md
+
+node_modules/
+dist/
+*.tsbuildinfo
+.turbo/
+
+.env
+.env.*
+!.env.example
+
+compose.override.yaml
+
+packages/prisma-client/src/

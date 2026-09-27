@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../../../packages/prisma-client/src"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Temporary model used to verify the full stack: database, API and client.
+/// Remove it together with the hello feature once the skeleton is proven.
+model HelloMessage {
+  id   String @id @default(uuid()) @db.Uuid
+  text String
+
+  @@map("hello_messages")
+}

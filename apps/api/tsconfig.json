@@ -1,0 +1,9 @@
+{
+  "extends": "@coorpus/tsconfig/nest-app.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "types": ["node"],
+    "outDir": "./dist"
+  },
+  "include": ["src"]
+}

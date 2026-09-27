@@ -1,4 +1,6 @@
-# Library
+# Coorpus
+
+NOTE: The name `Coorpus` is temporary.
 
 ## PRD
 
@@ -55,10 +57,12 @@ Settled. Do not substitute a library without asking.
 ```
 apps/
   web/         React client
-  api/         NestJS; src/features holds one folder per feature
+  api/         NestJS; src/features holds one folder per feature,
+               prisma/ the schema, migrations and seed
   native/      Tauri shell for desktop and Android
 packages/
-  validation/   Zod schemas shared by web and api
+  prisma-client/ Generated Prisma client, not committed
+  rest-contract/ Zod schemas shared by web and api
   eslint-config/
   tsconfig/
 docs/
