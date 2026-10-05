@@ -18,7 +18,6 @@ pnpm install
 docker compose up -d
 
 pnpm db:migrate
-pnpm db:seed
 
 pnpm dev
 ```
@@ -53,7 +52,6 @@ Database tasks belong to the API package:
 | ----------------- | ------------------------------- |
 | `pnpm db:migrate` | Creates and applies a migration |
 | `pnpm db:deploy`  | Applies migrations              |
-| `pnpm db:seed`    | Seeds the database              |
 
 `prisma generate` runs on its own: `db:generate` belongs to
 `packages/prisma-client` and is a Turborepo task that `build`, `dev`, `lint`
@@ -91,8 +89,26 @@ On a server the same root `.env` carries the production values; the API
 container overrides `DATABASE_URL` so it reaches PostgreSQL over the Compose
 network instead of `localhost`.
 
-## Temporary skeleton feature
+## Authentication
 
-`HelloMessage` — the model, the `hello` feature in both apps and the shared
-schema — exists only to prove that the database, the API and the client are
-wired together. Remove it once real features land.
+The client is an authentication shell: the screens of E-01 built from the
+design, and behind `/` a placeholder that shows who is signed in and lets them
+sign out. The catalog does not exist yet.
+
+Sign up, log in, email confirmation and password reset work out of the box
+once `.env` is filled from `.env.example`. Two values need attention:
+
+- `JWT_ACCESS_SECRET` — any 32 characters or more, different per environment.
+  `openssl rand -base64 48` produces one.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — until these hold real
+  credentials from an OAuth 2.0 client in the Google Cloud console, everything
+  except "Continue with Google" works. Register `GOOGLE_CALLBACK_URL` there as
+  an authorised redirect URI.
+
+Every email goes to Mailpit, whose inbox is at `http://localhost:8025` (or
+`MAILPIT_UI_PORT`). Nothing leaves the machine.
+
+Sessions are a short-lived access token, sent as a bearer token, and an opaque
+refresh token the client keeps in `localStorage`. Refreshing revokes the token
+it was given and issues a new one; presenting a revoked token ends every
+session of that user.

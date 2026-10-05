@@ -1,0 +1,82 @@
+.field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.control {
+    display: flex;
+    min-width: 0;
+    height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid var(--color-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: 400 14px/1.45 var(--font-family-base);
+}
+
+.control::placeholder {
+    color: var(--color-faint);
+}
+
+.control:focus,
+.control:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    outline: none;
+}
+
+.controlInvalid,
+.controlInvalid:focus,
+.controlInvalid:focus-within {
+    border-color: var(--color-danger);
+}
+
+/* Room for the reveal button on the right. */
+.controlWithAction {
+    padding: 0 8px 0 11px;
+}
+
+.bareInput {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+.bareInput:focus {
+    outline: none;
+}
+
+.reveal {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.hint {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.error {
+    color: var(--color-danger);
+    font-size: 12px;
+}

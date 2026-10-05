@@ -4,7 +4,9 @@ import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 
 import { HttpExceptionFilter } from './common/http-exception.filter';
-import { HelloModule } from './features/hello/hello.module';
+import { validateEnv } from './config/env';
+import { AuthModule } from './features/auth/auth.module';
+import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -13,9 +15,11 @@ import { PrismaModule } from './prisma/prisma.module';
             isGlobal: true,
             expandVariables: true,
             envFilePath: '../../.env',
+            validate: validateEnv,
         }),
         PrismaModule,
-        HelloModule,
+        MailModule,
+        AuthModule,
     ],
     providers: [
         // Validates request bodies, queries and params against their DTOs.

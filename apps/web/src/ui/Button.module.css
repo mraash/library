@@ -1,0 +1,51 @@
+.button {
+    display: inline-flex;
+    width: 100%;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    font: 500 13px/1 var(--font-family-base);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.primary {
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-fill);
+}
+
+.primary:hover:not(:disabled) {
+    border-color: var(--color-accent-hover);
+    background: var(--color-accent-hover);
+}
+
+.secondary {
+    border: 1px solid var(--color-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+.secondary:hover:not(:disabled) {
+    border-color: var(--color-strong-hover);
+}
+
+.button:disabled {
+    border: 1px solid var(--color-line);
+    background: var(--color-sunk);
+    color: var(--color-faint);
+    cursor: default;
+}
+
+.button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* Countdowns must not make the button jump about while they tick. */
+.numeric {
+    font-variant-numeric: tabular-nums;
+}

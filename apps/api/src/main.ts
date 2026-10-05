@@ -6,30 +6,32 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { cleanupOpenApiDoc } from 'nestjs-zod';
 
 import { AppModule } from './app.module';
+import type { Env } from './config/env';
 
 const OPENAPI_PATH = 'api-docs';
 
 async function bootstrap(): Promise<void> {
     const app = await NestFactory.create(AppModule);
-    const config = app.get(ConfigService);
+    const config = app.get<ConfigService<Env, true>>(ConfigService);
 
-    app.enableCors({ origin: config.get<string>('WEB_ORIGIN', '*') });
+    app.enableCors({ origin: config.get('WEB_ORIGIN', { infer: true }) });
 
     // The shared contract lives in @coorpus/rest-contract, so the OpenAPI UI
     // is a development aid rather than something production has to serve.
-    if (config.get<string>('NODE_ENV') !== 'production') {
+    if (config.get('NODE_ENV', { infer: true }) !== 'production') {
         const document = SwaggerModule.createDocument(
             app,
             new DocumentBuilder()
                 .setTitle('Coorpus API')
                 .setVersion('0.0.1')
+                .addBearerAuth()
                 .build(),
         );
 
         SwaggerModule.setup(OPENAPI_PATH, app, cleanupOpenApiDoc(document));
     }
 
-    await app.listen(config.get<number>('API_PORT', 3000));
+    await app.listen(config.get('API_PORT', { infer: true }));
 }
 
 void bootstrap();

@@ -1,0 +1,7 @@
+.icon {
+    flex: none;
+    overflow: hidden;
+    font-family: var(--font-family-icon);
+    font-weight: 400;
+    line-height: 1;
+}

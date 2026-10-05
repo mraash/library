@@ -14,7 +14,6 @@
     "build": "turbo run build",
     "db:deploy": "pnpm --filter @coorpus/api db:deploy",
     "db:migrate": "pnpm --filter @coorpus/api db:migrate",
-    "db:seed": "pnpm --filter @coorpus/api db:seed",
     "dev": "turbo run dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

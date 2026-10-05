@@ -10,7 +10,4 @@ export default defineConfig({
         // Left undefined during `prisma generate`, which needs no connection.
         url: process.env.DATABASE_URL,
     },
-    migrations: {
-        seed: 'tsx prisma/seed.ts',
-    },
 });

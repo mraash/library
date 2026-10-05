@@ -1,24 +1,43 @@
+/*
+ * Taken from the design (Library Figma, screen frames a-01…a-09). The design
+ * only defines a light palette, so that is all this file carries; the theme
+ * choice of E-09 is not part of authentication.
+ */
 :root {
-    --color-background: #ffffff;
-    --color-text: #1a1a1a;
+    --color-bg: #f5f2ec;
+    --color-surface: #fbfaf7;
+    --color-sunk: #ece7df;
+    --color-sunk-active: #e0d9ce;
+    --color-line: #e2dcd2;
+    --color-strong: #c9bfb2;
+    --color-strong-hover: #a89d8f;
+    --color-ink: #241f1a;
+    --color-muted: #6a6259;
+    --color-faint: #958c82;
+    --color-accent: #6f4e37;
+    --color-accent-hover: #5c3f2b;
+    --color-accent-soft: #ede3d8;
+    --color-danger: #a3402e;
+    --color-ok: #4f6b3e;
+    --color-on-fill: #fbf8f3;
 
-    --font-family-base:
-        system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-        sans-serif;
+    --font-family-base: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+    --font-family-icon: 'Material Symbols Outlined';
 
-    --spacing-4: 1rem;
+    --radius-control: 6px;
+    --radius-inner: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-background: #1a1a1a;
-        --color-text: #f5f5f5;
-    }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font: 400 14px/1.45 var(--font-family-base);
+    -webkit-font-smoothing: antialiased;
 }

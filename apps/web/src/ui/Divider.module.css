@@ -1,0 +1,13 @@
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.rule {
+    flex: 1;
+    height: 1px;
+    background: var(--color-line);
+}
