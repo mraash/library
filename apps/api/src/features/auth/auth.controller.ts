@@ -21,6 +21,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBearerAuth, ApiExcludeEndpoint, ApiTags } from '@nestjs/swagger';
+import { seconds, Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { ZodResponse } from 'nestjs-zod';
 
@@ -48,6 +49,9 @@ const GOOGLE_CLIENT_PATH = '/google-sign-in';
 
 const LOG_IN_CLIENT_PATH = '/login';
 
+/** Credential and token guesses are capped well below the global limit. */
+const GUESS_THROTTLE = { default: { limit: 5, ttl: seconds(60) } };
+
 @ApiTags('auth')
 @Controller('auth')
 export class AuthController {
@@ -57,6 +61,7 @@ export class AuthController {
     ) {}
 
     @Post('sign-up')
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 201,
         description: 'The account was created and a confirmation link sent.',
@@ -68,6 +73,7 @@ export class AuthController {
 
     @Post('log-in')
     @HttpCode(HttpStatus.OK)
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'A new session.',
@@ -108,6 +114,7 @@ export class AuthController {
 
     @Post('email-confirmations')
     @HttpCode(HttpStatus.OK)
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'What following the confirmation link led to.',
@@ -121,6 +128,7 @@ export class AuthController {
 
     @Post('email-confirmations/resend')
     @HttpCode(HttpStatus.OK)
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'A confirmation link was sent, if one was still needed.',
@@ -134,6 +142,7 @@ export class AuthController {
 
     @Post('password-resets')
     @HttpCode(HttpStatus.OK)
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'A reset link was sent, if the address has an account.',
@@ -146,6 +155,7 @@ export class AuthController {
     }
 
     @Get('password-resets/:token')
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'Whether the reset link still works, and whose it is.',
@@ -159,6 +169,7 @@ export class AuthController {
 
     @Post('password-resets/:token')
     @HttpCode(HttpStatus.OK)
+    @Throttle(GUESS_THROTTLE)
     @ZodResponse({
         status: 200,
         description: 'The password was set, or the link had expired.',

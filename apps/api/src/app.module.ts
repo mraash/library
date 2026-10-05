@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
+import { seconds, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 
 import { HttpExceptionFilter } from './common/http-exception.filter';
+import type { Env } from './config/env';
 import { validateEnv } from './config/env';
 import { AuthModule } from './features/auth/auth.module';
 import { MailModule } from './mail/mail.module';
@@ -17,6 +19,15 @@ import { PrismaModule } from './prisma/prisma.module';
             envFilePath: '../../.env',
             validate: validateEnv,
         }),
+        ThrottlerModule.forRootAsync({
+            inject: [ConfigService],
+            useFactory: (config: ConfigService<Env, true>) => ({
+                throttlers: [{ ttl: seconds(60), limit: 20 }],
+                // Tests fire requests faster than any real client would.
+                skipIf: () =>
+                    config.get('NODE_ENV', { infer: true }) === 'test',
+            }),
+        }),
         PrismaModule,
         MailModule,
         AuthModule,
@@ -27,6 +38,8 @@ import { PrismaModule } from './prisma/prisma.module';
         // Validates and strips responses against the DTO the route declares.
         { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
         { provide: APP_FILTER, useClass: HttpExceptionFilter },
+        // Caps requests per IP; routes that need a tighter cap set their own.
+        { provide: APP_GUARD, useClass: ThrottlerGuard },
     ],
 })
 export class AppModule {}
