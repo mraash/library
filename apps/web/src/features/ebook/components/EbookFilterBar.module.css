@@ -1,0 +1,15 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bar > input {
+    flex: 1;
+    min-width: 160px;
+}
+
+.bar > select {
+    flex: none;
+    width: auto;
+}

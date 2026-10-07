@@ -23,6 +23,9 @@ import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage';
 import { SignUpCheckEmailPage } from '../features/auth/pages/SignUpCheckEmailPage';
 import { SignUpPage } from '../features/auth/pages/SignUpPage';
 import { sessionStore } from '../features/auth/session.store';
+import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
+import { EbookListPage } from '../features/ebook/pages/EbookListPage';
+import { EbookUploadPage } from '../features/ebook/pages/EbookUploadPage';
 
 /** Both email links carry their token in the query string. */
 const tokenSearchSchema = z.object({
@@ -52,9 +55,30 @@ const rootRoute = createRootRoute({
     component: () => <Outlet />,
 });
 
-const accountRoute = createRoute({
+const ebookListRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: '/',
+    beforeLoad: requireSession,
+    component: EbookListPage,
+});
+
+const ebookUploadRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/ebooks/new',
+    beforeLoad: requireSession,
+    component: EbookUploadPage,
+});
+
+const ebookDetailRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/ebooks/$ebookId',
+    beforeLoad: requireSession,
+    component: EbookDetailPage,
+});
+
+const accountRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/account',
     beforeLoad: requireSession,
     component: AccountPage,
 });
@@ -172,6 +196,9 @@ const googleSignInRoute = createRoute({
 });
 
 const routeTree = rootRoute.addChildren([
+    ebookListRoute,
+    ebookUploadRoute,
+    ebookDetailRoute,
     accountRoute,
     logInRoute,
     signUpRoute,

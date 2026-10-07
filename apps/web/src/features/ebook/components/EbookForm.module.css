@@ -1,0 +1,10 @@
+.form {
+    display: flex;
+    max-width: 380px;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form > :last-child {
+    width: auto;
+}

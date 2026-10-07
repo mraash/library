@@ -1,0 +1,77 @@
+.page {
+    display: flex;
+    max-width: 720px;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wordmark {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav > button {
+    width: auto;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.toolbar > :first-child {
+    flex: 1;
+    min-width: 240px;
+}
+
+.toolbarActions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.toolbarActions > * {
+    width: auto;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.empty {
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pagination > * {
+    width: auto;
+}

@@ -1,0 +1,17 @@
+.page {
+    display: flex;
+    max-width: 380px;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions > * {
+    width: auto;
+}

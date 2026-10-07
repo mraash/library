@@ -18,15 +18,79 @@ export class ApiError extends Error {
     }
 }
 
+type ApiMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+
 export interface ApiRequest<T> {
     readonly path: string;
-    readonly method?: 'GET' | 'POST';
+    readonly method?: ApiMethod;
     readonly body?: unknown;
     readonly schema: ZodType<T>;
     readonly accessToken?: string | undefined;
 }
 
 export async function apiRequest<T>(request: ApiRequest<T>): Promise<T> {
+    const response = await jsonFetch(request);
+
+    const payload: unknown =
+        response.status === NO_CONTENT ? undefined : await response.json();
+
+    return request.schema.parse(payload);
+}
+
+export interface ApiUpload<T> {
+    readonly path: string;
+    readonly formData: FormData;
+    readonly schema: ZodType<T>;
+    readonly accessToken?: string | undefined;
+}
+
+/** Like apiRequest, but for a multipart body; the browser sets the boundary. */
+export async function apiUpload<T>(request: ApiUpload<T>): Promise<T> {
+    const response = await fetch(`${config.apiUrl}${request.path}`, {
+        method: 'POST',
+        headers: {
+            ...(request.accessToken === undefined
+                ? {}
+                : { authorization: `Bearer ${request.accessToken}` }),
+        },
+        body: request.formData,
+    });
+
+    if (!response.ok) {
+        throw new ApiError(response.status, await readErrorMessage(response));
+    }
+
+    return request.schema.parse(await response.json());
+}
+
+export interface ApiDownload {
+    readonly path: string;
+    readonly method?: ApiMethod;
+    readonly body?: unknown;
+    readonly accessToken?: string | undefined;
+}
+
+export interface Downloaded {
+    readonly blob: Blob;
+    readonly filename: string;
+}
+
+const DEFAULT_DOWNLOAD_FILENAME = 'download';
+const FILENAME_PATTERN = /filename="([^"]+)"/;
+
+/** Like apiRequest, but for a binary response the browser should save. */
+export async function apiDownload(request: ApiDownload): Promise<Downloaded> {
+    const response = await jsonFetch(request);
+
+    return {
+        blob: await response.blob(),
+        filename: filenameFrom(response),
+    };
+}
+
+async function jsonFetch(
+    request: Pick<ApiRequest<unknown>, 'accessToken' | 'body' | 'method' | 'path'>,
+): Promise<Response> {
     const response = await fetch(`${config.apiUrl}${request.path}`, {
         method: request.method ?? 'GET',
         headers: {
@@ -46,10 +110,15 @@ export async function apiRequest<T>(request: ApiRequest<T>): Promise<T> {
         throw new ApiError(response.status, await readErrorMessage(response));
     }
 
-    const payload: unknown =
-        response.status === NO_CONTENT ? undefined : await response.json();
+    return response;
+}
 
-    return request.schema.parse(payload);
+function filenameFrom(response: Response): string {
+    const match = FILENAME_PATTERN.exec(
+        response.headers.get('content-disposition') ?? '',
+    );
+
+    return match?.[1] ?? DEFAULT_DOWNLOAD_FILENAME;
 }
 
 async function readErrorMessage(response: Response): Promise<string> {

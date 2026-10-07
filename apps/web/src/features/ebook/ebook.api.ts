@@ -1,0 +1,147 @@
+import {
+    type DownloadManyRequest,
+    type Ebook,
+    ebookFormatSchema,
+    type EbookListResponse,
+    ebookListResponseSchema,
+    ebookSchema,
+    ebookSortFieldSchema,
+    sortDirectionSchema,
+    type UpdateEbookRequest,
+} from '@coorpus/rest-contract';
+import { z } from 'zod';
+
+import {
+    apiDownload,
+    apiRequest,
+    apiUpload,
+    type Downloaded,
+} from '../../lib/api';
+
+export type EbookFormatFilter = z.infer<typeof ebookFormatSchema>;
+export type EbookSortField = z.infer<typeof ebookSortFieldSchema>;
+export type SortDirection = z.infer<typeof sortDirectionSchema>;
+
+export interface EbookListParams {
+    readonly page: number;
+    readonly pageSize: number;
+    readonly search?: string | undefined;
+    readonly format?: EbookFormatFilter | undefined;
+    readonly sortBy: EbookSortField;
+    readonly sortDir: SortDirection;
+}
+
+export function listEbooks(
+    params: EbookListParams,
+    accessToken: string,
+): Promise<EbookListResponse> {
+    return apiRequest({
+        path: `/ebooks?${queryString(params)}`,
+        schema: ebookListResponseSchema,
+        accessToken,
+    });
+}
+
+export function getEbook(id: string, accessToken: string): Promise<Ebook> {
+    return apiRequest({
+        path: `/ebooks/${id}`,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+export function createEbook(
+    file: File,
+    title: string | undefined,
+    accessToken: string,
+): Promise<Ebook> {
+    const formData = new FormData();
+
+    formData.set('file', file);
+
+    if (title !== undefined && title !== '') {
+        formData.set('title', title);
+    }
+
+    return apiUpload({
+        path: '/ebooks',
+        formData,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+export function updateEbook(
+    id: string,
+    request: UpdateEbookRequest,
+    accessToken: string,
+): Promise<Ebook> {
+    return apiRequest({
+        path: `/ebooks/${id}`,
+        method: 'PATCH',
+        body: request,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+export function deleteEbook(id: string, accessToken: string): Promise<void> {
+    return apiRequest({
+        path: `/ebooks/${id}`,
+        method: 'DELETE',
+        schema: z.void(),
+        accessToken,
+    });
+}
+
+export function downloadEbook(
+    id: string,
+    accessToken: string,
+): Promise<Downloaded> {
+    return apiDownload({
+        path: `/ebooks/${id}/download`,
+        accessToken,
+    });
+}
+
+export function downloadEbooks(
+    request: DownloadManyRequest,
+    accessToken: string,
+): Promise<Downloaded> {
+    return apiDownload({
+        path: '/ebooks/download',
+        method: 'POST',
+        body: request,
+        accessToken,
+    });
+}
+
+/** Hands a downloaded file to the browser's own save flow. */
+export function triggerDownload(downloaded: Downloaded): void {
+    const url = URL.createObjectURL(downloaded.blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = downloaded.filename;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function queryString(params: EbookListParams): string {
+    const search = new URLSearchParams({
+        page: String(params.page),
+        pageSize: String(params.pageSize),
+        sortBy: params.sortBy,
+        sortDir: params.sortDir,
+    });
+
+    if (params.search !== undefined && params.search !== '') {
+        search.set('search', params.search);
+    }
+
+    if (params.format !== undefined) {
+        search.set('format', params.format);
+    }
+
+    return search.toString();
+}
