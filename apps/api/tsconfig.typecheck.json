@@ -1,0 +1,8 @@
+{
+  "extends": "@coorpus/tsconfig/nest-app.json",
+  "compilerOptions": {
+    "types": ["node", "multer"],
+    "noEmit": true
+  },
+  "include": ["src", "test", "vitest.config.mts"]
+}
