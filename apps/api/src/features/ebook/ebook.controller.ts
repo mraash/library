@@ -1,0 +1,197 @@
+import { extname } from 'node:path';
+
+import type { User } from '@coorpus/prisma-client';
+import type { Ebook, EbookListResponse } from '@coorpus/rest-contract';
+import {
+    BadRequestException,
+    Body,
+    Controller,
+    Delete,
+    Get,
+    HttpCode,
+    HttpStatus,
+    Param,
+    Patch,
+    Post,
+    Query,
+    StreamableFile,
+    UploadedFile,
+    UseGuards,
+    UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ZipArchive } from 'archiver';
+import { ZodResponse } from 'nestjs-zod';
+
+import { CurrentUser } from '../auth/current-user.decorator';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import {
+    CreateEbookDto,
+    DownloadManyDto,
+    EbookListQueryDto,
+    EbookListResponseDto,
+    EbookResponseDto,
+    UpdateEbookDto,
+} from './ebook.dto';
+import { EbookService } from './ebook.service';
+import { formatInfoForStored } from './ebook-format';
+
+const BYTES_PER_MEGABYTE = 1024 * 1024;
+const MAX_UPLOAD_BYTES = 200 * BYTES_PER_MEGABYTE;
+
+@ApiTags('ebooks')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
+@Controller('ebooks')
+export class EbookController {
+    public constructor(private readonly ebooks: EbookService) {}
+
+    @Post()
+    @UseInterceptors(
+        FileInterceptor('file', { limits: { fileSize: MAX_UPLOAD_BYTES } }),
+    )
+    @ZodResponse({
+        status: 201,
+        description: 'The e-book was created from the uploaded file.',
+        type: EbookResponseDto,
+    })
+    public create(
+        @UploadedFile() file: Express.Multer.File | undefined,
+        @Body() body: CreateEbookDto,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        if (file === undefined) {
+            throw new BadRequestException('A file is required');
+        }
+
+        return this.ebooks.create(user.id, file, body.title);
+    }
+
+    @Get()
+    @ZodResponse({
+        status: 200,
+        description: 'A page of the catalog, filtered, sorted and searched.',
+        type: EbookListResponseDto,
+    })
+    public findMany(
+        @Query() query: EbookListQueryDto,
+        @CurrentUser() user: User,
+    ): Promise<EbookListResponse> {
+        return this.ebooks.findMany(user.id, query);
+    }
+
+    @Get(':id')
+    @ZodResponse({
+        status: 200,
+        description: 'A single e-book.',
+        type: EbookResponseDto,
+    })
+    public findOne(
+        @Param('id') id: string,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        return this.ebooks.findOne(user.id, id);
+    }
+
+    @Patch(':id')
+    @ZodResponse({
+        status: 200,
+        description: 'The e-book with its metadata updated.',
+        type: EbookResponseDto,
+    })
+    public update(
+        @Param('id') id: string,
+        @Body() body: UpdateEbookDto,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        return this.ebooks.update(user.id, id, body);
+    }
+
+    @Delete(':id')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    public remove(
+        @Param('id') id: string,
+        @CurrentUser() user: User,
+    ): Promise<void> {
+        return this.ebooks.remove(user.id, id);
+    }
+
+    @Get(':id/download')
+    public async downloadOne(
+        @Param('id') id: string,
+        @CurrentUser() user: User,
+    ): Promise<StreamableFile> {
+        const { ebook, stream } = await this.ebooks.openFile(user.id, id);
+        const contentType =
+            ebook.format === null
+                ? 'application/octet-stream'
+                : formatInfoForStored(ebook.format).contentType;
+
+        return new StreamableFile(stream, {
+            type: contentType,
+            disposition: `attachment; filename="${sanitizeFilename(ebook.originalFilename ?? ebook.title)}"`,
+        });
+    }
+
+    @Post('download')
+    @HttpCode(HttpStatus.OK)
+    public async downloadMany(
+        @Body() body: DownloadManyDto,
+        @CurrentUser() user: User,
+    ): Promise<StreamableFile> {
+        const ebooks = await this.ebooks.findManyOwned(user.id, body.ids);
+        const archive = new ZipArchive();
+        const usedNames = new Set<string>();
+
+        for (const ebook of ebooks) {
+            if (ebook.storageKey === null) {
+                continue;
+            }
+
+            const { stream } = await this.ebooks.openFile(user.id, ebook.id);
+
+            archive.append(stream, {
+                name: uniqueName(
+                    usedNames,
+                    ebook.originalFilename ?? ebook.title,
+                ),
+            });
+        }
+
+        void archive.finalize();
+
+        return new StreamableFile(archive, {
+            type: 'application/zip',
+            disposition: 'attachment; filename="ebooks.zip"',
+        });
+    }
+}
+
+function sanitizeFilename(name: string): string {
+    return name.replaceAll('"', "'");
+}
+
+/** Appends a counter before the extension so duplicate names stay unique. */
+function uniqueName(used: Set<string>, name: string): string {
+    if (!used.has(name)) {
+        used.add(name);
+
+        return name;
+    }
+
+    const extension = extname(name);
+    const stem = name.slice(0, name.length - extension.length);
+
+    let counter = 2;
+    let candidate = `${stem} (${String(counter)})${extension}`;
+
+    while (used.has(candidate)) {
+        counter += 1;
+        candidate = `${stem} (${String(counter)})${extension}`;
+    }
+
+    used.add(candidate);
+
+    return candidate;
+}
