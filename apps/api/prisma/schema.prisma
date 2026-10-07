@@ -27,6 +27,7 @@ model User {
 
   refreshTokens      RefreshToken[]
   verificationTokens VerificationToken[]
+  ebooks             Ebook[]
 
   @@map("users")
 }
@@ -76,4 +77,36 @@ model RefreshToken {
 
   @@index([userId])
   @@map("refresh_tokens")
+}
+
+enum EbookFormat {
+  PDF
+  EPUB
+  FB2
+
+  @@map("ebook_format")
+}
+
+/// A single e-book owned by a user. File fields are nullable so a future
+/// "empty e-book" can reuse this row before a file is attached.
+model Ebook {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId String @map("user_id") @db.Uuid
+  title  String
+
+  format           EbookFormat?
+  originalFilename String?      @map("original_filename")
+  /// Key into FileStorage; never exposed to the client.
+  storageKey       String?      @unique @map("storage_key")
+  fileSizeBytes    Int?         @map("file_size_bytes")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, title])
+  @@map("ebooks")
 }
