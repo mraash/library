@@ -12,3 +12,5 @@ dist/
 compose.override.yaml
 
 packages/prisma-client/src/
+
+apps/api/storage/

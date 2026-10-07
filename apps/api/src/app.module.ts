@@ -10,6 +10,7 @@ import { validateEnv } from './config/env';
 import { AuthModule } from './features/auth/auth.module';
 import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { StorageModule } from './storage/storage.module';
 
 @Module({
     imports: [
@@ -29,6 +30,7 @@ import { PrismaModule } from './prisma/prisma.module';
             }),
         }),
         PrismaModule,
+        StorageModule,
         MailModule,
         AuthModule,
     ],

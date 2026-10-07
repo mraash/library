@@ -42,6 +42,9 @@ export const envSchema = z.object({
     GOOGLE_CLIENT_ID: z.string().min(1),
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     GOOGLE_CALLBACK_URL: z.url(),
+
+    /** Where uploaded e-book files are kept; relative to the API process. */
+    FILE_STORAGE_ROOT: z.string().min(1).default('./storage'),
 });
 
 export type Env = z.infer<typeof envSchema>;
