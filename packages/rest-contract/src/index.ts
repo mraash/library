@@ -3,3 +3,7 @@ export * from './auth/auth.response.schema.js';
 export * from './auth/field.schema.js';
 export * from './auth/session.schema.js';
 export * from './auth/user.schema.js';
+export * from './ebook/ebook.request.schema.js';
+export * from './ebook/ebook.response.schema.js';
+export * from './ebook/ebook.schema.js';
+export * from './ebook/field.schema.js';
