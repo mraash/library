@@ -150,6 +150,30 @@ describe('e-book CRUD (e2e)', () => {
         expect(response.headers['content-type']).toBe('application/epub+zip');
     });
 
+    it('keeps a non-Latin file name intact through upload and download', async () => {
+        const filename = 'Боэций - Утешение философией.epub';
+
+        const created = await request(server)
+            .post('/ebooks')
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .attach('file', FIXTURE_PATH, { filename })
+            .expect(201);
+
+        expect(created.body).toMatchObject({
+            title: 'Боэций - Утешение философией',
+            originalFilename: filename,
+        });
+
+        const downloaded = await request(server)
+            .get(`/ebooks/${(created.body as { id: string }).id}/download`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .expect(200);
+
+        expect(downloaded.headers['content-disposition']).toContain(
+            `filename*=UTF-8''${encodeURIComponent(filename)}`,
+        );
+    });
+
     it('deletes the e-book', async () => {
         await request(server)
             .delete(`/ebooks/${ebookId}`)

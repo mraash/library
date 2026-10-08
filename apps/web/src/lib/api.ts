@@ -77,6 +77,7 @@ export interface Downloaded {
 
 const DEFAULT_DOWNLOAD_FILENAME = 'download';
 const FILENAME_PATTERN = /filename="([^"]+)"/;
+const UTF8_FILENAME_PATTERN = /filename\*=UTF-8''([^;]+)/i;
 
 /** Like apiRequest, but for a binary response the browser should save. */
 export async function apiDownload(request: ApiDownload): Promise<Downloaded> {
@@ -89,7 +90,10 @@ export async function apiDownload(request: ApiDownload): Promise<Downloaded> {
 }
 
 async function jsonFetch(
-    request: Pick<ApiRequest<unknown>, 'accessToken' | 'body' | 'method' | 'path'>,
+    request: Pick<
+        ApiRequest<unknown>,
+        'accessToken' | 'body' | 'method' | 'path'
+    >,
 ): Promise<Response> {
     const response = await fetch(`${config.apiUrl}${request.path}`, {
         method: request.method ?? 'GET',
@@ -113,12 +117,16 @@ async function jsonFetch(
     return response;
 }
 
+/** Prefers the exact UTF-8 name (RFC 6266) over the ASCII fallback. */
 function filenameFrom(response: Response): string {
-    const match = FILENAME_PATTERN.exec(
-        response.headers.get('content-disposition') ?? '',
-    );
+    const disposition = response.headers.get('content-disposition') ?? '';
+    const encoded = UTF8_FILENAME_PATTERN.exec(disposition)?.[1];
 
-    return match?.[1] ?? DEFAULT_DOWNLOAD_FILENAME;
+    if (encoded !== undefined) {
+        return decodeURIComponent(encoded);
+    }
+
+    return FILENAME_PATTERN.exec(disposition)?.[1] ?? DEFAULT_DOWNLOAD_FILENAME;
 }
 
 async function readErrorMessage(response: Response): Promise<string> {

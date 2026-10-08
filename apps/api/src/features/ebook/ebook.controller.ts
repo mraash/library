@@ -49,7 +49,11 @@ export class EbookController {
 
     @Post()
     @UseInterceptors(
-        FileInterceptor('file', { limits: { fileSize: MAX_UPLOAD_BYTES } }),
+        FileInterceptor('file', {
+            limits: { fileSize: MAX_UPLOAD_BYTES },
+            // Browsers send the file name as raw UTF-8; multer defaults to Latin-1.
+            defParamCharset: 'utf8',
+        }),
     )
     @ZodResponse({
         status: 201,
@@ -130,7 +134,9 @@ export class EbookController {
 
         return new StreamableFile(stream, {
             type: contentType,
-            disposition: `attachment; filename="${sanitizeFilename(ebook.originalFilename ?? ebook.title)}"`,
+            disposition: attachmentDisposition(
+                ebook.originalFilename ?? ebook.title,
+            ),
         });
     }
 
@@ -168,8 +174,20 @@ export class EbookController {
     }
 }
 
-function sanitizeFilename(name: string): string {
-    return name.replaceAll('"', "'");
+const NON_ASCII_OR_QUOTE = /[^\x20-\x7e]|["\\]/g;
+
+/**
+ * A header value may only carry Latin-1, so the name goes in twice (RFC 6266):
+ * an ASCII approximation for old clients, and the exact UTF-8 name.
+ */
+function attachmentDisposition(filename: string): string {
+    const fallback = filename.replace(NON_ASCII_OR_QUOTE, '_');
+    const encoded = encodeURIComponent(filename).replace(
+        /['()*]/g,
+        (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
+    );
+
+    return `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`;
 }
 
 /** Appends a counter before the extension so duplicate names stay unique. */
