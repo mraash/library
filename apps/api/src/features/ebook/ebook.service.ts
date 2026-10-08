@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import type { Readable } from 'node:stream';
+import { buffer as readStream } from 'node:stream/consumers';
 
-import { type Ebook, Prisma } from '@coorpus/prisma-client';
+import type { Prisma } from '@coorpus/prisma-client';
 import type {
     Ebook as EbookResponse,
     EbookListQuery,
@@ -16,8 +16,10 @@ import {
     resolveCustomFieldChange,
     writeCustomField,
 } from '../metadata/custom-field-writes';
+import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
+import { toFileMetadata } from './ebook-file-metadata';
 import { detectFormat } from './ebook-format';
 import { ebookOrderSql, ebookWhereSql } from './ebook-query';
 import {
@@ -31,9 +33,15 @@ export class EbookService {
     public constructor(
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
+        private readonly fileMetadata: FileMetadataService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
+    /**
+     * Creates an e-book from an uploaded file, taking its metadata from the
+     * file. Custom fields the file holds go to the user's fields of the same
+     * name, which are created when missing.
+     */
     public async create(
         userId: string,
         file: Express.Multer.File,
@@ -43,22 +51,48 @@ export class EbookService {
         const id = randomUUID();
         const storageKey = `${userId}/${id}${format.extension}`;
 
+        const metadata = await this.fileMetadata.read(
+            format.stored,
+            file.buffer,
+        );
+        const customWrites = await this.metadataFields.fieldsForImport(
+            userId,
+            metadata.custom,
+        );
+
         await this.files.save(storageKey, file.buffer);
 
-        const created = await this.prisma.ebook.create({
-            data: {
-                id,
-                userId,
-                title: titleOverride ?? titleFromFilename(file.originalname),
-                format: format.stored,
-                originalFilename: file.originalname,
-                storageKey,
-                fileSizeBytes: file.size,
-            },
-            include: EBOOK_INCLUDE,
+        await this.prisma.$transaction(async (tx) => {
+            await tx.ebook.create({
+                data: {
+                    id,
+                    userId,
+                    title:
+                        titleOverride ??
+                        metadata.title ??
+                        titleFromFilename(file.originalname),
+                    authors: [...metadata.authors],
+                    language: metadata.language,
+                    publisher: metadata.publisher,
+                    year: metadata.year,
+                    isbn: metadata.isbn,
+                    series: metadata.series,
+                    seriesNumber: metadata.seriesNumber,
+                    description: metadata.description,
+                    tags: [...metadata.tags],
+                    format: format.stored,
+                    originalFilename: file.originalname,
+                    storageKey,
+                    fileSizeBytes: file.size,
+                },
+            });
+
+            for (const write of customWrites) {
+                await writeCustomField(tx, id, write);
+            }
         });
 
-        return toEbookResponse(created);
+        return this.findOne(userId, id);
     }
 
     public async findMany(
@@ -149,27 +183,48 @@ export class EbookService {
         await this.prisma.ebook.delete({ where: { id } });
     }
 
-    /** The raw row plus an open read stream, for streaming a download. */
-    public async openFile(
+    /** The e-book's file, with the e-book's current metadata written in. */
+    public async readFile(
         userId: string,
         id: string,
-    ): Promise<{ ebook: Ebook; stream: Readable }> {
+    ): Promise<{ ebook: EbookWithValues; data: Buffer }> {
         const ebook = await this.findOwned(userId, id);
 
-        if (ebook.storageKey === null) {
+        return { ebook, data: await this.fileWithMetadata(userId, ebook) };
+    }
+
+    /**
+     * The stored file with the metadata written in. The stored file itself
+     * is never changed: what the user uploaded stays intact.
+     */
+    public async fileWithMetadata(
+        userId: string,
+        ebook: EbookWithValues,
+    ): Promise<Buffer> {
+        if (ebook.storageKey === null || ebook.format === null) {
             throw new NotFoundException('This e-book has no file attached');
         }
 
-        return { ebook, stream: await this.files.read(ebook.storageKey) };
+        const [stored, customFields] = await Promise.all([
+            this.files.read(ebook.storageKey).then(readStream),
+            this.metadataFields.findCustomFields(userId),
+        ]);
+
+        return this.fileMetadata.write(
+            ebook.format,
+            stored,
+            toFileMetadata(ebook, customFields),
+        );
     }
 
     /** All rows must belong to the user and exist, or the whole request fails. */
     public async findManyOwned(
         userId: string,
         ids: string[],
-    ): Promise<Ebook[]> {
+    ): Promise<EbookWithValues[]> {
         const ebooks = await this.prisma.ebook.findMany({
             where: { id: { in: ids }, userId },
+            include: EBOOK_INCLUDE,
         });
 
         if (ebooks.length !== ids.length) {

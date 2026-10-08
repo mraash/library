@@ -221,3 +221,42 @@ function requireColumn<T>(value: T | null, type: StoredFieldType): T {
 
     return value;
 }
+
+const TRUE_TEXTS: readonly string[] = ['true', 'yes', '1'];
+const FALSE_TEXTS: readonly string[] = ['false', 'no', '0'];
+
+/**
+ * A value as a file holds it, as text, read for a field of this type; the
+ * result still has to pass parseCustomValue. Lists are comma-separated.
+ */
+export function fromFileText(type: StoredFieldType, text: string): unknown {
+    switch (type) {
+        case StoredFieldType.TEXT:
+        case StoredFieldType.LONG_TEXT:
+        case StoredFieldType.SELECT:
+            return text;
+        case StoredFieldType.NUMBER:
+            return text.trim() === '' ? null : Number(text);
+        case StoredFieldType.DATE:
+            return text.trim().slice(0, 'YYYY-MM-DD'.length);
+        case StoredFieldType.BOOLEAN: {
+            const lowered = text.trim().toLowerCase();
+
+            return TRUE_TEXTS.includes(lowered)
+                ? true
+                : FALSE_TEXTS.includes(lowered)
+                  ? false
+                  : null;
+        }
+        case StoredFieldType.LIST:
+            return text
+                .split(',')
+                .map((item) => item.trim())
+                .filter((item) => item !== '');
+    }
+}
+
+/** A value as text for a file, which only holds text. */
+export function toFileText(value: CustomValue): string {
+    return Array.isArray(value) ? value.join(', ') : String(value);
+}

@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-const SHORT_TEXT_MAX_LENGTH = 300;
-const LONG_TEXT_MAX_LENGTH = 20000;
-const CUSTOM_TEXT_MAX_LENGTH = 1000;
-const LIST_ITEM_MAX_LENGTH = 200;
-const LIST_MAX_ITEMS = 100;
-const AUTHORS_MAX_ITEMS = 50;
-const FIELD_NAME_MAX_LENGTH = 100;
+export const SHORT_TEXT_MAX_LENGTH = 300;
+export const LONG_TEXT_MAX_LENGTH = 20000;
+export const CUSTOM_TEXT_MAX_LENGTH = 1000;
+export const LIST_ITEM_MAX_LENGTH = 200;
+export const LIST_MAX_ITEMS = 100;
+export const AUTHORS_MAX_ITEMS = 50;
+export const FIELD_NAME_MAX_LENGTH = 100;
 const SELECT_OPTIONS_MAX_ITEMS = 100;
 const YEAR_LIMIT = 9999;
 

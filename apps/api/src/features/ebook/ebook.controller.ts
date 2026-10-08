@@ -1,3 +1,4 @@
+import { once } from 'node:events';
 import { extname } from 'node:path';
 
 import type { User } from '@coorpus/prisma-client';
@@ -149,13 +150,13 @@ export class EbookController {
         @Param('id') id: string,
         @CurrentUser() user: User,
     ): Promise<StreamableFile> {
-        const { ebook, stream } = await this.ebooks.openFile(user.id, id);
+        const { ebook, data } = await this.ebooks.readFile(user.id, id);
         const contentType =
             ebook.format === null
                 ? 'application/octet-stream'
                 : formatInfoForStored(ebook.format).contentType;
 
-        return new StreamableFile(stream, {
+        return new StreamableFile(data, {
             type: contentType,
             disposition: attachmentDisposition(
                 ebook.originalFilename ?? ebook.title,
@@ -172,29 +173,44 @@ export class EbookController {
         const ebooks = await this.ebooks.findManyOwned(user.id, body.ids);
         const archive = new ZipArchive();
         const usedNames = new Set<string>();
-
-        for (const ebook of ebooks) {
-            if (ebook.storageKey === null) {
-                continue;
-            }
-
-            const { stream } = await this.ebooks.openFile(user.id, ebook.id);
-
-            archive.append(stream, {
+        const entries = ebooks
+            .filter((ebook) => ebook.storageKey !== null)
+            .map((ebook) => ({
                 name: uniqueName(
                     usedNames,
                     ebook.originalFilename ?? ebook.title,
                 ),
-            });
-        }
+                read: () => this.ebooks.fileWithMetadata(user.id, ebook),
+            }));
 
-        void archive.finalize();
+        // The archive streams out while entries are still being added.
+        appendOneByOne(archive, entries).catch((error: unknown) => {
+            archive.destroy(
+                error instanceof Error ? error : new Error(String(error)),
+            );
+        });
 
         return new StreamableFile(archive, {
             type: 'application/zip',
             disposition: 'attachment; filename="ebooks.zip"',
         });
     }
+}
+
+/**
+ * Reads each file only once the previous entry is written, so an archive of
+ * many e-books holds one file in memory at a time.
+ */
+async function appendOneByOne(
+    archive: ZipArchive,
+    entries: readonly { name: string; read: () => Promise<Buffer> }[],
+): Promise<void> {
+    for (const entry of entries) {
+        archive.append(await entry.read(), { name: entry.name });
+        await once(archive, 'entry');
+    }
+
+    await archive.finalize();
 }
 
 const NON_ASCII_OR_QUOTE = /[^\x20-\x7e]|["\\]/g;

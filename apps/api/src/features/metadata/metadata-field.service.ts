@@ -5,6 +5,7 @@ import {
 } from '@coorpus/prisma-client';
 import {
     type CreateMetadataFieldRequest,
+    CUSTOM_TEXT_MAX_LENGTH,
     customFieldIdOf,
     customFieldKey,
     DEFAULT_METADATA_FIELDS,
@@ -22,7 +23,8 @@ import {
 } from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service';
-import { toStoredFieldType } from './custom-field-values';
+import { fromFileText, toStoredFieldType } from './custom-field-values';
+import { checkedWrite, type CustomFieldWrite } from './custom-field-writes';
 import {
     type CustomFieldMap,
     customFieldRef,
@@ -31,6 +33,7 @@ import {
     resolveFieldRef,
 } from './field-ref';
 import { fieldValueSql } from './field-sql';
+import type { FileCustomField } from './file-metadata/file-metadata';
 
 /** Browsing stops here; a catalog of hundreds of e-books stays well under. */
 const MAX_BROWSED_VALUES = 1000;
@@ -51,6 +54,65 @@ export class MetadataFieldService {
         });
 
         return new Map(fields.map((field) => [field.id, field]));
+    }
+
+    /**
+     * The writes that store a file's custom fields: each goes to the user's
+     * field of the same name (ignoring case), created as text if there is
+     * none. A value that does not suit an existing field is left out.
+     */
+    public async fieldsForImport(
+        userId: string,
+        fileFields: readonly FileCustomField[],
+    ): Promise<CustomFieldWrite[]> {
+        const writes: CustomFieldWrite[] = [];
+
+        for (const fileField of fileFields) {
+            if (fileField.value === null) {
+                continue;
+            }
+
+            const field =
+                (await this.prisma.metadataField.findFirst({
+                    where: {
+                        userId,
+                        name: {
+                            equals: fileField.name,
+                            mode: Prisma.QueryMode.insensitive,
+                        },
+                    },
+                })) ??
+                // Upsert, as uploads in parallel may bring the same field.
+                (await this.prisma.metadataField.upsert({
+                    where: { userId_name: { userId, name: fileField.name } },
+                    create: {
+                        userId,
+                        name: fileField.name,
+                        type:
+                            fileField.value.length > CUSTOM_TEXT_MAX_LENGTH
+                                ? StoredFieldType.LONG_TEXT
+                                : StoredFieldType.TEXT,
+                    },
+                    update: {},
+                }));
+
+            try {
+                const write = checkedWrite(
+                    field,
+                    fromFileText(field.type, fileField.value),
+                );
+
+                if (write.value !== null) {
+                    writes.push(write);
+                }
+            } catch (error) {
+                if (!(error instanceof BadRequestException)) {
+                    throw error;
+                }
+            }
+        }
+
+        return writes;
     }
 
     public async findAll(userId: string): Promise<MetadataFieldListResponse> {
