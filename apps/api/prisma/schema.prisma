@@ -28,6 +28,7 @@ model User {
   refreshTokens      RefreshToken[]
   verificationTokens VerificationToken[]
   ebooks             Ebook[]
+  metadataFields     MetadataField[]
 
   @@map("users")
 }
@@ -93,7 +94,19 @@ model Ebook {
   id String @id @default(uuid()) @db.Uuid
 
   userId String @map("user_id") @db.Uuid
-  title  String
+
+  title        String
+  authors      String[] @default([])
+  /// ISO 639 language code: two letters where one exists, three otherwise.
+  language     String?
+  publisher    String?
+  year         Int?
+  /// Digits only, with an optional trailing X for an ISBN-10.
+  isbn         String?
+  series       String?
+  seriesNumber Float?   @map("series_number")
+  description  String?
+  tags         String[] @default([])
 
   format           EbookFormat?
   originalFilename String?      @map("original_filename")
@@ -104,9 +117,65 @@ model Ebook {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fieldValues EbookFieldValue[]
 
   @@index([userId])
   @@index([userId, title])
   @@map("ebooks")
+}
+
+enum MetadataFieldType {
+  TEXT
+  LONG_TEXT
+  NUMBER
+  DATE
+  BOOLEAN
+  SELECT
+  LIST
+
+  @@map("metadata_field_type")
+}
+
+/// A metadata field a user added on top of the default ones.
+model MetadataField {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId  String            @map("user_id") @db.Uuid
+  name    String
+  /// Fixed once the field exists: stored values are typed by it.
+  type    MetadataFieldType
+  /// The allowed values of a SELECT field; empty for every other type.
+  options String[]          @default([])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  values EbookFieldValue[]
+
+  @@unique([userId, name])
+  @@map("metadata_fields")
+}
+
+/// The value of one custom field on one e-book. Exactly one value column is
+/// set, the one that matches the field's type, so values filter and sort in SQL.
+model EbookFieldValue {
+  ebookId String @map("ebook_id") @db.Uuid
+  fieldId String @map("field_id") @db.Uuid
+
+  /// TEXT, LONG_TEXT and SELECT.
+  textValue    String?   @map("text_value")
+  numberValue  Float?    @map("number_value")
+  dateValue    DateTime? @map("date_value") @db.Date
+  booleanValue Boolean?  @map("boolean_value")
+  /// LIST; empty for every other type.
+  listValue    String[]  @default([]) @map("list_value")
+
+  ebook Ebook         @relation(fields: [ebookId], references: [id], onDelete: Cascade)
+  field MetadataField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@id([ebookId, fieldId])
+  @@index([fieldId])
+  @@map("ebook_field_values")
 }
