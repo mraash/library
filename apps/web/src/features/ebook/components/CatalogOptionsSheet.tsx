@@ -1,3 +1,4 @@
+import type { FilterCondition, MetadataField } from '@coorpus/rest-contract';
 import * as Dialog from '@radix-ui/react-dialog';
 import { type ReactElement, useState } from 'react';
 
@@ -8,7 +9,9 @@ import { Segmented } from '../../../ui/Segmented';
 import {
     type CatalogSort,
     type CatalogView,
-    type FormatCondition,
+    type DraftCondition,
+    toDraftConditions,
+    toFilterConditions,
     VIEW_OPTIONS,
 } from '../catalog';
 import styles from './CatalogOptionsSheet.module.css';
@@ -18,10 +21,18 @@ import { SortOptions } from './SortOptions';
 export interface CatalogOptions {
     readonly view: CatalogView;
     readonly sort: CatalogSort;
-    readonly condition: FormatCondition | null;
+    readonly conditions: readonly FilterCondition[];
+}
+
+/** The options as the sheet edits them, conditions included. */
+interface DraftOptions {
+    readonly view: CatalogView;
+    readonly sort: CatalogSort;
+    readonly conditions: readonly DraftCondition[];
 }
 
 interface CatalogOptionsSheetProps {
+    readonly fields: readonly MetadataField[];
     readonly value: CatalogOptions;
     readonly onApply: (options: CatalogOptions) => void;
 }
@@ -31,18 +42,19 @@ interface CatalogOptionsSheetProps {
  * sheet. It edits a draft; nothing changes until Apply.
  */
 export function CatalogOptionsSheet({
+    fields,
     value,
     onApply,
 }: CatalogOptionsSheetProps): ReactElement {
     const [open, setOpen] = useState(false);
-    const [draft, setDraft] = useState<CatalogOptions>(value);
+    const [draft, setDraft] = useState<DraftOptions>(toDraft(value));
 
     return (
         <Dialog.Root
             open={open}
             onOpenChange={(next) => {
                 if (next) {
-                    setDraft(value);
+                    setDraft(toDraft(value));
                 }
 
                 setOpen(next);
@@ -68,7 +80,13 @@ export function CatalogOptionsSheet({
                             size="small"
                             className={styles.apply}
                             onClick={() => {
-                                onApply(draft);
+                                onApply({
+                                    ...draft,
+                                    conditions: toFilterConditions(
+                                        draft.conditions,
+                                        fields,
+                                    ),
+                                });
                                 setOpen(false);
                             }}
                         >
@@ -95,6 +113,7 @@ export function CatalogOptionsSheet({
                         <section className={styles.section}>
                             <h2 className={styles.sectionTitle}>Sort by</h2>
                             <SortOptions
+                                fields={fields}
                                 value={draft.sort}
                                 onChange={(sort) => {
                                     setDraft({ ...draft, sort });
@@ -104,9 +123,10 @@ export function CatalogOptionsSheet({
                         <section className={styles.section}>
                             <h2 className={styles.sectionTitle}>Filter</h2>
                             <FilterConditions
-                                value={draft.condition}
-                                onChange={(condition) => {
-                                    setDraft({ ...draft, condition });
+                                fields={fields}
+                                value={draft.conditions}
+                                onChange={(conditions) => {
+                                    setDraft({ ...draft, conditions });
                                 }}
                             />
                         </section>
@@ -115,4 +135,8 @@ export function CatalogOptionsSheet({
             </Dialog.Portal>
         </Dialog.Root>
     );
+}
+
+function toDraft(options: CatalogOptions): DraftOptions {
+    return { ...options, conditions: toDraftConditions(options.conditions) };
 }

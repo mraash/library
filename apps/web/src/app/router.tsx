@@ -1,4 +1,7 @@
-import type { EmailConfirmationResult } from '@coorpus/rest-contract';
+import {
+    type EmailConfirmationResult,
+    metadataFieldKeySchema,
+} from '@coorpus/rest-contract';
 import {
     createRootRoute,
     createRoute,
@@ -25,6 +28,8 @@ import { SignUpPage } from '../features/auth/pages/SignUpPage';
 import { sessionStore } from '../features/auth/session.store';
 import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
+import { FieldListPage } from '../features/metadata/pages/FieldListPage';
+import { FieldValuesPage } from '../features/metadata/pages/FieldValuesPage';
 import { AppShell } from '../layout/AppShell';
 
 /** Both email links carry their token in the query string. */
@@ -73,6 +78,24 @@ const ebookDetailRoute = createRoute({
     getParentRoute: () => appRoute,
     path: '/ebooks/$ebookId',
     component: EbookDetailPage,
+});
+
+const fieldListRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/fields',
+    component: FieldListPage,
+});
+
+const fieldValuesRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/fields/$fieldKey',
+    params: {
+        parse: (raw) => ({
+            fieldKey: metadataFieldKeySchema.parse(raw.fieldKey),
+        }),
+        stringify: (params) => ({ fieldKey: params.fieldKey }),
+    },
+    component: FieldValuesPage,
 });
 
 const accountRoute = createRoute({
@@ -194,7 +217,13 @@ const googleSignInRoute = createRoute({
 });
 
 const routeTree = rootRoute.addChildren([
-    appRoute.addChildren([ebookListRoute, ebookDetailRoute, accountRoute]),
+    appRoute.addChildren([
+        ebookListRoute,
+        ebookDetailRoute,
+        fieldListRoute,
+        fieldValuesRoute,
+        accountRoute,
+    ]),
     logInRoute,
     signUpRoute,
     signUpCheckEmailRoute,

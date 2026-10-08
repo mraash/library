@@ -1,3 +1,9 @@
 .direction {
     padding: 4px;
 }
+
+/* Custom fields can make the list long; the direction stays in view. */
+.choices {
+    max-height: 320px;
+    overflow-y: auto;
+}

@@ -8,6 +8,7 @@ import styles from './SelectionBar.module.css';
 
 interface SelectionBarProps {
     readonly count: number;
+    readonly onEdit: () => void;
     readonly onDownload: () => void;
     readonly onClose: () => void;
 }
@@ -15,6 +16,7 @@ interface SelectionBarProps {
 /** Actions on the e-books picked in select mode. */
 export function SelectionBar({
     count,
+    onEdit,
     onDownload,
     onClose,
 }: SelectionBarProps): ReactElement {
@@ -26,6 +28,12 @@ export function SelectionBar({
     return (
         <div className={styles.bar} role="toolbar" aria-label="Selection">
             <b className={styles.count}>{count} selected</b>
+            <Action
+                icon="edit"
+                label="Edit"
+                blockedReason={count === 0 ? 'Nothing is selected' : undefined}
+                onClick={onEdit}
+            />
             <Action icon="label" label="Set status" unavailable />
             <Action icon="folder" label="Set category" unavailable />
             <Action

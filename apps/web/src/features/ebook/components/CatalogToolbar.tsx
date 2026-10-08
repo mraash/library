@@ -1,3 +1,4 @@
+import type { FilterCondition, MetadataField } from '@coorpus/rest-contract';
 import * as Popover from '@radix-ui/react-popover';
 import { type ReactElement, useState } from 'react';
 
@@ -11,7 +12,9 @@ import linkStyles from '../../../ui/TextLink.module.css';
 import {
     type CatalogSort,
     type CatalogView,
-    type FormatCondition,
+    type DraftCondition,
+    toDraftConditions,
+    toFilterConditions,
     VIEW_OPTIONS,
 } from '../catalog';
 import styles from './CatalogToolbar.module.css';
@@ -21,6 +24,7 @@ import { SortOptions } from './SortOptions';
 const POPOVER_OFFSET = 6;
 
 interface CatalogToolbarProps {
+    readonly fields: readonly MetadataField[];
     readonly search: string;
     readonly onSearchChange: (search: string) => void;
     readonly view: CatalogView;
@@ -29,13 +33,14 @@ interface CatalogToolbarProps {
     readonly onSelectingChange: (selecting: boolean) => void;
     readonly sort: CatalogSort;
     readonly onSortChange: (sort: CatalogSort) => void;
-    readonly condition: FormatCondition | null;
-    readonly onConditionChange: (condition: FormatCondition | null) => void;
+    readonly conditions: readonly FilterCondition[];
+    readonly onConditionsChange: (conditions: FilterCondition[]) => void;
     readonly onAdd: () => void;
 }
 
 /** The controls on the right of the desktop catalog header. */
 export function CatalogToolbar({
+    fields,
     search,
     onSearchChange,
     view,
@@ -44,8 +49,8 @@ export function CatalogToolbar({
     onSelectingChange,
     sort,
     onSortChange,
-    condition,
-    onConditionChange,
+    conditions,
+    onConditionsChange,
     onAdd,
 }: CatalogToolbarProps): ReactElement {
     return (
@@ -68,8 +73,12 @@ export function CatalogToolbar({
             >
                 Select
             </Button>
-            <SortMenu value={sort} onChange={onSortChange} />
-            <FilterMenu value={condition} onApply={onConditionChange} />
+            <SortMenu fields={fields} value={sort} onChange={onSortChange} />
+            <FilterMenu
+                fields={fields}
+                value={conditions}
+                onApply={onConditionsChange}
+            />
             <Button leadingIcon="add" onClick={onAdd}>
                 Add
             </Button>
@@ -104,12 +113,13 @@ export function SearchField({
 }
 
 interface SortMenuProps {
+    readonly fields: readonly MetadataField[];
     readonly value: CatalogSort;
     readonly onChange: (sort: CatalogSort) => void;
 }
 
 /** Applies a choice as soon as it is made. */
-function SortMenu({ value, onChange }: SortMenuProps): ReactElement {
+function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
     const [open, setOpen] = useState(false);
 
     return (
@@ -133,7 +143,11 @@ function SortMenu({ value, onChange }: SortMenuProps): ReactElement {
                     )}
                 >
                     <div className={overlayStyles.sectionLabel}>Sort by</div>
-                    <SortOptions value={value} onChange={onChange} />
+                    <SortOptions
+                        fields={fields}
+                        value={value}
+                        onChange={onChange}
+                    />
                 </Popover.Content>
             </Popover.Portal>
         </Popover.Root>
@@ -141,22 +155,23 @@ function SortMenu({ value, onChange }: SortMenuProps): ReactElement {
 }
 
 interface FilterMenuProps {
-    readonly value: FormatCondition | null;
-    readonly onApply: (condition: FormatCondition | null) => void;
+    readonly fields: readonly MetadataField[];
+    readonly value: readonly FilterCondition[];
+    readonly onApply: (conditions: FilterCondition[]) => void;
 }
 
 /** Edits a draft of the conditions; nothing changes until Apply. */
-function FilterMenu({ value, onApply }: FilterMenuProps): ReactElement {
+function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
     const [open, setOpen] = useState(false);
-    const [draft, setDraft] = useState<FormatCondition | null>(value);
-    const count = value === null ? 0 : 1;
+    const [draft, setDraft] = useState<DraftCondition[]>([]);
+    const count = value.length;
 
     return (
         <Popover.Root
             open={open}
             onOpenChange={(next) => {
                 if (next) {
-                    setDraft(value);
+                    setDraft(toDraftConditions(value));
                 }
 
                 setOpen(next);
@@ -190,14 +205,18 @@ function FilterMenu({ value, onApply }: FilterMenuProps): ReactElement {
                 >
                     <div className={styles.filterBody}>
                         <span className={styles.filterTitle}>Filter</span>
-                        <FilterConditions value={draft} onChange={setDraft} />
+                        <FilterConditions
+                            fields={fields}
+                            value={draft}
+                            onChange={setDraft}
+                        />
                         <div className={styles.filterRule} />
                         <div className={styles.filterFooter}>
                             <button
                                 type="button"
                                 className={linkStyles.link}
                                 onClick={() => {
-                                    setDraft(null);
+                                    setDraft([]);
                                 }}
                             >
                                 Clear all
@@ -212,7 +231,7 @@ function FilterMenu({ value, onApply }: FilterMenuProps): ReactElement {
                             </Popover.Close>
                             <Button
                                 onClick={() => {
-                                    onApply(draft);
+                                    onApply(toFilterConditions(draft, fields));
                                     setOpen(false);
                                 }}
                             >

@@ -1,3 +1,4 @@
+import type { FilterCondition } from '@coorpus/rest-contract';
 import { useQuery } from '@tanstack/react-query';
 import { type ReactElement, useState } from 'react';
 
@@ -11,13 +12,10 @@ import { classNames } from '../../../lib/class-names';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
-import {
-    type CatalogSort,
-    type CatalogView,
-    DEFAULT_SORT,
-    type FormatCondition,
-} from '../catalog';
+import { useMetadataFields } from '../../metadata/metadata.queries';
+import { type CatalogSort, type CatalogView, DEFAULT_SORT } from '../catalog';
 import { AddEbooksDialog } from '../components/AddEbooksDialog';
+import { BulkEditDialog } from '../components/BulkEditDialog';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { CatalogOptionsSheet } from '../components/CatalogOptionsSheet';
 import { CatalogToolbar, SearchField } from '../components/CatalogToolbar';
@@ -38,21 +36,26 @@ export function EbookListPage(): ReactElement {
     const [search, setSearch] = useState('');
     const [view, setView] = useState<CatalogView>('grid');
     const [sort, setSort] = useState<CatalogSort>(DEFAULT_SORT);
-    const [condition, setCondition] = useState<FormatCondition | null>(null);
+    const [conditions, setConditions] = useState<readonly FilterCondition[]>(
+        [],
+    );
     const [page, setPage] = useState(1);
     const [selecting, setSelecting] = useState(false);
     const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
     const [adding, setAdding] = useState(false);
+    const [bulkEditing, setBulkEditing] = useState(false);
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
     const params: EbookListParams = {
         page,
         pageSize: PAGE_SIZE,
         search: search === '' ? undefined : search,
-        format: condition?.format,
+        filters: conditions,
         sortBy: sort.field,
         sortDir: sort.direction,
     };
+
+    const fields = useMetadataFields().data ?? [];
 
     const { data, error, isPending } = useQuery({
         queryKey: ['ebooks', params],
@@ -72,8 +75,8 @@ export function EbookListPage(): ReactElement {
         setPage(1);
     };
 
-    const changeCondition = (next: FormatCondition | null): void => {
-        setCondition(next);
+    const changeConditions = (next: readonly FilterCondition[]): void => {
+        setConditions(next);
         setPage(1);
     };
 
@@ -124,7 +127,7 @@ export function EbookListPage(): ReactElement {
     };
 
     const catalogIsEmpty =
-        data?.total === 0 && search === '' && condition === null;
+        data?.total === 0 && search === '' && conditions.length === 0;
     const pageCount =
         data === undefined ? 1 : Math.max(1, Math.ceil(data.total / PAGE_SIZE));
 
@@ -140,6 +143,7 @@ export function EbookListPage(): ReactElement {
                     )}
                 >
                     <CatalogToolbar
+                        fields={fields}
                         search={search}
                         onSearchChange={changeSearch}
                         view={view}
@@ -148,8 +152,8 @@ export function EbookListPage(): ReactElement {
                         onSelectingChange={changeSelecting}
                         sort={sort}
                         onSortChange={changeSort}
-                        condition={condition}
-                        onConditionChange={changeCondition}
+                        conditions={conditions}
+                        onConditionsChange={changeConditions}
                         onAdd={() => {
                             setAdding(true);
                         }}
@@ -170,11 +174,12 @@ export function EbookListPage(): ReactElement {
                         }}
                     />
                     <CatalogOptionsSheet
-                        value={{ view, sort, condition }}
+                        fields={fields}
+                        value={{ view, sort, conditions }}
                         onApply={(options) => {
                             setView(options.view);
                             changeSort(options.sort);
-                            changeCondition(options.condition);
+                            changeConditions(options.conditions);
                         }}
                     />
                     <HeaderIconButton
@@ -213,6 +218,9 @@ export function EbookListPage(): ReactElement {
                     {selecting ? (
                         <SelectionBar
                             count={selected.size}
+                            onEdit={() => {
+                                setBulkEditing(true);
+                            }}
                             onDownload={() => {
                                 void downloadSelected();
                             }}
@@ -287,6 +295,12 @@ export function EbookListPage(): ReactElement {
                 </main>
             )}
             <AddEbooksDialog open={adding} onOpenChange={setAdding} />
+            <BulkEditDialog
+                open={bulkEditing}
+                onOpenChange={setBulkEditing}
+                fields={fields}
+                ids={[...selected]}
+            />
         </>
     );
 }

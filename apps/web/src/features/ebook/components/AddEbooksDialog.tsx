@@ -9,8 +9,9 @@ import { Icon } from '../../../ui/Icon';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import linkStyles from '../../../ui/TextLink.module.css';
 import { sessionStore } from '../../auth/session.store';
+import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
 import { EBOOK_FILE_ACCEPT, EBOOK_FORMATS } from '../catalog';
-import { createEbook, type EbookFormatFilter } from '../ebook.api';
+import { createEbook, type EbookFormat } from '../ebook.api';
 import { formatFileSize } from '../file-size';
 import styles from './AddEbooksDialog.module.css';
 import { FormatBadge } from './FormatBadge';
@@ -79,6 +80,10 @@ export function AddEbooksDialog({
                 );
                 setStatus(upload.key, 'done');
                 void queryClient.invalidateQueries({ queryKey: ['ebooks'] });
+                // A file may bring custom fields along.
+                void queryClient.invalidateQueries({
+                    queryKey: METADATA_FIELDS_QUERY_KEY,
+                });
             } catch (caught: unknown) {
                 setStatus(upload.key, 'failed', toFormError(caught).message);
             }
@@ -267,7 +272,7 @@ function extensionOf(filename: string): string | null {
     return dot <= 0 ? null : filename.slice(dot + 1).toLowerCase();
 }
 
-function formatOf(filename: string): EbookFormatFilter | null {
+function formatOf(filename: string): EbookFormat | null {
     const extension = extensionOf(filename);
 
     return EBOOK_FORMATS.find((format) => format === extension) ?? null;

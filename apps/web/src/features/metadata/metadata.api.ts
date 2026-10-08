@@ -1,0 +1,74 @@
+import {
+    type CreateMetadataFieldRequest,
+    type MetadataField,
+    type MetadataFieldKey,
+    type MetadataFieldListResponse,
+    metadataFieldListResponseSchema,
+    metadataFieldSchema,
+    type MetadataFieldValueListResponse,
+    metadataFieldValueListResponseSchema,
+    type UpdateMetadataFieldRequest,
+} from '@coorpus/rest-contract';
+import { z } from 'zod';
+
+import { apiRequest } from '../../lib/api';
+
+export function listMetadataFields(
+    accessToken: string,
+): Promise<MetadataFieldListResponse> {
+    return apiRequest({
+        path: '/metadata-fields',
+        schema: metadataFieldListResponseSchema,
+        accessToken,
+    });
+}
+
+export function createMetadataField(
+    request: CreateMetadataFieldRequest,
+    accessToken: string,
+): Promise<MetadataField> {
+    return apiRequest({
+        path: '/metadata-fields',
+        method: 'POST',
+        body: request,
+        schema: metadataFieldSchema,
+        accessToken,
+    });
+}
+
+export function updateMetadataField(
+    key: MetadataFieldKey,
+    request: UpdateMetadataFieldRequest,
+    accessToken: string,
+): Promise<MetadataField> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}`,
+        method: 'PATCH',
+        body: request,
+        schema: metadataFieldSchema,
+        accessToken,
+    });
+}
+
+export function deleteMetadataField(
+    key: MetadataFieldKey,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}`,
+        method: 'DELETE',
+        schema: z.void(),
+        accessToken,
+    });
+}
+
+export function listMetadataFieldValues(
+    key: MetadataFieldKey,
+    accessToken: string,
+): Promise<MetadataFieldValueListResponse> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}/values`,
+        schema: metadataFieldValueListResponseSchema,
+        accessToken,
+    });
+}

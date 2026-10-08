@@ -1,27 +1,45 @@
+import type {
+    EbookSortField,
+    MetadataField,
+    SortDirection,
+} from '@coorpus/rest-contract';
 import { type ReactElement, useId } from 'react';
 
-import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import choiceStyles from '../../../ui/Choice.module.css';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
-import type { CatalogSort, CatalogSortField } from '../catalog';
-import type { SortDirection } from '../ebook.api';
+import type { CatalogSort } from '../catalog';
 import styles from './SortOptions.module.css';
 
 interface SortChoice {
-    readonly key: string;
+    readonly field: EbookSortField;
     readonly label: string;
-    /** Null when the API cannot sort by the field yet. */
-    readonly field: CatalogSortField | null;
 }
 
-const SORT_CHOICES: readonly SortChoice[] = [
-    { key: 'title', label: 'Title', field: 'title' },
-    { key: 'authors', label: 'Authors', field: null },
-    { key: 'year', label: 'Year', field: null },
-    { key: 'createdAt', label: 'Date added', field: 'createdAt' },
-    { key: 'course', label: 'Course', field: null },
-];
+/** Fields that come first, in the design's order; the rest follow. */
+const LEADING_FIELDS: readonly EbookSortField[] = ['title', 'authors', 'year'];
+
+/**
+ * Title, authors and year, then the date added, then every other field. A
+ * long text sorts by its first letters only, which helps no one.
+ */
+function sortChoices(fields: readonly MetadataField[]): SortChoice[] {
+    const sortable = fields.filter((field) => field.type !== 'longText');
+    const choice = (field: MetadataField): SortChoice => ({
+        field: field.key,
+        label: field.name,
+    });
+
+    return [
+        ...sortable
+            .filter((field) => LEADING_FIELDS.includes(field.key))
+            .map(choice),
+        { field: 'createdAt', label: 'Date added' },
+        ...sortable
+            .filter((field) => !LEADING_FIELDS.includes(field.key))
+            .map(choice),
+    ];
+}
 
 const DIRECTION_OPTIONS: readonly SegmentedOption<SortDirection>[] = [
     { value: 'asc', label: 'Ascending' },
@@ -29,12 +47,14 @@ const DIRECTION_OPTIONS: readonly SegmentedOption<SortDirection>[] = [
 ];
 
 interface SortOptionsProps {
+    readonly fields: readonly MetadataField[];
     readonly value: CatalogSort;
     readonly onChange: (sort: CatalogSort) => void;
 }
 
 /** The sort field as a list of radios, then the direction. */
 export function SortOptions({
+    fields,
     value,
     onChange,
 }: SortOptionsProps): ReactElement {
@@ -42,27 +62,20 @@ export function SortOptions({
 
     return (
         <>
-            <div role="radiogroup" aria-label="Sort by">
-                {SORT_CHOICES.map((choice) => (
-                    <label
-                        key={choice.key}
-                        className={overlayStyles.option}
-                        title={
-                            choice.field === null
-                                ? UNAVAILABLE_TITLE
-                                : undefined
-                        }
-                    >
+            <div
+                role="radiogroup"
+                aria-label="Sort by"
+                className={styles.choices}
+            >
+                {sortChoices(fields).map((choice) => (
+                    <label key={choice.field} className={overlayStyles.option}>
                         <input
                             type="radio"
                             name={name}
                             className={choiceStyles.radio}
-                            disabled={choice.field === null}
                             checked={choice.field === value.field}
                             onChange={() => {
-                                if (choice.field !== null) {
-                                    onChange({ ...value, field: choice.field });
-                                }
+                                onChange({ ...value, field: choice.field });
                             }}
                         />
                         {choice.label}

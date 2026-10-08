@@ -1,0 +1,39 @@
+.control {
+    height: auto;
+    min-height: 36px;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px 8px;
+}
+
+.chip {
+    display: inline-flex;
+    height: 24px;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px 0 8px;
+    border-radius: var(--radius-inner);
+    background: var(--color-sunk);
+    font-size: 13px;
+}
+
+.remove {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border: 0;
+    border-radius: var(--radius-inner);
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.remove:hover {
+    background: var(--color-sunk-active);
+    color: var(--color-ink);
+}
+
+.input {
+    min-width: 80px;
+    height: 24px;
+}

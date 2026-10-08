@@ -1,12 +1,17 @@
 import {
+    type BulkEditRequest,
+    type BulkEditResponse,
+    bulkEditResponseSchema,
     type DownloadManyRequest,
     type Ebook,
     ebookFormatSchema,
     type EbookListResponse,
     ebookListResponseSchema,
     ebookSchema,
-    ebookSortFieldSchema,
-    sortDirectionSchema,
+    type EbookSortField,
+    encodeFilters,
+    type FilterCondition,
+    type SortDirection,
     type UpdateEbookRequest,
 } from '@coorpus/rest-contract';
 import { z } from 'zod';
@@ -18,15 +23,13 @@ import {
     type Downloaded,
 } from '../../lib/api';
 
-export type EbookFormatFilter = z.infer<typeof ebookFormatSchema>;
-export type EbookSortField = z.infer<typeof ebookSortFieldSchema>;
-export type SortDirection = z.infer<typeof sortDirectionSchema>;
+export type EbookFormat = z.infer<typeof ebookFormatSchema>;
 
 export interface EbookListParams {
     readonly page: number;
     readonly pageSize: number;
     readonly search?: string | undefined;
-    readonly format?: EbookFormatFilter | undefined;
+    readonly filters: readonly FilterCondition[];
     readonly sortBy: EbookSortField;
     readonly sortDir: SortDirection;
 }
@@ -85,6 +88,20 @@ export function updateEbook(
     });
 }
 
+/** Applies the same changes to several e-books at once. */
+export function bulkEditEbooks(
+    request: BulkEditRequest,
+    accessToken: string,
+): Promise<BulkEditResponse> {
+    return apiRequest({
+        path: '/ebooks',
+        method: 'PATCH',
+        body: request,
+        schema: bulkEditResponseSchema,
+        accessToken,
+    });
+}
+
 export function deleteEbook(id: string, accessToken: string): Promise<void> {
     return apiRequest({
         path: `/ebooks/${id}`,
@@ -139,8 +156,8 @@ function queryString(params: EbookListParams): string {
         search.set('search', params.search);
     }
 
-    if (params.format !== undefined) {
-        search.set('format', params.format);
+    if (params.filters.length > 0) {
+        search.set('filters', encodeFilters(params.filters));
     }
 
     return search.toString();

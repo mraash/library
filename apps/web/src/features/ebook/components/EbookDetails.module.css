@@ -77,3 +77,39 @@
         grid-template-columns: 110px minmax(0, 1fr);
     }
 }
+
+.authors {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 16px;
+}
+
+.value {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.chip {
+    padding: 1px 8px;
+    border-radius: var(--radius-inner);
+    background: var(--color-sunk);
+    font-size: 13px;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.descriptionTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.paragraph {
+    margin: 0;
+    line-height: 1.55;
+    white-space: pre-line;
+}

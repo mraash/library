@@ -1,10 +1,15 @@
-import type { Ebook } from '@coorpus/rest-contract';
+import {
+    defaultMetadataField,
+    type Ebook,
+    type EbookSortField,
+} from '@coorpus/rest-contract';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
 import choiceStyles from '../../../ui/Choice.module.css';
 import { Icon } from '../../../ui/Icon';
+import { formatYear } from '../../metadata/field-values';
 import type { CatalogSort } from '../catalog';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTable.module.css';
@@ -23,8 +28,8 @@ interface EbookTableProps {
 }
 
 /**
- * The list view. Authors, category, status and year have no data behind them
- * yet, so those columns show the design's empty-value dash.
+ * The list view. Category and status have no data behind them yet, so those
+ * columns show the design's empty-value dash.
  */
 export function EbookTable({
     ebooks,
@@ -61,23 +66,17 @@ export function EbookTable({
                     />
                 ) : null}
                 <span />
-                <span className={styles.heading}>
-                    Title
-                    {sort.field === 'title' ? (
-                        <Icon
-                            name={
-                                sort.direction === 'asc'
-                                    ? 'arrow_upward'
-                                    : 'arrow_downward'
-                            }
-                            size={SORT_ARROW_SIZE}
-                        />
-                    ) : null}
-                </span>
-                <Heading wide>Authors</Heading>
+                <Heading field="title" sort={sort}>
+                    {defaultMetadataField('title').name}
+                </Heading>
+                <Heading wide field="authors" sort={sort}>
+                    {defaultMetadataField('authors').name}
+                </Heading>
                 <Heading wide>Category</Heading>
                 <Heading wide>Status</Heading>
-                <Heading wide>Year</Heading>
+                <Heading wide field="year" sort={sort}>
+                    {defaultMetadataField('year').name}
+                </Heading>
                 <Heading>Format</Heading>
             </div>
             <ul className={styles.table}>
@@ -137,10 +136,22 @@ function RowCells({ ebook }: { readonly ebook: Ebook }): ReactElement {
         <>
             <EbookCover ebook={ebook} size="thumbnail" />
             <span className={styles.title}>{ebook.title}</span>
+            {ebook.authors.length === 0 ? (
+                <Missing />
+            ) : (
+                <span className={classNames(styles.text, styles.wideOnly)}>
+                    {ebook.authors.join(', ')}
+                </span>
+            )}
             <Missing />
             <Missing />
-            <Missing />
-            <Missing />
+            {ebook.year === null ? (
+                <Missing />
+            ) : (
+                <span className={styles.wideOnly}>
+                    {formatYear(ebook.year)}
+                </span>
+            )}
             <span>
                 {ebook.format === null ? (
                     <span className={styles.missing}>—</span>
@@ -152,21 +163,38 @@ function RowCells({ ebook }: { readonly ebook: Ebook }): ReactElement {
     );
 }
 
+interface HeadingProps {
+    readonly wide?: boolean;
+    /** The column's field, to show an arrow while the catalog sorts by it. */
+    readonly field?: EbookSortField;
+    readonly sort?: CatalogSort;
+    readonly children: ReactNode;
+}
+
 function Heading({
     wide = false,
+    field,
+    sort,
     children,
-}: {
-    readonly wide?: boolean;
-    readonly children: ReactNode;
-}): ReactElement {
+}: HeadingProps): ReactElement {
     return (
         <span className={classNames(styles.heading, wide && styles.wideOnly)}>
             {children}
+            {field !== undefined && sort?.field === field ? (
+                <Icon
+                    name={
+                        sort.direction === 'asc'
+                            ? 'arrow_upward'
+                            : 'arrow_downward'
+                    }
+                    size={SORT_ARROW_SIZE}
+                />
+            ) : null}
         </span>
     );
 }
 
-/** A value of a field that does not exist yet. */
+/** A field without a value, or one that does not exist yet. */
 function Missing(): ReactElement {
     return (
         <span className={classNames(styles.missing, styles.wideOnly)}>—</span>

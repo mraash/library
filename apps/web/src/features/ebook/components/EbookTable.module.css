@@ -76,3 +76,10 @@ a.row:focus-visible {
         display: none;
     }
 }
+
+.text {
+    overflow: hidden;
+    color: var(--color-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

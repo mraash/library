@@ -1,0 +1,145 @@
+import {
+    customFieldIdOf,
+    defaultMetadataFieldKeySchema,
+    type Ebook,
+    type MetadataField,
+    type MetadataFieldKey,
+    type MetadataFieldType,
+} from '@coorpus/rest-contract';
+
+import { languageName } from './language';
+
+/** What a field holds on the wire. */
+export type FieldValue = string | number | boolean | readonly string[];
+
+/** A value as an input holds it: text for one value, items for a list. */
+export type DraftValue = string | readonly string[];
+
+/** The part of a field the value inputs and helpers need. */
+export interface FieldShape {
+    /** A metadata field, or the e-book's format where a filter needs it. */
+    readonly key: MetadataFieldKey | 'format';
+    readonly type: MetadataFieldType;
+    readonly options: readonly string[];
+}
+
+export type ParsedDraft =
+    | { readonly ok: true; readonly value: FieldValue | null }
+    | { readonly ok: false; readonly message: string };
+
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export function emptyDraft(type: MetadataFieldType): DraftValue {
+    return type === 'list' ? [] : '';
+}
+
+/** A stored value as an input shows it. */
+export function toDraft(
+    type: MetadataFieldType,
+    value: FieldValue | null,
+): DraftValue {
+    if (value === null) {
+        return emptyDraft(type);
+    }
+
+    return typeof value === 'object' ? value : String(value);
+}
+
+/**
+ * Reads what an input holds as a value of the type; null when it is empty.
+ * An empty list is null too.
+ */
+export function parseDraft(
+    type: MetadataFieldType,
+    draft: DraftValue,
+): ParsedDraft {
+    if (typeof draft !== 'string') {
+        return { ok: true, value: draft.length === 0 ? null : draft };
+    }
+
+    const text = draft.trim();
+
+    if (text === '') {
+        return { ok: true, value: null };
+    }
+
+    switch (type) {
+        case 'text':
+        case 'longText':
+        case 'select':
+            return { ok: true, value: text };
+        case 'number': {
+            const number = Number(text);
+
+            return Number.isFinite(number)
+                ? { ok: true, value: number }
+                : { ok: false, message: 'Enter a number' };
+        }
+        case 'date':
+            return DATE_PATTERN.test(text)
+                ? { ok: true, value: text }
+                : { ok: false, message: 'Enter a date' };
+        case 'boolean':
+            return { ok: true, value: text === 'true' };
+        case 'list':
+            return { ok: true, value: [text] };
+    }
+}
+
+/** A value of the field on the e-book; null when it has none. */
+export function ebookFieldValue(
+    ebook: Ebook,
+    key: MetadataFieldKey,
+): FieldValue | null {
+    const customId = customFieldIdOf(key);
+
+    if (customId !== null) {
+        return (
+            ebook.customFields.find((field) => field.fieldId === customId)
+                ?.value ?? null
+        );
+    }
+
+    const value = ebook[defaultMetadataFieldKeySchema.parse(key)];
+
+    return typeof value === 'object' && value?.length === 0 ? null : value;
+}
+
+/** A value as text for reading. */
+export function formatFieldValue(
+    field: Pick<MetadataField, 'key' | 'type'>,
+    value: FieldValue,
+): string {
+    if (typeof value === 'object') {
+        return value.join(', ');
+    }
+
+    if (typeof value === 'boolean') {
+        return value ? 'Yes' : 'No';
+    }
+
+    if (field.key === 'language' && typeof value === 'string') {
+        return languageName(value);
+    }
+
+    if (field.key === 'year' && typeof value === 'number') {
+        return formatYear(value);
+    }
+
+    return String(value);
+}
+
+/** A negative year is before the common era. */
+export function formatYear(year: number): string {
+    return year < 0 ? `${String(-year)} BCE` : String(year);
+}
+
+export const FIELD_TYPE_NAMES: Readonly<Record<MetadataFieldType, string>> = {
+    text: 'Text',
+    longText: 'Long text',
+    number: 'Number',
+    date: 'Date',
+    boolean: 'Yes/no',
+    select: 'Select',
+    list: 'List',
+};

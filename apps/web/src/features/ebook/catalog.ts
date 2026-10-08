@@ -1,11 +1,18 @@
-import { ebookFormatSchema } from '@coorpus/rest-contract';
+import {
+    type EbookFilterField,
+    ebookFormatSchema,
+    type EbookSortField,
+    FILTER_OPERATORS_BY_TYPE,
+    type FilterCondition,
+    type FilterOperator,
+    type MetadataField,
+    type SortDirection,
+    VALUELESS_FILTER_OPERATORS,
+} from '@coorpus/rest-contract';
 
 import type { SegmentedOption } from '../../ui/Segmented';
-import type {
-    EbookFormatFilter,
-    EbookSortField,
-    SortDirection,
-} from './ebook.api';
+import { type FieldShape, parseDraft } from '../metadata/field-values';
+import type { EbookFormat } from './ebook.api';
 
 export type CatalogView = 'grid' | 'list' | 'tree';
 
@@ -16,17 +23,9 @@ export const VIEW_OPTIONS: readonly SegmentedOption<CatalogView>[] = [
     { value: 'tree', label: 'Tree', icon: 'account_tree', unavailable: true },
 ];
 
-/** The sort fields the design offers that the API can already sort by. */
-export type CatalogSortField = Extract<EbookSortField, 'title' | 'createdAt'>;
-
 export interface CatalogSort {
-    readonly field: CatalogSortField;
+    readonly field: EbookSortField;
     readonly direction: SortDirection;
-}
-
-/** A filter condition; the format is the only field that can be filtered on. */
-export interface FormatCondition {
-    readonly format: EbookFormatFilter;
 }
 
 export const DEFAULT_SORT: CatalogSort = {
@@ -34,11 +33,7 @@ export const DEFAULT_SORT: CatalogSort = {
     direction: 'desc',
 };
 
-/** What Add condition starts a new condition at. */
-export const NEW_CONDITION: FormatCondition = { format: 'pdf' };
-
-export const EBOOK_FORMATS: readonly EbookFormatFilter[] =
-    ebookFormatSchema.options;
+export const EBOOK_FORMATS: readonly EbookFormat[] = ebookFormatSchema.options;
 
 /** A file input's `accept` for the formats the API takes. */
 export const EBOOK_FILE_ACCEPT = EBOOK_FORMATS.map(
@@ -47,3 +42,98 @@ export const EBOOK_FILE_ACCEPT = EBOOK_FORMATS.map(
 
 /** The API refuses to bundle more e-books than this into one download. */
 export const MAX_DOWNLOAD_MANY = 50;
+
+/** A filter condition being edited: the value as its input holds it. */
+export interface DraftCondition {
+    readonly field: EbookFilterField;
+    readonly operator: FilterOperator;
+    readonly value: string;
+}
+
+/** What Add condition starts a new condition at. */
+export const NEW_CONDITION: DraftCondition = {
+    field: 'title',
+    operator: 'contains',
+    value: '',
+};
+
+/** The format filters as a select field over the format names. */
+const FORMAT_FIELD: FieldShape = {
+    key: 'format',
+    type: 'select',
+    options: EBOOK_FORMATS,
+};
+
+/** A filter field's shape; null for a custom field that no longer exists. */
+export function filterFieldShape(
+    field: EbookFilterField,
+    fields: readonly MetadataField[],
+): FieldShape | null {
+    if (field === 'format') {
+        return FORMAT_FIELD;
+    }
+
+    return fields.find((candidate) => candidate.key === field) ?? null;
+}
+
+/**
+ * The input a condition's value needs: a list is matched one item at a
+ * time, so it takes a single text.
+ */
+export function conditionValueShape(shape: FieldShape): FieldShape {
+    return shape.type === 'list' ? { ...shape, type: 'text' } : shape;
+}
+
+export function operatorsFor(shape: FieldShape): readonly FilterOperator[] {
+    return FILTER_OPERATORS_BY_TYPE[shape.type];
+}
+
+export function toDraftConditions(
+    conditions: readonly FilterCondition[],
+): DraftCondition[] {
+    return conditions.map((condition) => ({
+        field: condition.field,
+        operator: condition.operator,
+        value: condition.value === undefined ? '' : String(condition.value),
+    }));
+}
+
+/**
+ * The drafts that make a condition. One with a missing or unreadable
+ * value, or on a field that is gone, is left out.
+ */
+export function toFilterConditions(
+    drafts: readonly DraftCondition[],
+    fields: readonly MetadataField[],
+): FilterCondition[] {
+    const conditions: FilterCondition[] = [];
+
+    for (const draft of drafts) {
+        const shape = filterFieldShape(draft.field, fields);
+
+        if (shape === null || !operatorsFor(shape).includes(draft.operator)) {
+            continue;
+        }
+
+        if (VALUELESS_FILTER_OPERATORS.includes(draft.operator)) {
+            conditions.push({ field: draft.field, operator: draft.operator });
+            continue;
+        }
+
+        const parsed = parseDraft(conditionValueShape(shape).type, draft.value);
+
+        if (
+            parsed.ok &&
+            parsed.value !== null &&
+            typeof parsed.value !== 'object'
+        ) {
+            conditions.push({
+                field: draft.field,
+                operator: draft.operator,
+                value: parsed.value,
+            });
+        }
+    }
+
+    return conditions;
+}

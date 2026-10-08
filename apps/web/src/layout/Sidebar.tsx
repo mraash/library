@@ -19,6 +19,8 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
     });
     const inCatalog = pathname === '/' || pathname.startsWith('/ebooks/');
     const inAccount = pathname === '/account';
+    const inAuthors = pathname === '/fields/authors';
+    const inFields = pathname.startsWith('/fields') && !inAuthors;
 
     return (
         <nav className={styles.sidebar} aria-label="Main">
@@ -32,10 +34,30 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 <ItemIcon name="auto_stories" />
                 Catalog
             </Link>
-            <UnavailableItem icon="tune" label="Fields" />
+            <Link
+                to="/fields"
+                className={classNames(styles.item, inFields && styles.current)}
+                aria-current={inFields ? 'page' : undefined}
+                onClick={onNavigate}
+            >
+                <ItemIcon name="tune" />
+                Fields
+            </Link>
             <UnavailableItem label="Categories" />
             <UnavailableItem label="Status" />
-            <UnavailableItem label="Authors" />
+            <Link
+                to="/fields/$fieldKey"
+                params={{ fieldKey: 'authors' }}
+                className={classNames(
+                    styles.item,
+                    styles.subItem,
+                    inAuthors && styles.current,
+                )}
+                aria-current={inAuthors ? 'page' : undefined}
+                onClick={onNavigate}
+            >
+                Authors
+            </Link>
             <div className={styles.spacer} />
             <Link
                 to="/account"

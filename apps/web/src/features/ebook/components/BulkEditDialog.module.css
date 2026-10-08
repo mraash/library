@@ -1,0 +1,32 @@
+.changes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Field and change side by side, the value on its own line below. */
+.change {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 120px 28px;
+}
+
+.value {
+    grid-column: 1 / 3;
+}
+
+.addChange {
+    align-self: flex-start;
+    margin-left: -8px;
+}
+
+.error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+.value > * {
+    width: 100%;
+}

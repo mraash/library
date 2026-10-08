@@ -133,17 +133,24 @@ const listItemSchema = z.string().trim().min(1).max(LIST_ITEM_MAX_LENGTH);
 export const authorsSchema = z.array(listItemSchema).max(AUTHORS_MAX_ITEMS);
 
 /** ISO 639: the two-letter code where one exists, the three-letter otherwise. */
-export const languageSchema = z.string().regex(/^[a-z]{2,3}$/);
+export const languageSchema = z
+    .string()
+    .regex(/^[a-z]{2,3}$/, { message: 'Enter an ISO 639 language code' });
 
 export const publisherSchema = shortTextSchema;
 
 /** Negative years are BCE: a catalog of learning material holds old texts. */
-export const yearSchema = z.int().min(-YEAR_LIMIT).max(YEAR_LIMIT);
+export const yearSchema = z
+    .int({ message: 'Enter a year as a whole number' })
+    .min(-YEAR_LIMIT)
+    .max(YEAR_LIMIT);
 
 const ISBN_PATTERN = /^(\d{9}[\dX]|\d{13})$/;
 
 /** A stored ISBN: digits only, with an optional trailing X for an ISBN-10. */
-export const isbnSchema = z.string().regex(ISBN_PATTERN);
+export const isbnSchema = z
+    .string()
+    .regex(ISBN_PATTERN, { message: 'Enter an ISBN of 10 or 13 digits' });
 
 /** Accepted ISBN input: hyphens and spaces are dropped, x is uppercased. */
 export const isbnInputSchema = z
