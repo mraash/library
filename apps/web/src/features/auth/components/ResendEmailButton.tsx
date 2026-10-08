@@ -41,6 +41,7 @@ export function ResendEmailButton({
     return (
         <Button
             variant="secondary"
+            fullWidth
             numeric
             disabled={counting || sending}
             onClick={() => {

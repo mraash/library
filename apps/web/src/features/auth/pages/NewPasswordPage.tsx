@@ -54,6 +54,7 @@ function LinkExpired(): ReactElement {
             <AuthPanel centered>
                 <AuthHeading>Link has expired</AuthHeading>
                 <Button
+                    fullWidth
                     onClick={() => {
                         void navigate({ to: '/reset-password' });
                     }}
@@ -133,7 +134,7 @@ function NewPasswordForm({
                 {errors.root?.message === undefined ? null : (
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" fullWidth disabled={isSubmitting}>
                     Save and log in
                 </Button>
             </AuthPanel>

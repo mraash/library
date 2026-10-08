@@ -1,0 +1,49 @@
+.header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: flex;
+    height: 64px;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+}
+
+.title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spacer {
+    flex: 1;
+}
+
+/* Phone header buttons are icon-only, with a 44px touch target. */
+.touch {
+    width: 44px;
+    height: 44px;
+}
+
+@media (width < 1024px) {
+    .header {
+        height: 56px;
+        gap: 4px;
+        padding: 0 8px;
+    }
+
+    .title {
+        flex: 1;
+        padding-left: 4px;
+        font-size: 18px;
+        letter-spacing: 0;
+    }
+}

@@ -1,0 +1,61 @@
+/* Native checkboxes and radios, redrawn as the design has them. */
+.checkbox,
+.radio {
+    display: inline-flex;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border: 1.5px solid var(--color-strong);
+    background: var(--color-surface);
+    appearance: none;
+    cursor: pointer;
+}
+
+.checkbox {
+    border-radius: var(--radius-inner);
+    color: var(--color-on-fill);
+}
+
+.checkbox::after {
+    font-family: var(--font-family-icon);
+    font-size: 14px;
+    font-variation-settings: 'wght' 700;
+    line-height: 1;
+}
+
+.checkbox:checked,
+.checkbox:indeterminate {
+    border: 0;
+    background: var(--color-accent);
+}
+
+.checkbox:checked::after {
+    content: 'check';
+}
+
+.checkbox:indeterminate::after {
+    content: 'remove';
+}
+
+.radio {
+    border-radius: 50%;
+}
+
+.radio:checked {
+    border: 5px solid var(--color-accent);
+    background: var(--color-on-fill);
+}
+
+.checkbox:disabled,
+.radio:disabled {
+    cursor: default;
+}
+
+.checkbox:focus-visible,
+.radio:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}

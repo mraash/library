@@ -1,33 +1,95 @@
-import type { ComponentPropsWithRef, ReactElement } from 'react';
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../lib/class-names';
 import styles from './Button.module.css';
+import {
+    buttonClassName,
+    type ButtonLook,
+    UNAVAILABLE_TITLE,
+} from './button-look';
+import { Icon, type IconName } from './Icon';
 
-export type ButtonVariant = 'primary' | 'secondary';
+const ICON_SIZE = 16;
 
-interface ButtonProps extends ComponentPropsWithRef<'button'> {
-    readonly variant?: ButtonVariant;
-    /** Keeps the width steady while a counter inside the label ticks down. */
-    readonly numeric?: boolean;
+interface ButtonContentProps {
+    readonly leadingIcon?: IconName | undefined;
+    readonly trailingIcon?: IconName | undefined;
+    readonly children?: ReactNode;
 }
 
+/** The inside of a button: the label between its optional icons. */
+export function ButtonContent({
+    leadingIcon,
+    trailingIcon,
+    children,
+}: ButtonContentProps): ReactElement {
+    return (
+        <>
+            {leadingIcon === undefined ? null : (
+                <Icon
+                    name={leadingIcon}
+                    size={ICON_SIZE}
+                    className={styles.icon}
+                />
+            )}
+            {children}
+            {trailingIcon === undefined ? null : (
+                <Icon
+                    name={trailingIcon}
+                    size={ICON_SIZE}
+                    className={styles.icon}
+                />
+            )}
+        </>
+    );
+}
+
+interface ButtonProps extends ComponentPropsWithRef<'button'>, ButtonLook {}
+
 export function Button({
-    variant = 'primary',
-    numeric = false,
+    variant,
+    size,
+    active,
+    fullWidth,
+    iconOnly,
+    leadingIcon,
+    trailingIcon,
+    numeric,
+    unavailable = false,
     type = 'button',
     className,
+    disabled,
+    title,
+    children,
     ...rest
 }: ButtonProps): ReactElement {
     return (
         <button
             type={type}
             className={classNames(
-                styles.button,
-                styles[variant],
-                numeric && styles.numeric,
+                buttonClassName({
+                    variant,
+                    size,
+                    active,
+                    fullWidth,
+                    iconOnly,
+                    leadingIcon,
+                    trailingIcon,
+                    numeric,
+                    unavailable,
+                }),
                 className,
             )}
+            disabled={unavailable || disabled}
+            title={unavailable ? UNAVAILABLE_TITLE : title}
             {...rest}
-        />
+        >
+            <ButtonContent
+                leadingIcon={leadingIcon}
+                trailingIcon={trailingIcon}
+            >
+                {children}
+            </ButtonContent>
+        </button>
     );
 }

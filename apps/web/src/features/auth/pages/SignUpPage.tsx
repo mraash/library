@@ -81,7 +81,7 @@ export function SignUpPage(): ReactElement {
                 {errors.root?.message === undefined ? null : (
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" fullWidth disabled={isSubmitting}>
                     Sign up
                 </Button>
                 <Divider label="or" />

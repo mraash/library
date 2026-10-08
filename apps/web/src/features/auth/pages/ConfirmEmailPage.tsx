@@ -34,6 +34,7 @@ export function ConfirmEmailPage(): ReactElement {
                                 <b className={styles.strong}>{email}</b>.
                             </AuthText>
                             <Button
+                                fullWidth
                                 onClick={() => {
                                     void sendNewLink(email, navigate);
                                 }}
@@ -65,6 +66,7 @@ export function ConfirmEmailPage(): ReactElement {
                         : 'This address was already confirmed.'}
                 </AuthText>
                 <Button
+                    fullWidth
                     onClick={() => {
                         void navigate({ to: confirmed ? '/' : '/login' });
                     }}

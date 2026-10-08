@@ -1,5 +1,4 @@
 /* The design gives this button 12px of padding on the mark's side. */
 .button {
     padding: 0 14px 0 12px;
-    text-decoration: none;
 }

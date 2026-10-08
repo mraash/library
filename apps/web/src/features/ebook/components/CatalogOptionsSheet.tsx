@@ -1,0 +1,118 @@
+import * as Dialog from '@radix-ui/react-dialog';
+import { type ReactElement, useState } from 'react';
+
+import { HeaderIconButton } from '../../../layout/PageHeader';
+import { Button } from '../../../ui/Button';
+import overlayStyles from '../../../ui/Overlay.module.css';
+import { Segmented } from '../../../ui/Segmented';
+import {
+    type CatalogSort,
+    type CatalogView,
+    type FormatCondition,
+    VIEW_OPTIONS,
+} from '../catalog';
+import styles from './CatalogOptionsSheet.module.css';
+import { FilterConditions } from './FilterConditions';
+import { SortOptions } from './SortOptions';
+
+export interface CatalogOptions {
+    readonly view: CatalogView;
+    readonly sort: CatalogSort;
+    readonly condition: FormatCondition | null;
+}
+
+interface CatalogOptionsSheetProps {
+    readonly value: CatalogOptions;
+    readonly onApply: (options: CatalogOptions) => void;
+}
+
+/**
+ * The phone layout's view, sort and filter controls, on one full-screen
+ * sheet. It edits a draft; nothing changes until Apply.
+ */
+export function CatalogOptionsSheet({
+    value,
+    onApply,
+}: CatalogOptionsSheetProps): ReactElement {
+    const [open, setOpen] = useState(false);
+    const [draft, setDraft] = useState<CatalogOptions>(value);
+
+    return (
+        <Dialog.Root
+            open={open}
+            onOpenChange={(next) => {
+                if (next) {
+                    setDraft(value);
+                }
+
+                setOpen(next);
+            }}
+        >
+            <Dialog.Trigger asChild>
+                <HeaderIconButton icon="tune" label="Sort and filter" />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+                <Dialog.Overlay className={overlayStyles.scrim} />
+                <Dialog.Content
+                    className={styles.sheet}
+                    aria-describedby={undefined}
+                >
+                    <div className={styles.header}>
+                        <Dialog.Close asChild>
+                            <HeaderIconButton icon="close" label="Close" />
+                        </Dialog.Close>
+                        <Dialog.Title className={styles.title}>
+                            Sort and filter
+                        </Dialog.Title>
+                        <Button
+                            size="small"
+                            className={styles.apply}
+                            onClick={() => {
+                                onApply(draft);
+                                setOpen(false);
+                            }}
+                        >
+                            Apply
+                        </Button>
+                    </div>
+                    <div className={styles.body}>
+                        <section className={styles.section}>
+                            <h2 className={styles.sectionTitle}>View</h2>
+                            <Segmented
+                                label="View"
+                                options={VIEW_OPTIONS.map((option) => ({
+                                    value: option.value,
+                                    label: option.label,
+                                    unavailable: option.unavailable ?? false,
+                                }))}
+                                value={draft.view}
+                                fullWidth
+                                onChange={(view) => {
+                                    setDraft({ ...draft, view });
+                                }}
+                            />
+                        </section>
+                        <section className={styles.section}>
+                            <h2 className={styles.sectionTitle}>Sort by</h2>
+                            <SortOptions
+                                value={draft.sort}
+                                onChange={(sort) => {
+                                    setDraft({ ...draft, sort });
+                                }}
+                            />
+                        </section>
+                        <section className={styles.section}>
+                            <h2 className={styles.sectionTitle}>Filter</h2>
+                            <FilterConditions
+                                value={draft.condition}
+                                onChange={(condition) => {
+                                    setDraft({ ...draft, condition });
+                                }}
+                            />
+                        </section>
+                    </div>
+                </Dialog.Content>
+            </Dialog.Portal>
+        </Dialog.Root>
+    );
+}

@@ -36,6 +36,18 @@
     outline: none;
 }
 
+/* Fields whose feature does not exist yet keep the designed look. */
+.control:disabled {
+    cursor: default;
+}
+
+.textarea {
+    height: auto;
+    min-height: 72px;
+    padding: 8px 11px;
+    resize: vertical;
+}
+
 .controlInvalid,
 .controlInvalid:focus,
 .controlInvalid:focus-within {

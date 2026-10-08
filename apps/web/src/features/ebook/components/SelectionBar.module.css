@@ -1,0 +1,77 @@
+.bar {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 0 6px 0 14px;
+    border-radius: var(--radius-panel);
+    background: var(--color-ink);
+    color: var(--color-bg);
+    font-size: 13px;
+}
+
+.count {
+    margin-right: auto;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.action {
+    display: inline-flex;
+    height: 30px;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: inherit;
+    font: 500 13px/1 var(--font-family-base);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.action:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-bg) 14%, transparent);
+}
+
+.action:disabled {
+    cursor: default;
+}
+
+/* Disabled for a reason the user can fix, unlike an unavailable action. */
+.action.blocked {
+    opacity: 0.5;
+}
+
+.action:focus-visible {
+    outline: 2px solid var(--color-bg);
+    outline-offset: -2px;
+}
+
+.iconOnly {
+    width: 30px;
+    justify-content: center;
+    padding: 0;
+}
+
+.divider {
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: color-mix(in srgb, var(--color-bg) 30%, transparent);
+}
+
+@media (width < 1024px) {
+    .label {
+        display: none;
+    }
+
+    .action {
+        width: 30px;
+        justify-content: center;
+        padding: 0;
+    }
+}

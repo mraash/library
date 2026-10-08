@@ -25,7 +25,7 @@ import { SignUpPage } from '../features/auth/pages/SignUpPage';
 import { sessionStore } from '../features/auth/session.store';
 import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
-import { EbookUploadPage } from '../features/ebook/pages/EbookUploadPage';
+import { AppShell } from '../layout/AppShell';
 
 /** Both email links carry their token in the query string. */
 const tokenSearchSchema = z.object({
@@ -55,31 +55,29 @@ const rootRoute = createRootRoute({
     component: () => <Outlet />,
 });
 
-const ebookListRoute = createRoute({
+/** Every signed-in page, framed by the sidebar. */
+const appRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: '/',
+    id: 'app',
     beforeLoad: requireSession,
+    component: AppShell,
+});
+
+const ebookListRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/',
     component: EbookListPage,
 });
 
-const ebookUploadRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/ebooks/new',
-    beforeLoad: requireSession,
-    component: EbookUploadPage,
-});
-
 const ebookDetailRoute = createRoute({
-    getParentRoute: () => rootRoute,
+    getParentRoute: () => appRoute,
     path: '/ebooks/$ebookId',
-    beforeLoad: requireSession,
     component: EbookDetailPage,
 });
 
 const accountRoute = createRoute({
-    getParentRoute: () => rootRoute,
+    getParentRoute: () => appRoute,
     path: '/account',
-    beforeLoad: requireSession,
     component: AccountPage,
 });
 
@@ -196,10 +194,7 @@ const googleSignInRoute = createRoute({
 });
 
 const routeTree = rootRoute.addChildren([
-    ebookListRoute,
-    ebookUploadRoute,
-    ebookDetailRoute,
-    accountRoute,
+    appRoute.addChildren([ebookListRoute, ebookDetailRoute, accountRoute]),
     logInRoute,
     signUpRoute,
     signUpCheckEmailRoute,

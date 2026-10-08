@@ -3,8 +3,49 @@ import type { CSSProperties, ReactElement } from 'react';
 import { classNames } from '../lib/class-names';
 import styles from './Icon.module.css';
 
-/** Only the icons the design uses; the icon font is subset to match. */
-export type IconName = 'check' | 'mail' | 'visibility' | 'visibility_off';
+/**
+ * Only the icons the design uses; the icon font in index.html is subset to
+ * exactly this list, so a name added here must be added there too.
+ */
+export type IconName =
+    | 'account_tree'
+    | 'add'
+    | 'arrow_back'
+    | 'arrow_downward'
+    | 'arrow_upward'
+    | 'attach_file'
+    | 'auto_stories'
+    | 'check'
+    | 'check_circle'
+    | 'checklist'
+    | 'close'
+    | 'delete'
+    | 'download'
+    | 'draft'
+    | 'edit'
+    | 'error'
+    | 'expand_more'
+    | 'filter_list'
+    | 'folder'
+    | 'grid_view'
+    | 'image'
+    | 'key'
+    | 'label'
+    | 'library_add'
+    | 'logout'
+    | 'mail'
+    | 'menu'
+    | 'more_horiz'
+    | 'note_add'
+    | 'person'
+    | 'remove'
+    | 'search'
+    | 'settings'
+    | 'tune'
+    | 'upload'
+    | 'view_list'
+    | 'visibility'
+    | 'visibility_off';
 
 interface IconProps {
     readonly name: IconName;

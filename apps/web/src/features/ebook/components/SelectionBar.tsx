@@ -1,0 +1,86 @@
+import type { ReactElement } from 'react';
+
+import { classNames } from '../../../lib/class-names';
+import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
+import { Icon, type IconName } from '../../../ui/Icon';
+import { MAX_DOWNLOAD_MANY } from '../catalog';
+import styles from './SelectionBar.module.css';
+
+interface SelectionBarProps {
+    readonly count: number;
+    readonly onDownload: () => void;
+    readonly onClose: () => void;
+}
+
+/** Actions on the e-books picked in select mode. */
+export function SelectionBar({
+    count,
+    onDownload,
+    onClose,
+}: SelectionBarProps): ReactElement {
+    const downloadBlockedReason =
+        count > MAX_DOWNLOAD_MANY
+            ? `At most ${String(MAX_DOWNLOAD_MANY)} e-books can be downloaded at once`
+            : undefined;
+
+    return (
+        <div className={styles.bar} role="toolbar" aria-label="Selection">
+            <b className={styles.count}>{count} selected</b>
+            <Action icon="label" label="Set status" unavailable />
+            <Action icon="folder" label="Set category" unavailable />
+            <Action
+                icon="download"
+                label="Download"
+                blockedReason={
+                    count === 0 ? 'Nothing is selected' : downloadBlockedReason
+                }
+                onClick={onDownload}
+            />
+            <Action icon="delete" label="Delete" unavailable />
+            <span className={styles.divider} />
+            <button
+                type="button"
+                aria-label="Leave select mode"
+                title="Leave select mode"
+                className={classNames(styles.action, styles.iconOnly)}
+                onClick={onClose}
+            >
+                <Icon name="close" />
+            </button>
+        </div>
+    );
+}
+
+interface ActionProps {
+    readonly icon: IconName;
+    readonly label: string;
+    /** The feature behind it does not exist yet: drawn as designed, inert. */
+    readonly unavailable?: boolean;
+    /** Set when the action exists but cannot run on the current selection. */
+    readonly blockedReason?: string | undefined;
+    readonly onClick?: () => void;
+}
+
+function Action({
+    icon,
+    label,
+    unavailable = false,
+    blockedReason,
+    onClick,
+}: ActionProps): ReactElement {
+    const blocked = blockedReason !== undefined;
+
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            title={unavailable ? UNAVAILABLE_TITLE : (blockedReason ?? label)}
+            disabled={unavailable || blocked}
+            className={classNames(styles.action, blocked && styles.blocked)}
+            onClick={onClick}
+        >
+            <Icon name={icon} />
+            <span className={styles.label}>{label}</span>
+        </button>
+    );
+}

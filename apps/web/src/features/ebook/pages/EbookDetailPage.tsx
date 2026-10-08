@@ -1,13 +1,26 @@
 import type { UpdateEbookRequest } from '@coorpus/rest-contract';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
-import type { ReactElement } from 'react';
+import { type ReactElement, useId, useState } from 'react';
 
-import { Button } from '../../../ui/Button';
-import linkStyles from '../../../ui/TextLink.module.css';
+import { headerIconLinkClassName } from '../../../layout/page-header-classes';
+import {
+    HeaderIconButton,
+    PageHeader,
+    PageHeaderSpacer,
+    PageTitle,
+} from '../../../layout/PageHeader';
+import { classNames } from '../../../lib/class-names';
+import { Button, ButtonContent } from '../../../ui/Button';
+import { buttonClassName } from '../../../ui/button-look';
+import { Icon } from '../../../ui/Icon';
+import overlayStyles from '../../../ui/Overlay.module.css';
+import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { DeleteEbookDialog } from '../components/DeleteEbookDialog';
-import { EbookForm } from '../components/EbookForm';
+import { EbookDetails } from '../components/EbookDetails';
+import { EbookEditForm } from '../components/EbookEditForm';
 import {
     deleteEbook,
     downloadEbook,
@@ -17,10 +30,15 @@ import {
 } from '../ebook.api';
 import styles from './EbookDetailPage.module.css';
 
+const MENU_OFFSET = 6;
+
 export function EbookDetailPage(): ReactElement {
-    const { ebookId } = useParams({ from: '/ebooks/$ebookId' });
+    const { ebookId } = useParams({ from: '/app/ebooks/$ebookId' });
     const navigate = useNavigate();
     const queryClient = useQueryClient();
+    const formId = useId();
+    const [editing, setEditing] = useState(false);
+    const [deleting, setDeleting] = useState(false);
 
     const { data, error, isPending } = useQuery({
         queryKey: ['ebooks', ebookId],
@@ -30,14 +48,15 @@ export function EbookDetailPage(): ReactElement {
             ),
     });
 
-    const handleSave = async (request: UpdateEbookRequest): Promise<void> => {
+    const save = async (request: UpdateEbookRequest): Promise<void> => {
         await sessionStore.authorizedRequest((accessToken) =>
             updateEbook(ebookId, request, accessToken),
         );
         await queryClient.invalidateQueries({ queryKey: ['ebooks'] });
+        setEditing(false);
     };
 
-    const handleDownload = async (): Promise<void> => {
+    const download = async (): Promise<void> => {
         triggerDownload(
             await sessionStore.authorizedRequest((accessToken) =>
                 downloadEbook(ebookId, accessToken),
@@ -45,44 +64,255 @@ export function EbookDetailPage(): ReactElement {
         );
     };
 
-    const handleDelete = async (): Promise<void> => {
+    const remove = async (): Promise<void> => {
         await sessionStore.authorizedRequest((accessToken) =>
             deleteEbook(ebookId, accessToken),
         );
-        await queryClient.invalidateQueries({ queryKey: ['ebooks'] });
+        // Refetching the deleted e-book would only retry into 404s.
+        queryClient.removeQueries({
+            queryKey: ['ebooks', ebookId],
+            exact: true,
+        });
         await navigate({ to: '/' });
+        await queryClient.invalidateQueries({ queryKey: ['ebooks'] });
     };
 
-    return (
-        <main className={styles.page}>
-            <Link to="/" className={linkStyles.link}>
-                ← Back to catalog
-            </Link>
-            {isPending ? <p>Loading…</p> : null}
-            {error === null ? null : <p role="alert">{error.message}</p>}
-            {data === undefined ? null : (
-                <>
-                    <EbookForm defaultTitle={data.title} onSubmit={handleSave} />
-                    <div className={styles.actions}>
+    if (data === undefined) {
+        return (
+            <>
+                <PageHeader>
+                    <BackToCatalog />
+                </PageHeader>
+                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {error === null ? null : (
+                    <p role="alert" className={styles.error}>
+                        {error.message}
+                    </p>
+                )}
+            </>
+        );
+    }
+
+    if (editing) {
+        return (
+            <>
+                <PageHeader>
+                    <span className={responsiveStyles.desktopOnly}>
                         <Button
-                            variant="secondary"
+                            variant="ghost"
+                            leadingIcon="arrow_back"
+                            className={styles.backLink}
                             onClick={() => {
-                                void handleDownload();
+                                setEditing(false);
                             }}
                         >
-                            Download
+                            {data.title}
                         </Button>
-                        <DeleteEbookDialog
-                            title={data.title}
-                            onConfirm={() => {
-                                void handleDelete();
+                    </span>
+                    <span className={responsiveStyles.mobileOnly}>
+                        <HeaderIconButton
+                            icon="close"
+                            label="Cancel"
+                            onClick={() => {
+                                setEditing(false);
                             }}
-                        >
-                            <Button variant="secondary">Delete</Button>
-                        </DeleteEbookDialog>
+                        />
+                    </span>
+                    <PageTitle className={responsiveStyles.mobileOnly}>
+                        Edit e-book
+                    </PageTitle>
+                    <PageHeaderSpacer />
+                    <div className={styles.headerActions}>
+                        <span className={responsiveStyles.desktopOnly}>
+                            <Button
+                                variant="secondary"
+                                onClick={() => {
+                                    setEditing(false);
+                                }}
+                            >
+                                Cancel
+                            </Button>
+                        </span>
+                        <Button type="submit" form={formId}>
+                            Save
+                        </Button>
                     </div>
-                </>
-            )}
-        </main>
+                </PageHeader>
+                <main>
+                    <EbookEditForm
+                        ebook={data}
+                        formId={formId}
+                        onSubmit={save}
+                    />
+                </main>
+            </>
+        );
+    }
+
+    return (
+        <>
+            <PageHeader>
+                <BackToCatalog />
+                <PageHeaderSpacer />
+                <div
+                    className={classNames(
+                        styles.headerActions,
+                        responsiveStyles.desktopOnly,
+                    )}
+                >
+                    <Button
+                        variant="secondary"
+                        leadingIcon="download"
+                        disabled={data.format === null}
+                        onClick={() => {
+                            void download();
+                        }}
+                    >
+                        Download
+                    </Button>
+                    <Button
+                        variant="secondary"
+                        leadingIcon="edit"
+                        onClick={() => {
+                            setEditing(true);
+                        }}
+                    >
+                        Edit
+                    </Button>
+                    <ActionsMenu
+                        trigger={
+                            <DropdownMenu.Trigger
+                                aria-label="More actions"
+                                title="More actions"
+                                className={buttonClassName({
+                                    variant: 'secondary',
+                                    iconOnly: true,
+                                    leadingIcon: 'more_horiz',
+                                })}
+                            >
+                                <ButtonContent leadingIcon="more_horiz" />
+                            </DropdownMenu.Trigger>
+                        }
+                        onDelete={() => {
+                            setDeleting(true);
+                        }}
+                    />
+                </div>
+                <div
+                    className={classNames(
+                        styles.mobileActions,
+                        responsiveStyles.mobileOnly,
+                    )}
+                >
+                    <HeaderIconButton
+                        icon="download"
+                        label="Download"
+                        disabled={data.format === null}
+                        onClick={() => {
+                            void download();
+                        }}
+                    />
+                    <HeaderIconButton
+                        icon="edit"
+                        label="Edit"
+                        onClick={() => {
+                            setEditing(true);
+                        }}
+                    />
+                    <ActionsMenu
+                        trigger={
+                            <DropdownMenu.Trigger asChild>
+                                <HeaderIconButton
+                                    icon="more_horiz"
+                                    label="More actions"
+                                />
+                            </DropdownMenu.Trigger>
+                        }
+                        onDelete={() => {
+                            setDeleting(true);
+                        }}
+                    />
+                </div>
+            </PageHeader>
+            <main>
+                <EbookDetails ebook={data} />
+            </main>
+            <DeleteEbookDialog
+                open={deleting}
+                onOpenChange={setDeleting}
+                title={data.title}
+                onConfirm={() => {
+                    void remove();
+                }}
+            />
+        </>
+    );
+}
+
+/** Desktop: a labelled link back; phone: an arrow before the e-book title. */
+function BackToCatalog(): ReactElement {
+    return (
+        <>
+            <Link
+                to="/"
+                className={classNames(
+                    buttonClassName({
+                        variant: 'ghost',
+                        leadingIcon: 'arrow_back',
+                    }),
+                    styles.backLink,
+                    responsiveStyles.desktopOnly,
+                )}
+            >
+                <ButtonContent leadingIcon="arrow_back">Catalog</ButtonContent>
+            </Link>
+            <Link
+                to="/"
+                aria-label="Back to catalog"
+                title="Back to catalog"
+                className={classNames(
+                    buttonClassName({
+                        variant: 'ghost',
+                        iconOnly: true,
+                        leadingIcon: 'arrow_back',
+                    }),
+                    headerIconLinkClassName,
+                    responsiveStyles.mobileOnly,
+                )}
+            >
+                <ButtonContent leadingIcon="arrow_back" />
+            </Link>
+        </>
+    );
+}
+
+interface ActionsMenuProps {
+    readonly trigger: ReactElement;
+    readonly onDelete: () => void;
+}
+
+function ActionsMenu({ trigger, onDelete }: ActionsMenuProps): ReactElement {
+    return (
+        <DropdownMenu.Root>
+            {trigger}
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    align="end"
+                    sideOffset={MENU_OFFSET}
+                    className={classNames(overlayStyles.panel, styles.menu)}
+                >
+                    <DropdownMenu.Item
+                        className={classNames(
+                            overlayStyles.option,
+                            overlayStyles.optionDanger,
+                        )}
+                        onSelect={onDelete}
+                    >
+                        <Icon name="delete" />
+                        Delete
+                    </DropdownMenu.Item>
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
     );
 }

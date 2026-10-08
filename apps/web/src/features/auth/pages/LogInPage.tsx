@@ -94,7 +94,7 @@ export function LogInPage(): ReactElement {
                 {formError === null ? null : (
                     <AuthFormError>{formError}</AuthFormError>
                 )}
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" fullWidth disabled={isSubmitting}>
                     Log in
                 </Button>
                 <Divider label="or" />

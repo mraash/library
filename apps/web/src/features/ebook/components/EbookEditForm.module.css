@@ -1,0 +1,79 @@
+.fields {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.titleInput {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.addField {
+    display: flex;
+    align-items: flex-end;
+}
+
+.addFieldButton {
+    margin-left: -12px;
+}
+
+.fileName {
+    margin-top: 8px;
+}
+
+.fileNameControl {
+    gap: 4px;
+}
+
+.extension {
+    flex: none;
+    color: var(--color-faint);
+}
+
+.fileSize {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.sideButtons {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.variants {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.variantsTitle {
+    flex: 1;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.formError {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: 12px;
+}
+
+@media (width < 1024px) {
+    .sideButtons {
+        max-width: 240px;
+    }
+
+    .fileName {
+        width: 100%;
+        max-width: 240px;
+    }
+}

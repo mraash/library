@@ -1,0 +1,32 @@
+.wrapper {
+    position: relative;
+    display: flex;
+    min-width: 0;
+}
+
+.select {
+    width: 100%;
+    padding-right: 30px;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* The empty first option stands in for a placeholder. */
+.select:has(option[value='']:checked) {
+    color: var(--color-faint);
+}
+
+/* Browsers fade disabled selects; unavailable ones keep the designed look. */
+.select:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.chevron {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    color: var(--color-muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+}

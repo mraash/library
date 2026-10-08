@@ -1,0 +1,93 @@
+.cover {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 3px;
+    background: oklch(
+        var(--cover-lightness) var(--cover-chroma) var(--cover-hue)
+    );
+    box-shadow:
+        inset 0 0 0 1px rgb(0 0 0 / 8%),
+        inset 3px 0 0 rgb(0 0 0 / 12%);
+    color: var(--color-on-cover);
+}
+
+.title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+}
+
+.noFile {
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1.5px dashed var(--color-strong);
+    background: var(--color-sunk);
+    box-shadow: none;
+    color: var(--color-faint);
+}
+
+.noFileLabel {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.thumbnail {
+    width: 32px;
+    height: 48px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+.thumbnail.noFile {
+    border-width: 1px;
+}
+
+.card {
+    width: 100%;
+    max-width: 136px;
+    aspect-ratio: 2 / 3;
+    padding: 12px;
+}
+
+.card .title {
+    font-size: 13px;
+}
+
+.large {
+    width: 240px;
+    height: 360px;
+    padding: 22px;
+}
+
+.large .title {
+    font-size: 23px;
+}
+
+@media (width < 1024px) {
+    .card {
+        max-width: none;
+        padding: 10px;
+    }
+
+    .card .title {
+        font-size: 11px;
+    }
+
+    .large {
+        width: 150px;
+        height: 225px;
+        padding: 14px;
+    }
+
+    .large .title {
+        font-size: 14px;
+    }
+}

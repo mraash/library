@@ -1,19 +1,48 @@
 .button {
     display: inline-flex;
-    width: 100%;
+    flex: none;
     height: 34px;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 0 14px;
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
     font: 500 13px/1 var(--font-family-base);
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
 }
 
+.small {
+    height: 28px;
+    font-size: 12px;
+}
+
+.withLeadingIcon {
+    padding-left: 12px;
+}
+
+.withTrailingIcon {
+    gap: 4px;
+    padding-right: 8px;
+}
+
+.iconOnly {
+    width: 34px;
+    padding: 0;
+}
+
+.small.iconOnly {
+    width: 28px;
+}
+
+.fullWidth {
+    width: 100%;
+}
+
 .primary {
-    border: 1px solid var(--color-accent);
+    border-color: var(--color-accent);
     background: var(--color-accent);
     color: var(--color-on-fill);
 }
@@ -24,7 +53,7 @@
 }
 
 .secondary {
-    border: 1px solid var(--color-strong);
+    border-color: var(--color-strong);
     background: var(--color-surface);
     color: var(--color-ink);
 }
@@ -33,10 +62,41 @@
     border-color: var(--color-strong-hover);
 }
 
-.button:disabled {
-    border: 1px solid var(--color-line);
+.ghost {
+    background: transparent;
+    color: var(--color-ink);
+}
+
+.ghost:hover:not(:disabled) {
+    background: var(--color-sunk);
+}
+
+/* A toggle that is on: Select mode, an open Sort or an applied Filter. */
+.active,
+.active:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+}
+
+.icon {
+    color: var(--color-muted);
+}
+
+.primary .icon,
+.active .icon {
+    color: inherit;
+}
+
+.button:disabled:not(.unavailable) {
+    border-color: var(--color-line);
     background: var(--color-sunk);
     color: var(--color-faint);
+    cursor: default;
+}
+
+/* The feature behind it does not exist yet: drawn as designed, inert. */
+.unavailable {
     cursor: default;
 }
 

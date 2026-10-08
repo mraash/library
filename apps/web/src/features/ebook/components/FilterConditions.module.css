@@ -1,0 +1,23 @@
+.conditions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.condition {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1.1fr) 96px minmax(0, 1.2fr) 28px;
+}
+
+.addCondition {
+    align-self: flex-start;
+    margin-left: -8px;
+}
+
+@media (width < 1024px) {
+    .condition {
+        grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 28px;
+    }
+}

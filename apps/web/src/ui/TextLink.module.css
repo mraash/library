@@ -1,5 +1,5 @@
 .link {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     font: 500 13px/1.45 var(--font-family-base);
     text-decoration: underline;
     text-underline-offset: 3px;

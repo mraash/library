@@ -1,17 +1,32 @@
-.page {
-    display: flex;
-    max-width: 380px;
-    margin: 0 auto;
-    flex-direction: column;
-    gap: 20px;
-    padding: 24px;
+.backLink {
+    margin-left: -10px;
+    color: var(--color-muted);
 }
 
-.actions {
+.headerActions {
     display: flex;
+    align-items: center;
     gap: 8px;
 }
 
-.actions > * {
-    width: auto;
+.mobileActions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.menu {
+    min-width: 180px;
+}
+
+.notice {
+    margin: 0;
+    padding: 32px;
+    color: var(--color-muted);
+}
+
+.error {
+    margin: 0;
+    padding: 32px;
+    color: var(--color-danger);
 }

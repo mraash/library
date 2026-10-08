@@ -1,42 +1,49 @@
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 
+import { classNames } from '../../../lib/class-names';
 import { Button } from '../../../ui/Button';
-import styles from './DeleteEbookDialog.module.css';
+import overlayStyles from '../../../ui/Overlay.module.css';
 
 interface DeleteEbookDialogProps {
+    readonly open: boolean;
+    readonly onOpenChange: (open: boolean) => void;
     readonly title: string;
     readonly onConfirm: () => void;
-    readonly children: ReactNode;
 }
 
-/** Wraps its trigger child; confirms before the e-book is deleted. */
+/** Confirms before the e-book is deleted. */
 export function DeleteEbookDialog({
+    open,
+    onOpenChange,
     title,
     onConfirm,
-    children,
 }: DeleteEbookDialogProps): ReactElement {
     return (
-        <AlertDialog.Root>
-            <AlertDialog.Trigger asChild>{children}</AlertDialog.Trigger>
+        <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
             <AlertDialog.Portal>
-                <AlertDialog.Overlay className={styles.overlay} />
-                <AlertDialog.Content className={styles.content}>
-                    <AlertDialog.Title className={styles.title}>
+                <AlertDialog.Overlay className={overlayStyles.scrim} />
+                <AlertDialog.Content
+                    className={classNames(
+                        overlayStyles.dialog,
+                        overlayStyles.dialogNarrow,
+                    )}
+                >
+                    <AlertDialog.Title className={overlayStyles.dialogTitle}>
                         Delete &ldquo;{title}&rdquo;?
                     </AlertDialog.Title>
-                    <AlertDialog.Description className={styles.description}>
+                    <AlertDialog.Description
+                        className={overlayStyles.dialogDescription}
+                    >
                         This removes the e-book and its file. This cannot be
                         undone.
                     </AlertDialog.Description>
-                    <div className={styles.actions}>
+                    <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">Cancel</Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
-                            <Button variant="primary" onClick={onConfirm}>
-                                Delete
-                            </Button>
+                            <Button onClick={onConfirm}>Delete</Button>
                         </AlertDialog.Action>
                     </div>
                 </AlertDialog.Content>

@@ -1,0 +1,40 @@
+import type { ReactElement } from 'react';
+
+import { Button } from '../../../ui/Button';
+import { Icon } from '../../../ui/Icon';
+import { EBOOK_FORMATS } from '../catalog';
+import styles from './CatalogEmptyState.module.css';
+
+const MARK_ICON_SIZE = 28;
+
+interface CatalogEmptyStateProps {
+    readonly onAdd: () => void;
+}
+
+/** Shown in place of the catalog while it has no e-books at all. */
+export function CatalogEmptyState({
+    onAdd,
+}: CatalogEmptyStateProps): ReactElement {
+    return (
+        <main className={styles.state}>
+            <div className={styles.column}>
+                <span className={styles.mark}>
+                    <Icon name="auto_stories" size={MARK_ICON_SIZE} />
+                </span>
+                <h2 className={styles.heading}>Your catalog is empty</h2>
+                <p className={styles.text}>Add e-books by uploading files.</p>
+                <div className={styles.actions}>
+                    <Button leadingIcon="upload" onClick={onAdd}>
+                        Add e-books
+                    </Button>
+                    <Button variant="secondary" unavailable>
+                        Create empty e-book
+                    </Button>
+                </div>
+                <span className={styles.formats}>
+                    {EBOOK_FORMATS.join(' · ')}
+                </span>
+            </div>
+        </main>
+    );
+}

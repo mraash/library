@@ -1,0 +1,44 @@
+.shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.aside {
+    position: sticky;
+    top: 0;
+    width: 232px;
+    height: 100vh;
+    flex: none;
+    border-right: 1px solid var(--color-line);
+}
+
+.main {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.drawer {
+    position: fixed;
+    z-index: 11;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(272px, 85vw);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-overlay);
+}
+
+.drawer:focus {
+    outline: none;
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

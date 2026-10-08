@@ -1,0 +1,16 @@
+/*
+ * The design has a desktop and a phone layout; 1024px is where one gives way
+ * to the other. The !important keeps the rule above whatever display the
+ * element's own class sets.
+ */
+@media (width < 1024px) {
+    .desktopOnly {
+        display: none !important;
+    }
+}
+
+@media (width >= 1024px) {
+    .mobileOnly {
+        display: none !important;
+    }
+}

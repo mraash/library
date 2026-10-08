@@ -75,7 +75,7 @@ export function ResetPasswordPage(): ReactElement {
                 {errors.root?.message === undefined ? null : (
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" fullWidth disabled={isSubmitting}>
                     Send reset link
                 </Button>
                 <div className={styles.rowCenter}>
