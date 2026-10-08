@@ -10,3 +10,9 @@ export const ebookListResponseSchema = z.object({
 });
 
 export type EbookListResponse = z.infer<typeof ebookListResponseSchema>;
+
+export const bulkEditResponseSchema = z.object({
+    updatedCount: z.int().nonnegative(),
+});
+
+export type BulkEditResponse = z.infer<typeof bulkEditResponseSchema>;

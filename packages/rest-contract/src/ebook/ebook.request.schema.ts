@@ -1,15 +1,33 @@
 import { z } from 'zod';
 
+import { customFieldValueChangeSchema } from '../metadata/custom-field-value.schema.js';
 import {
-    ebookFormatSchema,
-    ebookSortFieldSchema,
+    authorsSchema,
+    descriptionSchema,
     ebookTitleSchema,
-    sortDirectionSchema,
-} from './field.schema.js';
+    isbnInputSchema,
+    languageSchema,
+    metadataFieldKeySchema,
+    type MetadataFieldType,
+    publisherSchema,
+    seriesNumberSchema,
+    seriesSchema,
+    tagsSchema,
+    yearSchema,
+} from '../metadata/field.schema.js';
+import { ebookSortFieldSchema, sortDirectionSchema } from './field.schema.js';
+import {
+    type FilterCondition,
+    filterConditionSchema,
+} from './filter.schema.js';
 
 const DEFAULT_PAGE_SIZE = 20;
 const MAX_PAGE_SIZE = 100;
 const MAX_DOWNLOAD_MANY_IDS = 50;
+const MAX_FILTER_CONDITIONS = 20;
+const MAX_CUSTOM_FIELD_CHANGES = 200;
+const MAX_BULK_EDIT_IDS = 500;
+const MAX_BULK_EDIT_CHANGES = 20;
 
 /** The file itself travels as multipart; this only covers the title override. */
 export const createEbookRequestSchema = z.object({
@@ -18,13 +36,53 @@ export const createEbookRequestSchema = z.object({
 
 export type CreateEbookRequest = z.infer<typeof createEbookRequestSchema>;
 
+/**
+ * A partial update: an absent field stays as it is, null clears it. The
+ * title is required on every e-book, so it can change but not be cleared.
+ */
 export const updateEbookRequestSchema = z.object({
-    title: ebookTitleSchema,
+    title: ebookTitleSchema.optional(),
+    authors: authorsSchema.optional(),
+    language: languageSchema.nullable().optional(),
+    publisher: publisherSchema.nullable().optional(),
+    year: yearSchema.nullable().optional(),
+    isbn: isbnInputSchema.nullable().optional(),
+    series: seriesSchema.nullable().optional(),
+    seriesNumber: seriesNumberSchema.nullable().optional(),
+    description: descriptionSchema.nullable().optional(),
+    tags: tagsSchema.optional(),
+    customFields: z
+        .array(customFieldValueChangeSchema)
+        .max(MAX_CUSTOM_FIELD_CHANGES)
+        .refine(
+            (changes) =>
+                new Set(changes.map((change) => change.fieldId)).size ===
+                changes.length,
+            { message: 'Each custom field may change only once' },
+        )
+        .optional(),
 });
 
 export type UpdateEbookRequest = z.infer<typeof updateEbookRequestSchema>;
 
 export type UpdateEbookInput = z.input<typeof updateEbookRequestSchema>;
+
+/** A query string carries the filter as JSON: an array of conditions. */
+const filtersQuerySchema = z
+    .string()
+    .transform((raw, context): unknown => {
+        try {
+            return JSON.parse(raw);
+        } catch {
+            context.addIssue({
+                code: 'custom',
+                message: 'The filters must be JSON',
+            });
+
+            return z.NEVER;
+        }
+    })
+    .pipe(z.array(filterConditionSchema).max(MAX_FILTER_CONDITIONS));
 
 export const ebookListQuerySchema = z.object({
     page: z.coerce.number().int().positive().default(1),
@@ -34,16 +92,74 @@ export const ebookListQuerySchema = z.object({
         .positive()
         .max(MAX_PAGE_SIZE)
         .default(DEFAULT_PAGE_SIZE),
+    /** Matches the title, ignoring case. */
     search: z.string().trim().optional(),
-    format: ebookFormatSchema.optional(),
+    filters: filtersQuerySchema.optional(),
     sortBy: ebookSortFieldSchema.default('createdAt'),
     sortDir: sortDirectionSchema.default('desc'),
 });
 
 export type EbookListQuery = z.infer<typeof ebookListQuerySchema>;
 
+/** Encodes conditions the way the list query expects them. */
+export function encodeFilters(conditions: readonly FilterCondition[]): string {
+    return JSON.stringify(conditions);
+}
+
 export const downloadManyRequestSchema = z.object({
     ids: z.array(z.uuid()).min(1).max(MAX_DOWNLOAD_MANY_IDS),
 });
 
 export type DownloadManyRequest = z.infer<typeof downloadManyRequestSchema>;
+
+export const bulkEditOperationSchema = z.enum([
+    'set',
+    'clear',
+    'add',
+    'remove',
+]);
+
+export type BulkEditOperation = z.infer<typeof bulkEditOperationSchema>;
+
+/** Adding and removing items only applies to lists. */
+export const BULK_EDIT_OPERATIONS_BY_TYPE: Readonly<
+    Record<MetadataFieldType, readonly BulkEditOperation[]>
+> = {
+    text: ['set', 'clear'],
+    longText: ['set', 'clear'],
+    number: ['set', 'clear'],
+    date: ['set', 'clear'],
+    boolean: ['set', 'clear'],
+    select: ['set', 'clear'],
+    list: ['set', 'clear', 'add', 'remove'],
+};
+
+/**
+ * One change applied to every selected e-book. The value must suit the
+ * field's type (for add and remove, the list items); clear takes none.
+ */
+export const bulkEditChangeSchema = z.object({
+    field: metadataFieldKeySchema,
+    operation: bulkEditOperationSchema,
+    value: z
+        .union([z.string(), z.number(), z.boolean(), z.array(z.string())])
+        .optional(),
+});
+
+export type BulkEditChange = z.infer<typeof bulkEditChangeSchema>;
+
+export const bulkEditRequestSchema = z.object({
+    ids: z.array(z.uuid()).min(1).max(MAX_BULK_EDIT_IDS),
+    changes: z
+        .array(bulkEditChangeSchema)
+        .min(1)
+        .max(MAX_BULK_EDIT_CHANGES)
+        .refine(
+            (changes) =>
+                new Set(changes.map((change) => change.field)).size ===
+                changes.length,
+            { message: 'Each field may change only once' },
+        ),
+});
+
+export type BulkEditRequest = z.infer<typeof bulkEditRequestSchema>;

@@ -1,7 +1,11 @@
 import { extname } from 'node:path';
 
 import type { User } from '@coorpus/prisma-client';
-import type { Ebook, EbookListResponse } from '@coorpus/rest-contract';
+import type {
+    BulkEditResponse,
+    Ebook,
+    EbookListResponse,
+} from '@coorpus/rest-contract';
 import {
     BadRequestException,
     Body,
@@ -27,6 +31,8 @@ import { ZodResponse } from 'nestjs-zod';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import {
+    BulkEditDto,
+    BulkEditResponseDto,
     CreateEbookDto,
     DownloadManyDto,
     EbookListQueryDto,
@@ -35,6 +41,7 @@ import {
     UpdateEbookDto,
 } from './ebook.dto';
 import { EbookService } from './ebook.service';
+import { EbookBulkEditService } from './ebook-bulk-edit.service';
 import { formatInfoForStored } from './ebook-format';
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
@@ -45,7 +52,10 @@ const MAX_UPLOAD_BYTES = 200 * BYTES_PER_MEGABYTE;
 @UseGuards(JwtAuthGuard)
 @Controller('ebooks')
 export class EbookController {
-    public constructor(private readonly ebooks: EbookService) {}
+    public constructor(
+        private readonly ebooks: EbookService,
+        private readonly bulkEdits: EbookBulkEditService,
+    ) {}
 
     @Post()
     @UseInterceptors(
@@ -83,6 +93,19 @@ export class EbookController {
         @CurrentUser() user: User,
     ): Promise<EbookListResponse> {
         return this.ebooks.findMany(user.id, query);
+    }
+
+    @Patch()
+    @ZodResponse({
+        status: 200,
+        description: 'The changes were applied to every selected e-book.',
+        type: BulkEditResponseDto,
+    })
+    public bulkEdit(
+        @Body() body: BulkEditDto,
+        @CurrentUser() user: User,
+    ): Promise<BulkEditResponse> {
+        return this.bulkEdits.bulkEdit(user.id, body);
     }
 
     @Get(':id')

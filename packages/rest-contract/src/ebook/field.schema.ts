@@ -1,16 +1,20 @@
 import { z } from 'zod';
 
-const TITLE_MAX_LENGTH = 300;
-
-export const ebookTitleSchema = z.string().trim().min(1).max(TITLE_MAX_LENGTH);
+import { metadataFieldKeySchema } from '../metadata/field.schema.js';
 
 /** The formats E-02 accepts; the wire form is lowercase. */
 export const ebookFormatSchema = z.enum(['pdf', 'epub', 'fb2']);
 
-export const ebookSortFieldSchema = z.enum([
-    'title',
-    'createdAt',
-    'fileSizeBytes',
+/** Fields of the e-book's file, sortable beside the metadata. */
+export const ebookFileSortFieldSchema = z.enum(['createdAt', 'fileSizeBytes']);
+
+export const ebookSortFieldSchema = z.union([
+    metadataFieldKeySchema,
+    ebookFileSortFieldSchema,
 ]);
 
+export type EbookSortField = z.infer<typeof ebookSortFieldSchema>;
+
 export const sortDirectionSchema = z.enum(['asc', 'desc']);
+
+export type SortDirection = z.infer<typeof sortDirectionSchema>;

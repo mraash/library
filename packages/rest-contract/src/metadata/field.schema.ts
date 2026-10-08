@@ -1,0 +1,207 @@
+import { z } from 'zod';
+
+const SHORT_TEXT_MAX_LENGTH = 300;
+const LONG_TEXT_MAX_LENGTH = 20000;
+const CUSTOM_TEXT_MAX_LENGTH = 1000;
+const LIST_ITEM_MAX_LENGTH = 200;
+const LIST_MAX_ITEMS = 100;
+const AUTHORS_MAX_ITEMS = 50;
+const FIELD_NAME_MAX_LENGTH = 100;
+const SELECT_OPTIONS_MAX_ITEMS = 100;
+const YEAR_LIMIT = 9999;
+
+/* ---------------------------------------------------------------------------
+ * Field types
+ * ------------------------------------------------------------------------- */
+
+export const metadataFieldTypeSchema = z.enum([
+    'text',
+    'longText',
+    'number',
+    'date',
+    'boolean',
+    'select',
+    'list',
+]);
+
+export type MetadataFieldType = z.infer<typeof metadataFieldTypeSchema>;
+
+/* ---------------------------------------------------------------------------
+ * Field keys: how a field is referred to in filters, sorts and edits
+ * ------------------------------------------------------------------------- */
+
+export const defaultMetadataFieldKeySchema = z.enum([
+    'title',
+    'authors',
+    'language',
+    'publisher',
+    'year',
+    'isbn',
+    'series',
+    'seriesNumber',
+    'description',
+    'tags',
+]);
+
+export type DefaultMetadataFieldKey = z.infer<
+    typeof defaultMetadataFieldKeySchema
+>;
+
+export const CUSTOM_FIELD_KEY_PREFIX = 'custom:';
+
+/** A custom field is referred to by its id, behind a prefix. */
+export const customFieldKeySchema = z.templateLiteral([
+    CUSTOM_FIELD_KEY_PREFIX,
+    z.uuid(),
+]);
+
+export type CustomFieldKey = z.infer<typeof customFieldKeySchema>;
+
+/** Any metadata field: a default one or a custom one. */
+export const metadataFieldKeySchema = z.union([
+    defaultMetadataFieldKeySchema,
+    customFieldKeySchema,
+]);
+
+export type MetadataFieldKey = z.infer<typeof metadataFieldKeySchema>;
+
+export function customFieldKey(id: string): CustomFieldKey {
+    return `${CUSTOM_FIELD_KEY_PREFIX}${id}`;
+}
+
+/** The custom field's id, or null for a default field. */
+export function customFieldIdOf(key: MetadataFieldKey): string | null {
+    return key.startsWith(CUSTOM_FIELD_KEY_PREFIX)
+        ? key.slice(CUSTOM_FIELD_KEY_PREFIX.length)
+        : null;
+}
+
+/* ---------------------------------------------------------------------------
+ * Default fields
+ * ------------------------------------------------------------------------- */
+
+export interface DefaultMetadataField {
+    readonly key: DefaultMetadataFieldKey;
+    readonly name: string;
+    readonly type: MetadataFieldType;
+}
+
+/**
+ * The fields every e-book has, in display order. The language is stored as a
+ * code and typed as text; clients show it by name.
+ */
+export const DEFAULT_METADATA_FIELDS: readonly DefaultMetadataField[] = [
+    { key: 'title', name: 'Title', type: 'text' },
+    { key: 'authors', name: 'Authors', type: 'list' },
+    { key: 'language', name: 'Language', type: 'text' },
+    { key: 'publisher', name: 'Publisher', type: 'text' },
+    { key: 'year', name: 'Year', type: 'number' },
+    { key: 'isbn', name: 'ISBN', type: 'text' },
+    { key: 'series', name: 'Series', type: 'text' },
+    { key: 'seriesNumber', name: 'Series number', type: 'number' },
+    { key: 'description', name: 'Description', type: 'longText' },
+    { key: 'tags', name: 'Tags', type: 'list' },
+];
+
+export function defaultMetadataField(
+    key: DefaultMetadataFieldKey,
+): DefaultMetadataField {
+    const found = DEFAULT_METADATA_FIELDS.find((field) => field.key === key);
+
+    if (found === undefined) {
+        // Every key of the enum is listed above, so this cannot happen.
+        throw new Error(`Unknown default metadata field: ${key}`);
+    }
+
+    return found;
+}
+
+/* ---------------------------------------------------------------------------
+ * Default field values
+ * ------------------------------------------------------------------------- */
+
+export const ebookTitleSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(SHORT_TEXT_MAX_LENGTH);
+
+const shortTextSchema = z.string().trim().min(1).max(SHORT_TEXT_MAX_LENGTH);
+
+const listItemSchema = z.string().trim().min(1).max(LIST_ITEM_MAX_LENGTH);
+
+export const authorsSchema = z.array(listItemSchema).max(AUTHORS_MAX_ITEMS);
+
+/** ISO 639: the two-letter code where one exists, the three-letter otherwise. */
+export const languageSchema = z.string().regex(/^[a-z]{2,3}$/);
+
+export const publisherSchema = shortTextSchema;
+
+/** Negative years are BCE: a catalog of learning material holds old texts. */
+export const yearSchema = z.int().min(-YEAR_LIMIT).max(YEAR_LIMIT);
+
+const ISBN_PATTERN = /^(\d{9}[\dX]|\d{13})$/;
+
+/** A stored ISBN: digits only, with an optional trailing X for an ISBN-10. */
+export const isbnSchema = z.string().regex(ISBN_PATTERN);
+
+/** Accepted ISBN input: hyphens and spaces are dropped, x is uppercased. */
+export const isbnInputSchema = z
+    .string()
+    .transform((value) => value.replace(/[\s-]/g, '').toUpperCase())
+    .pipe(isbnSchema);
+
+export const seriesSchema = shortTextSchema;
+
+export const seriesNumberSchema = z.number().nonnegative();
+
+export const descriptionSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(LONG_TEXT_MAX_LENGTH);
+
+export const tagsSchema = z.array(listItemSchema).max(LIST_MAX_ITEMS);
+
+/* ---------------------------------------------------------------------------
+ * Custom field values, one schema per type
+ * ------------------------------------------------------------------------- */
+
+export const customTextValueSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(CUSTOM_TEXT_MAX_LENGTH);
+
+export const customLongTextValueSchema = descriptionSchema;
+
+export const customNumberValueSchema = z.number();
+
+/** A calendar date, YYYY-MM-DD. */
+export const customDateValueSchema = z.iso.date();
+
+export const customBooleanValueSchema = z.boolean();
+
+/** One of the field's options; the API checks which ones exist. */
+export const customSelectValueSchema = listItemSchema;
+
+export const customListValueSchema = z
+    .array(listItemSchema)
+    .max(LIST_MAX_ITEMS);
+
+/* ---------------------------------------------------------------------------
+ * Custom field definitions
+ * ------------------------------------------------------------------------- */
+
+export const metadataFieldNameSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(FIELD_NAME_MAX_LENGTH);
+
+export const selectOptionsSchema = z
+    .array(listItemSchema)
+    .max(SELECT_OPTIONS_MAX_ITEMS)
+    .refine((options) => new Set(options).size === options.length, {
+        message: 'Options must be unique',
+    });

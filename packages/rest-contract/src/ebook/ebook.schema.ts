@@ -1,14 +1,41 @@
 import { z } from 'zod';
 
-import { ebookFormatSchema, ebookTitleSchema } from './field.schema.js';
+import { customFieldValueSchema } from '../metadata/custom-field-value.schema.js';
+import {
+    authorsSchema,
+    descriptionSchema,
+    ebookTitleSchema,
+    isbnSchema,
+    languageSchema,
+    publisherSchema,
+    seriesNumberSchema,
+    seriesSchema,
+    tagsSchema,
+    yearSchema,
+} from '../metadata/field.schema.js';
+import { ebookFormatSchema } from './field.schema.js';
 
 export const ebookSchema = z.object({
     id: z.uuid(),
+
     title: ebookTitleSchema,
+    authors: authorsSchema,
+    language: languageSchema.nullable(),
+    publisher: publisherSchema.nullable(),
+    year: yearSchema.nullable(),
+    isbn: isbnSchema.nullable(),
+    series: seriesSchema.nullable(),
+    seriesNumber: seriesNumberSchema.nullable(),
+    description: descriptionSchema.nullable(),
+    tags: tagsSchema,
+    /** Only the custom fields this e-book has a value in. */
+    customFields: z.array(customFieldValueSchema),
+
     /** Null until a file is attached (reserved for a future empty e-book). */
     format: ebookFormatSchema.nullable(),
     originalFilename: z.string().nullable(),
     fileSizeBytes: z.int().nonnegative().nullable(),
+
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
 });

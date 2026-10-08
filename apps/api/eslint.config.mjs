@@ -18,7 +18,7 @@ export default [
                         'prisma.config.ts',
                         'prisma/seed.ts',
                         'vitest.config.mts',
-                        'test/ebook.e2e-spec.ts',
+                        'test/*.ts',
                     ],
                 },
             },
@@ -27,7 +27,7 @@ export default [
     {
         // The default project has no real module resolution, so type-aware
         // rules see everything as untyped; turn them off for just these files.
-        files: ['test/ebook.e2e-spec.ts', 'vitest.config.mts'],
+        files: ['test/*.ts', 'vitest.config.mts'],
         ...tseslint.configs.disableTypeChecked,
     },
 ];

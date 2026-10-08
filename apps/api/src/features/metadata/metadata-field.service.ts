@@ -1,0 +1,304 @@
+import {
+    type MetadataField as StoredMetadataField,
+    MetadataFieldType as StoredFieldType,
+    Prisma,
+} from '@coorpus/prisma-client';
+import {
+    type CreateMetadataFieldRequest,
+    customFieldIdOf,
+    customFieldKey,
+    DEFAULT_METADATA_FIELDS,
+    type MetadataField,
+    type MetadataFieldKey,
+    type MetadataFieldListResponse,
+    type MetadataFieldValueListResponse,
+    type UpdateMetadataFieldRequest,
+} from '@coorpus/rest-contract';
+import {
+    BadRequestException,
+    ConflictException,
+    Injectable,
+    NotFoundException,
+} from '@nestjs/common';
+
+import { PrismaService } from '../../prisma/prisma.service';
+import { toStoredFieldType } from './custom-field-values';
+import {
+    type CustomFieldMap,
+    customFieldRef,
+    defaultFieldRef,
+    type FieldRef,
+    resolveFieldRef,
+} from './field-ref';
+import { fieldValueSql } from './field-sql';
+
+/** Browsing stops here; a catalog of hundreds of e-books stays well under. */
+const MAX_BROWSED_VALUES = 1000;
+
+interface ValueRow {
+    readonly value: string | number | boolean;
+    readonly ebookCount: number;
+}
+
+@Injectable()
+export class MetadataFieldService {
+    public constructor(private readonly prisma: PrismaService) {}
+
+    /** The user's custom fields, by id, to resolve field keys against. */
+    public async findCustomFields(userId: string): Promise<CustomFieldMap> {
+        const fields = await this.prisma.metadataField.findMany({
+            where: { userId },
+        });
+
+        return new Map(fields.map((field) => [field.id, field]));
+    }
+
+    public async findAll(userId: string): Promise<MetadataFieldListResponse> {
+        const [defaultCounts, customFields, customCounts] = await Promise.all([
+            this.countDefaultValues(userId),
+            this.prisma.metadataField.findMany({
+                where: { userId },
+                orderBy: { name: 'asc' },
+            }),
+            this.prisma.ebookFieldValue.groupBy({
+                by: ['fieldId'],
+                where: { field: { userId } },
+                _count: { _all: true },
+            }),
+        ]);
+
+        const countByFieldId = new Map(
+            customCounts.map((row) => [row.fieldId, row._count._all]),
+        );
+
+        return {
+            items: [
+                ...DEFAULT_METADATA_FIELDS.map((field) =>
+                    toResponse(
+                        defaultFieldRef(field.key),
+                        defaultCounts[field.key] ?? 0,
+                    ),
+                ),
+                ...customFields.map((field) =>
+                    toResponse(
+                        customFieldRef(field),
+                        countByFieldId.get(field.id) ?? 0,
+                    ),
+                ),
+            ],
+        };
+    }
+
+    public async create(
+        userId: string,
+        request: CreateMetadataFieldRequest,
+    ): Promise<MetadataField> {
+        await this.assertNameFree(userId, request.name, null);
+
+        const created = await this.prisma.metadataField.create({
+            data: {
+                userId,
+                name: request.name,
+                type: toStoredFieldType(request.type),
+                options: request.options,
+            },
+        });
+
+        return toResponse(customFieldRef(created), 0);
+    }
+
+    public async update(
+        userId: string,
+        key: MetadataFieldKey,
+        request: UpdateMetadataFieldRequest,
+    ): Promise<MetadataField> {
+        const field = await this.findOwnedCustom(userId, key);
+
+        if (request.name !== undefined) {
+            await this.assertNameFree(userId, request.name, field.id);
+        }
+
+        if (request.options !== undefined) {
+            await this.assertOptionsCoverValues(field, request.options);
+        }
+
+        const updated = await this.prisma.metadataField.update({
+            where: { id: field.id },
+            data: {
+                ...(request.name !== undefined ? { name: request.name } : {}),
+                ...(request.options !== undefined
+                    ? { options: request.options }
+                    : {}),
+            },
+        });
+
+        return toResponse(
+            customFieldRef(updated),
+            await this.prisma.ebookFieldValue.count({
+                where: { fieldId: field.id },
+            }),
+        );
+    }
+
+    /** Deleting a field deletes its values on every e-book with it. */
+    public async remove(userId: string, key: MetadataFieldKey): Promise<void> {
+        const field = await this.findOwnedCustom(userId, key);
+
+        await this.prisma.metadataField.delete({ where: { id: field.id } });
+    }
+
+    /** The distinct values a field holds across the user's e-books. */
+    public async findValues(
+        userId: string,
+        key: MetadataFieldKey,
+    ): Promise<MetadataFieldValueListResponse> {
+        const ref = resolveFieldRef(key, await this.findCustomFields(userId));
+
+        if (ref.type === 'longText') {
+            throw new BadRequestException(
+                'A long text field has no distinct values to browse',
+            );
+        }
+
+        const value = fieldValueSql(ref);
+
+        const rows =
+            ref.type === 'list'
+                ? await this.prisma.$queryRaw<ValueRow[]>`
+                    SELECT item AS "value", count(*)::int AS "ebookCount"
+                    FROM "ebooks" e CROSS JOIN LATERAL unnest(${value}) AS item
+                    WHERE e."user_id" = ${userId}::uuid
+                    GROUP BY item
+                    ORDER BY lower(item), item
+                    LIMIT ${MAX_BROWSED_VALUES}`
+                : await this.prisma.$queryRaw<ValueRow[]>`
+                    SELECT x."value", count(*)::int AS "ebookCount"
+                    FROM (
+                        SELECT ${browsedValueSql(ref, value)} AS "value"
+                        FROM "ebooks" e
+                        WHERE e."user_id" = ${userId}::uuid
+                    ) x
+                    WHERE x."value" IS NOT NULL
+                    GROUP BY x."value"
+                    ORDER BY ${browsedOrderSql(ref)}
+                    LIMIT ${MAX_BROWSED_VALUES}`;
+
+        return { items: rows };
+    }
+
+    private async countDefaultValues(
+        userId: string,
+    ): Promise<Partial<Record<string, number>>> {
+        const counts = DEFAULT_METADATA_FIELDS.map((field) => {
+            const ref = defaultFieldRef(field.key);
+            const value = fieldValueSql(ref);
+            const alias = Prisma.raw(`"${field.key}"`);
+
+            return ref.type === 'list'
+                ? Prisma.sql`count(*) FILTER (WHERE cardinality(${value}) > 0)::int AS ${alias}`
+                : Prisma.sql`count(${value})::int AS ${alias}`;
+        });
+
+        const rows = await this.prisma.$queryRaw<Record<string, number>[]>`
+            SELECT ${Prisma.join(counts)}
+            FROM "ebooks" e
+            WHERE e."user_id" = ${userId}::uuid`;
+
+        return rows[0] ?? {};
+    }
+
+    private async findOwnedCustom(
+        userId: string,
+        key: MetadataFieldKey,
+    ): Promise<StoredMetadataField> {
+        const id = customFieldIdOf(key);
+
+        if (id === null) {
+            throw new BadRequestException('A default field cannot be changed');
+        }
+
+        const field = await this.prisma.metadataField.findFirst({
+            where: { id, userId },
+        });
+
+        if (field === null) {
+            throw new NotFoundException('Metadata field not found');
+        }
+
+        return field;
+    }
+
+    /** Names are unique per user ignoring case. */
+    private async assertNameFree(
+        userId: string,
+        name: string,
+        exceptId: string | null,
+    ): Promise<void> {
+        const existing = await this.prisma.metadataField.findFirst({
+            where: {
+                userId,
+                name: { equals: name, mode: Prisma.QueryMode.insensitive },
+                ...(exceptId !== null ? { id: { not: exceptId } } : {}),
+            },
+        });
+
+        if (existing !== null) {
+            throw new ConflictException(
+                'A field with this name already exists',
+            );
+        }
+    }
+
+    /** An option still chosen on some e-book cannot be removed. */
+    private async assertOptionsCoverValues(
+        field: StoredMetadataField,
+        options: readonly string[],
+    ): Promise<void> {
+        if (field.type !== StoredFieldType.SELECT) {
+            throw new BadRequestException('Only a select field has options');
+        }
+
+        const orphaned = await this.prisma.ebookFieldValue.findFirst({
+            where: { fieldId: field.id, textValue: { notIn: [...options] } },
+        });
+
+        if (orphaned !== null) {
+            throw new ConflictException(
+                `The option "${orphaned.textValue ?? ''}" is still in use`,
+            );
+        }
+    }
+}
+
+/** A date browses as YYYY-MM-DD, the way the API carries dates. */
+function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
+    return ref.type === 'date'
+        ? Prisma.sql`to_char(${value}, 'YYYY-MM-DD')`
+        : value;
+}
+
+function browsedOrderSql(ref: FieldRef): Prisma.Sql {
+    return ref.type === 'text' || ref.type === 'select'
+        ? Prisma.sql`lower(x."value"), x."value"`
+        : Prisma.sql`x."value"`;
+}
+
+function toResponse(ref: FieldRef, ebookCount: number): MetadataField {
+    return ref.kind === 'default'
+        ? {
+              key: ref.key,
+              name: ref.name,
+              type: ref.type,
+              options: [],
+              isCustom: false,
+              ebookCount,
+          }
+        : {
+              key: customFieldKey(ref.field.id),
+              name: ref.name,
+              type: ref.type,
+              options: ref.field.options,
+              isCustom: true,
+              ebookCount,
+          };
+}

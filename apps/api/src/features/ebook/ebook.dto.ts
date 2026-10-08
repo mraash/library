@@ -1,4 +1,6 @@
 import {
+    bulkEditRequestSchema,
+    bulkEditResponseSchema,
     createEbookRequestSchema,
     downloadManyRequestSchema,
     ebookListQuerySchema,
@@ -21,3 +23,7 @@ export class EbookResponseDto extends createZodDto(ebookSchema) {}
 export class EbookListResponseDto extends createZodDto(
     ebookListResponseSchema,
 ) {}
+
+export class BulkEditDto extends createZodDto(bulkEditRequestSchema) {}
+
+export class BulkEditResponseDto extends createZodDto(bulkEditResponseSchema) {}

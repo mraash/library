@@ -9,44 +9,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { createConfirmedUser, type LoggedIn, type Server } from './e2e-helpers';
 
 const FIXTURE_PATH = join(__dirname, 'fixtures', 'sample.epub');
-const PASSWORD = 'correct horse battery staple';
-
-type Server = Parameters<typeof request>[0];
-
-interface LoggedIn {
-    readonly accessToken: string;
-    readonly userId: string;
-}
-
-async function createConfirmedUser(
-    server: Server,
-    prisma: PrismaService,
-    email: string,
-): Promise<LoggedIn> {
-    await request(server)
-        .post('/auth/sign-up')
-        .send({ email, password: PASSWORD })
-        .expect(201);
-
-    await prisma.user.update({
-        where: { email },
-        data: { emailConfirmedAt: new Date() },
-    });
-
-    const response = await request(server)
-        .post('/auth/log-in')
-        .send({ email, password: PASSWORD })
-        .expect(200);
-
-    const body = response.body as {
-        user: { id: string };
-        accessToken: string;
-    };
-
-    return { accessToken: body.accessToken, userId: body.user.id };
-}
 
 describe('e-book CRUD (e2e)', () => {
     const ownerEmail = `ebook-test-owner-${randomUUID()}@example.com`;

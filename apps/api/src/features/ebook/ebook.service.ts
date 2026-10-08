@@ -13,15 +13,24 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { FILE_STORAGE, type FileStorage } from '../../storage/file-storage';
 import {
-    detectFormat,
-    storedFormatForWire,
-    toWireFormat,
-} from './ebook-format';
+    resolveCustomFieldChange,
+    writeCustomField,
+} from '../metadata/custom-field-writes';
+import { uniqueItems } from '../metadata/list-items';
+import { MetadataFieldService } from '../metadata/metadata-field.service';
+import { detectFormat } from './ebook-format';
+import { ebookOrderSql, ebookWhereSql } from './ebook-query';
+import {
+    EBOOK_INCLUDE,
+    type EbookWithValues,
+    toEbookResponse,
+} from './ebook-response';
 
 @Injectable()
 export class EbookService {
     public constructor(
         private readonly prisma: PrismaService,
+        private readonly metadataFields: MetadataFieldService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
@@ -46,50 +55,61 @@ export class EbookService {
                 storageKey,
                 fileSizeBytes: file.size,
             },
+            include: EBOOK_INCLUDE,
         });
 
-        return toResponse(created);
+        return toEbookResponse(created);
     }
 
     public async findMany(
         userId: string,
         query: EbookListQuery,
     ): Promise<EbookListResponse> {
-        const where: Prisma.EbookWhereInput = {
+        const customFields = await this.metadataFields.findCustomFields(userId);
+        const where = ebookWhereSql(
             userId,
-            ...(query.format !== undefined
-                ? { format: storedFormatForWire(query.format) }
-                : {}),
-            ...(query.search !== undefined && query.search !== ''
-                ? {
-                      title: {
-                          contains: query.search,
-                          mode: Prisma.QueryMode.insensitive,
-                      },
-                  }
-                : {}),
-        };
+            query.search,
+            query.filters ?? [],
+            customFields,
+        );
+        const orderBy = ebookOrderSql(
+            query.sortBy,
+            query.sortDir,
+            customFields,
+        );
 
-        const [items, total] = await Promise.all([
-            this.prisma.ebook.findMany({
-                where,
-                orderBy: { [query.sortBy]: query.sortDir },
-                skip: (query.page - 1) * query.pageSize,
-                take: query.pageSize,
-            }),
-            this.prisma.ebook.count({ where }),
+        const [idRows, countRows] = await Promise.all([
+            this.prisma.$queryRaw<{ id: string }[]>`
+                SELECT e."id" FROM "ebooks" e
+                WHERE ${where}
+                ORDER BY ${orderBy}
+                LIMIT ${query.pageSize}
+                OFFSET ${(query.page - 1) * query.pageSize}`,
+            this.prisma.$queryRaw<{ total: number }[]>`
+                SELECT count(*)::int AS "total" FROM "ebooks" e
+                WHERE ${where}`,
         ]);
 
+        const ids = idRows.map((row) => row.id);
+        const rows = await this.prisma.ebook.findMany({
+            where: { id: { in: ids } },
+            include: EBOOK_INCLUDE,
+        });
+        const rowById = new Map(rows.map((row) => [row.id, row]));
+
         return {
-            items: items.map(toResponse),
-            total,
+            items: ids
+                .map((id) => rowById.get(id))
+                .filter((row) => row !== undefined)
+                .map(toEbookResponse),
+            total: countRows[0]?.total ?? 0,
             page: query.page,
             pageSize: query.pageSize,
         };
     }
 
     public async findOne(userId: string, id: string): Promise<EbookResponse> {
-        return toResponse(await this.findOwned(userId, id));
+        return toEbookResponse(await this.findOwned(userId, id));
     }
 
     public async update(
@@ -99,12 +119,24 @@ export class EbookService {
     ): Promise<EbookResponse> {
         await this.findOwned(userId, id);
 
-        const updated = await this.prisma.ebook.update({
-            where: { id },
-            data: { title: request.title },
+        const customFields = await this.metadataFields.findCustomFields(userId);
+        const customWrites = (request.customFields ?? []).map((change) =>
+            resolveCustomFieldChange(change, customFields),
+        );
+
+        await this.prisma.$transaction(async (tx) => {
+            await tx.ebook.update({
+                where: { id },
+                // Custom fields live in other rows; the e-book changes anyway.
+                data: { ...defaultFieldData(request), updatedAt: new Date() },
+            });
+
+            for (const write of customWrites) {
+                await writeCustomField(tx, id, write);
+            }
         });
 
-        return toResponse(updated);
+        return this.findOne(userId, id);
     }
 
     public async remove(userId: string, id: string): Promise<void> {
@@ -147,9 +179,13 @@ export class EbookService {
         return ebooks;
     }
 
-    private async findOwned(userId: string, id: string): Promise<Ebook> {
+    private async findOwned(
+        userId: string,
+        id: string,
+    ): Promise<EbookWithValues> {
         const ebook = await this.prisma.ebook.findFirst({
             where: { id, userId },
+            include: EBOOK_INCLUDE,
         });
 
         if (ebook === null) {
@@ -166,14 +202,32 @@ function titleFromFilename(filename: string): string {
     return lastDot <= 0 ? filename : filename.slice(0, lastDot);
 }
 
-function toResponse(ebook: Ebook): EbookResponse {
+/** The default fields the request sets; absent ones stay as they are. */
+function defaultFieldData(
+    request: UpdateEbookRequest,
+): Prisma.EbookUpdateInput {
     return {
-        id: ebook.id,
-        title: ebook.title,
-        format: toWireFormat(ebook.format),
-        originalFilename: ebook.originalFilename,
-        fileSizeBytes: ebook.fileSizeBytes,
-        createdAt: ebook.createdAt.toISOString(),
-        updatedAt: ebook.updatedAt.toISOString(),
+        ...(request.title !== undefined ? { title: request.title } : {}),
+        ...(request.authors !== undefined
+            ? { authors: uniqueItems(request.authors) }
+            : {}),
+        ...(request.language !== undefined
+            ? { language: request.language }
+            : {}),
+        ...(request.publisher !== undefined
+            ? { publisher: request.publisher }
+            : {}),
+        ...(request.year !== undefined ? { year: request.year } : {}),
+        ...(request.isbn !== undefined ? { isbn: request.isbn } : {}),
+        ...(request.series !== undefined ? { series: request.series } : {}),
+        ...(request.seriesNumber !== undefined
+            ? { seriesNumber: request.seriesNumber }
+            : {}),
+        ...(request.description !== undefined
+            ? { description: request.description }
+            : {}),
+        ...(request.tags !== undefined
+            ? { tags: uniqueItems(request.tags) }
+            : {}),
     };
 }
