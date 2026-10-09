@@ -43,7 +43,7 @@ export function EbookTable({
     onToggleAll,
 }: EbookTableProps): ReactElement {
     const labels = useOrganizationLabels();
-    const selectedOnPage = ebooks.filter((ebook) =>
+    const selectedCount = ebooks.filter((ebook) =>
         selected.has(ebook.id),
     ).length;
 
@@ -53,17 +53,16 @@ export function EbookTable({
                 {selecting ? (
                     <input
                         type="checkbox"
-                        aria-label="Select all on this page"
+                        aria-label="Select all"
                         className={choiceStyles.checkbox}
                         checked={
-                            ebooks.length > 0 &&
-                            selectedOnPage === ebooks.length
+                            ebooks.length > 0 && selectedCount === ebooks.length
                         }
                         ref={(element) => {
                             if (element !== null) {
                                 element.indeterminate =
-                                    selectedOnPage > 0 &&
-                                    selectedOnPage < ebooks.length;
+                                    selectedCount > 0 &&
+                                    selectedCount < ebooks.length;
                             }
                         }}
                         onChange={onToggleAll}

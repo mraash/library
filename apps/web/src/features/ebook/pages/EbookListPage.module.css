@@ -36,16 +36,6 @@
     color: var(--color-danger);
 }
 
-.pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 28px;
-    color: var(--color-muted);
-    font-size: 13px;
-}
-
 @media (width < 1024px) {
     .content {
         padding: 16px 12px;
