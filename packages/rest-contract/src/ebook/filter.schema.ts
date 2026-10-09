@@ -4,12 +4,17 @@ import {
     metadataFieldKeySchema,
     type MetadataFieldType,
 } from '../metadata/field.schema.js';
+import { organizationFieldKeySchema } from '../organization/organization-field.schema.js';
 
 const FILTER_TEXT_MAX_LENGTH = 1000;
 
-/** The format filters like a select field over the format names. */
+/**
+ * The format filters like a select field over the format names; a category
+ * and a status like one over ids. A category matches its sub-categories too.
+ */
 export const ebookFilterFieldSchema = z.union([
     metadataFieldKeySchema,
+    organizationFieldKeySchema,
     z.literal('format'),
 ]);
 

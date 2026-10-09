@@ -6,8 +6,10 @@ import {
     type EbookSortField,
     FILTER_OPERATORS_BY_TYPE,
     type FilterCondition,
+    isOrganizationFieldKey,
     metadataFieldKeySchema,
     type MetadataFieldType,
+    type OrganizationFieldKey,
     type SortDirection,
     VALUELESS_FILTER_OPERATORS,
 } from '@coorpus/rest-contract';
@@ -16,6 +18,10 @@ import type { z } from 'zod';
 
 import { type CustomFieldMap, resolveFieldRef } from '../metadata/field-ref';
 import { fieldValueSql } from '../metadata/field-sql';
+import {
+    organizationConditionSql,
+    organizationSortSql,
+} from '../organization/organization-sql';
 import { storedFormatForWire } from './ebook-format';
 
 /** A field as the list query sees it: its SQL value and its type. */
@@ -86,6 +92,10 @@ function sortValueSql(
         return FILE_SORT_COLUMNS[fileField.data];
     }
 
+    if (isOrganizationFieldKey(sortBy)) {
+        return organizationSortSql(sortBy);
+    }
+
     const ref = resolveFieldRef(
         metadataFieldKeySchema.parse(sortBy),
         customFields,
@@ -107,14 +117,14 @@ function sortValueSql(
 }
 
 function queryField(
-    condition: FilterCondition,
+    field: Exclude<FilterCondition['field'], OrganizationFieldKey>,
     customFields: CustomFieldMap,
 ): QueryField {
-    if (condition.field === 'format') {
+    if (field === 'format') {
         return FORMAT_FIELD;
     }
 
-    const ref = resolveFieldRef(condition.field, customFields);
+    const ref = resolveFieldRef(field, customFields);
 
     return { name: ref.name, type: ref.type, value: fieldValueSql(ref) };
 }
@@ -123,7 +133,15 @@ function conditionSql(
     condition: FilterCondition,
     customFields: CustomFieldMap,
 ): Prisma.Sql {
-    const field = queryField(condition, customFields);
+    if (isOrganizationFieldKey(condition.field)) {
+        return organizationConditionSql(
+            condition.field,
+            condition.operator,
+            condition.value,
+        );
+    }
+
+    const field = queryField(condition.field, customFields);
     const { operator } = condition;
 
     if (!FILTER_OPERATORS_BY_TYPE[field.type].includes(operator)) {

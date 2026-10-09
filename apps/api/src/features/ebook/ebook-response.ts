@@ -33,6 +33,9 @@ export function toEbookResponse(ebook: EbookWithValues): EbookResponse {
             )
             .map((row) => toWireFieldValue(row.field, row)),
 
+        categoryId: ebook.categoryId,
+        statusId: ebook.statusId,
+
         format: toWireFormat(ebook.format),
         originalFilename: ebook.originalFilename,
         fileSizeBytes: ebook.fileSizeBytes,

@@ -31,6 +31,11 @@ export const ebookSchema = z.object({
     /** Only the custom fields this e-book has a value in. */
     customFields: z.array(customFieldValueSchema),
 
+    /** Null when the e-book is in no category. */
+    categoryId: z.uuid().nullable(),
+    /** Null when the e-book has no status. */
+    statusId: z.uuid().nullable(),
+
     /** Null until a file is attached (reserved for a future empty e-book). */
     format: ebookFormatSchema.nullable(),
     originalFilename: z.string().nullable(),

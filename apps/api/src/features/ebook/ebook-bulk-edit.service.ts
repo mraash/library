@@ -6,12 +6,16 @@ import {
     type BulkEditRequest,
     type BulkEditResponse,
     type DefaultMetadataFieldKey,
+    isOrganizationFieldKey,
+    ORGANIZATION_FIELD_NAMES,
+    type OrganizationFieldKey,
 } from '@coorpus/rest-contract';
 import {
     BadRequestException,
     Injectable,
     NotFoundException,
 } from '@nestjs/common';
+import { z } from 'zod';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import {
@@ -32,6 +36,8 @@ import {
 } from '../metadata/field-ref';
 import { addItems, removeItems, uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
+import { CategoryService } from '../organization/category.service';
+import { StatusService } from '../organization/status.service';
 import { EBOOK_INCLUDE, type EbookWithValues } from './ebook-response';
 
 /** Hundreds of e-books with a few changes each take well under this. */
@@ -50,6 +56,8 @@ export class EbookBulkEditService {
     public constructor(
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
+        private readonly categories: CategoryService,
+        private readonly statuses: StatusService,
     ) {}
 
     /** Applies every change to every e-book, or none at all. */
@@ -67,20 +75,93 @@ export class EbookBulkEditService {
         }
 
         const customFields = await this.metadataFields.findCustomFields(userId);
-        const changes = request.changes.map((change) =>
-            resolveChange(change, resolveFieldRef(change.field, customFields)),
-        );
+        const changes: ResolvedChange[] = [];
+        let organizationData: Prisma.EbookUpdateInput = {};
+
+        for (const change of request.changes) {
+            if (isOrganizationFieldKey(change.field)) {
+                organizationData = {
+                    ...organizationData,
+                    ...(await this.organizationData(
+                        userId,
+                        change.field,
+                        change,
+                    )),
+                };
+            } else {
+                changes.push(
+                    resolveChange(
+                        change,
+                        resolveFieldRef(change.field, customFields),
+                    ),
+                );
+            }
+        }
 
         await this.prisma.$transaction(
             async (tx) => {
                 for (const ebook of ebooks) {
-                    await applyChanges(tx, ebook, changes);
+                    await applyChanges(tx, ebook, changes, organizationData);
                 }
             },
             { timeout: TRANSACTION_TIMEOUT_MS },
         );
 
         return { updatedCount: ebooks.length };
+    }
+
+    /**
+     * The same data for every e-book: an organization field is set to an id
+     * of the user's, or cleared.
+     */
+    private async organizationData(
+        userId: string,
+        key: OrganizationFieldKey,
+        change: BulkEditChange,
+    ): Promise<Prisma.EbookUpdateInput> {
+        if (!BULK_EDIT_OPERATIONS_BY_TYPE.select.includes(change.operation)) {
+            throw new BadRequestException(
+                `The field "${ORGANIZATION_FIELD_NAMES[key]}" cannot be changed with "${change.operation}"`,
+            );
+        }
+
+        const relation = await this.organizationRelation(userId, key, change);
+
+        return key === 'category'
+            ? { category: relation }
+            : { status: relation };
+    }
+
+    private async organizationRelation(
+        userId: string,
+        key: OrganizationFieldKey,
+        change: BulkEditChange,
+    ): Promise<{ disconnect: true } | { connect: { id: string } }> {
+        if (change.operation === 'clear') {
+            if (change.value !== undefined) {
+                throw new BadRequestException(
+                    'Clearing a field takes no value',
+                );
+            }
+
+            return { disconnect: true };
+        }
+
+        const id = z.uuid().safeParse(change.value);
+
+        if (!id.success) {
+            throw new BadRequestException(
+                `The value does not suit the field "${ORGANIZATION_FIELD_NAMES[key]}"`,
+            );
+        }
+
+        if (key === 'category') {
+            await this.categories.findOwned(userId, id.data);
+        } else {
+            await this.statuses.findOwned(userId, id.data);
+        }
+
+        return { connect: { id: id.data } };
     }
 }
 
@@ -129,8 +210,12 @@ async function applyChanges(
     tx: Prisma.TransactionClient,
     ebook: EbookWithValues,
     changes: readonly ResolvedChange[],
+    organizationData: Prisma.EbookUpdateInput,
 ): Promise<void> {
-    let data: Prisma.EbookUpdateInput = { updatedAt: new Date() };
+    let data: Prisma.EbookUpdateInput = {
+        ...organizationData,
+        updatedAt: new Date(),
+    };
 
     for (const change of changes) {
         if (change.ref.kind === 'default') {

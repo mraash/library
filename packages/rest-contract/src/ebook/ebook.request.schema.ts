@@ -15,6 +15,7 @@ import {
     tagsSchema,
     yearSchema,
 } from '../metadata/field.schema.js';
+import { organizationFieldKeySchema } from '../organization/organization-field.schema.js';
 import { ebookSortFieldSchema, sortDirectionSchema } from './field.schema.js';
 import {
     type FilterCondition,
@@ -61,6 +62,8 @@ export const updateEbookRequestSchema = z.object({
             { message: 'Each custom field may change only once' },
         )
         .optional(),
+    categoryId: z.uuid().nullable().optional(),
+    statusId: z.uuid().nullable().optional(),
 });
 
 export type UpdateEbookRequest = z.infer<typeof updateEbookRequestSchema>;
@@ -134,12 +137,21 @@ export const BULK_EDIT_OPERATIONS_BY_TYPE: Readonly<
     list: ['set', 'clear', 'add', 'remove'],
 };
 
+/** Any field a bulk edit can change; organization fields change like selects. */
+export const bulkEditFieldSchema = z.union([
+    metadataFieldKeySchema,
+    organizationFieldKeySchema,
+]);
+
+export type BulkEditField = z.infer<typeof bulkEditFieldSchema>;
+
 /**
  * One change applied to every selected e-book. The value must suit the
- * field's type (for add and remove, the list items); clear takes none.
+ * field's type (for add and remove, the list items; for an organization
+ * field, the id); clear takes none.
  */
 export const bulkEditChangeSchema = z.object({
-    field: metadataFieldKeySchema,
+    field: bulkEditFieldSchema,
     operation: bulkEditOperationSchema,
     value: z
         .union([z.string(), z.number(), z.boolean(), z.array(z.string())])

@@ -19,6 +19,8 @@ import {
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
+import { CategoryService } from '../organization/category.service';
+import { StatusService } from '../organization/status.service';
 import { toFileMetadata } from './ebook-file-metadata';
 import { detectFormat } from './ebook-format';
 import { ebookOrderSql, ebookWhereSql } from './ebook-query';
@@ -34,13 +36,16 @@ export class EbookService {
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
         private readonly fileMetadata: FileMetadataService,
+        private readonly categories: CategoryService,
+        private readonly statuses: StatusService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
     /**
      * Creates an e-book from an uploaded file, taking its metadata from the
      * file. Custom fields the file holds go to the user's fields of the same
-     * name, which are created when missing.
+     * name, which are created when missing. The e-book gets the user's
+     * default status.
      */
     public async create(
         userId: string,
@@ -59,6 +64,10 @@ export class EbookService {
             userId,
             metadata.custom,
         );
+        const { defaultStatusId } = await this.prisma.user.findUniqueOrThrow({
+            where: { id: userId },
+            select: { defaultStatusId: true },
+        });
 
         await this.files.save(storageKey, file.buffer);
 
@@ -84,6 +93,7 @@ export class EbookService {
                     originalFilename: file.originalname,
                     storageKey,
                     fileSizeBytes: file.size,
+                    statusId: defaultStatusId,
                 },
             });
 
@@ -157,12 +167,17 @@ export class EbookService {
         const customWrites = (request.customFields ?? []).map((change) =>
             resolveCustomFieldChange(change, customFields),
         );
+        const organizationData = await this.organizationData(userId, request);
 
         await this.prisma.$transaction(async (tx) => {
             await tx.ebook.update({
                 where: { id },
                 // Custom fields live in other rows; the e-book changes anyway.
-                data: { ...defaultFieldData(request), updatedAt: new Date() },
+                data: {
+                    ...defaultFieldData(request),
+                    ...organizationData,
+                    updatedAt: new Date(),
+                },
             });
 
             for (const write of customWrites) {
@@ -232,6 +247,33 @@ export class EbookService {
         }
 
         return ebooks;
+    }
+
+    /** The category and status the request sets, once checked as the user's. */
+    private async organizationData(
+        userId: string,
+        request: UpdateEbookRequest,
+    ): Promise<Prisma.EbookUpdateInput> {
+        let data: Prisma.EbookUpdateInput = {};
+
+        if (request.categoryId === null) {
+            data = { ...data, category: { disconnect: true } };
+        } else if (request.categoryId !== undefined) {
+            await this.categories.findOwned(userId, request.categoryId);
+            data = {
+                ...data,
+                category: { connect: { id: request.categoryId } },
+            };
+        }
+
+        if (request.statusId === null) {
+            data = { ...data, status: { disconnect: true } };
+        } else if (request.statusId !== undefined) {
+            await this.statuses.findOwned(userId, request.statusId);
+            data = { ...data, status: { connect: { id: request.statusId } } };
+        }
+
+        return data;
     }
 
     private async findOwned(
