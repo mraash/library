@@ -18,6 +18,7 @@ import { ConfigService } from '@nestjs/config';
 
 import type { Env } from '../../config/env';
 import { PrismaService } from '../../prisma/prisma.service';
+import { defaultStatusesCreate } from '../organization/default-statuses';
 import { AuthMailerService } from './auth-mailer.service';
 import { PasswordHasherService } from './password-hasher.service';
 import { SessionService } from './session.service';
@@ -54,7 +55,11 @@ export class AuthService {
 
         if (existing === null) {
             const created = await this.prisma.user.create({
-                data: { email: request.email, passwordHash },
+                data: {
+                    email: request.email,
+                    passwordHash,
+                    statuses: defaultStatusesCreate(),
+                },
             });
 
             return this.sendEmailConfirmation(created);
@@ -268,6 +273,7 @@ export class AuthService {
                     email: identity.email,
                     googleId: identity.googleId,
                     emailConfirmedAt: new Date(),
+                    statuses: defaultStatusesCreate(),
                 },
             });
 

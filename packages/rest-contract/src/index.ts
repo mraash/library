@@ -16,3 +16,6 @@ export * from './metadata/metadata-field.schema.js';
 export * from './organization/category.request.schema.js';
 export * from './organization/category.response.schema.js';
 export * from './organization/category.schema.js';
+export * from './organization/status.request.schema.js';
+export * from './organization/status.response.schema.js';
+export * from './organization/status.schema.js';
