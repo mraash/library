@@ -1,0 +1,90 @@
+.content {
+    display: flex;
+    max-width: 760px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+}
+
+.notice,
+.error {
+    margin: 0;
+}
+
+.notice {
+    color: var(--color-muted);
+}
+
+.error {
+    color: var(--color-danger);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categoryRow,
+.statusRow {
+    display: grid;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.categoryRow {
+    grid-template-columns: minmax(0, 1fr) 72px 104px;
+}
+
+.statusRow {
+    grid-template-columns: 64px minmax(0, 1fr) 72px 72px;
+}
+
+.heading {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.name {
+    min-width: 0;
+    overflow: hidden;
+    /* Each level of the category tree steps in by this much. */
+    padding-left: calc(var(--depth, 0) * 20px);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+.number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+}
+
+@media (width < 1024px) {
+    .content {
+        padding: 16px 12px;
+    }
+}

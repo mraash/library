@@ -30,6 +30,8 @@ import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
 import { FieldListPage } from '../features/metadata/pages/FieldListPage';
 import { FieldValuesPage } from '../features/metadata/pages/FieldValuesPage';
+import { CategoriesPage } from '../features/organization/pages/CategoriesPage';
+import { StatusesPage } from '../features/organization/pages/StatusesPage';
 import { AppShell } from '../layout/AppShell';
 
 /** Both email links carry their token in the query string. */
@@ -96,6 +98,18 @@ const fieldValuesRoute = createRoute({
         stringify: (params) => ({ fieldKey: params.fieldKey }),
     },
     component: FieldValuesPage,
+});
+
+const categoriesRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/categories',
+    component: CategoriesPage,
+});
+
+const statusesRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/statuses',
+    component: StatusesPage,
 });
 
 const accountRoute = createRoute({
@@ -222,6 +236,8 @@ const routeTree = rootRoute.addChildren([
         ebookDetailRoute,
         fieldListRoute,
         fieldValuesRoute,
+        categoriesRoute,
+        statusesRoute,
         accountRoute,
     ]),
     logInRoute,

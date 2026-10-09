@@ -21,6 +21,8 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
     const inAccount = pathname === '/account';
     const inAuthors = pathname === '/fields/authors';
     const inFields = pathname.startsWith('/fields') && !inAuthors;
+    const inCategories = pathname === '/categories';
+    const inStatuses = pathname === '/statuses';
 
     return (
         <nav className={styles.sidebar} aria-label="Main">
@@ -43,8 +45,30 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 <ItemIcon name="tune" />
                 Fields
             </Link>
-            <UnavailableItem label="Categories" />
-            <UnavailableItem label="Status" />
+            <Link
+                to="/categories"
+                className={classNames(
+                    styles.item,
+                    styles.subItem,
+                    inCategories && styles.current,
+                )}
+                aria-current={inCategories ? 'page' : undefined}
+                onClick={onNavigate}
+            >
+                Categories
+            </Link>
+            <Link
+                to="/statuses"
+                className={classNames(
+                    styles.item,
+                    styles.subItem,
+                    inStatuses && styles.current,
+                )}
+                aria-current={inStatuses ? 'page' : undefined}
+                onClick={onNavigate}
+            >
+                Status
+            </Link>
             <Link
                 to="/fields/$fieldKey"
                 params={{ fieldKey: 'authors' }}
