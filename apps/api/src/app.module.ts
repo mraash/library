@@ -9,6 +9,7 @@ import type { Env } from './config/env';
 import { validateEnv } from './config/env';
 import { AuthModule } from './features/auth/auth.module';
 import { EbookModule } from './features/ebook/ebook.module';
+import { OrganizationModule } from './features/organization/organization.module';
 import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { StorageModule } from './storage/storage.module';
@@ -35,6 +36,7 @@ import { StorageModule } from './storage/storage.module';
         MailModule,
         AuthModule,
         EbookModule,
+        OrganizationModule,
     ],
     providers: [
         // Validates request bodies, queries and params against their DTOs.

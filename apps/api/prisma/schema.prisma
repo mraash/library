@@ -29,6 +29,7 @@ model User {
   verificationTokens VerificationToken[]
   ebooks             Ebook[]
   metadataFields     MetadataField[]
+  categories         Category[]
 
   @@map("users")
 }
@@ -114,14 +115,21 @@ model Ebook {
   storageKey       String?      @unique @map("storage_key")
   fileSizeBytes    Int?         @map("file_size_bytes")
 
+  /// Organization data: never written into the file.
+  categoryId String? @map("category_id") @db.Uuid
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// No action: a category in use cannot be deleted, yet the user's cascade
+  /// removes e-books and categories in one statement.
+  category    Category?         @relation(fields: [categoryId], references: [id], onDelete: NoAction)
   fieldValues EbookFieldValue[]
 
   @@index([userId])
   @@index([userId, title])
+  @@index([categoryId])
   @@map("ebooks")
 }
 
@@ -178,4 +186,27 @@ model EbookFieldValue {
   @@id([ebookId, fieldId])
   @@index([fieldId])
   @@map("ebook_field_values")
+}
+
+/// A node of the user's category tree. Sibling names are unique ignoring
+/// case; a category with sub-categories or e-books cannot be deleted.
+model Category {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId   String  @map("user_id") @db.Uuid
+  /// Null for a top-level category.
+  parentId String? @map("parent_id") @db.Uuid
+  name     String
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// No action, for the same reason as Ebook.category.
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: NoAction)
+  children Category[] @relation("CategoryTree")
+  ebooks   Ebook[]
+
+  @@index([userId, parentId])
+  @@map("categories")
 }
