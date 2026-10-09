@@ -9,13 +9,16 @@ import {
     type SortDirection,
     VALUELESS_FILTER_OPERATORS,
 } from '@coorpus/rest-contract';
+import { z } from 'zod';
 
 import type { SegmentedOption } from '../../ui/Segmented';
 import { type FieldShape, parseDraft } from '../metadata/field-values';
 import type { OrganizationField } from '../organization/organization-fields';
 import type { EbookFormat } from './ebook.api';
 
-export type CatalogView = 'grid' | 'list' | 'tree';
+export const catalogViewSchema = z.enum(['grid', 'list', 'tree']);
+
+export type CatalogView = z.infer<typeof catalogViewSchema>;
 
 /** A field the catalog sorts, filters and edits in bulk by. */
 export type CatalogField = MetadataField | OrganizationField;

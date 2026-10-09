@@ -13,6 +13,10 @@ import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { type CatalogSort, type CatalogView, DEFAULT_SORT } from '../catalog';
 import { useCatalogFields } from '../catalog-fields';
+import {
+    readStoredCatalogView,
+    storeCatalogView,
+} from '../catalog-view.storage';
 import { AddEbooksDialog } from '../components/AddEbooksDialog';
 import { BulkEditDialog } from '../components/BulkEditDialog';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
@@ -32,7 +36,7 @@ import styles from './EbookListPage.module.css';
 
 export function EbookListPage(): ReactElement {
     const [search, setSearch] = useState('');
-    const [view, setView] = useState<CatalogView>('grid');
+    const [view, setView] = useState<CatalogView>(readStoredCatalogView);
     const [sort, setSort] = useState<CatalogSort>(DEFAULT_SORT);
     const [conditions, setConditions] = useState<readonly FilterCondition[]>(
         [],
@@ -67,6 +71,11 @@ export function EbookListPage(): ReactElement {
                 listAllEbooks(matchParams, accessToken),
             ),
     });
+
+    const changeView = (next: CatalogView): void => {
+        setView(next);
+        storeCatalogView(next);
+    };
 
     const changeSearch = (next: string): void => {
         setSearch(next);
@@ -150,7 +159,7 @@ export function EbookListPage(): ReactElement {
                         search={search}
                         onSearchChange={changeSearch}
                         view={view}
-                        onViewChange={setView}
+                        onViewChange={changeView}
                         selecting={selecting}
                         onSelectingChange={changeSelecting}
                         sort={sort}
@@ -180,7 +189,7 @@ export function EbookListPage(): ReactElement {
                         fields={fields}
                         value={{ view, sort, conditions }}
                         onApply={(options) => {
-                            setView(options.view);
+                            changeView(options.view);
                             changeSort(options.sort);
                             changeConditions(options.conditions);
                         }}
