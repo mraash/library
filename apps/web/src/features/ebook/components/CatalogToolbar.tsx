@@ -1,4 +1,4 @@
-import type { FilterCondition, MetadataField } from '@coorpus/rest-contract';
+import type { FilterCondition } from '@coorpus/rest-contract';
 import * as Popover from '@radix-ui/react-popover';
 import { type ReactElement, useState } from 'react';
 
@@ -10,6 +10,7 @@ import overlayStyles from '../../../ui/Overlay.module.css';
 import { Segmented } from '../../../ui/Segmented';
 import linkStyles from '../../../ui/TextLink.module.css';
 import {
+    type CatalogField,
     type CatalogSort,
     type CatalogView,
     type DraftCondition,
@@ -24,7 +25,7 @@ import { SortOptions } from './SortOptions';
 const POPOVER_OFFSET = 6;
 
 interface CatalogToolbarProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly search: string;
     readonly onSearchChange: (search: string) => void;
     readonly view: CatalogView;
@@ -113,7 +114,7 @@ export function SearchField({
 }
 
 interface SortMenuProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly value: CatalogSort;
     readonly onChange: (sort: CatalogSort) => void;
 }
@@ -155,7 +156,7 @@ function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
 }
 
 interface FilterMenuProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly value: readonly FilterCondition[];
     readonly onApply: (conditions: FilterCondition[]) => void;
 }

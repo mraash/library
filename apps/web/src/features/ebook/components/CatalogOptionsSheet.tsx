@@ -1,4 +1,4 @@
-import type { FilterCondition, MetadataField } from '@coorpus/rest-contract';
+import type { FilterCondition } from '@coorpus/rest-contract';
 import * as Dialog from '@radix-ui/react-dialog';
 import { type ReactElement, useState } from 'react';
 
@@ -7,6 +7,7 @@ import { Button } from '../../../ui/Button';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { Segmented } from '../../../ui/Segmented';
 import {
+    type CatalogField,
     type CatalogSort,
     type CatalogView,
     type DraftCondition,
@@ -32,7 +33,7 @@ interface DraftOptions {
 }
 
 interface CatalogOptionsSheetProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly value: CatalogOptions;
     readonly onApply: (options: CatalogOptions) => void;
 }

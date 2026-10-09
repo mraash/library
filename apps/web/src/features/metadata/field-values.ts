@@ -5,6 +5,7 @@ import {
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldType,
+    type OrganizationFieldKey,
 } from '@coorpus/rest-contract';
 
 import { languageName } from './language';
@@ -17,10 +18,15 @@ export type DraftValue = string | readonly string[];
 
 /** The part of a field the value inputs and helpers need. */
 export interface FieldShape {
-    /** A metadata field, or the e-book's format where a filter needs it. */
-    readonly key: MetadataFieldKey | 'format';
+    /**
+     * A metadata field, an organization field, or the e-book's format where
+     * a filter needs it.
+     */
+    readonly key: MetadataFieldKey | OrganizationFieldKey | 'format';
     readonly type: MetadataFieldType;
     readonly options: readonly string[];
+    /** How a select's options read where they are ids; absent, as themselves. */
+    readonly optionLabels?: ReadonlyMap<string, string> | undefined;
 }
 
 export type ParsedDraft =

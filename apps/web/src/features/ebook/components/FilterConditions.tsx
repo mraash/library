@@ -1,7 +1,7 @@
 import {
     type EbookFilterField,
     type FilterOperator,
-    type MetadataField,
+    isOrganizationFieldKey,
     VALUELESS_FILTER_OPERATORS,
 } from '@coorpus/rest-contract';
 import type { ReactElement } from 'react';
@@ -11,6 +11,7 @@ import { Select } from '../../../ui/Select';
 import { FieldValueInput } from '../../metadata/components/FieldValueInput';
 import type { FieldShape } from '../../metadata/field-values';
 import {
+    type CatalogField,
     conditionValueShape,
     type DraftCondition,
     filterFieldShape,
@@ -18,9 +19,6 @@ import {
     operatorsFor,
 } from '../catalog';
 import styles from './FilterConditions.module.css';
-
-/** The fields the design filters on that have no data behind them yet. */
-const UNAVAILABLE_FIELDS: readonly string[] = ['Status', 'Category'];
 
 const FORMAT_LABEL = 'Format';
 
@@ -46,7 +44,7 @@ function operatorLabel(operator: FilterOperator, shape: FieldShape): string {
 }
 
 interface FilterConditionsProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly value: readonly DraftCondition[];
     readonly onChange: (conditions: DraftCondition[]) => void;
 }
@@ -93,7 +91,7 @@ export function FilterConditions({
 }
 
 interface ConditionRowProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly condition: DraftCondition;
     readonly onChange: (condition: DraftCondition) => void;
     readonly onRemove: () => void;
@@ -131,17 +129,21 @@ function ConditionRow({
                     }
                 }}
             >
-                {fields.map((field) => (
-                    <option key={field.key} value={field.key}>
-                        {field.name}
-                    </option>
-                ))}
+                {fields
+                    .filter((field) => !isOrganizationFieldKey(field.key))
+                    .map((field) => (
+                        <option key={field.key} value={field.key}>
+                            {field.name}
+                        </option>
+                    ))}
                 <option value="format">{FORMAT_LABEL}</option>
-                {UNAVAILABLE_FIELDS.map((field) => (
-                    <option key={field} disabled>
-                        {field}
-                    </option>
-                ))}
+                {fields
+                    .filter((field) => isOrganizationFieldKey(field.key))
+                    .map((field) => (
+                        <option key={field.key} value={field.key}>
+                            {field.name}
+                        </option>
+                    ))}
             </Select>
             <Select
                 aria-label="Operator"

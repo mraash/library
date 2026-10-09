@@ -1,9 +1,8 @@
 import {
     BULK_EDIT_OPERATIONS_BY_TYPE,
     type BulkEditChange,
+    type BulkEditField,
     type BulkEditOperation,
-    type MetadataField,
-    type MetadataFieldKey,
 } from '@coorpus/rest-contract';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
@@ -21,12 +20,14 @@ import {
     parseDraft,
 } from '../../metadata/field-values';
 import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
+import { invalidateOrganization } from '../../organization/organization.queries';
+import type { CatalogField } from '../catalog';
 import { bulkEditEbooks } from '../ebook.api';
 import styles from './BulkEditDialog.module.css';
 
 /** A change being edited: the value as its input holds it. */
 interface DraftChange {
-    readonly field: MetadataFieldKey;
+    readonly field: BulkEditField;
     readonly operation: BulkEditOperation;
     readonly value: DraftValue;
 }
@@ -39,7 +40,7 @@ const OPERATION_LABELS: Readonly<Record<BulkEditOperation, string>> = {
 };
 
 /** Every e-book has a title, so the title can be set but not cleared. */
-function operationsFor(field: MetadataField): readonly BulkEditOperation[] {
+function operationsFor(field: CatalogField): readonly BulkEditOperation[] {
     const operations = BULK_EDIT_OPERATIONS_BY_TYPE[field.type];
 
     return field.key === 'title'
@@ -47,7 +48,7 @@ function operationsFor(field: MetadataField): readonly BulkEditOperation[] {
         : operations;
 }
 
-function newChange(field: MetadataField): DraftChange {
+function newChange(field: CatalogField): DraftChange {
     return {
         field: field.key,
         operation: operationsFor(field)[0] ?? 'set',
@@ -58,7 +59,7 @@ function newChange(field: MetadataField): DraftChange {
 /** The change as the API takes it, or a message saying what is missing. */
 function toChange(
     draft: DraftChange,
-    field: MetadataField,
+    field: CatalogField,
 ): BulkEditChange | string {
     if (draft.operation === 'clear') {
         return { field: draft.field, operation: 'clear' };
@@ -85,16 +86,19 @@ function toChange(
 interface BulkEditDialogProps {
     readonly open: boolean;
     readonly onOpenChange: (open: boolean) => void;
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly ids: readonly string[];
+    /** The field the first change starts on; absent, any but the title. */
+    readonly initialField?: BulkEditField | undefined;
 }
 
-/** Changes metadata fields on every selected e-book at once. */
+/** Changes metadata and organization fields on every selected e-book. */
 export function BulkEditDialog({
     open,
     onOpenChange,
     fields,
     ids,
+    initialField,
 }: BulkEditDialogProps): ReactElement {
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -105,6 +109,7 @@ export function BulkEditDialog({
                     <BulkEditForm
                         fields={fields}
                         ids={ids}
+                        initialField={initialField}
                         onDone={() => {
                             onOpenChange(false);
                         }}
@@ -116,28 +121,34 @@ export function BulkEditDialog({
 }
 
 interface BulkEditFormProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly ids: readonly string[];
+    readonly initialField: BulkEditField | undefined;
     readonly onDone: () => void;
 }
 
 function BulkEditForm({
     fields,
     ids,
+    initialField,
     onDone,
 }: BulkEditFormProps): ReactElement {
     const queryClient = useQueryClient();
     // One title for many e-books is rarely wanted; start with another field.
     const [changes, setChanges] = useState<readonly DraftChange[]>(() => {
         const first =
-            fields.find((field) => field.key !== 'title') ?? fields[0];
+            fields.find((field) =>
+                initialField === undefined
+                    ? field.key !== 'title'
+                    : field.key === initialField,
+            ) ?? fields[0];
 
         return first === undefined ? [] : [newChange(first)];
     });
     const [error, setError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
 
-    const fieldOf = (key: MetadataFieldKey): MetadataField | undefined =>
+    const fieldOf = (key: BulkEditField): CatalogField | undefined =>
         fields.find((field) => field.key === key);
     const unusedField = fields.find(
         (field) => !changes.some((change) => change.field === field.key),
@@ -177,7 +188,7 @@ function BulkEditForm({
                 ),
             );
             await Promise.all([
-                queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
+                invalidateOrganization(queryClient),
                 queryClient.invalidateQueries({
                     queryKey: METADATA_FIELDS_QUERY_KEY,
                 }),
@@ -221,7 +232,7 @@ function BulkEditForm({
                                 value={change.field}
                                 onChange={(event) => {
                                     const next = fieldOf(
-                                        event.target.value as MetadataFieldKey,
+                                        event.target.value as BulkEditField,
                                     );
 
                                     if (next !== undefined) {

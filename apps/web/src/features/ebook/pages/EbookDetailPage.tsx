@@ -19,6 +19,7 @@ import overlayStyles from '../../../ui/Overlay.module.css';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
+import { invalidateOrganization } from '../../organization/organization.queries';
 import { DeleteEbookDialog } from '../components/DeleteEbookDialog';
 import { EbookDetails } from '../components/EbookDetails';
 import { EbookEditForm } from '../components/EbookEditForm';
@@ -54,7 +55,8 @@ export function EbookDetailPage(): ReactElement {
             updateEbook(ebookId, request, accessToken),
         );
         await Promise.all([
-            queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
+            // Also how many e-books each category and status holds.
+            invalidateOrganization(queryClient),
             // How many e-books have a value in each field may have changed.
             queryClient.invalidateQueries({
                 queryKey: METADATA_FIELDS_QUERY_KEY,
@@ -81,7 +83,7 @@ export function EbookDetailPage(): ReactElement {
             exact: true,
         });
         await navigate({ to: '/' });
-        await queryClient.invalidateQueries({ queryKey: ['ebooks'] });
+        await invalidateOrganization(queryClient);
     };
 
     if (data === undefined) {

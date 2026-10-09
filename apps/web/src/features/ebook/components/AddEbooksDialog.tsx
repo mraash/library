@@ -10,6 +10,7 @@ import overlayStyles from '../../../ui/Overlay.module.css';
 import linkStyles from '../../../ui/TextLink.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
+import { invalidateOrganization } from '../../organization/organization.queries';
 import { EBOOK_FILE_ACCEPT, EBOOK_FORMATS } from '../catalog';
 import { createEbook, type EbookFormat } from '../ebook.api';
 import { formatFileSize } from '../file-size';
@@ -79,7 +80,8 @@ export function AddEbooksDialog({
                     createEbook(upload.file, undefined, accessToken),
                 );
                 setStatus(upload.key, 'done');
-                void queryClient.invalidateQueries({ queryKey: ['ebooks'] });
+                // A new e-book gets the default status.
+                void invalidateOrganization(queryClient);
                 // A file may bring custom fields along.
                 void queryClient.invalidateQueries({
                     queryKey: METADATA_FIELDS_QUERY_KEY,

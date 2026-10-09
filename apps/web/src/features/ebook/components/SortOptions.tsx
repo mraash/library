@@ -1,14 +1,10 @@
-import type {
-    EbookSortField,
-    MetadataField,
-    SortDirection,
-} from '@coorpus/rest-contract';
+import type { EbookSortField, SortDirection } from '@coorpus/rest-contract';
 import { type ReactElement, useId } from 'react';
 
 import choiceStyles from '../../../ui/Choice.module.css';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
-import type { CatalogSort } from '../catalog';
+import type { CatalogField, CatalogSort } from '../catalog';
 import styles from './SortOptions.module.css';
 
 interface SortChoice {
@@ -23,9 +19,9 @@ const LEADING_FIELDS: readonly EbookSortField[] = ['title', 'authors', 'year'];
  * Title, authors and year, then the date added, then every other field. A
  * long text sorts by its first letters only, which helps no one.
  */
-function sortChoices(fields: readonly MetadataField[]): SortChoice[] {
+function sortChoices(fields: readonly CatalogField[]): SortChoice[] {
     const sortable = fields.filter((field) => field.type !== 'longText');
-    const choice = (field: MetadataField): SortChoice => ({
+    const choice = (field: CatalogField): SortChoice => ({
         field: field.key,
         label: field.name,
     });
@@ -47,7 +43,7 @@ const DIRECTION_OPTIONS: readonly SegmentedOption<SortDirection>[] = [
 ];
 
 interface SortOptionsProps {
-    readonly fields: readonly MetadataField[];
+    readonly fields: readonly CatalogField[];
     readonly value: CatalogSort;
     readonly onChange: (sort: CatalogSort) => void;
 }

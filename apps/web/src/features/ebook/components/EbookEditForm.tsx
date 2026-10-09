@@ -38,9 +38,14 @@ import {
     toDraft,
 } from '../../metadata/field-values';
 import { useMetadataFields } from '../../metadata/metadata.queries';
+import { OrganizationSelect } from '../../organization/components/OrganizationSelect';
+import {
+    useCategories,
+    useStatuses,
+} from '../../organization/organization.queries';
+import { useOrganizationFields } from '../../organization/organization-fields';
 import { formatFileSize } from '../file-size';
 import { EbookCover } from './EbookCover';
-import { UnavailableSelect } from './EbookDetails';
 import styles from './EbookEditForm.module.css';
 import layoutStyles from './EbookLayout.module.css';
 
@@ -69,6 +74,9 @@ const ebookFormSchema = z.object({
         .transform((value) => (value.trim() === '' ? null : value))
         .pipe(descriptionSchema.nullable()),
     tags: tagsSchema,
+    /** An id, or empty for none. */
+    categoryId: optionalText,
+    statusId: optionalText,
     /** Custom field drafts by field id; read on submit, by each field's type. */
     custom: z.record(
         z.string(),
@@ -98,6 +106,8 @@ function defaultValues(
         seriesNumber: text(ebook.seriesNumber),
         description: text(ebook.description),
         tags: ebook.tags,
+        categoryId: text(ebook.categoryId),
+        statusId: text(ebook.statusId),
         custom: Object.fromEntries(
             fields
                 .filter((field) => field.isCustom)
@@ -128,8 +138,9 @@ interface EbookEditFormProps {
 }
 
 /**
- * Edits an e-book's metadata: the default fields, then the user's custom
- * fields. Category, status and variants are drawn as designed, but inert.
+ * Edits an e-book's metadata and organization: the default fields, category
+ * and status, then the user's custom fields. Variants are drawn as designed,
+ * but inert.
  */
 export function EbookEditForm({
     ebook,
@@ -137,9 +148,14 @@ export function EbookEditForm({
     onSubmit,
 }: EbookEditFormProps): ReactElement | null {
     const fields = useMetadataFields();
+    const categories = useCategories();
+    const statuses = useStatuses();
 
-    // The custom fields shape the form, so it waits for them.
-    return fields.data === undefined ? null : (
+    // The fields shape the form, and the selects need their options before
+    // they take the e-book's values, so it waits for all of them.
+    return fields.data === undefined ||
+        categories.data === undefined ||
+        statuses.data === undefined ? null : (
         <LoadedEbookEditForm
             ebook={ebook}
             fields={fields.data}
@@ -158,6 +174,7 @@ function LoadedEbookEditForm({
     readonly fields: readonly MetadataField[];
 }): ReactElement {
     const [addingField, setAddingField] = useState(false);
+    const organizationFields = useOrganizationFields();
     const customFields = fields.filter((field) => field.isCustom);
     const {
         register,
@@ -260,8 +277,21 @@ function LoadedEbookEditForm({
                         label="Authors"
                         error={errors.authors?.message}
                     />
-                    <UnavailableSelect label="Category" />
-                    <UnavailableSelect label="Status" />
+                    {organizationFields.map((field) => (
+                        <DraftField key={field.key} label={field.name}>
+                            {(id) => (
+                                <OrganizationSelect
+                                    id={id}
+                                    field={field}
+                                    {...register(
+                                        field.key === 'category'
+                                            ? 'categoryId'
+                                            : 'statusId',
+                                    )}
+                                />
+                            )}
+                        </DraftField>
+                    ))}
                     <Controller
                         control={control}
                         name="language"

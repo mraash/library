@@ -1,15 +1,13 @@
 import type { Ebook, MetadataField } from '@coorpus/rest-contract';
-import { type ReactElement, type ReactNode, useId } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
-import { classNames } from '../../../lib/class-names';
-import fieldStyles from '../../../ui/Field.module.css';
-import { Select } from '../../../ui/Select';
 import { ebookFieldValue, formatFieldValue } from '../../metadata/field-values';
 import { useMetadataFields } from '../../metadata/metadata.queries';
 import { formatFileSize } from '../file-size';
 import { EbookCover } from './EbookCover';
 import styles from './EbookDetails.module.css';
 import layoutStyles from './EbookLayout.module.css';
+import { EbookOrganizationSelects } from './EbookOrganizationSelects';
 
 /**
  * The fields listed as properties, in order. The title and authors head the
@@ -51,10 +49,10 @@ export function EbookDetails({
                         </p>
                     )}
                 </div>
-                <div className={styles.pair}>
-                    <UnavailableSelect label="Category" />
-                    <UnavailableSelect label="Status" />
-                </div>
+                <EbookOrganizationSelects
+                    ebook={ebook}
+                    className={styles.pair}
+                />
                 <dl className={styles.properties}>
                     {leading.map((field) => (
                         <FieldProperty
@@ -152,27 +150,5 @@ function Property({
             <dt className={styles.propertyName}>{name}</dt>
             <dd className={styles.propertyValue}>{children}</dd>
         </>
-    );
-}
-
-/** A field the e-book cannot be organised by yet, as a designed dropdown. */
-export function UnavailableSelect({
-    label,
-    className,
-}: {
-    readonly label: string;
-    readonly className?: string | undefined;
-}): ReactElement {
-    const id = useId();
-
-    return (
-        <div className={classNames(fieldStyles.field, className)}>
-            <label className={fieldStyles.label} htmlFor={id}>
-                {label}
-            </label>
-            <Select id={id} unavailable defaultValue="">
-                <option value="">Choose</option>
-            </Select>
-        </div>
     );
 }

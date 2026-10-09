@@ -112,7 +112,7 @@ export function FieldValueInput({
                     <option value="">—</option>
                     {field.options.map((option) => (
                         <option key={option} value={option}>
-                            {option}
+                            {field.optionLabels?.get(option) ?? option}
                         </option>
                     ))}
                 </Select>

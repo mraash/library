@@ -1,4 +1,4 @@
-import type { FilterCondition } from '@coorpus/rest-contract';
+import type { BulkEditField, FilterCondition } from '@coorpus/rest-contract';
 import { useQuery } from '@tanstack/react-query';
 import { type ReactElement, useState } from 'react';
 
@@ -12,8 +12,8 @@ import { classNames } from '../../../lib/class-names';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
-import { useMetadataFields } from '../../metadata/metadata.queries';
 import { type CatalogSort, type CatalogView, DEFAULT_SORT } from '../catalog';
+import { useCatalogFields } from '../catalog-fields';
 import { AddEbooksDialog } from '../components/AddEbooksDialog';
 import { BulkEditDialog } from '../components/BulkEditDialog';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
@@ -44,6 +44,9 @@ export function EbookListPage(): ReactElement {
     const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
     const [adding, setAdding] = useState(false);
     const [bulkEditing, setBulkEditing] = useState(false);
+    const [bulkEditField, setBulkEditField] = useState<
+        BulkEditField | undefined
+    >(undefined);
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
     const params: EbookListParams = {
@@ -55,7 +58,7 @@ export function EbookListPage(): ReactElement {
         sortDir: sort.direction,
     };
 
-    const fields = useMetadataFields().data ?? [];
+    const fields = useCatalogFields();
 
     const { data, error, isPending } = useQuery({
         queryKey: ['ebooks', params],
@@ -78,6 +81,11 @@ export function EbookListPage(): ReactElement {
     const changeConditions = (next: readonly FilterCondition[]): void => {
         setConditions(next);
         setPage(1);
+    };
+
+    const startBulkEdit = (field: BulkEditField | undefined): void => {
+        setBulkEditField(field);
+        setBulkEditing(true);
     };
 
     const changeSelecting = (next: boolean): void => {
@@ -219,7 +227,13 @@ export function EbookListPage(): ReactElement {
                         <SelectionBar
                             count={selected.size}
                             onEdit={() => {
-                                setBulkEditing(true);
+                                startBulkEdit(undefined);
+                            }}
+                            onSetStatus={() => {
+                                startBulkEdit('status');
+                            }}
+                            onSetCategory={() => {
+                                startBulkEdit('category');
                             }}
                             onDownload={() => {
                                 void downloadSelected();
@@ -300,6 +314,7 @@ export function EbookListPage(): ReactElement {
                 onOpenChange={setBulkEditing}
                 fields={fields}
                 ids={[...selected]}
+                initialField={bulkEditField}
             />
         </>
     );

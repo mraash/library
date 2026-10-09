@@ -9,6 +9,8 @@ import styles from './SelectionBar.module.css';
 interface SelectionBarProps {
     readonly count: number;
     readonly onEdit: () => void;
+    readonly onSetStatus: () => void;
+    readonly onSetCategory: () => void;
     readonly onDownload: () => void;
     readonly onClose: () => void;
 }
@@ -17,9 +19,12 @@ interface SelectionBarProps {
 export function SelectionBar({
     count,
     onEdit,
+    onSetStatus,
+    onSetCategory,
     onDownload,
     onClose,
 }: SelectionBarProps): ReactElement {
+    const emptyReason = count === 0 ? 'Nothing is selected' : undefined;
     const downloadBlockedReason =
         count > MAX_DOWNLOAD_MANY
             ? `At most ${String(MAX_DOWNLOAD_MANY)} e-books can be downloaded at once`
@@ -31,17 +36,25 @@ export function SelectionBar({
             <Action
                 icon="edit"
                 label="Edit"
-                blockedReason={count === 0 ? 'Nothing is selected' : undefined}
+                blockedReason={emptyReason}
                 onClick={onEdit}
             />
-            <Action icon="label" label="Set status" unavailable />
-            <Action icon="folder" label="Set category" unavailable />
+            <Action
+                icon="label"
+                label="Set status"
+                blockedReason={emptyReason}
+                onClick={onSetStatus}
+            />
+            <Action
+                icon="folder"
+                label="Set category"
+                blockedReason={emptyReason}
+                onClick={onSetCategory}
+            />
             <Action
                 icon="download"
                 label="Download"
-                blockedReason={
-                    count === 0 ? 'Nothing is selected' : downloadBlockedReason
-                }
+                blockedReason={emptyReason ?? downloadBlockedReason}
                 onClick={onDownload}
             />
             <Action icon="delete" label="Delete" unavailable />

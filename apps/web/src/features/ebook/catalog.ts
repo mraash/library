@@ -12,11 +12,15 @@ import {
 
 import type { SegmentedOption } from '../../ui/Segmented';
 import { type FieldShape, parseDraft } from '../metadata/field-values';
+import type { OrganizationField } from '../organization/organization-fields';
 import type { EbookFormat } from './ebook.api';
 
 export type CatalogView = 'grid' | 'list' | 'tree';
 
-/** The tree view needs categories, which do not exist yet. */
+/** A field the catalog sorts, filters and edits in bulk by. */
+export type CatalogField = MetadataField | OrganizationField;
+
+/** The tree view is drawn as designed, but not built. */
 export const VIEW_OPTIONS: readonly SegmentedOption<CatalogView>[] = [
     { value: 'grid', label: 'Grid', icon: 'grid_view' },
     { value: 'list', label: 'List', icon: 'view_list' },
@@ -67,7 +71,7 @@ const FORMAT_FIELD: FieldShape = {
 /** A filter field's shape; null for a custom field that no longer exists. */
 export function filterFieldShape(
     field: EbookFilterField,
-    fields: readonly MetadataField[],
+    fields: readonly CatalogField[],
 ): FieldShape | null {
     if (field === 'format') {
         return FORMAT_FIELD;
@@ -104,7 +108,7 @@ export function toDraftConditions(
  */
 export function toFilterConditions(
     drafts: readonly DraftCondition[],
-    fields: readonly MetadataField[],
+    fields: readonly CatalogField[],
 ): FilterCondition[] {
     const conditions: FilterCondition[] = [];
 

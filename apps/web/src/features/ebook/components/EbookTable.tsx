@@ -2,6 +2,8 @@ import {
     defaultMetadataField,
     type Ebook,
     type EbookSortField,
+    NO_STATUS_LABEL,
+    ORGANIZATION_FIELD_NAMES,
 } from '@coorpus/rest-contract';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
@@ -10,6 +12,10 @@ import { classNames } from '../../../lib/class-names';
 import choiceStyles from '../../../ui/Choice.module.css';
 import { Icon } from '../../../ui/Icon';
 import { formatYear } from '../../metadata/field-values';
+import {
+    type OrganizationLabels,
+    useOrganizationLabels,
+} from '../../organization/organization-fields';
 import type { CatalogSort } from '../catalog';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTable.module.css';
@@ -27,10 +33,7 @@ interface EbookTableProps {
     readonly onToggleAll: () => void;
 }
 
-/**
- * The list view. Category and status have no data behind them yet, so those
- * columns show the design's empty-value dash.
- */
+/** The list view: one row per e-book, a category read as its path. */
 export function EbookTable({
     ebooks,
     sort,
@@ -39,6 +42,7 @@ export function EbookTable({
     onToggleSelected,
     onToggleAll,
 }: EbookTableProps): ReactElement {
+    const labels = useOrganizationLabels();
     const selectedOnPage = ebooks.filter((ebook) =>
         selected.has(ebook.id),
     ).length;
@@ -72,8 +76,12 @@ export function EbookTable({
                 <Heading wide field="authors" sort={sort}>
                     {defaultMetadataField('authors').name}
                 </Heading>
-                <Heading wide>Category</Heading>
-                <Heading wide>Status</Heading>
+                <Heading wide field="category" sort={sort}>
+                    {ORGANIZATION_FIELD_NAMES.category}
+                </Heading>
+                <Heading wide field="status" sort={sort}>
+                    {ORGANIZATION_FIELD_NAMES.status}
+                </Heading>
                 <Heading wide field="year" sort={sort}>
                     {defaultMetadataField('year').name}
                 </Heading>
@@ -85,6 +93,7 @@ export function EbookTable({
                         {selecting ? (
                             <SelectableRow
                                 ebook={ebook}
+                                labels={labels}
                                 selected={selected.has(ebook.id)}
                                 onToggle={() => {
                                     onToggleSelected(ebook.id);
@@ -96,7 +105,7 @@ export function EbookTable({
                                 params={{ ebookId: ebook.id }}
                                 className={styles.row}
                             >
-                                <RowCells ebook={ebook} />
+                                <RowCells ebook={ebook} labels={labels} />
                             </Link>
                         )}
                     </li>
@@ -108,12 +117,14 @@ export function EbookTable({
 
 interface SelectableRowProps {
     readonly ebook: Ebook;
+    readonly labels: OrganizationLabels;
     readonly selected: boolean;
     readonly onToggle: () => void;
 }
 
 function SelectableRow({
     ebook,
+    labels,
     selected,
     onToggle,
 }: SelectableRowProps): ReactElement {
@@ -126,12 +137,24 @@ function SelectableRow({
                 checked={selected}
                 onChange={onToggle}
             />
-            <RowCells ebook={ebook} />
+            <RowCells ebook={ebook} labels={labels} />
         </label>
     );
 }
 
-function RowCells({ ebook }: { readonly ebook: Ebook }): ReactElement {
+interface RowCellsProps {
+    readonly ebook: Ebook;
+    readonly labels: OrganizationLabels;
+}
+
+function RowCells({ ebook, labels }: RowCellsProps): ReactElement {
+    const category =
+        ebook.categoryId === null
+            ? undefined
+            : labels.category.get(ebook.categoryId);
+    const status =
+        ebook.statusId === null ? undefined : labels.status.get(ebook.statusId);
+
     return (
         <>
             <EbookCover ebook={ebook} size="thumbnail" />
@@ -143,8 +166,22 @@ function RowCells({ ebook }: { readonly ebook: Ebook }): ReactElement {
                     {ebook.authors.join(', ')}
                 </span>
             )}
-            <Missing />
-            <Missing />
+            {category === undefined ? (
+                <Missing />
+            ) : (
+                <span className={classNames(styles.text, styles.wideOnly)}>
+                    {category}
+                </span>
+            )}
+            {status === undefined ? (
+                <span className={classNames(styles.missing, styles.wideOnly)}>
+                    {NO_STATUS_LABEL}
+                </span>
+            ) : (
+                <span className={classNames(styles.text, styles.wideOnly)}>
+                    {status}
+                </span>
+            )}
             {ebook.year === null ? (
                 <Missing />
             ) : (
@@ -194,7 +231,7 @@ function Heading({
     );
 }
 
-/** A field without a value, or one that does not exist yet. */
+/** A field without a value. */
 function Missing(): ReactElement {
     return (
         <span className={classNames(styles.missing, styles.wideOnly)}>—</span>
