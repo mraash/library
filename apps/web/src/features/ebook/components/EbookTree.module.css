@@ -1,0 +1,157 @@
+.tree {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.summary {
+    display: flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    padding: 0 4px 6px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.count {
+    flex: 1;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Each level of the tree steps in by this much. */
+.group,
+.ebook {
+    --indent: 24px;
+}
+
+.group {
+    display: flex;
+    width: 100%;
+    height: 36px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px 0 calc(4px + var(--depth) * var(--indent));
+    border: none;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.group:hover {
+    background: var(--color-sunk);
+}
+
+.group:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-accent-soft);
+}
+
+.chevron {
+    color: var(--color-muted);
+}
+
+.groupName {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.uncategorized {
+    color: var(--color-muted);
+}
+
+.groupCount {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.ebook {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px calc(4px + (var(--depth) + 1) * var(--indent));
+    border-radius: var(--radius-control);
+    color: inherit;
+    text-decoration: none;
+}
+
+a.ebook:hover,
+label.ebook:hover {
+    background: var(--color-sunk);
+    cursor: pointer;
+}
+
+a.ebook:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-accent-soft);
+}
+
+.ebook.selected,
+.ebook.selected:hover {
+    background: var(--color-accent-soft);
+}
+
+.title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.authors {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-flex;
+    height: 22px;
+    flex: none;
+    align-items: center;
+    padding: 0 8px;
+    border-radius: var(--radius-inner);
+    background: var(--color-sunk);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (width < 1024px) {
+    .group,
+    .ebook {
+        --indent: 16px;
+    }
+
+    .authors {
+        display: none;
+    }
+
+    .title {
+        flex: 1;
+    }
+}

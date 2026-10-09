@@ -50,6 +50,17 @@
     border-width: 1px;
 }
 
+.mini {
+    width: 22px;
+    height: 33px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+}
+
+.mini.noFile {
+    border-width: 1px;
+}
+
 .card {
     width: 100%;
     max-width: 136px;

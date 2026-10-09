@@ -21,10 +21,13 @@ import { CatalogOptionsSheet } from '../components/CatalogOptionsSheet';
 import { CatalogToolbar, SearchField } from '../components/CatalogToolbar';
 import { EbookGrid } from '../components/EbookGrid';
 import { EbookTable } from '../components/EbookTable';
+import { EbookTree } from '../components/EbookTree';
 import { SelectionBar } from '../components/SelectionBar';
 import {
     downloadEbooks,
     type EbookListParams,
+    type EbookMatchParams,
+    listAllEbooks,
     listEbooks,
     triggerDownload,
 } from '../ebook.api';
@@ -49,24 +52,44 @@ export function EbookListPage(): ReactElement {
     >(undefined);
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
-    const params: EbookListParams = {
-        page,
-        pageSize: PAGE_SIZE,
+    const matchParams: EbookMatchParams = {
         search: search === '' ? undefined : search,
         filters: conditions,
         sortBy: sort.field,
         sortDir: sort.direction,
     };
+    const params: EbookListParams = {
+        ...matchParams,
+        page,
+        pageSize: PAGE_SIZE,
+    };
 
     const fields = useCatalogFields();
 
-    const { data, error, isPending } = useQuery({
+    const inTree = view === 'tree';
+
+    const paged = useQuery({
         queryKey: ['ebooks', params],
         queryFn: () =>
             sessionStore.authorizedRequest((accessToken) =>
                 listEbooks(params, accessToken),
             ),
+        enabled: !inTree,
     });
+
+    // The tree groups every match under its category, so it reads them all.
+    const all = useQuery({
+        queryKey: ['ebooks', 'all', matchParams],
+        queryFn: () =>
+            sessionStore.authorizedRequest((accessToken) =>
+                listAllEbooks(matchParams, accessToken),
+            ),
+        enabled: inTree,
+    });
+
+    const { error, isPending } = inTree ? all : paged;
+    const items = inTree ? all.data : paged.data?.items;
+    const total = inTree ? all.data?.length : paged.data?.total;
 
     const changeSearch = (next: string): void => {
         setSearch(next);
@@ -108,7 +131,7 @@ export function EbookListPage(): ReactElement {
     };
 
     const toggleAllOnPage = (): void => {
-        const ids = data?.items.map((ebook) => ebook.id) ?? [];
+        const ids = items?.map((ebook) => ebook.id) ?? [];
 
         setSelected((current) => {
             const allSelected = ids.every((id) => current.has(id));
@@ -135,9 +158,11 @@ export function EbookListPage(): ReactElement {
     };
 
     const catalogIsEmpty =
-        data?.total === 0 && search === '' && conditions.length === 0;
+        total === 0 && search === '' && conditions.length === 0;
     const pageCount =
-        data === undefined ? 1 : Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+        inTree || total === undefined
+            ? 1
+            : Math.max(1, Math.ceil(total / PAGE_SIZE));
 
     return (
         <>
@@ -251,16 +276,16 @@ export function EbookListPage(): ReactElement {
                             {error.message}
                         </p>
                     )}
-                    {data === undefined ? null : (
+                    {items === undefined ? null : (
                         <>
-                            {data.items.length === 0 ? (
+                            {items.length === 0 ? (
                                 <p className={styles.notice}>
                                     No e-books match the search or filter.
                                 </p>
                             ) : null}
-                            {data.items.length > 0 && view === 'list' ? (
+                            {items.length > 0 && view === 'list' ? (
                                 <EbookTable
-                                    ebooks={data.items}
+                                    ebooks={items}
                                     sort={sort}
                                     selecting={selecting}
                                     selected={selected}
@@ -268,9 +293,17 @@ export function EbookListPage(): ReactElement {
                                     onToggleAll={toggleAllOnPage}
                                 />
                             ) : null}
-                            {data.items.length > 0 && view !== 'list' ? (
+                            {items.length > 0 && view === 'tree' ? (
+                                <EbookTree
+                                    ebooks={items}
+                                    selecting={selecting}
+                                    selected={selected}
+                                    onToggleSelected={toggleSelected}
+                                />
+                            ) : null}
+                            {items.length > 0 && view === 'grid' ? (
                                 <EbookGrid
-                                    ebooks={data.items}
+                                    ebooks={items}
                                     selecting={selecting}
                                     selected={selected}
                                     onToggleSelected={toggleSelected}

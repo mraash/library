@@ -4,6 +4,7 @@ import {
     bulkEditResponseSchema,
     type DownloadManyRequest,
     type Ebook,
+    EBOOK_LIST_MAX_PAGE_SIZE,
     ebookFormatSchema,
     type EbookListResponse,
     ebookListResponseSchema,
@@ -25,13 +26,17 @@ import {
 
 export type EbookFormat = z.infer<typeof ebookFormatSchema>;
 
-export interface EbookListParams {
-    readonly page: number;
-    readonly pageSize: number;
+/** Which e-books a list holds, and in what order. */
+export interface EbookMatchParams {
     readonly search?: string | undefined;
     readonly filters: readonly FilterCondition[];
     readonly sortBy: EbookSortField;
     readonly sortDir: SortDirection;
+}
+
+export interface EbookListParams extends EbookMatchParams {
+    readonly page: number;
+    readonly pageSize: number;
 }
 
 export function listEbooks(
@@ -43,6 +48,34 @@ export function listEbooks(
         schema: ebookListResponseSchema,
         accessToken,
     });
+}
+
+/** Every e-book the search and filters match, read page by page. */
+export async function listAllEbooks(
+    params: EbookMatchParams,
+    accessToken: string,
+): Promise<readonly Ebook[]> {
+    const items: Ebook[] = [];
+    let page = 1;
+    let total = Number.POSITIVE_INFINITY;
+
+    while (items.length < total) {
+        const response = await listEbooks(
+            { ...params, page, pageSize: EBOOK_LIST_MAX_PAGE_SIZE },
+            accessToken,
+        );
+
+        items.push(...response.items);
+        total = response.total;
+        page += 1;
+
+        // The catalog shrank while it was being read.
+        if (response.items.length === 0) {
+            break;
+        }
+    }
+
+    return items;
 }
 
 export function getEbook(id: string, accessToken: string): Promise<Ebook> {

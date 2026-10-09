@@ -20,11 +20,11 @@ export type CatalogView = 'grid' | 'list' | 'tree';
 /** A field the catalog sorts, filters and edits in bulk by. */
 export type CatalogField = MetadataField | OrganizationField;
 
-/** The tree view is drawn as designed, but not built. */
+/** The tree view groups the e-books under the category tree. */
 export const VIEW_OPTIONS: readonly SegmentedOption<CatalogView>[] = [
     { value: 'grid', label: 'Grid', icon: 'grid_view' },
     { value: 'list', label: 'List', icon: 'view_list' },
-    { value: 'tree', label: 'Tree', icon: 'account_tree', unavailable: true },
+    { value: 'tree', label: 'Tree', icon: 'account_tree' },
 ];
 
 export interface CatalogSort {

@@ -23,7 +23,8 @@ import {
 } from './filter.schema.js';
 
 const DEFAULT_PAGE_SIZE = 20;
-const MAX_PAGE_SIZE = 100;
+/** The most e-books one list request returns. */
+export const EBOOK_LIST_MAX_PAGE_SIZE = 100;
 const MAX_DOWNLOAD_MANY_IDS = 50;
 const MAX_FILTER_CONDITIONS = 20;
 const MAX_CUSTOM_FIELD_CHANGES = 200;
@@ -93,7 +94,7 @@ export const ebookListQuerySchema = z.object({
         .number()
         .int()
         .positive()
-        .max(MAX_PAGE_SIZE)
+        .max(EBOOK_LIST_MAX_PAGE_SIZE)
         .default(DEFAULT_PAGE_SIZE),
     /** Matches the title, ignoring case. */
     search: z.string().trim().optional(),

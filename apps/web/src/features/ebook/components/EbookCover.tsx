@@ -5,7 +5,10 @@ import { classNames } from '../../../lib/class-names';
 import { Icon } from '../../../ui/Icon';
 import styles from './EbookCover.module.css';
 
-export type EbookCoverSize = 'thumbnail' | 'card' | 'large';
+export type EbookCoverSize = 'mini' | 'thumbnail' | 'card' | 'large';
+
+/** Sizes too small to carry any text. */
+const TEXTLESS_SIZES: readonly EbookCoverSize[] = ['mini', 'thumbnail'];
 
 /** The hues of the design's generated covers. */
 const COVER_HUES: readonly number[] = [
@@ -42,7 +45,7 @@ export function EbookCover({
                     className,
                 )}
             >
-                {size === 'thumbnail' ? null : (
+                {TEXTLESS_SIZES.includes(size) ? null : (
                     <>
                         <Icon name="draft" size={NO_FILE_ICON_SIZE} />
                         <span className={styles.noFileLabel}>No file</span>
@@ -62,7 +65,7 @@ export function EbookCover({
             className={classNames(styles.cover, styles[size], className)}
             style={style}
         >
-            {size === 'thumbnail' ? null : (
+            {TEXTLESS_SIZES.includes(size) ? null : (
                 <span className={styles.title}>{ebook.title}</span>
             )}
         </span>
