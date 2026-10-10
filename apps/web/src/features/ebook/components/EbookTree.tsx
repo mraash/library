@@ -67,10 +67,6 @@ export function EbookTree({
     return (
         <div className={styles.tree}>
             <div className={styles.summary}>
-                <span className={styles.count}>
-                    {countLabel(categories.length, 'category', 'categories')} ·{' '}
-                    {countLabel(ebooks.length, 'e-book', 'e-books')}
-                </span>
                 <Button
                     variant="ghost"
                     size="small"
@@ -230,8 +226,4 @@ function EbookRow({
             {cells}
         </Link>
     );
-}
-
-function countLabel(count: number, one: string, many: string): string {
-    return `${String(count)} ${count === 1 ? one : many}`;
 }

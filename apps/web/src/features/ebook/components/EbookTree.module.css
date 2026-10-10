@@ -8,16 +8,11 @@
     display: flex;
     min-height: 32px;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
     margin-bottom: 4px;
     padding: 0 4px 6px;
     border-bottom: 1px solid var(--color-line);
-}
-
-.count {
-    flex: 1;
-    color: var(--color-muted);
-    font-size: 12px;
 }
 
 .list {
