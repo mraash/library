@@ -70,7 +70,7 @@ Serves 2-10 test users.
 #### E-03. E-book organization
 - Build a category tree
 - Assign one category to an e-book
-- Assign a status, with the default values: -, planned, reading, abandoned, finished
+- Assign a status, with the default values: - (empty), planned, reading, abandoned, finished
 - Edit the available status values and set the default one
 - Organization data is never written to the file's metadata
 
