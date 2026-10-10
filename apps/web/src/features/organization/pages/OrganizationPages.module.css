@@ -38,7 +38,7 @@
 }
 
 .categoryRow {
-    grid-template-columns: minmax(0, 1fr) 72px 104px;
+    grid-template-columns: minmax(0, 1fr) 104px;
 }
 
 .statusRow {

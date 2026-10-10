@@ -8,7 +8,6 @@ import {
     PageHeaderSpacer,
     PageTitle,
 } from '../../../layout/PageHeader';
-import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
@@ -24,8 +23,7 @@ import { CATEGORIES_QUERY_KEY, useCategories } from '../organization.queries';
 import styles from './OrganizationPages.module.css';
 
 /**
- * The category tree with how many e-books each category holds directly.
- * Only an empty category, with no sub-categories and no e-books, can go.
+ * The category tree. Only an empty category, with no sub-categories and no e-books, can go.
  */
 export function CategoriesPage(): ReactElement {
     const queryClient = useQueryClient();
@@ -91,14 +89,6 @@ export function CategoriesPage(): ReactElement {
                     <div>
                         <div className={styles.categoryRow}>
                             <span className={styles.heading}>Name</span>
-                            <span
-                                className={classNames(
-                                    styles.heading,
-                                    styles.number,
-                                )}
-                            >
-                                E-books
-                            </span>
                             <span />
                         </div>
                         <ul className={styles.list}>
@@ -117,14 +107,6 @@ export function CategoriesPage(): ReactElement {
                                             }
                                         >
                                             {category.name}
-                                        </span>
-                                        <span
-                                            className={classNames(
-                                                styles.muted,
-                                                styles.number,
-                                            )}
-                                        >
-                                            {category.ebookCount}
                                         </span>
                                         <CategoryActions
                                             category={category}

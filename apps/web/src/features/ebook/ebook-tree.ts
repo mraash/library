@@ -14,8 +14,6 @@ export interface EbookTreeGroup {
     /** The e-books directly in this category, in the catalog's order. */
     readonly ebooks: readonly Ebook[];
     readonly children: readonly EbookTreeGroup[];
-    /** The e-books in this category and every category below it. */
-    readonly ebookCount: number;
 }
 
 /**
@@ -66,9 +64,6 @@ export function buildEbookTree(
                 depth,
                 ebooks: own,
                 children,
-                ebookCount:
-                    own.length +
-                    children.reduce((sum, child) => sum + child.ebookCount, 0),
             };
         });
 
@@ -84,7 +79,6 @@ export function buildEbookTree(
                   depth: 0,
                   ebooks: uncategorized,
                   children: [],
-                  ebookCount: uncategorized.length,
               },
           ];
 }

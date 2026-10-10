@@ -15,7 +15,7 @@ import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
 import { flattenTree, subtreeIds } from '../category-tree';
 import { createCategory, updateCategory } from '../organization.api';
-import { CATEGORIES_QUERY_KEY } from '../organization.queries';
+import { invalidateOrganization } from '../organization.queries';
 import { CategoryOptions } from './CategoryOptions';
 import styles from './OrganizationDialog.module.css';
 
@@ -132,9 +132,8 @@ function CategoryFormBody({
                           accessToken,
                       ),
             );
-            await queryClient.invalidateQueries({
-                queryKey: CATEGORIES_QUERY_KEY,
-            });
+            // Renaming or moving a category changes how e-books sort by it.
+            await invalidateOrganization(queryClient);
             onDone();
         } catch (caught: unknown) {
             setError('root', { message: toFormError(caught).message });

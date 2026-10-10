@@ -26,8 +26,7 @@ interface EbookTreeProps {
 
 /**
  * The tree view: the category tree, each category followed by the e-books
- * in it, then the e-books in no category. A category counts the e-books in
- * it and below it. Every group starts open.
+ * in it, then the e-books in no category. Every group starts open.
  */
 export function EbookTree({
     ebooks,
@@ -143,7 +142,6 @@ function Group({
                 >
                     {group.category?.name ?? UNCATEGORIZED_LABEL}
                 </span>
-                <span className={styles.groupCount}>{group.ebookCount}</span>
             </button>
             {open ? (
                 <>

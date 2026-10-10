@@ -78,12 +78,6 @@
     color: var(--color-muted);
 }
 
-.groupCount {
-    color: var(--color-muted);
-    font-size: 12px;
-    font-weight: 400;
-}
-
 .ebook {
     display: flex;
     min-height: 42px;
