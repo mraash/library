@@ -57,7 +57,7 @@ export function EditFieldDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans>Edit field</Trans>
+                        <Trans id="fields.edit">Edit field</Trans>
                     </Dialog.Title>
                     {field === null ? null : (
                         <EditFieldForm field={field} onDone={onClose} />
@@ -124,12 +124,12 @@ function EditFieldForm({
                 }}
             >
                 <TextField
-                    label={t`Name`}
+                    label={t({ id: 'common.name', message: 'Name' })}
                     error={errors.name?.message}
                     {...register('name')}
                 />
                 <TextField
-                    label={t`Type`}
+                    label={t({ id: 'common.type', message: 'Type' })}
                     value={fieldTypeName(field.type)}
                     disabled
                     readOnly
@@ -137,8 +137,12 @@ function EditFieldForm({
                 {field.type === 'select' ? (
                     <Field
                         id={optionsId}
-                        label={t`Options`}
-                        hint={t`An option still chosen on an e-book cannot be removed.`}
+                        label={t({ id: 'field.options', message: 'Options' })}
+                        hint={t({
+                            id: 'field.edit.optionsHint',
+                            message:
+                                'An option still chosen on an e-book cannot be removed.',
+                        })}
                         error={errors.options?.message}
                     >
                         <Controller
@@ -164,11 +168,11 @@ function EditFieldForm({
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
                     <Button variant="secondary">
-                        <Trans>Cancel</Trans>
+                        <Trans id="common.cancel">Cancel</Trans>
                     </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
-                    <Trans>Save</Trans>
+                    <Trans id="common.save">Save</Trans>
                 </Button>
             </div>
         </>

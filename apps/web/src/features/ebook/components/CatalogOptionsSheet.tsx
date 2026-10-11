@@ -64,7 +64,13 @@ export function CatalogOptionsSheet({
             }}
         >
             <Dialog.Trigger asChild>
-                <HeaderIconButton icon="tune" label={t`Sort and filter`} />
+                <HeaderIconButton
+                    icon="tune"
+                    label={t({
+                        id: 'catalog.sortAndFilter',
+                        message: 'Sort and filter',
+                    })}
+                />
             </Dialog.Trigger>
             <Dialog.Portal>
                 <Dialog.Overlay className={overlayStyles.scrim} />
@@ -74,10 +80,18 @@ export function CatalogOptionsSheet({
                 >
                     <div className={styles.header}>
                         <Dialog.Close asChild>
-                            <HeaderIconButton icon="close" label={t`Close`} />
+                            <HeaderIconButton
+                                icon="close"
+                                label={t({
+                                    id: 'common.close',
+                                    message: 'Close',
+                                })}
+                            />
                         </Dialog.Close>
                         <Dialog.Title className={styles.title}>
-                            <Trans>Sort and filter</Trans>
+                            <Trans id="catalog.sortAndFilter">
+                                Sort and filter
+                            </Trans>
                         </Dialog.Title>
                         <Button
                             size="small"
@@ -93,16 +107,19 @@ export function CatalogOptionsSheet({
                                 setOpen(false);
                             }}
                         >
-                            <Trans>Apply</Trans>
+                            <Trans id="common.apply">Apply</Trans>
                         </Button>
                     </div>
                     <div className={styles.body}>
                         <section className={styles.section}>
                             <h2 className={styles.sectionTitle}>
-                                <Trans>View</Trans>
+                                <Trans id="catalog.viewLabel">View</Trans>
                             </h2>
                             <Segmented
-                                label={t`View`}
+                                label={t({
+                                    id: 'catalog.viewLabel',
+                                    message: 'View',
+                                })}
                                 options={viewOptions().map((option) => ({
                                     value: option.value,
                                     label: option.label,
@@ -117,7 +134,7 @@ export function CatalogOptionsSheet({
                         </section>
                         <section className={styles.section}>
                             <h2 className={styles.sectionTitle}>
-                                <Trans>Sort by</Trans>
+                                <Trans id="sort.by">Sort by</Trans>
                             </h2>
                             <SortOptions
                                 fields={fields}
@@ -129,7 +146,7 @@ export function CatalogOptionsSheet({
                         </section>
                         <section className={styles.section}>
                             <h2 className={styles.sectionTitle}>
-                                <Trans>Filter</Trans>
+                                <Trans id="filter.title">Filter</Trans>
                             </h2>
                             <FilterConditions
                                 fields={fields}

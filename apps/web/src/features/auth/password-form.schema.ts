@@ -7,15 +7,19 @@ import { plural, t } from '@lingui/core/macro';
 import { z } from 'zod';
 
 export function passwordHint(): string {
-    return plural(PASSWORD_MIN_LENGTH, {
-        one: 'At least # character',
-        other: 'At least # characters',
+    return t({
+        id: 'auth.password.hint',
+        message: plural(PASSWORD_MIN_LENGTH, {
+            one: 'At least # character',
+            other: 'At least # characters',
+        }),
     });
 }
 
 const REPEAT_MISMATCH = {
     path: ['repeatPassword'],
-    error: () => t`Passwords do not match`,
+    error: () =>
+        t({ id: 'auth.password.mismatch', message: 'Passwords do not match' }),
 };
 
 /**

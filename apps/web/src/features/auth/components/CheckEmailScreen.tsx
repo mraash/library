@@ -25,7 +25,7 @@ export function CheckEmailScreen({
             <AuthPanel centered>
                 <Icon name="mail" size={32} className={styles.mailMark} />
                 <AuthHeading>
-                    <Trans>Check your email</Trans>
+                    <Trans id="auth.checkEmail.title">Check your email</Trans>
                 </AuthHeading>
                 <AuthText>{description}</AuthText>
                 <ResendEmailButton
@@ -33,7 +33,7 @@ export function CheckEmailScreen({
                     onResend={onResend}
                 />
                 <Link to="/login" className={linkStyles.link}>
-                    <Trans>Back to log in</Trans>
+                    <Trans id="auth.backToLogIn">Back to log in</Trans>
                 </Link>
             </AuthPanel>
         </AuthScreen>

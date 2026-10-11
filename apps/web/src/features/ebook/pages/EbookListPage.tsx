@@ -149,7 +149,7 @@ export function EbookListPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle className={styles.title}>
-                    <Trans>Catalog</Trans>
+                    <Trans id="nav.catalog">Catalog</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
                 <div
@@ -183,7 +183,7 @@ export function EbookListPage(): ReactElement {
                 >
                     <HeaderIconButton
                         icon="search"
-                        label={t`Search`}
+                        label={t({ id: 'common.search', message: 'Search' })}
                         aria-pressed={mobileSearchOpen}
                         onClick={() => {
                             setMobileSearchOpen((current) => !current);
@@ -200,7 +200,10 @@ export function EbookListPage(): ReactElement {
                     />
                     <HeaderIconButton
                         icon="add"
-                        label={t`Add e-books`}
+                        label={t({
+                            id: 'catalog.addEbooks',
+                            message: 'Add e-books',
+                        })}
                         variant="primary"
                         onClick={() => {
                             setAdding(true);
@@ -253,7 +256,7 @@ export function EbookListPage(): ReactElement {
                     ) : null}
                     {isPending ? (
                         <p className={styles.notice}>
-                            <Trans>Loading…</Trans>
+                            <Trans id="common.loading">Loading…</Trans>
                         </p>
                     ) : null}
                     {error === null ? null : (
@@ -265,7 +268,7 @@ export function EbookListPage(): ReactElement {
                         <>
                             {items.length === 0 ? (
                                 <p className={styles.notice}>
-                                    <Trans>
+                                    <Trans id="catalog.noMatches">
                                         No e-books match the search or filter.
                                     </Trans>
                                 </p>

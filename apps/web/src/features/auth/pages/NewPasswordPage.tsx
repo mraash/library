@@ -55,7 +55,9 @@ function LinkExpired(): ReactElement {
         <AuthScreen>
             <AuthPanel centered>
                 <AuthHeading>
-                    <Trans>Link has expired</Trans>
+                    <Trans id="auth.newPassword.expired">
+                        Link has expired
+                    </Trans>
                 </AuthHeading>
                 <Button
                     fullWidth
@@ -63,10 +65,10 @@ function LinkExpired(): ReactElement {
                         void navigate({ to: '/reset-password' });
                     }}
                 >
-                    <Trans>Send new link</Trans>
+                    <Trans id="auth.sendNewLink">Send new link</Trans>
                 </Button>
                 <Link to="/login" className={linkStyles.link}>
-                    <Trans>Back to log in</Trans>
+                    <Trans id="auth.backToLogIn">Back to log in</Trans>
                 </Link>
             </AuthPanel>
         </AuthScreen>
@@ -122,20 +124,26 @@ function NewPasswordForm({
                 }}
             >
                 <AuthHeading>
-                    <Trans>New password</Trans>
+                    <Trans id="auth.newPassword.title">New password</Trans>
                 </AuthHeading>
                 <AuthText muted>
-                    <Trans>For {email}</Trans>
+                    <Trans id="auth.newPassword.forEmail">For {email}</Trans>
                 </AuthText>
                 <PasswordField
-                    label={t`New password`}
+                    label={t({
+                        id: 'auth.newPassword.title',
+                        message: 'New password',
+                    })}
                     autoComplete="new-password"
                     hint={passwordHint()}
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <PasswordField
-                    label={t`Repeat password`}
+                    label={t({
+                        id: 'auth.repeatPassword',
+                        message: 'Repeat password',
+                    })}
                     autoComplete="new-password"
                     error={errors.repeatPassword?.message}
                     {...register('repeatPassword')}
@@ -144,7 +152,7 @@ function NewPasswordForm({
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    <Trans>Save and log in</Trans>
+                    <Trans id="auth.newPassword.submit">Save and log in</Trans>
                 </Button>
             </AuthPanel>
         </AuthScreen>

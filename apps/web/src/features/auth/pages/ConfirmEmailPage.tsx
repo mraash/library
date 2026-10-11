@@ -28,12 +28,14 @@ export function ConfirmEmailPage(): ReactElement {
             <AuthScreen>
                 <AuthPanel centered>
                     <AuthHeading>
-                        <Trans>This link has expired</Trans>
+                        <Trans id="auth.confirmEmail.expired">
+                            This link has expired
+                        </Trans>
                     </AuthHeading>
                     {email === null ? null : (
                         <>
                             <AuthText muted>
-                                <Trans>
+                                <Trans id="auth.confirmEmail.requestNew">
                                     Request a new confirmation link for{' '}
                                     <b className={styles.strong}>{email}</b>.
                                 </Trans>
@@ -44,12 +46,14 @@ export function ConfirmEmailPage(): ReactElement {
                                     void sendNewLink(email, navigate);
                                 }}
                             >
-                                <Trans>Send new link</Trans>
+                                <Trans id="auth.sendNewLink">
+                                    Send new link
+                                </Trans>
                             </Button>
                         </>
                     )}
                     <Link to="/login" className={linkStyles.link}>
-                        <Trans>Back to log in</Trans>
+                        <Trans id="auth.backToLogIn">Back to log in</Trans>
                     </Link>
                 </AuthPanel>
             </AuthScreen>
@@ -65,13 +69,17 @@ export function ConfirmEmailPage(): ReactElement {
                     <Icon name="check" size={22} weight={600} />
                 </span>
                 <AuthHeading>
-                    <Trans>Email confirmed</Trans>
+                    <Trans id="auth.confirmEmail.title">Email confirmed</Trans>
                 </AuthHeading>
                 <AuthText muted>
                     {confirmed ? (
-                        <Trans>Your account is ready.</Trans>
+                        <Trans id="auth.confirmEmail.ready">
+                            Your account is ready.
+                        </Trans>
                     ) : (
-                        <Trans>This address was already confirmed.</Trans>
+                        <Trans id="auth.confirmEmail.alreadyConfirmed">
+                            This address was already confirmed.
+                        </Trans>
                     )}
                 </AuthText>
                 <Button
@@ -81,9 +89,13 @@ export function ConfirmEmailPage(): ReactElement {
                     }}
                 >
                     {confirmed ? (
-                        <Trans>Continue to catalog</Trans>
+                        <Trans id="auth.confirmEmail.toCatalog">
+                            Continue to catalog
+                        </Trans>
                     ) : (
-                        <Trans>Continue to log in</Trans>
+                        <Trans id="auth.confirmEmail.toLogIn">
+                            Continue to log in
+                        </Trans>
                     )}
                 </Button>
             </AuthPanel>

@@ -31,12 +31,14 @@ export function DeleteEbookDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans>Delete &ldquo;{title}&rdquo;?</Trans>
+                        <Trans id="ebook.delete.title">
+                            Delete &ldquo;{title}&rdquo;?
+                        </Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
-                        <Trans>
+                        <Trans id="ebook.delete.description">
                             This removes the e-book and its file. This cannot be
                             undone.
                         </Trans>
@@ -44,12 +46,12 @@ export function DeleteEbookDialog({
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
                             <Button onClick={onConfirm}>
-                                <Trans>Delete</Trans>
+                                <Trans id="common.delete">Delete</Trans>
                             </Button>
                         </AlertDialog.Action>
                     </div>

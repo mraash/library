@@ -53,9 +53,9 @@ export function StatusDialog({
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
                         {target?.kind === 'edit' ? (
-                            <Trans>Edit status</Trans>
+                            <Trans id="statuses.edit">Edit status</Trans>
                         ) : (
-                            <Trans>Add status</Trans>
+                            <Trans id="statuses.add">Add status</Trans>
                         )}
                     </Dialog.Title>
                     {target === null ? null : (
@@ -115,7 +115,7 @@ function StatusFormBody({
                 }}
             >
                 <TextField
-                    label={t`Name`}
+                    label={t({ id: 'common.name', message: 'Name' })}
                     error={errors.name?.message}
                     {...register('name')}
                 />
@@ -128,14 +128,14 @@ function StatusFormBody({
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
                     <Button variant="secondary">
-                        <Trans>Cancel</Trans>
+                        <Trans id="common.cancel">Cancel</Trans>
                     </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
                     {target.kind === 'edit' ? (
-                        <Trans>Save</Trans>
+                        <Trans id="common.save">Save</Trans>
                     ) : (
-                        <Trans>Add status</Trans>
+                        <Trans id="statuses.add">Add status</Trans>
                     )}
                 </Button>
             </div>

@@ -81,12 +81,24 @@ export function parseDraft(
 
             return Number.isFinite(number)
                 ? { ok: true, value: number }
-                : { ok: false, message: t`Enter a number` };
+                : {
+                      ok: false,
+                      message: t({
+                          id: 'validation.notANumber',
+                          message: 'Enter a number',
+                      }),
+                  };
         }
         case 'date':
             return DATE_PATTERN.test(text)
                 ? { ok: true, value: text }
-                : { ok: false, message: t`Enter a date` };
+                : {
+                      ok: false,
+                      message: t({
+                          id: 'validation.notADate',
+                          message: 'Enter a date',
+                      }),
+                  };
         case 'boolean':
             return { ok: true, value: text === 'true' };
         case 'list':
@@ -123,7 +135,9 @@ export function formatFieldValue(
     }
 
     if (typeof value === 'boolean') {
-        return value ? t`Yes` : t`No`;
+        return value
+            ? t({ id: 'common.yes', message: 'Yes' })
+            : t({ id: 'common.no', message: 'No' });
     }
 
     if (field.key === 'language' && typeof value === 'string') {
@@ -139,20 +153,22 @@ export function formatFieldValue(
 
 /** A negative year is before the common era. */
 export function formatYear(year: number): string {
-    const yearsBefore = -year;
+    const yearsBefore = String(-year);
 
-    return year < 0 ? t`${yearsBefore} BCE` : String(year);
+    return year < 0
+        ? t({ id: 'year.beforeCommonEra', message: `${yearsBefore} BCE` })
+        : String(year);
 }
 
 const FIELD_TYPE_NAMES: Readonly<Record<MetadataFieldType, MessageDescriptor>> =
     {
-        text: msg({ message: 'Text', context: 'field type' }),
-        longText: msg({ message: 'Long text', context: 'field type' }),
-        number: msg({ message: 'Number', context: 'field type' }),
-        date: msg({ message: 'Date', context: 'field type' }),
-        boolean: msg({ message: 'Yes/no', context: 'field type' }),
-        select: msg({ message: 'Select', context: 'field type' }),
-        list: msg({ message: 'List', context: 'field type' }),
+        text: msg({ id: 'fieldType.text', message: 'Text' }),
+        longText: msg({ id: 'fieldType.longText', message: 'Long text' }),
+        number: msg({ id: 'fieldType.number', message: 'Number' }),
+        date: msg({ id: 'fieldType.date', message: 'Date' }),
+        boolean: msg({ id: 'fieldType.boolean', message: 'Yes/no' }),
+        select: msg({ id: 'fieldType.select', message: 'Select' }),
+        list: msg({ id: 'fieldType.list', message: 'List' }),
     };
 
 export function fieldTypeName(type: MetadataFieldType): string {

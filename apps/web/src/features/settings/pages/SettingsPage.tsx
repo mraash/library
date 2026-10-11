@@ -28,30 +28,49 @@ export function SettingsPage(): ReactElement {
     const { theme, locale, setTheme, setLocale } = useSettings();
 
     const themeOptions: readonly SegmentedOption<Theme>[] = [
-        { value: 'light', label: t`Light` },
-        { value: 'dark', label: t`Dark` },
-        { value: 'system', label: t`System` },
+        {
+            value: 'light',
+            label: t({ id: 'settings.themeOption.light', message: 'Light' }),
+        },
+        {
+            value: 'dark',
+            label: t({ id: 'settings.themeOption.dark', message: 'Dark' }),
+        },
+        {
+            value: 'system',
+            label: t({ id: 'settings.themeOption.system', message: 'System' }),
+        },
     ];
 
     return (
         <>
             <PageHeader withMenu>
                 <PageTitle>
-                    <Trans>Settings</Trans>
+                    <Trans id="nav.settings">Settings</Trans>
                 </PageTitle>
             </PageHeader>
             <main className={styles.content}>
-                <Section title={t`Theme`}>
+                <Section
+                    title={t({ id: 'settings.themeLabel', message: 'Theme' })}
+                >
                     <Segmented
-                        label={t`Theme`}
+                        label={t({
+                            id: 'settings.themeLabel',
+                            message: 'Theme',
+                        })}
                         options={themeOptions}
                         value={theme}
                         onChange={setTheme}
                     />
                 </Section>
-                <Section title={t`Language`}>
+                <Section
+                    title={t({ id: 'common.language', message: 'Language' })}
+                >
                     <Select
-                        aria-label={t`Language`}
+                        aria-label={t({
+                            id: 'common.language',
+                            message: 'Language',
+                        })}
                         className={styles.languageSelect}
                         value={locale}
                         onChange={(event) => {
@@ -68,7 +87,9 @@ export function SettingsPage(): ReactElement {
                     </Select>
                 </Section>
                 <p className={styles.note}>
-                    <Trans>Both choices apply only on this device.</Trans>
+                    <Trans id="settings.deviceNote">
+                        Both choices apply only on this device.
+                    </Trans>
                 </p>
             </main>
         </>

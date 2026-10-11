@@ -83,7 +83,7 @@ export function EbookDetails({
                             field={field}
                         />
                     ))}
-                    <Property name={t`File`}>
+                    <Property name={t({ id: 'ebook.file', message: 'File' })}>
                         {ebook.originalFilename === null ? (
                             <span className={styles.missing}>—</span>
                         ) : (

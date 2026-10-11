@@ -84,7 +84,7 @@ function MenuButton(): ReactElement {
         <span className={responsiveStyles.mobileOnly}>
             <HeaderIconButton
                 icon="menu"
-                label={t`Open navigation`}
+                label={t({ id: 'nav.open', message: 'Open navigation' })}
                 onClick={drawer.open}
             />
         </span>

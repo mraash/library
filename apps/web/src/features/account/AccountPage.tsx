@@ -40,14 +40,14 @@ export function AccountPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle>
-                    <Trans>User</Trans>
+                    <Trans id="nav.user">User</Trans>
                 </PageTitle>
             </PageHeader>
             <main className={styles.content}>
-                <Section title={t`Emails`}>
+                <Section title={t({ id: 'account.emails', message: 'Emails' })}>
                     {isPending ? (
                         <p className={styles.notice}>
-                            <Trans>Loading…</Trans>
+                            <Trans id="common.loading">Loading…</Trans>
                         </p>
                     ) : null}
                     {error === null ? null : (
@@ -59,19 +59,24 @@ export function AccountPage(): ReactElement {
                         <div className={styles.card}>
                             <span className={styles.email}>{data.email}</span>
                             <span className={styles.primary}>
-                                <Trans>Primary</Trans>
+                                <Trans id="account.primaryEmail">Primary</Trans>
                             </span>
                             <span className={styles.spacer} />
                             <span className={styles.confirmed}>
                                 <Icon name="check" size={CONFIRMED_ICON_SIZE} />
-                                <Trans>Confirmed</Trans>
+                                <Trans id="account.emailConfirmed">
+                                    Confirmed
+                                </Trans>
                             </span>
                             <Button
                                 variant="ghost"
                                 size="small"
                                 iconOnly
                                 leadingIcon="more_horiz"
-                                aria-label={t`Email actions`}
+                                aria-label={t({
+                                    id: 'account.emailActions',
+                                    message: 'Email actions',
+                                })}
                                 unavailable
                             />
                         </div>
@@ -82,25 +87,38 @@ export function AccountPage(): ReactElement {
                         className={styles.ghostStart}
                         unavailable
                     >
-                        <Trans>Add email</Trans>
+                        <Trans id="account.addEmail">Add email</Trans>
                     </Button>
                 </Section>
-                <Section title={t`Google account`}>
+                <Section
+                    title={t({
+                        id: 'account.googleAccount',
+                        message: 'Google account',
+                    })}
+                >
                     <div className={styles.card}>
                         <GoogleMark />
                         <span className={styles.muted}>Google</span>
                         <span className={styles.spacer} />
                         <Button variant="secondary" unavailable>
-                            <Trans>Connect Google</Trans>
+                            <Trans id="account.connectGoogle">
+                                Connect Google
+                            </Trans>
                         </Button>
                     </div>
                 </Section>
-                <Section title={t`Password`}>
+                <Section
+                    title={t({ id: 'common.password', message: 'Password' })}
+                >
                     <Button variant="secondary" leadingIcon="key" unavailable>
-                        <Trans>Change password</Trans>
+                        <Trans id="account.changePassword">
+                            Change password
+                        </Trans>
                     </Button>
                 </Section>
-                <Section title={t`Session`}>
+                <Section
+                    title={t({ id: 'account.session', message: 'Session' })}
+                >
                     <Button
                         variant="secondary"
                         leadingIcon="logout"
@@ -108,7 +126,7 @@ export function AccountPage(): ReactElement {
                             void logOut();
                         }}
                     >
-                        <Trans>Log out</Trans>
+                        <Trans id="account.logOut">Log out</Trans>
                     </Button>
                 </Section>
             </main>

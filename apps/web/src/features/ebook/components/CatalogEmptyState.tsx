@@ -23,17 +23,23 @@ export function CatalogEmptyState({
                     <Icon name="auto_stories" size={MARK_ICON_SIZE} />
                 </span>
                 <h2 className={styles.heading}>
-                    <Trans>Your catalog is empty</Trans>
+                    <Trans id="catalog.empty.title">
+                        Your catalog is empty
+                    </Trans>
                 </h2>
                 <p className={styles.text}>
-                    <Trans>Add e-books by uploading files.</Trans>
+                    <Trans id="catalog.empty.text">
+                        Add e-books by uploading files.
+                    </Trans>
                 </p>
                 <div className={styles.actions}>
                     <Button leadingIcon="upload" onClick={onAdd}>
-                        <Trans>Add e-books</Trans>
+                        <Trans id="catalog.addEbooks">Add e-books</Trans>
                     </Button>
                     <Button variant="secondary" unavailable>
-                        <Trans>Create empty e-book</Trans>
+                        <Trans id="catalog.createEmptyEbook">
+                            Create empty e-book
+                        </Trans>
                     </Button>
                 </div>
                 <span className={styles.formats}>

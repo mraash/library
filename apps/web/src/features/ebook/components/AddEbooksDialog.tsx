@@ -71,7 +71,14 @@ export function AddEbooksDialog({
 
         for (const upload of added) {
             if (formatOf(upload.file.name) === null) {
-                setStatus(upload.key, 'failed', t`Unsupported format`);
+                setStatus(
+                    upload.key,
+                    'failed',
+                    t({
+                        id: 'upload.unsupportedFormat',
+                        message: 'Unsupported format',
+                    }),
+                );
                 continue;
             }
 
@@ -113,7 +120,7 @@ export function AddEbooksDialog({
                 >
                     <div className={overlayStyles.dialogHeader}>
                         <Dialog.Title className={overlayStyles.dialogTitle}>
-                            <Trans>Add e-books</Trans>
+                            <Trans id="catalog.addEbooks">Add e-books</Trans>
                         </Dialog.Title>
                         <Dialog.Close asChild>
                             <Button
@@ -121,7 +128,10 @@ export function AddEbooksDialog({
                                 size="small"
                                 iconOnly
                                 leadingIcon="close"
-                                aria-label={t`Close`}
+                                aria-label={t({
+                                    id: 'common.close',
+                                    message: 'Close',
+                                })}
                             />
                         </Dialog.Close>
                     </div>
@@ -149,10 +159,10 @@ export function AddEbooksDialog({
                             className={styles.dropIcon}
                         />
                         <span className={styles.dropTitle}>
-                            <Trans>Drop files here</Trans>
+                            <Trans id="upload.dropFiles">Drop files here</Trans>
                         </span>
                         <span className={styles.dropAlternative}>
-                            <Trans>
+                            <Trans id="upload.browse">
                                 or{' '}
                                 <button
                                     type="button"
@@ -196,12 +206,14 @@ export function AddEbooksDialog({
                             className={styles.createEmpty}
                             unavailable
                         >
-                            <Trans>Create empty e-book</Trans>
+                            <Trans id="catalog.createEmptyEbook">
+                                Create empty e-book
+                            </Trans>
                         </Button>
                         <span className={styles.spacer} />
                         <Dialog.Close asChild>
                             <Button>
-                                <Trans>Done</Trans>
+                                <Trans id="common.done">Done</Trans>
                             </Button>
                         </Dialog.Close>
                     </div>
@@ -244,7 +256,10 @@ function UploadState({ upload }: { readonly upload: Upload }): ReactElement {
             return (
                 <span
                     role="progressbar"
-                    aria-label={t`Uploading ${filename}`}
+                    aria-label={t({
+                        id: 'upload.uploading',
+                        message: `Uploading ${filename}`,
+                    })}
                     className={styles.progress}
                 />
             );

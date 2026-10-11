@@ -21,7 +21,7 @@ export function GoogleSignInButton(): ReactElement {
             )}
         >
             <GoogleMark />
-            <Trans>Continue with Google</Trans>
+            <Trans id="auth.continueWithGoogle">Continue with Google</Trans>
         </a>
     );
 }

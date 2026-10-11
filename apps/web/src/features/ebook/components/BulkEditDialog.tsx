@@ -37,10 +37,10 @@ interface DraftChange {
 
 const OPERATION_LABELS: Readonly<Record<BulkEditOperation, MessageDescriptor>> =
     {
-        set: msg({ message: 'Set to', context: 'bulk edit operation' }),
-        clear: msg({ message: 'Clear', context: 'bulk edit operation' }),
-        add: msg({ message: 'Add', context: 'bulk edit operation' }),
-        remove: msg({ message: 'Remove', context: 'bulk edit operation' }),
+        set: msg({ id: 'bulkEdit.operation.set', message: 'Set to' }),
+        clear: msg({ id: 'bulkEdit.operation.clear', message: 'Clear' }),
+        add: msg({ id: 'bulkEdit.operation.add', message: 'Add' }),
+        remove: msg({ id: 'bulkEdit.operation.remove', message: 'Remove' }),
     };
 
 /** Every e-book has a title, so the title can be set but not cleared. */
@@ -76,11 +76,17 @@ function toChange(
     if (!parsed.ok) {
         const problem = parsed.message;
 
-        return t`${fieldName}: ${problem}`;
+        return t({
+            id: 'bulkEdit.error.invalidValue',
+            message: `${fieldName}: ${problem}`,
+        });
     }
 
     if (parsed.value === null) {
-        return t`${fieldName}: enter a value`;
+        return t({
+            id: 'bulkEdit.error.missingValue',
+            message: `${fieldName}: enter a value`,
+        });
     }
 
     return {
@@ -174,7 +180,10 @@ function BulkEditForm({
             const field = fieldOf(draft.field);
             const change =
                 field === undefined
-                    ? t`A field no longer exists`
+                    ? t({
+                          id: 'bulkEdit.error.fieldGone',
+                          message: 'A field no longer exists',
+                      })
                     : toChange(draft, field);
 
             if (typeof change === 'string') {
@@ -215,6 +224,7 @@ function BulkEditForm({
             <div className={overlayStyles.dialogHeader}>
                 <Dialog.Title className={overlayStyles.dialogTitle}>
                     <Plural
+                        id="bulkEdit.title"
                         value={ids.length}
                         one="Edit # e-book"
                         other="Edit # e-books"
@@ -226,12 +236,14 @@ function BulkEditForm({
                         size="small"
                         iconOnly
                         leadingIcon="close"
-                        aria-label={t`Close`}
+                        aria-label={t({ id: 'common.close', message: 'Close' })}
                     />
                 </Dialog.Close>
             </div>
             <Dialog.Description className={overlayStyles.dialogDescription}>
-                <Trans>Each change applies to every selected e-book.</Trans>
+                <Trans id="bulkEdit.description">
+                    Each change applies to every selected e-book.
+                </Trans>
             </Dialog.Description>
             <div className={styles.changes}>
                 {changes.map((change, index) => {
@@ -240,7 +252,10 @@ function BulkEditForm({
                     return field === undefined ? null : (
                         <div key={change.field} className={styles.change}>
                             <Select
-                                aria-label={t`Field`}
+                                aria-label={t({
+                                    id: 'common.field',
+                                    message: 'Field',
+                                })}
                                 value={change.field}
                                 onChange={(event) => {
                                     const next = fieldOf(
@@ -269,7 +284,10 @@ function BulkEditForm({
                                 ))}
                             </Select>
                             <Select
-                                aria-label={t`Change`}
+                                aria-label={t({
+                                    id: 'bulkEdit.operationLabel',
+                                    message: 'Change',
+                                })}
                                 value={change.operation}
                                 onChange={(event) => {
                                     replace(index, {
@@ -290,8 +308,14 @@ function BulkEditForm({
                                 size="small"
                                 iconOnly
                                 leadingIcon="close"
-                                aria-label={t`Remove change`}
-                                title={t`Remove change`}
+                                aria-label={t({
+                                    id: 'bulkEdit.removeChange',
+                                    message: 'Remove change',
+                                })}
+                                title={t({
+                                    id: 'bulkEdit.removeChange',
+                                    message: 'Remove change',
+                                })}
                                 onClick={() => {
                                     setChanges(
                                         changes.filter((_, at) => at !== index),
@@ -301,7 +325,10 @@ function BulkEditForm({
                             {change.operation === 'clear' ? null : (
                                 <div className={styles.value}>
                                     <FieldValueInput
-                                        aria-label={t`${field.name} value`}
+                                        aria-label={t({
+                                            id: 'bulkEdit.valueLabel',
+                                            message: `${field.name} value`,
+                                        })}
                                         field={field}
                                         value={change.value}
                                         onChange={(value) => {
@@ -328,7 +355,7 @@ function BulkEditForm({
                         }
                     }}
                 >
-                    <Trans>Add change</Trans>
+                    <Trans id="bulkEdit.addChange">Add change</Trans>
                 </Button>
             </div>
             {error === null ? null : (
@@ -339,7 +366,7 @@ function BulkEditForm({
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
                     <Button variant="secondary">
-                        <Trans>Cancel</Trans>
+                        <Trans id="common.cancel">Cancel</Trans>
                     </Button>
                 </Dialog.Close>
                 <Button
@@ -348,7 +375,7 @@ function BulkEditForm({
                         void apply();
                     }}
                 >
-                    <Trans>Apply</Trans>
+                    <Trans id="common.apply">Apply</Trans>
                 </Button>
             </div>
         </>

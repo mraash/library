@@ -33,8 +33,11 @@ export function FieldValuesPage(): ReactElement {
             <PageHeader>
                 <Link
                     to="/fields"
-                    aria-label={t`Back to fields`}
-                    title={t`Back to fields`}
+                    aria-label={t({
+                        id: 'fields.back',
+                        message: 'Back to fields',
+                    })}
+                    title={t({ id: 'fields.back', message: 'Back to fields' })}
                     className={buttonClassName({
                         variant: 'ghost',
                         iconOnly: true,
@@ -43,12 +46,14 @@ export function FieldValuesPage(): ReactElement {
                 >
                     <ButtonContent leadingIcon="arrow_back" />
                 </Link>
-                <PageTitle>{field?.name ?? t`Field`}</PageTitle>
+                <PageTitle>
+                    {field?.name ?? t({ id: 'common.field', message: 'Field' })}
+                </PageTitle>
             </PageHeader>
             <main className={styles.content}>
                 {isPending ? (
                     <p className={styles.notice}>
-                        <Trans>Loading…</Trans>
+                        <Trans id="common.loading">Loading…</Trans>
                     </p>
                 ) : null}
                 {error === null ? null : (
@@ -60,7 +65,7 @@ export function FieldValuesPage(): ReactElement {
                     <>
                         {data.items.length === 0 ? (
                             <p className={styles.notice}>
-                                <Trans>
+                                <Trans id="field.values.empty">
                                     No e-book has a value in this field.
                                 </Trans>
                             </p>

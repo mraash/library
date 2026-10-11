@@ -23,7 +23,10 @@ export interface ButtonLook {
     readonly unavailable?: boolean | undefined;
 }
 
-export const UNAVAILABLE_TITLE = msg`Not available yet`;
+export const UNAVAILABLE_TITLE = msg({
+    id: 'common.notAvailable',
+    message: 'Not available yet',
+});
 
 /** The class list of a button, for elements that only look like one. */
 export function buttonClassName({

@@ -57,7 +57,10 @@ export function EbookTable({
                 {selecting ? (
                     <input
                         type="checkbox"
-                        aria-label={t`Select all`}
+                        aria-label={t({
+                            id: 'selection.selectAll',
+                            message: 'Select all',
+                        })}
                         className={choiceStyles.checkbox}
                         checked={
                             ebooks.length > 0 && selectedCount === ebooks.length
@@ -89,7 +92,7 @@ export function EbookTable({
                     {defaultFieldName('year')}
                 </Heading>
                 <Heading>
-                    <Trans>Format</Trans>
+                    <Trans id="common.format">Format</Trans>
                 </Heading>
             </div>
             <ul className={styles.table}>
@@ -140,7 +143,10 @@ function SelectableRow({
         <label className={classNames(styles.row, selected && styles.selected)}>
             <input
                 type="checkbox"
-                aria-label={t`Select ${title}`}
+                aria-label={t({
+                    id: 'selection.selectEbook',
+                    message: `Select ${title}`,
+                })}
                 className={choiceStyles.checkbox}
                 checked={selected}
                 onChange={onToggle}

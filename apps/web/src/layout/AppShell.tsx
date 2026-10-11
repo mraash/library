@@ -51,7 +51,7 @@ export function AppShell(): ReactElement {
                         aria-describedby={undefined}
                     >
                         <Dialog.Title className={styles.visuallyHidden}>
-                            <Trans>Navigation</Trans>
+                            <Trans id="nav.title">Navigation</Trans>
                         </Dialog.Title>
                         <Sidebar
                             onNavigate={() => {

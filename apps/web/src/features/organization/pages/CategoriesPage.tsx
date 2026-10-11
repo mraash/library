@@ -59,18 +59,21 @@ export function CategoriesPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle>
-                    <Trans>Categories</Trans>
+                    <Trans id="nav.categories">Categories</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={addTopLevel}>
-                        <Trans>Add category</Trans>
+                        <Trans id="categories.add">Add category</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label={t`Add category`}
+                        label={t({
+                            id: 'categories.add',
+                            message: 'Add category',
+                        })}
                         variant="primary"
                         onClick={addTopLevel}
                     />
@@ -79,7 +82,7 @@ export function CategoriesPage(): ReactElement {
             <main className={styles.content}>
                 {isPending ? (
                     <p className={styles.notice}>
-                        <Trans>Loading…</Trans>
+                        <Trans id="common.loading">Loading…</Trans>
                     </p>
                 ) : null}
                 {error === null ? null : (
@@ -94,13 +97,13 @@ export function CategoriesPage(): ReactElement {
                 )}
                 {data === undefined ? null : data.length === 0 ? (
                     <p className={styles.notice}>
-                        <Trans>No categories yet.</Trans>
+                        <Trans id="categories.empty">No categories yet.</Trans>
                     </p>
                 ) : (
                     <div>
                         <div className={styles.categoryRow}>
                             <span className={styles.heading}>
-                                <Trans>Name</Trans>
+                                <Trans id="common.name">Name</Trans>
                             </span>
                             <span />
                         </div>
@@ -178,11 +181,17 @@ function deleteBlockedReason(
     categories: readonly Category[],
 ): string | undefined {
     if (hasChildren(category.id, categories)) {
-        return t`Has sub-categories`;
+        return t({
+            id: 'categories.deleteBlocked.hasSubcategories',
+            message: 'Has sub-categories',
+        });
     }
 
     if (category.ebookCount > 0) {
-        return t`Has e-books`;
+        return t({
+            id: 'categories.deleteBlocked.hasEbooks',
+            message: 'Has e-books',
+        });
     }
 
     return undefined;
@@ -213,8 +222,14 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="add"
-                aria-label={t`Add a sub-category to ${name}`}
-                title={t`Add sub-category`}
+                aria-label={t({
+                    id: 'categories.addSubcategoryTo',
+                    message: `Add a sub-category to ${name}`,
+                })}
+                title={t({
+                    id: 'categories.addSubcategory',
+                    message: 'Add sub-category',
+                })}
                 onClick={onAdd}
             />
             <Button
@@ -222,8 +237,11 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="edit"
-                aria-label={t`Edit ${name}`}
-                title={t`Edit`}
+                aria-label={t({
+                    id: 'categories.editNamed',
+                    message: `Edit ${name}`,
+                })}
+                title={t({ id: 'common.edit', message: 'Edit' })}
                 onClick={onEdit}
             />
             <Button
@@ -231,8 +249,14 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="delete"
-                aria-label={t`Delete ${name}`}
-                title={blockedReason ?? t`Delete`}
+                aria-label={t({
+                    id: 'categories.deleteNamed',
+                    message: `Delete ${name}`,
+                })}
+                title={
+                    blockedReason ??
+                    t({ id: 'common.delete', message: 'Delete' })
+                }
                 disabled={blockedReason !== undefined}
                 onClick={onDelete}
             />

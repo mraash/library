@@ -46,7 +46,9 @@ export function FieldValueInput({
                 id={id}
                 aria-label={ariaLabel}
                 invalid={invalid}
-                placeholder={placeholder ?? t`Add`}
+                placeholder={
+                    placeholder ?? t({ id: 'common.add', message: 'Add' })
+                }
                 value={typeof value === 'string' ? [] : value}
                 onChange={onChange}
             />
@@ -98,8 +100,12 @@ export function FieldValueInput({
                     }}
                 >
                     <option value="">—</option>
-                    <option value="true">{t`Yes`}</option>
-                    <option value="false">{t`No`}</option>
+                    <option value="true">
+                        {t({ id: 'common.yes', message: 'Yes' })}
+                    </option>
+                    <option value="false">
+                        {t({ id: 'common.no', message: 'No' })}
+                    </option>
                 </Select>
             );
         case 'select':

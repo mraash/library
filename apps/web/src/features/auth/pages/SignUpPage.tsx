@@ -62,7 +62,7 @@ export function SignUpPage(): ReactElement {
             >
                 <AuthTabs active="sign-up" />
                 <TextField
-                    label={t`Email`}
+                    label={t({ id: 'auth.email', message: 'Email' })}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -70,13 +70,16 @@ export function SignUpPage(): ReactElement {
                     {...register('email')}
                 />
                 <PasswordField
-                    label={t`Password`}
+                    label={t({ id: 'common.password', message: 'Password' })}
                     autoComplete="new-password"
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <PasswordField
-                    label={t`Repeat password`}
+                    label={t({
+                        id: 'auth.repeatPassword',
+                        message: 'Repeat password',
+                    })}
                     autoComplete="new-password"
                     error={errors.repeatPassword?.message}
                     {...register('repeatPassword')}
@@ -85,9 +88,9 @@ export function SignUpPage(): ReactElement {
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    <Trans>Sign up</Trans>
+                    <Trans id="auth.signUp">Sign up</Trans>
                 </Button>
-                <Divider label={t`or`} />
+                <Divider label={t({ id: 'common.or', message: 'or' })} />
                 <GoogleSignInButton />
             </AuthPanel>
         </AuthScreen>

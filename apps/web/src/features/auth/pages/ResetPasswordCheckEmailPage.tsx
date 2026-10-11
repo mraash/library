@@ -16,7 +16,7 @@ export function ResetPasswordCheckEmailPage(): ReactElement {
             initialCooldownSeconds={state.retryAfterSeconds ?? 0}
             description={
                 <>
-                    <Trans>
+                    <Trans id="auth.resetPassword.linkSent">
                         Reset link sent to{' '}
                         <b className={styles.strong}>{email}</b>
                     </Trans>

@@ -65,8 +65,14 @@ export function ChipInput({
                     {item}
                     <button
                         type="button"
-                        aria-label={t`Remove ${item}`}
-                        title={t`Remove ${item}`}
+                        aria-label={t({
+                            id: 'chips.remove',
+                            message: `Remove ${item}`,
+                        })}
+                        title={t({
+                            id: 'chips.remove',
+                            message: `Remove ${item}`,
+                        })}
                         className={styles.remove}
                         onClick={() => {
                             onChange(

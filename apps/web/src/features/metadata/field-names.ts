@@ -14,23 +14,23 @@ import { msg } from '@lingui/core/macro';
 const DEFAULT_FIELD_NAMES: Readonly<
     Record<DefaultMetadataFieldKey, MessageDescriptor>
 > = {
-    title: msg`Title`,
-    authors: msg`Authors`,
-    language: msg`Language`,
-    publisher: msg`Publisher`,
-    year: msg`Year`,
-    isbn: msg`ISBN`,
-    series: msg`Series`,
-    seriesNumber: msg`Series number`,
-    description: msg`Description`,
-    tags: msg`Tags`,
+    title: msg({ id: 'field.title', message: 'Title' }),
+    authors: msg({ id: 'field.authors', message: 'Authors' }),
+    language: msg({ id: 'common.language', message: 'Language' }),
+    publisher: msg({ id: 'field.publisher', message: 'Publisher' }),
+    year: msg({ id: 'field.year', message: 'Year' }),
+    isbn: msg({ id: 'field.isbn', message: 'ISBN' }),
+    series: msg({ id: 'field.series', message: 'Series' }),
+    seriesNumber: msg({ id: 'field.seriesNumber', message: 'Series number' }),
+    description: msg({ id: 'field.description', message: 'Description' }),
+    tags: msg({ id: 'field.tags', message: 'Tags' }),
 };
 
 const ORGANIZATION_FIELD_NAMES: Readonly<
     Record<OrganizationFieldKey, MessageDescriptor>
 > = {
-    category: msg`Category`,
-    status: msg`Status`,
+    category: msg({ id: 'field.category', message: 'Category' }),
+    status: msg({ id: 'field.status', message: 'Status' }),
 };
 
 export function defaultFieldName(key: DefaultMetadataFieldKey): string {

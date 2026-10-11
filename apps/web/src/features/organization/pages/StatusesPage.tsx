@@ -65,18 +65,18 @@ export function StatusesPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle>
-                    <Trans>Status</Trans>
+                    <Trans id="field.status">Status</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={add}>
-                        <Trans>Add status</Trans>
+                        <Trans id="statuses.add">Add status</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label={t`Add status`}
+                        label={t({ id: 'statuses.add', message: 'Add status' })}
                         variant="primary"
                         onClick={add}
                     />
@@ -85,7 +85,7 @@ export function StatusesPage(): ReactElement {
             <main className={styles.content}>
                 {isPending ? (
                     <p className={styles.notice}>
-                        <Trans>Loading…</Trans>
+                        <Trans id="common.loading">Loading…</Trans>
                     </p>
                 ) : null}
                 {error === null ? null : (
@@ -99,7 +99,13 @@ export function StatusesPage(): ReactElement {
                     </p>
                 )}
                 {data === undefined ? null : (
-                    <div role="radiogroup" aria-label={t`Default status`}>
+                    <div
+                        role="radiogroup"
+                        aria-label={t({
+                            id: 'statuses.default',
+                            message: 'Default status',
+                        })}
+                    >
                         <div className={styles.statusRow}>
                             <span
                                 className={classNames(
@@ -107,10 +113,10 @@ export function StatusesPage(): ReactElement {
                                     styles.center,
                                 )}
                             >
-                                <Trans>Default</Trans>
+                                <Trans id="common.default">Default</Trans>
                             </span>
                             <span className={styles.heading}>
-                                <Trans>Name</Trans>
+                                <Trans id="common.name">Name</Trans>
                             </span>
                             <span
                                 className={classNames(
@@ -118,7 +124,7 @@ export function StatusesPage(): ReactElement {
                                     styles.number,
                                 )}
                             >
-                                <Trans>E-books</Trans>
+                                <Trans id="common.ebooks">E-books</Trans>
                             </span>
                             <span />
                         </div>
@@ -128,7 +134,11 @@ export function StatusesPage(): ReactElement {
                                     <input
                                         type="radio"
                                         name={radioName}
-                                        aria-label={t`New e-books get no status`}
+                                        aria-label={t({
+                                            id: 'statuses.defaultNone',
+                                            message:
+                                                'New e-books get no status',
+                                        })}
                                         className={choiceStyles.radio}
                                         checked={data.defaultStatusId === null}
                                         onChange={() => {
@@ -156,7 +166,10 @@ export function StatusesPage(): ReactElement {
                                         <input
                                             type="radio"
                                             name={radioName}
-                                            aria-label={t`New e-books get ${status.name}`}
+                                            aria-label={t({
+                                                id: 'statuses.defaultFor',
+                                                message: `New e-books get ${status.name}`,
+                                            })}
                                             className={choiceStyles.radio}
                                             checked={
                                                 data.defaultStatusId ===
@@ -184,8 +197,14 @@ export function StatusesPage(): ReactElement {
                                             size="small"
                                             iconOnly
                                             leadingIcon="edit"
-                                            aria-label={t`Edit ${status.name}`}
-                                            title={t`Edit`}
+                                            aria-label={t({
+                                                id: 'common.editNamed',
+                                                message: `Edit ${status.name}`,
+                                            })}
+                                            title={t({
+                                                id: 'common.edit',
+                                                message: 'Edit',
+                                            })}
                                             onClick={() => {
                                                 setDialog({
                                                     kind: 'edit',
@@ -198,11 +217,20 @@ export function StatusesPage(): ReactElement {
                                             size="small"
                                             iconOnly
                                             leadingIcon="delete"
-                                            aria-label={t`Delete ${status.name}`}
+                                            aria-label={t({
+                                                id: 'common.deleteNamed',
+                                                message: `Delete ${status.name}`,
+                                            })}
                                             title={
                                                 status.ebookCount > 0
-                                                    ? t`In use`
-                                                    : t`Delete`
+                                                    ? t({
+                                                          id: 'statuses.inUse',
+                                                          message: 'In use',
+                                                      })
+                                                    : t({
+                                                          id: 'common.delete',
+                                                          message: 'Delete',
+                                                      })
                                             }
                                             disabled={status.ebookCount > 0}
                                             onClick={() => {

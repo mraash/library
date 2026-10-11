@@ -61,7 +61,7 @@ export function CatalogToolbar({
         <>
             <SearchField value={search} onChange={onSearchChange} />
             <Segmented
-                label={t`View`}
+                label={t({ id: 'catalog.viewLabel', message: 'View' })}
                 options={viewOptions()}
                 value={view}
                 onChange={onViewChange}
@@ -75,7 +75,7 @@ export function CatalogToolbar({
                     onSelectingChange(!selecting);
                 }}
             >
-                <Trans>Select</Trans>
+                <Trans id="catalog.select">Select</Trans>
             </Button>
             <SortMenu fields={fields} value={sort} onChange={onSortChange} />
             <FilterMenu
@@ -84,7 +84,7 @@ export function CatalogToolbar({
                 onApply={onConditionsChange}
             />
             <Button leadingIcon="add" onClick={onAdd}>
-                <Trans>Add</Trans>
+                <Trans id="common.add">Add</Trans>
             </Button>
         </>
     );
@@ -106,8 +106,14 @@ export function SearchField({
             <Icon name="search" />
             <input
                 type="search"
-                aria-label={t`Search by title`}
-                placeholder={t`Search by title`}
+                aria-label={t({
+                    id: 'catalog.searchByTitle',
+                    message: 'Search by title',
+                })}
+                placeholder={t({
+                    id: 'catalog.searchByTitle',
+                    message: 'Search by title',
+                })}
                 className={styles.searchInput}
                 value={value}
                 onChange={(event) => {
@@ -138,7 +144,7 @@ function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
                 })}
             >
                 <ButtonContent trailingIcon="expand_more">
-                    <Trans>Sort</Trans>
+                    <Trans id="sort.title">Sort</Trans>
                 </ButtonContent>
             </Popover.Trigger>
             <Popover.Portal>
@@ -151,7 +157,7 @@ function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
                     )}
                 >
                     <div className={overlayStyles.sectionLabel}>
-                        <Trans>Sort by</Trans>
+                        <Trans id="sort.by">Sort by</Trans>
                     </div>
                     <SortOptions
                         fields={fields}
@@ -198,7 +204,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                 )}
             >
                 <ButtonContent leadingIcon="filter_list">
-                    <Trans>Filter</Trans>
+                    <Trans id="filter.title">Filter</Trans>
                     {count > 0 ? (
                         <span className={styles.count}>{count}</span>
                     ) : null}
@@ -215,7 +221,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                 >
                     <div className={styles.filterBody}>
                         <span className={styles.filterTitle}>
-                            <Trans>Filter</Trans>
+                            <Trans id="filter.title">Filter</Trans>
                         </span>
                         <FilterConditions
                             fields={fields}
@@ -231,7 +237,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     setDraft([]);
                                 }}
                             >
-                                <Trans>Clear all</Trans>
+                                <Trans id="filter.clearAll">Clear all</Trans>
                             </button>
                             <span className={styles.filterFooterSpacer} />
                             <Popover.Close
@@ -239,7 +245,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     variant: 'secondary',
                                 })}
                             >
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Popover.Close>
                             <Button
                                 onClick={() => {
@@ -247,7 +253,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     setOpen(false);
                                 }}
                             >
-                                <Trans>Apply</Trans>
+                                <Trans id="common.apply">Apply</Trans>
                             </Button>
                         </div>
                     </div>

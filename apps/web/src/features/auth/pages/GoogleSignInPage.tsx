@@ -12,7 +12,7 @@ export function GoogleSignInPage(): ReactElement {
         <AuthScreen>
             <AuthPanel centered>
                 <AuthText muted>
-                    <Trans>Signing in…</Trans>
+                    <Trans id="auth.signingIn">Signing in…</Trans>
                 </AuthText>
             </AuthPanel>
         </AuthScreen>

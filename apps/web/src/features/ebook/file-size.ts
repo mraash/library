@@ -12,7 +12,7 @@ export function formatFileSize(bytes: number): string {
             maximumFractionDigits: 0,
         }).format(kilobytes);
 
-        return t`${size} KB`;
+        return t({ id: 'file.size.kilobytes', message: `${size} KB` });
     }
 
     const size = new Intl.NumberFormat(i18n.locale, {
@@ -20,5 +20,5 @@ export function formatFileSize(bytes: number): string {
         maximumFractionDigits: 1,
     }).format(kilobytes / BYTES_PER_KILOBYTE);
 
-    return t`${size} MB`;
+    return t({ id: 'file.size.megabytes', message: `${size} MB` });
 }

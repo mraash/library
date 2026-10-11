@@ -20,6 +20,11 @@ export function toFormError(error: unknown): FormError {
     return {
         status: null,
         message:
-            error instanceof Error ? error.message : t`Something went wrong`,
+            error instanceof Error
+                ? error.message
+                : t({
+                      id: 'common.somethingWentWrong',
+                      message: 'Something went wrong',
+                  }),
     };
 }

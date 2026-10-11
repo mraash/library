@@ -131,8 +131,11 @@ function filenameFrom(response: Response): string {
 }
 
 async function readErrorMessage(response: Response): Promise<string> {
-    const status = response.status;
-    const fallback = t`Request failed with status ${status}`;
+    const status = String(response.status);
+    const fallback = t({
+        id: 'api.requestFailed',
+        message: `Request failed with status ${status}`,
+    });
 
     let body: unknown;
 

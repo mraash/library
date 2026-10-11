@@ -68,7 +68,10 @@ function SelectableCard({
             <CardBody ebook={ebook}>
                 <input
                     type="checkbox"
-                    aria-label={t`Select ${title}`}
+                    aria-label={t({
+                        id: 'selection.selectEbook',
+                        message: `Select ${title}`,
+                    })}
                     className={classNames(
                         choiceStyles.checkbox,
                         styles.checkbox,

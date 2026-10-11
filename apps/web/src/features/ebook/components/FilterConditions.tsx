@@ -27,23 +27,32 @@ function operatorLabel(operator: FilterOperator, shape: FieldShape): string {
 
     switch (operator) {
         case 'is':
-            return t({ message: 'is', context: 'filter operator' });
+            return t({ id: 'filter.operator.is', message: 'is' });
         case 'isNot':
-            return t({ message: 'is not', context: 'filter operator' });
+            return t({ id: 'filter.operator.isNot', message: 'is not' });
         case 'contains':
-            return t({ message: 'contains', context: 'filter operator' });
+            return t({ id: 'filter.operator.contains', message: 'contains' });
         case 'lessThan':
             return dated
-                ? t({ message: 'is before', context: 'filter operator' })
-                : t({ message: 'is less than', context: 'filter operator' });
+                ? t({ id: 'filter.operator.isBefore', message: 'is before' })
+                : t({
+                      id: 'filter.operator.isLessThan',
+                      message: 'is less than',
+                  });
         case 'greaterThan':
             return dated
-                ? t({ message: 'is after', context: 'filter operator' })
-                : t({ message: 'is more than', context: 'filter operator' });
+                ? t({ id: 'filter.operator.isAfter', message: 'is after' })
+                : t({
+                      id: 'filter.operator.isMoreThan',
+                      message: 'is more than',
+                  });
         case 'isEmpty':
-            return t({ message: 'is empty', context: 'filter operator' });
+            return t({ id: 'filter.operator.isEmpty', message: 'is empty' });
         case 'isNotEmpty':
-            return t({ message: 'is not empty', context: 'filter operator' });
+            return t({
+                id: 'filter.operator.isNotEmpty',
+                message: 'is not empty',
+            });
     }
 }
 
@@ -88,7 +97,7 @@ export function FilterConditions({
                     onChange([...value, NEW_CONDITION]);
                 }}
             >
-                <Trans>Add condition</Trans>
+                <Trans id="filter.addCondition">Add condition</Trans>
             </Button>
         </div>
     );
@@ -119,7 +128,7 @@ function ConditionRow({
     return (
         <div className={styles.condition}>
             <Select
-                aria-label={t`Field`}
+                aria-label={t({ id: 'common.field', message: 'Field' })}
                 value={condition.field}
                 onChange={(event) => {
                     const field = event.target.value as EbookFilterField;
@@ -141,7 +150,9 @@ function ConditionRow({
                             {field.name}
                         </option>
                     ))}
-                <option value="format">{t`Format`}</option>
+                <option value="format">
+                    {t({ id: 'common.format', message: 'Format' })}
+                </option>
                 {fields
                     .filter((field) => isOrganizationFieldKey(field.key))
                     .map((field) => (
@@ -151,7 +162,10 @@ function ConditionRow({
                     ))}
             </Select>
             <Select
-                aria-label={t`Operator`}
+                aria-label={t({
+                    id: 'filter.operatorLabel',
+                    message: 'Operator',
+                })}
                 value={condition.operator}
                 onChange={(event) => {
                     onChange({
@@ -170,7 +184,7 @@ function ConditionRow({
                 <span />
             ) : (
                 <FieldValueInput
-                    aria-label={t`Value`}
+                    aria-label={t({ id: 'common.value', message: 'Value' })}
                     field={conditionValueShape(shape)}
                     value={condition.value}
                     onChange={(next) => {
@@ -186,8 +200,14 @@ function ConditionRow({
                 size="small"
                 iconOnly
                 leadingIcon="close"
-                aria-label={t`Remove condition`}
-                title={t`Remove condition`}
+                aria-label={t({
+                    id: 'filter.removeCondition',
+                    message: 'Remove condition',
+                })}
+                title={t({
+                    id: 'filter.removeCondition',
+                    message: 'Remove condition',
+                })}
                 onClick={onRemove}
             />
         </div>

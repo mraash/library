@@ -250,7 +250,7 @@ function LoadedEbookEditForm({
                         fullWidth
                         unavailable
                     >
-                        <Trans>Change cover</Trans>
+                        <Trans id="ebook.edit.changeCover">Change cover</Trans>
                     </Button>
                     <Button
                         variant="secondary"
@@ -258,7 +258,7 @@ function LoadedEbookEditForm({
                         fullWidth
                         unavailable
                     >
-                        <Trans>Replace file</Trans>
+                        <Trans id="ebook.edit.replaceFile">Replace file</Trans>
                     </Button>
                 </div>
                 <FileNameField ebook={ebook} />
@@ -322,32 +322,50 @@ function LoadedEbookEditForm({
                     />
                     <TextField
                         label={defaultFieldName('publisher')}
-                        placeholder={t`Add publisher`}
+                        placeholder={t({
+                            id: 'ebook.edit.publisherPlaceholder',
+                            message: 'Add publisher',
+                        })}
                         error={errors.publisher?.message}
                         {...register('publisher')}
                     />
                     <TextField
                         label={defaultFieldName('year')}
-                        placeholder={t`Add year`}
+                        placeholder={t({
+                            id: 'ebook.edit.yearPlaceholder',
+                            message: 'Add year',
+                        })}
                         inputMode="numeric"
                         error={errors.year?.message}
                         {...register('year')}
                     />
                     <TextField
                         label={defaultFieldName('isbn')}
-                        placeholder={t`Add ISBN`}
+                        placeholder={t({
+                            id: 'ebook.edit.isbnPlaceholder',
+                            message: 'Add ISBN',
+                        })}
                         error={errors.isbn?.message}
                         {...register('isbn')}
                     />
                     <TextField
                         label={defaultFieldName('series')}
-                        placeholder={t`Add series`}
+                        placeholder={t({
+                            id: 'ebook.edit.seriesPlaceholder',
+                            message: 'Add series',
+                        })}
                         error={errors.series?.message}
                         {...register('series')}
                     />
                     <TextField
-                        label={t`Number in series`}
-                        placeholder={t`Add number`}
+                        label={t({
+                            id: 'ebook.edit.seriesNumber',
+                            message: 'Number in series',
+                        })}
+                        placeholder={t({
+                            id: 'ebook.edit.seriesNumberPlaceholder',
+                            message: 'Add number',
+                        })}
                         inputMode="decimal"
                         error={errors.seriesNumber?.message}
                         {...register('seriesNumber')}
@@ -372,7 +390,10 @@ function LoadedEbookEditForm({
                                         errors.description !== undefined &&
                                             fieldStyles.controlInvalid,
                                     )}
-                                    placeholder={t`Add description`}
+                                    placeholder={t({
+                                        id: 'ebook.edit.descriptionPlaceholder',
+                                        message: 'Add description',
+                                    })}
                                     rows={6}
                                     {...register('description')}
                                 />
@@ -437,7 +458,7 @@ function LoadedEbookEditForm({
                                 setAddingField(true);
                             }}
                         >
-                            <Trans>Add field</Trans>
+                            <Trans id="fields.add">Add field</Trans>
                         </Button>
                     </div>
                 </div>
@@ -448,7 +469,7 @@ function LoadedEbookEditForm({
                 )}
                 <div className={styles.variants}>
                     <h2 className={styles.variantsTitle}>
-                        <Trans>Variants</Trans>
+                        <Trans id="ebook.edit.variants">Variants</Trans>
                     </h2>
                     <Button
                         variant="secondary"
@@ -456,7 +477,7 @@ function LoadedEbookEditForm({
                         leadingIcon="library_add"
                         unavailable
                     >
-                        <Trans>Add variant</Trans>
+                        <Trans id="ebook.edit.addVariant">Add variant</Trans>
                     </Button>
                 </div>
             </div>
@@ -510,7 +531,10 @@ function ListField({
                         {(id) => (
                             <ChipInput
                                 id={id}
-                                placeholder={t`Add`}
+                                placeholder={t({
+                                    id: 'common.add',
+                                    message: 'Add',
+                                })}
                                 maxLength={LIST_ITEM_MAX_LENGTH}
                                 value={field.value}
                                 invalid={error !== undefined}
@@ -536,7 +560,7 @@ function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
     return (
         <div className={classNames(fieldStyles.field, styles.fileName)}>
             <label className={fieldStyles.label} htmlFor={id}>
-                <Trans>File name</Trans>
+                <Trans id="ebook.edit.fileName">File name</Trans>
             </label>
             <div
                 className={classNames(

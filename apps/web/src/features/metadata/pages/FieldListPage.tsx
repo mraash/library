@@ -62,7 +62,7 @@ export function FieldListPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle>
-                    <Trans>Fields</Trans>
+                    <Trans id="nav.fields">Fields</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
@@ -72,13 +72,13 @@ export function FieldListPage(): ReactElement {
                             setCreating(true);
                         }}
                     >
-                        <Trans>Add field</Trans>
+                        <Trans id="fields.add">Add field</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label={t`Add field`}
+                        label={t({ id: 'fields.add', message: 'Add field' })}
                         variant="primary"
                         onClick={() => {
                             setCreating(true);
@@ -89,7 +89,7 @@ export function FieldListPage(): ReactElement {
             <main className={styles.content}>
                 {isPending ? (
                     <p className={styles.notice}>
-                        <Trans>Loading…</Trans>
+                        <Trans id="common.loading">Loading…</Trans>
                     </p>
                 ) : null}
                 {error === null ? null : (
@@ -106,10 +106,10 @@ export function FieldListPage(): ReactElement {
                     <div>
                         <div className={styles.fieldRow}>
                             <span className={styles.heading}>
-                                <Trans>Name</Trans>
+                                <Trans id="common.name">Name</Trans>
                             </span>
                             <span className={styles.heading}>
-                                <Trans>Type</Trans>
+                                <Trans id="common.type">Type</Trans>
                             </span>
                             <span
                                 className={classNames(
@@ -117,7 +117,7 @@ export function FieldListPage(): ReactElement {
                                     styles.number,
                                 )}
                             >
-                                <Trans>E-books</Trans>
+                                <Trans id="common.ebooks">E-books</Trans>
                             </span>
                             <span />
                         </div>
@@ -138,7 +138,9 @@ export function FieldListPage(): ReactElement {
                                         )}
                                         {field.isCustom ? null : (
                                             <span className={styles.badge}>
-                                                <Trans>Default</Trans>
+                                                <Trans id="common.default">
+                                                    Default
+                                                </Trans>
                                             </span>
                                         )}
                                     </span>
@@ -161,8 +163,14 @@ export function FieldListPage(): ReactElement {
                                                     size="small"
                                                     iconOnly
                                                     leadingIcon="edit"
-                                                    aria-label={t`Edit ${field.name}`}
-                                                    title={t`Edit`}
+                                                    aria-label={t({
+                                                        id: 'common.editNamed',
+                                                        message: `Edit ${field.name}`,
+                                                    })}
+                                                    title={t({
+                                                        id: 'common.edit',
+                                                        message: 'Edit',
+                                                    })}
                                                     onClick={() => {
                                                         setEditing(field);
                                                     }}
@@ -172,8 +180,14 @@ export function FieldListPage(): ReactElement {
                                                     size="small"
                                                     iconOnly
                                                     leadingIcon="delete"
-                                                    aria-label={t`Delete ${field.name}`}
-                                                    title={t`Delete`}
+                                                    aria-label={t({
+                                                        id: 'common.deleteNamed',
+                                                        message: `Delete ${field.name}`,
+                                                    })}
+                                                    title={t({
+                                                        id: 'common.delete',
+                                                        message: 'Delete',
+                                                    })}
                                                     onClick={() => {
                                                         setDeleting(field);
                                                     }}

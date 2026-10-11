@@ -27,7 +27,10 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
     const { t } = useLingui();
 
     return (
-        <nav className={styles.sidebar} aria-label={t`Main`}>
+        <nav
+            className={styles.sidebar}
+            aria-label={t({ id: 'nav.label', message: 'Main' })}
+        >
             <div className={styles.wordmark}>Library</div>
             <Link
                 to="/"
@@ -36,7 +39,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="auto_stories" />
-                <Trans>Catalog</Trans>
+                <Trans id="nav.catalog">Catalog</Trans>
             </Link>
             <Link
                 to="/fields"
@@ -45,7 +48,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="tune" />
-                <Trans>Fields</Trans>
+                <Trans id="nav.fields">Fields</Trans>
             </Link>
             <Link
                 to="/categories"
@@ -57,7 +60,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inCategories ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                <Trans>Categories</Trans>
+                <Trans id="nav.categories">Categories</Trans>
             </Link>
             <Link
                 to="/statuses"
@@ -69,7 +72,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inStatuses ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                <Trans>Status</Trans>
+                <Trans id="field.status">Status</Trans>
             </Link>
             <Link
                 to="/fields/$fieldKey"
@@ -82,7 +85,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inAuthors ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                <Trans>Authors</Trans>
+                <Trans id="field.authors">Authors</Trans>
             </Link>
             <div className={styles.spacer} />
             <Link
@@ -92,7 +95,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="person" />
-                <Trans>User</Trans>
+                <Trans id="nav.user">User</Trans>
             </Link>
             <Link
                 to="/settings"
@@ -104,7 +107,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="settings" />
-                <Trans>Settings</Trans>
+                <Trans id="nav.settings">Settings</Trans>
             </Link>
         </nav>
     );

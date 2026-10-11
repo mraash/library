@@ -32,7 +32,10 @@ function sortChoices(fields: readonly CatalogField[]): SortChoice[] {
         ...sortable
             .filter((field) => LEADING_FIELDS.includes(field.key))
             .map(choice),
-        { field: 'createdAt', label: t`Date added` },
+        {
+            field: 'createdAt',
+            label: t({ id: 'sort.dateAdded', message: 'Date added' }),
+        },
         ...sortable
             .filter((field) => !LEADING_FIELDS.includes(field.key))
             .map(choice),
@@ -41,8 +44,14 @@ function sortChoices(fields: readonly CatalogField[]): SortChoice[] {
 
 function directionOptions(): readonly SegmentedOption<SortDirection>[] {
     return [
-        { value: 'asc', label: t`Ascending` },
-        { value: 'desc', label: t`Descending` },
+        {
+            value: 'asc',
+            label: t({ id: 'sort.ascending', message: 'Ascending' }),
+        },
+        {
+            value: 'desc',
+            label: t({ id: 'sort.descending', message: 'Descending' }),
+        },
     ];
 }
 
@@ -65,7 +74,7 @@ export function SortOptions({
         <>
             <div
                 role="radiogroup"
-                aria-label={t`Sort by`}
+                aria-label={t({ id: 'sort.by', message: 'Sort by' })}
                 className={styles.choices}
             >
                 {sortChoices(fields).map((choice) => (
@@ -86,7 +95,10 @@ export function SortOptions({
             <div className={overlayStyles.separator} />
             <div className={styles.direction}>
                 <Segmented
-                    label={t`Sort direction`}
+                    label={t({
+                        id: 'sort.direction',
+                        message: 'Sort direction',
+                    })}
                     options={directionOptions()}
                     value={value.direction}
                     fullWidth

@@ -76,7 +76,7 @@ export function LogInPage(): ReactElement {
             >
                 <AuthTabs active="log-in" />
                 <TextField
-                    label={t`Email`}
+                    label={t({ id: 'auth.email', message: 'Email' })}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -84,23 +84,23 @@ export function LogInPage(): ReactElement {
                     {...register('email')}
                 />
                 <PasswordField
-                    label={t`Password`}
+                    label={t({ id: 'common.password', message: 'Password' })}
                     autoComplete="current-password"
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <div className={styles.rowEnd}>
                     <Link to="/reset-password" className={linkStyles.link}>
-                        <Trans>Forgot password?</Trans>
+                        <Trans id="auth.forgotPassword">Forgot password?</Trans>
                     </Link>
                 </div>
                 {formError === null ? null : (
                     <AuthFormError>{formError}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    <Trans>Log in</Trans>
+                    <Trans id="auth.logIn">Log in</Trans>
                 </Button>
-                <Divider label={t`or`} />
+                <Divider label={t({ id: 'common.or', message: 'or' })} />
                 <GoogleSignInButton />
             </AuthPanel>
         </AuthScreen>

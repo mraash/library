@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "i18n:extract": "lingui extract --clean",
+    "i18n:extract": "lingui extract --clean --overwrite",
     "test": "vitest run"
   },
   "dependencies": {

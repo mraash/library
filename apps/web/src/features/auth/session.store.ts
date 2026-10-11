@@ -81,7 +81,10 @@ class SessionStore {
         const current = this.snapshot.session;
 
         if (current === null) {
-            throw new ApiError(UNAUTHORIZED, t`Not signed in`);
+            throw new ApiError(
+                UNAUTHORIZED,
+                t({ id: 'auth.notSignedIn', message: 'Not signed in' }),
+            );
         }
 
         try {

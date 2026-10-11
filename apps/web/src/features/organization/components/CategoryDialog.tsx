@@ -63,9 +63,9 @@ export function CategoryDialog({
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
                         {target?.kind === 'edit' ? (
-                            <Trans>Edit category</Trans>
+                            <Trans id="categories.edit">Edit category</Trans>
                         ) : (
-                            <Trans>Add category</Trans>
+                            <Trans id="categories.add">Add category</Trans>
                         )}
                     </Dialog.Title>
                     {target === null ? null : (
@@ -156,13 +156,21 @@ function CategoryFormBody({
                 }}
             >
                 <TextField
-                    label={t`Name`}
+                    label={t({ id: 'common.name', message: 'Name' })}
                     error={errors.name?.message}
                     {...register('name')}
                 />
-                <Field id={parentFieldId} label={t`Parent`}>
+                <Field
+                    id={parentFieldId}
+                    label={t({ id: 'categories.parent', message: 'Parent' })}
+                >
                     <Select id={parentFieldId} {...register('parentId')}>
-                        <option value="">{t`— Top level —`}</option>
+                        <option value="">
+                            {t({
+                                id: 'category.dialog.topLevel',
+                                message: '— Top level —',
+                            })}
+                        </option>
                         <CategoryOptions nodes={parents} />
                     </Select>
                 </Field>
@@ -175,14 +183,14 @@ function CategoryFormBody({
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
                     <Button variant="secondary">
-                        <Trans>Cancel</Trans>
+                        <Trans id="common.cancel">Cancel</Trans>
                     </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
                     {target.kind === 'edit' ? (
-                        <Trans>Save</Trans>
+                        <Trans id="common.save">Save</Trans>
                     ) : (
-                        <Trans>Add category</Trans>
+                        <Trans id="categories.add">Add category</Trans>
                     )}
                 </Button>
             </div>

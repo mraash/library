@@ -101,7 +101,7 @@ export function CreateFieldDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans>Add field</Trans>
+                        <Trans id="fields.add">Add field</Trans>
                     </Dialog.Title>
                     <form
                         id={formId}
@@ -114,14 +114,17 @@ export function CreateFieldDialog({
                         }}
                     >
                         <TextField
-                            label={t`Name`}
+                            label={t({ id: 'common.name', message: 'Name' })}
                             error={errors.name?.message}
                             {...register('name')}
                         />
                         <Field
                             id={`${formId}-type`}
-                            label={t`Type`}
-                            hint={t`The type cannot be changed later.`}
+                            label={t({ id: 'common.type', message: 'Type' })}
+                            hint={t({
+                                id: 'field.create.typeHint',
+                                message: 'The type cannot be changed later.',
+                            })}
                         >
                             <Select id={`${formId}-type`} {...register('type')}>
                                 {metadataFieldTypeSchema.options.map(
@@ -136,8 +139,14 @@ export function CreateFieldDialog({
                         {type === 'select' ? (
                             <Field
                                 id={optionsId}
-                                label={t`Options`}
-                                hint={t`Press Enter after each option.`}
+                                label={t({
+                                    id: 'field.options',
+                                    message: 'Options',
+                                })}
+                                hint={t({
+                                    id: 'field.create.optionsHint',
+                                    message: 'Press Enter after each option.',
+                                })}
                                 error={errors.options?.message}
                             >
                                 <Controller
@@ -165,7 +174,7 @@ export function CreateFieldDialog({
                     <div className={overlayStyles.dialogFooter}>
                         <Dialog.Close asChild>
                             <Button variant="secondary">
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Button>
                         </Dialog.Close>
                         <Button
@@ -173,7 +182,7 @@ export function CreateFieldDialog({
                             form={formId}
                             disabled={isSubmitting}
                         >
-                            <Trans>Add field</Trans>
+                            <Trans id="fields.add">Add field</Trans>
                         </Button>
                     </div>
                 </Dialog.Content>

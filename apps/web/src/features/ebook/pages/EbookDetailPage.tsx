@@ -96,7 +96,7 @@ export function EbookDetailPage(): ReactElement {
                 </PageHeader>
                 {isPending ? (
                     <p className={styles.notice}>
-                        <Trans>Loading…</Trans>
+                        <Trans id="common.loading">Loading…</Trans>
                     </p>
                 ) : null}
                 {error === null ? null : (
@@ -127,14 +127,17 @@ export function EbookDetailPage(): ReactElement {
                     <span className={responsiveStyles.mobileOnly}>
                         <HeaderIconButton
                             icon="close"
-                            label={t`Cancel`}
+                            label={t({
+                                id: 'common.cancel',
+                                message: 'Cancel',
+                            })}
                             onClick={() => {
                                 setEditing(false);
                             }}
                         />
                     </span>
                     <PageTitle className={responsiveStyles.mobileOnly}>
-                        <Trans>Edit e-book</Trans>
+                        <Trans id="ebook.edit.title">Edit e-book</Trans>
                     </PageTitle>
                     <PageHeaderSpacer />
                     <div className={styles.headerActions}>
@@ -145,11 +148,11 @@ export function EbookDetailPage(): ReactElement {
                                     setEditing(false);
                                 }}
                             >
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Button>
                         </span>
                         <Button type="submit" form={formId}>
-                            <Trans>Save</Trans>
+                            <Trans id="common.save">Save</Trans>
                         </Button>
                     </div>
                 </PageHeader>
@@ -183,7 +186,7 @@ export function EbookDetailPage(): ReactElement {
                             void download();
                         }}
                     >
-                        <Trans>Download</Trans>
+                        <Trans id="common.download">Download</Trans>
                     </Button>
                     <Button
                         variant="secondary"
@@ -192,13 +195,19 @@ export function EbookDetailPage(): ReactElement {
                             setEditing(true);
                         }}
                     >
-                        <Trans>Edit</Trans>
+                        <Trans id="common.edit">Edit</Trans>
                     </Button>
                     <ActionsMenu
                         trigger={
                             <DropdownMenu.Trigger
-                                aria-label={t`More actions`}
-                                title={t`More actions`}
+                                aria-label={t({
+                                    id: 'common.moreActions',
+                                    message: 'More actions',
+                                })}
+                                title={t({
+                                    id: 'common.moreActions',
+                                    message: 'More actions',
+                                })}
                                 className={buttonClassName({
                                     variant: 'secondary',
                                     iconOnly: true,
@@ -221,7 +230,10 @@ export function EbookDetailPage(): ReactElement {
                 >
                     <HeaderIconButton
                         icon="download"
-                        label={t`Download`}
+                        label={t({
+                            id: 'common.download',
+                            message: 'Download',
+                        })}
                         disabled={data.format === null}
                         onClick={() => {
                             void download();
@@ -229,7 +241,7 @@ export function EbookDetailPage(): ReactElement {
                     />
                     <HeaderIconButton
                         icon="edit"
-                        label={t`Edit`}
+                        label={t({ id: 'common.edit', message: 'Edit' })}
                         onClick={() => {
                             setEditing(true);
                         }}
@@ -239,7 +251,10 @@ export function EbookDetailPage(): ReactElement {
                             <DropdownMenu.Trigger asChild>
                                 <HeaderIconButton
                                     icon="more_horiz"
-                                    label={t`More actions`}
+                                    label={t({
+                                        id: 'common.moreActions',
+                                        message: 'More actions',
+                                    })}
                                 />
                             </DropdownMenu.Trigger>
                         }
@@ -282,13 +297,19 @@ function BackToCatalog(): ReactElement {
                 )}
             >
                 <ButtonContent leadingIcon="arrow_back">
-                    <Trans>Catalog</Trans>
+                    <Trans id="nav.catalog">Catalog</Trans>
                 </ButtonContent>
             </Link>
             <Link
                 to="/"
-                aria-label={t`Back to catalog`}
-                title={t`Back to catalog`}
+                aria-label={t({
+                    id: 'ebook.backToCatalog',
+                    message: 'Back to catalog',
+                })}
+                title={t({
+                    id: 'ebook.backToCatalog',
+                    message: 'Back to catalog',
+                })}
                 className={classNames(
                     buttonClassName({
                         variant: 'ghost',
@@ -328,7 +349,7 @@ function ActionsMenu({ trigger, onDelete }: ActionsMenuProps): ReactElement {
                         onSelect={onDelete}
                     >
                         <Icon name="delete" />
-                        <Trans>Delete</Trans>
+                        <Trans id="common.delete">Delete</Trans>
                     </DropdownMenu.Item>
                 </DropdownMenu.Content>
             </DropdownMenu.Portal>

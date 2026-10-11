@@ -15,7 +15,7 @@ export function SignUpCheckEmailPage(): ReactElement {
         <CheckEmailScreen
             initialCooldownSeconds={state.retryAfterSeconds ?? 0}
             description={
-                <Trans>
+                <Trans id="auth.signUpCheckEmail.text">
                     We sent a confirmation link to
                     <br />
                     <b className={styles.strong}>{email}</b>

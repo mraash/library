@@ -59,8 +59,11 @@ export function ResendEmailButton({
             }}
         >
             {counting
-                ? t`Resend email · ${formatCountdown(remainingSeconds)}`
-                : t`Resend email`}
+                ? t({
+                      id: 'auth.resendEmailCountdown',
+                      message: `Resend email · ${formatCountdown(remainingSeconds)}`,
+                  })
+                : t({ id: 'auth.resendEmail', message: 'Resend email' })}
         </Button>
     );
 }

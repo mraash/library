@@ -37,22 +37,26 @@ export function ConfirmDeleteDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans>Delete &ldquo;{name}&rdquo;?</Trans>
+                        <Trans id="organization.delete.title">
+                            Delete &ldquo;{name}&rdquo;?
+                        </Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
-                        <Trans>This cannot be undone.</Trans>
+                        <Trans id="common.cannotBeUndone">
+                            This cannot be undone.
+                        </Trans>
                     </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
                             <Button onClick={onConfirm}>
-                                <Trans>Delete</Trans>
+                                <Trans id="common.delete">Delete</Trans>
                             </Button>
                         </AlertDialog.Action>
                     </div>

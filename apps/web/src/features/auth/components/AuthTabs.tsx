@@ -19,7 +19,7 @@ export function AuthTabs({ active }: AuthTabsProps): ReactElement {
                     active === 'log-in' && styles.tabActive,
                 )}
             >
-                <Trans>Log in</Trans>
+                <Trans id="auth.logIn">Log in</Trans>
             </Link>
             <Link
                 to="/signup"
@@ -28,7 +28,7 @@ export function AuthTabs({ active }: AuthTabsProps): ReactElement {
                     active === 'sign-up' && styles.tabActive,
                 )}
             >
-                <Trans>Sign up</Trans>
+                <Trans id="auth.signUp">Sign up</Trans>
             </Link>
         </nav>
     );

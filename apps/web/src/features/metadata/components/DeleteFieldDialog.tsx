@@ -40,18 +40,21 @@ export function DeleteFieldDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans>Delete &ldquo;{fieldName}&rdquo;?</Trans>
+                        <Trans id="field.delete.title">
+                            Delete &ldquo;{fieldName}&rdquo;?
+                        </Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
                         {ebookCount === 0 ? (
-                            <Trans>
+                            <Trans id="field.delete.noValues">
                                 No e-book has a value in this field. This cannot
                                 be undone.
                             </Trans>
                         ) : (
                             <Plural
+                                id="field.delete.valuesRemoved"
                                 value={ebookCount}
                                 one="Its value is removed from # e-book. This cannot be undone."
                                 other="Its value is removed from # e-books. This cannot be undone."
@@ -61,7 +64,7 @@ export function DeleteFieldDialog({
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">
-                                <Trans>Cancel</Trans>
+                                <Trans id="common.cancel">Cancel</Trans>
                             </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
@@ -72,7 +75,7 @@ export function DeleteFieldDialog({
                                     }
                                 }}
                             >
-                                <Trans>Delete</Trans>
+                                <Trans id="common.delete">Delete</Trans>
                             </Button>
                         </AlertDialog.Action>
                     </div>

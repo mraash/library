@@ -7,1093 +7,1310 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
 
-#: src/features/organization/components/CategoryDialog.tsx:165
-msgid "— Top level —"
+#. js-lingui-explicit-id
+#: src/features/organization/components/CategoryDialog.tsx:169
+msgid "category.dialog.topLevel"
 msgstr "— Верхний уровень —"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkEditDialog.tsx:218
-msgid "{0, plural, one {Edit # e-book} other {Edit # e-books}}"
+#: src/features/ebook/components/BulkEditDialog.tsx:226
+msgid "bulkEdit.title"
 msgstr "{0, plural, one {Изменить # книгу} few {Изменить # книги} many {Изменить # книг} other {Изменить # книги}}"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/ebook/components/BulkEditDialog.tsx:305
-msgid "{0} value"
+#: src/features/ebook/components/BulkEditDialog.tsx:328
+msgid "bulkEdit.valueLabel"
 msgstr "{0}: значение"
 
-#: src/features/ebook/components/SelectionBar.tsx:38
-msgid "{count} selected"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:49
+msgid "selection.count"
 msgstr "Выбрано: {count}"
 
-#: src/features/metadata/components/DeleteFieldDialog.tsx:54
-msgid "{ebookCount, plural, one {Its value is removed from # e-book. This cannot be undone.} other {Its value is removed from # e-books. This cannot be undone.}}"
+#. js-lingui-explicit-id
+#: src/features/metadata/components/DeleteFieldDialog.tsx:56
+msgid "field.delete.valuesRemoved"
 msgstr "{ebookCount, plural, one {Значение будет удалено из # книги. Это действие нельзя отменить.} few {Значение будет удалено из # книг. Это действие нельзя отменить.} many {Значение будет удалено из # книг. Это действие нельзя отменить.} other {Значение будет удалено из # книги. Это действие нельзя отменить.}}"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:80
-msgid "{fieldName}: {problem}"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:79
+msgid "bulkEdit.error.invalidValue"
 msgstr "{fieldName}: {problem}"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:84
-msgid "{fieldName}: enter a value"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:86
+msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: введите значение"
 
-#: src/lib/validation.ts:55
-msgid "{maximum, plural, one {At most # character} other {At most # characters}}"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:78
+msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {Не более # символа} few {Не более # символов} many {Не более # символов} other {Не более # символа}}"
 
-#: src/lib/validation.ts:62
-msgid "{maximum, plural, one {At most # item} other {At most # items}}"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:88
+msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {Не более # элемента} few {Не более # элементов} many {Не более # элементов} other {Не более # элемента}}"
 
-#: src/lib/validation.ts:37
-msgid "{minimum, plural, one {At least # character} other {At least # characters}}"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:49
+msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {Не менее # символа} few {Не менее # символов} many {Не менее # символов} other {Не менее # символа}}"
 
-#: src/lib/validation.ts:44
-msgid "{minimum, plural, one {At least # item} other {At least # items}}"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:59
+msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {Не менее # элемента} few {Не менее # элементов} many {Не менее # элементов} other {Не менее # элемента}}"
 
+#. js-lingui-explicit-id
 #: src/features/auth/password-form.schema.ts:10
-msgid "{PASSWORD_MIN_LENGTH, plural, one {At least # character} other {At least # characters}}"
+msgid "auth.password.hint"
 msgstr "{PASSWORD_MIN_LENGTH, plural, one {Не менее # символа} few {Не менее # символов} many {Не менее # символов} other {Не менее # символа}}"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/file-size.ts:15
-msgid "{size} KB"
+msgid "file.size.kilobytes"
 msgstr "{size} КБ"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/file-size.ts:23
-msgid "{size} MB"
+msgid "file.size.megabytes"
 msgstr "{size} МБ"
 
-#: src/features/metadata/field-values.ts:144
-msgid "{yearsBefore} BCE"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:159
+msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} до н. э."
 
-#: src/lib/validation.ts:77
-msgid "A default field already has this name"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:110
+msgid "validation.contract.defaultFieldName"
 msgstr "Это имя уже занято стандартным полем"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:178
-msgid "A field no longer exists"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:183
+msgid "bulkEdit.error.fieldGone"
 msgstr "Одно из полей больше не существует"
 
-#: src/lib/validation.ts:78
-msgid "A select field needs at least one option"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:117
+msgid "validation.contract.selectNeedsOption"
 msgstr "Полю выбора нужен хотя бы один вариант"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
-#: src/features/ebook/components/EbookEditForm.tsx:513
-#: src/features/metadata/components/FieldValueInput.tsx:49
-msgid "Add"
+#: src/features/ebook/components/EbookEditForm.tsx:534
+#: src/features/metadata/components/FieldValueInput.tsx:50
+msgid "common.add"
 msgstr "Добавить"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:43
-msgctxt "bulk edit operation"
-msgid "Add"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:42
+msgid "bulkEdit.operation.add"
 msgstr "Добавить"
 
-#: src/features/organization/pages/CategoriesPage.tsx:216
-msgid "Add a sub-category to {name}"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:225
+msgid "categories.addSubcategoryTo"
 msgstr "Добавить подкатегорию в «{name}»"
 
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:68
-#: src/features/organization/components/CategoryDialog.tsx:185
+#: src/features/organization/components/CategoryDialog.tsx:193
 #: src/features/organization/pages/CategoriesPage.tsx:67
 #: src/features/organization/pages/CategoriesPage.tsx:73
-msgid "Add category"
+msgid "categories.add"
 msgstr "Добавить категорию"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:332
-msgid "Add change"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:358
+msgid "bulkEdit.addChange"
 msgstr "Добавить изменение"
 
-#: src/features/ebook/components/FilterConditions.tsx:91
-msgid "Add condition"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:100
+msgid "filter.addCondition"
 msgstr "Добавить условие"
 
-#: src/features/ebook/components/EbookEditForm.tsx:375
-msgid "Add description"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:393
+msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Добавьте описание"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:116
-#: src/features/ebook/components/CatalogEmptyState.tsx:33
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:123
+#: src/features/ebook/components/CatalogEmptyState.tsx:37
 #: src/features/ebook/pages/EbookListPage.tsx:203
-msgid "Add e-books"
+msgid "catalog.addEbooks"
 msgstr "Добавить книги"
 
-#: src/features/ebook/components/CatalogEmptyState.tsx:29
-msgid "Add e-books by uploading files."
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogEmptyState.tsx:31
+msgid "catalog.empty.text"
 msgstr "Добавьте книги, загрузив файлы."
 
-#: src/features/account/AccountPage.tsx:85
-msgid "Add email"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:90
+msgid "account.addEmail"
 msgstr "Добавить email"
 
-#: src/features/ebook/components/EbookEditForm.tsx:440
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:461
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
-#: src/features/metadata/components/CreateFieldDialog.tsx:176
+#: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/pages/FieldListPage.tsx:75
 #: src/features/metadata/pages/FieldListPage.tsx:81
-msgid "Add field"
+msgid "fields.add"
 msgstr "Добавить поле"
 
-#: src/features/ebook/components/EbookEditForm.tsx:338
-msgid "Add ISBN"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:344
+msgid "ebook.edit.isbnPlaceholder"
 msgstr "Добавьте ISBN"
 
-#: src/features/ebook/components/EbookEditForm.tsx:350
-msgid "Add number"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:365
+msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Добавьте номер"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookEditForm.tsx:325
-msgid "Add publisher"
+msgid "ebook.edit.publisherPlaceholder"
 msgstr "Добавьте издателя"
 
-#: src/features/ebook/components/EbookEditForm.tsx:344
-msgid "Add series"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:353
+msgid "ebook.edit.seriesPlaceholder"
 msgstr "Добавьте серию"
 
+#. js-lingui-explicit-id
 #: src/features/organization/components/StatusDialog.tsx:58
 #: src/features/organization/components/StatusDialog.tsx:138
 #: src/features/organization/pages/StatusesPage.tsx:73
 #: src/features/organization/pages/StatusesPage.tsx:79
-msgid "Add status"
+msgid "statuses.add"
 msgstr "Добавить статус"
 
-#: src/features/organization/pages/CategoriesPage.tsx:217
-msgid "Add sub-category"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:229
+msgid "categories.addSubcategory"
 msgstr "Добавить подкатегорию"
 
-#: src/features/ebook/components/EbookEditForm.tsx:459
-msgid "Add variant"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:480
+msgid "ebook.edit.addVariant"
 msgstr "Добавить вариант"
 
-#: src/features/ebook/components/EbookEditForm.tsx:331
-msgid "Add year"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:334
+msgid "ebook.edit.yearPlaceholder"
 msgstr "Добавьте год"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:141
-msgid "An option still chosen on an e-book cannot be removed."
+msgid "field.edit.optionsHint"
 msgstr "Вариант, выбранный хотя бы у одной книги, удалить нельзя."
 
-#: src/features/ebook/components/BulkEditDialog.tsx:352
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:96
-#: src/features/ebook/components/CatalogToolbar.tsx:250
-msgid "Apply"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:378
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:110
+#: src/features/ebook/components/CatalogToolbar.tsx:256
+msgid "common.apply"
 msgstr "Применить"
 
-#: src/features/ebook/components/SortOptions.tsx:44
-msgid "Ascending"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SortOptions.tsx:49
+msgid "sort.ascending"
 msgstr "По возрастанию"
 
-#: src/lib/validation.ts:50
-msgid "At least {minimum}"
-msgstr "Не менее {minimum}"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:70
+msgid "validation.number.tooSmall"
+msgstr "Не менее {limit}"
 
-#: src/features/ebook/components/SelectionBar.tsx:32
-msgid "At most {MAX_DOWNLOAD_MANY} e-books can be downloaded at once"
-msgstr "За один раз можно скачать не более {MAX_DOWNLOAD_MANY} книг"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:99
+msgid "validation.number.tooBig"
+msgstr "Не более {limit}"
 
-#: src/lib/validation.ts:68
-msgid "At most {maximum}"
-msgstr "Не более {maximum}"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:36
+msgid "selection.downloadLimit"
+msgstr "За один раз можно скачать не более {limit} книг"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:18
-#: src/layout/Sidebar.tsx:85
-msgid "Authors"
+#: src/layout/Sidebar.tsx:88
+msgid "field.authors"
 msgstr "Авторы"
 
-#: src/features/ebook/pages/EbookDetailPage.tsx:290
-#: src/features/ebook/pages/EbookDetailPage.tsx:291
-msgid "Back to catalog"
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookDetailPage.tsx:305
+#: src/features/ebook/pages/EbookDetailPage.tsx:309
+msgid "ebook.backToCatalog"
 msgstr "Назад к каталогу"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldValuesPage.tsx:36
-#: src/features/metadata/pages/FieldValuesPage.tsx:37
-msgid "Back to fields"
+#: src/features/metadata/pages/FieldValuesPage.tsx:40
+msgid "fields.back"
 msgstr "Назад к полям"
 
+#. js-lingui-explicit-id
 #: src/features/auth/components/CheckEmailScreen.tsx:36
-#: src/features/auth/pages/ConfirmEmailPage.tsx:52
-#: src/features/auth/pages/NewPasswordPage.tsx:69
-#: src/features/auth/pages/ResetPasswordPage.tsx:90
-msgid "Back to log in"
+#: src/features/auth/pages/ConfirmEmailPage.tsx:56
+#: src/features/auth/pages/NewPasswordPage.tsx:71
+#: src/features/auth/pages/ResetPasswordPage.tsx:92
+msgid "auth.backToLogIn"
 msgstr "Назад ко входу"
 
-#: src/features/settings/pages/SettingsPage.tsx:53
-msgid "Both choices apply only on this device."
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:90
+msgid "settings.deviceNote"
 msgstr "Оба параметра действуют только на этом устройстве."
 
-#: src/features/ebook/components/BulkEditDialog.tsx:343
-#: src/features/ebook/components/CatalogToolbar.tsx:242
-#: src/features/ebook/components/DeleteEbookDialog.tsx:47
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:369
+#: src/features/ebook/components/CatalogToolbar.tsx:248
+#: src/features/ebook/components/DeleteEbookDialog.tsx:49
 #: src/features/ebook/pages/EbookDetailPage.tsx:130
-#: src/features/ebook/pages/EbookDetailPage.tsx:148
-#: src/features/metadata/components/CreateFieldDialog.tsx:168
-#: src/features/metadata/components/DeleteFieldDialog.tsx:64
-#: src/features/metadata/components/EditFieldDialog.tsx:167
-#: src/features/organization/components/CategoryDialog.tsx:178
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:50
+#: src/features/ebook/pages/EbookDetailPage.tsx:151
+#: src/features/metadata/components/CreateFieldDialog.tsx:177
+#: src/features/metadata/components/DeleteFieldDialog.tsx:67
+#: src/features/metadata/components/EditFieldDialog.tsx:171
+#: src/features/organization/components/CategoryDialog.tsx:186
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:54
 #: src/features/organization/components/StatusDialog.tsx:131
-msgid "Cancel"
+msgid "common.cancel"
 msgstr "Отмена"
 
-#: src/features/ebook/pages/EbookDetailPage.tsx:285
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookDetailPage.tsx:300
 #: src/features/ebook/pages/EbookListPage.tsx:152
-#: src/layout/Sidebar.tsx:39
-msgid "Catalog"
+#: src/layout/Sidebar.tsx:42
+msgid "nav.catalog"
 msgstr "Каталог"
 
+#. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:62
-#: src/layout/Sidebar.tsx:60
-msgid "Categories"
+#: src/layout/Sidebar.tsx:63
+msgid "nav.categories"
 msgstr "Категории"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:32
-msgid "Category"
+msgid "field.category"
 msgstr "Категория"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:273
-msgid "Change"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:287
+msgid "bulkEdit.operationLabel"
 msgstr "Изменение"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookEditForm.tsx:253
-msgid "Change cover"
+msgid "ebook.edit.changeCover"
 msgstr "Сменить обложку"
 
-#: src/features/account/AccountPage.tsx:100
-msgid "Change password"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:114
+msgid "account.changePassword"
 msgstr "Сменить пароль"
 
+#. js-lingui-explicit-id
 #: src/features/auth/components/CheckEmailScreen.tsx:28
-msgid "Check your email"
+msgid "auth.checkEmail.title"
 msgstr "Проверьте почту"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:42
-msgctxt "bulk edit operation"
-msgid "Clear"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:41
+msgid "bulkEdit.operation.clear"
 msgstr "Очистить"
 
-#: src/features/ebook/components/CatalogToolbar.tsx:234
-msgid "Clear all"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogToolbar.tsx:240
+msgid "filter.clearAll"
 msgstr "Очистить всё"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:124
-#: src/features/ebook/components/BulkEditDialog.tsx:230
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:77
-msgid "Close"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:131
+#: src/features/ebook/components/BulkEditDialog.tsx:239
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:85
+msgid "common.close"
 msgstr "Закрыть"
 
-#: src/features/ebook/components/EbookTree.tsx:79
-msgid "Collapse all"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookTree.tsx:80
+msgid "catalog.tree.collapseAll"
 msgstr "Свернуть всё"
 
+#. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:67
-msgid "Confirmed"
+msgid "account.emailConfirmed"
 msgstr "Подтверждён"
 
-#: src/features/account/AccountPage.tsx:94
-msgid "Connect Google"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:104
+msgid "account.connectGoogle"
 msgstr "Подключить Google"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:34
-msgctxt "filter operator"
-msgid "contains"
+msgid "filter.operator.contains"
 msgstr "содержит"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:84
-msgid "Continue to catalog"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:92
+msgid "auth.confirmEmail.toCatalog"
 msgstr "Перейти к каталогу"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:86
-msgid "Continue to log in"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:96
+msgid "auth.confirmEmail.toLogIn"
 msgstr "Перейти ко входу"
 
+#. js-lingui-explicit-id
 #: src/features/auth/components/GoogleSignInButton.tsx:24
-msgid "Continue with Google"
+msgid "auth.continueWithGoogle"
 msgstr "Продолжить с Google"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:199
-#: src/features/ebook/components/CatalogEmptyState.tsx:36
-msgid "Create empty e-book"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:209
+#: src/features/ebook/components/CatalogEmptyState.tsx:40
+msgid "catalog.createEmptyEbook"
 msgstr "Создать пустую книгу"
 
-#: src/features/settings/pages/SettingsPage.tsx:18
-msgid "Dark"
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:37
+msgid "settings.themeOption.dark"
 msgstr "Тёмная"
 
-#: src/features/metadata/field-values.ts:152
-msgctxt "field type"
-msgid "Date"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:168
+msgid "fieldType.date"
 msgstr "Дата"
 
-#: src/features/ebook/components/SortOptions.tsx:35
-msgid "Date added"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SortOptions.tsx:37
+msgid "sort.dateAdded"
 msgstr "Дата добавления"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldListPage.tsx:141
-#: src/features/organization/pages/StatusesPage.tsx:110
-msgid "Default"
+#: src/features/organization/pages/StatusesPage.tsx:116
+msgid "common.default"
 msgstr "По умолчанию"
 
-#: src/features/organization/pages/StatusesPage.tsx:102
-msgid "Default status"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/StatusesPage.tsx:104
+msgid "statuses.default"
 msgstr "Статус по умолчанию"
 
-#: src/features/ebook/components/DeleteEbookDialog.tsx:52
-#: src/features/ebook/components/SelectionBar.tsx:64
-#: src/features/ebook/pages/EbookDetailPage.tsx:331
-#: src/features/metadata/components/DeleteFieldDialog.tsx:75
-#: src/features/metadata/pages/FieldListPage.tsx:176
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:55
-#: src/features/organization/pages/CategoriesPage.tsx:235
-#: src/features/organization/pages/StatusesPage.tsx:205
-msgid "Delete"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/DeleteEbookDialog.tsx:54
+#: src/features/ebook/components/SelectionBar.tsx:80
+#: src/features/ebook/pages/EbookDetailPage.tsx:352
+#: src/features/metadata/components/DeleteFieldDialog.tsx:78
+#: src/features/metadata/pages/FieldListPage.tsx:187
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:59
+#: src/features/organization/pages/CategoriesPage.tsx:258
+#: src/features/organization/pages/StatusesPage.tsx:230
+msgid "common.delete"
 msgstr "Удалить"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/DeleteFieldDialog.tsx:43
-msgid "Delete “{fieldName}”?"
+msgid "field.delete.title"
 msgstr "Удалить «{fieldName}»?"
 
+#. js-lingui-explicit-id
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:40
-msgid "Delete “{name}”?"
+msgid "organization.delete.title"
 msgstr "Удалить «{name}»?"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:34
-msgid "Delete “{title}”?"
+msgid "ebook.delete.title"
 msgstr "Удалить «{title}»?"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:175
-#: src/features/organization/pages/StatusesPage.tsx:201
-msgid "Delete {0}"
+#: src/features/metadata/pages/FieldListPage.tsx:183
+#: src/features/organization/pages/StatusesPage.tsx:220
+msgid "common.deleteNamed"
 msgstr "Удалить «{0}»"
 
-#: src/features/organization/pages/CategoriesPage.tsx:234
-msgid "Delete {name}"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:252
+msgid "categories.deleteNamed"
 msgstr "Удалить «{name}»"
 
-#: src/features/ebook/components/SortOptions.tsx:45
-msgid "Descending"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SortOptions.tsx:53
+msgid "sort.descending"
 msgstr "По убыванию"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:25
-msgid "Description"
+msgid "field.description"
 msgstr "Описание"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:204
-msgid "Done"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:216
+msgid "common.done"
 msgstr "Готово"
 
-#: src/features/ebook/components/SelectionBar.tsx:60
-#: src/features/ebook/pages/EbookDetailPage.tsx:186
-#: src/features/ebook/pages/EbookDetailPage.tsx:224
-msgid "Download"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:74
+#: src/features/ebook/pages/EbookDetailPage.tsx:189
+#: src/features/ebook/pages/EbookDetailPage.tsx:233
+msgid "common.download"
 msgstr "Скачать"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:152
-msgid "Drop files here"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:162
+msgid "upload.dropFiles"
 msgstr "Перетащите файлы сюда"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldListPage.tsx:120
-#: src/features/organization/pages/StatusesPage.tsx:121
-msgid "E-books"
+#: src/features/organization/pages/StatusesPage.tsx:127
+msgid "common.ebooks"
 msgstr "Книги"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:235
-msgid "Each change applies to every selected e-book."
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:244
+msgid "bulkEdit.description"
 msgstr "Каждое изменение применяется ко всем выбранным книгам."
 
-#: src/lib/validation.ts:84
-msgid "Each custom field may change only once"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:159
+msgid "validation.contract.customFieldOnce"
 msgstr "Каждое пользовательское поле можно изменить только один раз"
 
-#: src/lib/validation.ts:85
-msgid "Each field may change only once"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:166
+msgid "validation.contract.fieldOnce"
 msgstr "Каждое поле можно изменить только один раз"
 
-#: src/features/ebook/components/SelectionBar.tsx:42
-#: src/features/ebook/pages/EbookDetailPage.tsx:195
-#: src/features/ebook/pages/EbookDetailPage.tsx:232
-#: src/features/metadata/pages/FieldListPage.tsx:165
-#: src/features/organization/pages/CategoriesPage.tsx:226
-#: src/features/organization/pages/StatusesPage.tsx:188
-msgid "Edit"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:53
+#: src/features/ebook/pages/EbookDetailPage.tsx:198
+#: src/features/ebook/pages/EbookDetailPage.tsx:244
+#: src/features/metadata/pages/FieldListPage.tsx:170
+#: src/features/organization/pages/CategoriesPage.tsx:244
+#: src/features/organization/pages/StatusesPage.tsx:204
+msgid "common.edit"
 msgstr "Изменить"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:164
-#: src/features/organization/pages/StatusesPage.tsx:187
-msgid "Edit {0}"
+#: src/features/metadata/pages/FieldListPage.tsx:166
+#: src/features/organization/pages/StatusesPage.tsx:200
+msgid "common.editNamed"
 msgstr "Изменить «{0}»"
 
-#: src/features/organization/pages/CategoriesPage.tsx:225
-msgid "Edit {name}"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:240
+msgid "categories.editNamed"
 msgstr "Изменить «{name}»"
 
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:66
-msgid "Edit category"
+msgid "categories.edit"
 msgstr "Изменить категорию"
 
-#: src/features/ebook/pages/EbookDetailPage.tsx:137
-msgid "Edit e-book"
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookDetailPage.tsx:140
+msgid "ebook.edit.title"
 msgstr "Изменить книгу"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:60
-msgid "Edit field"
+msgid "fields.edit"
 msgstr "Изменить поле"
 
+#. js-lingui-explicit-id
 #: src/features/organization/components/StatusDialog.tsx:56
-msgid "Edit status"
+msgid "statuses.edit"
 msgstr "Изменить статус"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:79
 #: src/features/auth/pages/ResetPasswordPage.tsx:75
 #: src/features/auth/pages/SignUpPage.tsx:65
-msgid "Email"
+msgid "auth.email"
 msgstr "Email"
 
-#: src/features/account/AccountPage.tsx:74
-msgid "Email actions"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:76
+msgid "account.emailActions"
 msgstr "Действия с email"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:68
-msgid "Email confirmed"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:72
+msgid "auth.confirmEmail.title"
 msgstr "Email подтверждён"
 
+#. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:47
-msgid "Emails"
+msgid "account.emails"
 msgstr "Адреса email"
 
-#: src/features/metadata/field-values.ts:89
-msgid "Enter a date"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:97
+msgid "validation.notADate"
 msgstr "Введите дату"
 
-#: src/features/metadata/field-values.ts:84
-msgid "Enter a number"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:86
+msgid "validation.notANumber"
 msgstr "Введите число"
 
+#. js-lingui-explicit-id
 #: src/lib/validation.ts:20
-msgid "Enter a valid email address"
+msgid "validation.email"
 msgstr "Введите корректный адрес email"
 
-#: src/lib/validation.ts:81
-msgid "Enter a year as a whole number"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:138
+msgid "validation.contract.year"
 msgstr "Введите год целым числом"
 
-#: src/lib/validation.ts:82
-msgid "Enter an ISBN of 10 or 13 digits"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:145
+msgid "validation.contract.isbn"
 msgstr "Введите ISBN из 10 или 13 цифр"
 
-#: src/lib/validation.ts:80
-msgid "Enter an ISO 639 language code"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:131
+msgid "validation.contract.languageCode"
 msgstr "Введите код языка ISO 639"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ResetPasswordPage.tsx:69
-msgid "Enter the email you use for Library. We will send a link to set a new password."
+msgid "auth.resetPassword.text"
 msgstr "Введите email, который вы используете в Library. Мы отправим ссылку для установки нового пароля."
 
-#: src/features/ebook/components/EbookTree.tsx:79
-msgid "Expand all"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookTree.tsx:84
+msgid "catalog.tree.expandAll"
 msgstr "Развернуть всё"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:244
-#: src/features/ebook/components/FilterConditions.tsx:122
-#: src/features/metadata/pages/FieldValuesPage.tsx:46
-msgid "Field"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:255
+#: src/features/ebook/components/FilterConditions.tsx:131
+#: src/features/metadata/pages/FieldValuesPage.tsx:50
+msgid "common.field"
 msgstr "Поле"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldListPage.tsx:65
-#: src/layout/Sidebar.tsx:48
-msgid "Fields"
+#: src/layout/Sidebar.tsx:51
+msgid "nav.fields"
 msgstr "Поля"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookDetails.tsx:86
-msgid "File"
+msgid "ebook.file"
 msgstr "Файл"
 
-#: src/features/ebook/components/EbookEditForm.tsx:539
-msgid "File name"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:563
+msgid "ebook.edit.fileName"
 msgstr "Имя файла"
 
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:132
-#: src/features/ebook/components/CatalogToolbar.tsx:201
-#: src/features/ebook/components/CatalogToolbar.tsx:218
-msgid "Filter"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:149
+#: src/features/ebook/components/CatalogToolbar.tsx:207
+#: src/features/ebook/components/CatalogToolbar.tsx:224
+msgid "filter.title"
 msgstr "Фильтр"
 
-#: src/features/auth/pages/NewPasswordPage.tsx:128
-msgid "For {email}"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/NewPasswordPage.tsx:130
+msgid "auth.newPassword.forEmail"
 msgstr "Для {email}"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:94
-msgid "Forgot password?"
+msgid "auth.forgotPassword"
 msgstr "Забыли пароль?"
 
-#: src/features/ebook/components/EbookTable.tsx:92
-#: src/features/ebook/components/FilterConditions.tsx:144
-msgid "Format"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookTable.tsx:95
+#: src/features/ebook/components/FilterConditions.tsx:154
+msgid "common.format"
 msgstr "Формат"
 
-#: src/features/account/AccountPage.tsx:88
-msgid "Google account"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:94
+msgid "account.googleAccount"
 msgstr "Аккаунт Google"
 
-#: src/features/ebook/catalog.ts:30
-msgid "Grid"
+#. js-lingui-explicit-id
+#: src/features/ebook/catalog.ts:32
+msgid "catalog.viewOption.grid"
 msgstr "Сетка"
 
-#: src/features/organization/pages/CategoriesPage.tsx:185
-msgid "Has e-books"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:191
+msgid "categories.deleteBlocked.hasEbooks"
 msgstr "Есть книги"
 
-#: src/features/organization/pages/CategoriesPage.tsx:181
-msgid "Has sub-categories"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:184
+msgid "categories.deleteBlocked.hasSubcategories"
 msgstr "Есть подкатегории"
 
-#: src/ui/PasswordField.tsx:54
-msgid "Hide password"
+#. js-lingui-explicit-id
+#: src/ui/PasswordField.tsx:56
+msgid "password.hide"
 msgstr "Скрыть пароль"
 
-#: src/features/organization/pages/StatusesPage.tsx:204
-msgid "In use"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/StatusesPage.tsx:226
+msgid "statuses.inUse"
 msgstr "Используется"
 
-#: src/lib/validation.ts:21
-msgid "Invalid format"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:24
+msgid "validation.format"
 msgstr "Неверный формат"
 
-#: src/lib/validation.ts:25
-#: src/lib/validation.ts:27
-msgid "Invalid value"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:31
+#: src/lib/validation.ts:36
+msgid "validation.value"
 msgstr "Недопустимое значение"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:30
-msgctxt "filter operator"
-msgid "is"
+msgid "filter.operator.is"
 msgstr "равно"
 
-#: src/features/ebook/components/FilterConditions.tsx:41
-msgctxt "filter operator"
-msgid "is after"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:44
+msgid "filter.operator.isAfter"
 msgstr "позже"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:37
-msgctxt "filter operator"
-msgid "is before"
+msgid "filter.operator.isBefore"
 msgstr "раньше"
 
-#: src/features/ebook/components/FilterConditions.tsx:44
-msgctxt "filter operator"
-msgid "is empty"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:50
+msgid "filter.operator.isEmpty"
 msgstr "пусто"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:38
-msgctxt "filter operator"
-msgid "is less than"
+msgid "filter.operator.isLessThan"
 msgstr "меньше"
 
-#: src/features/ebook/components/FilterConditions.tsx:42
-msgctxt "filter operator"
-msgid "is more than"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:45
+msgid "filter.operator.isMoreThan"
 msgstr "больше"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:32
-msgctxt "filter operator"
-msgid "is not"
+msgid "filter.operator.isNot"
 msgstr "не равно"
 
-#: src/features/ebook/components/FilterConditions.tsx:46
-msgctxt "filter operator"
-msgid "is not empty"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:52
+msgid "filter.operator.isNotEmpty"
 msgstr "не пусто"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:22
-msgid "ISBN"
+msgid "field.isbn"
 msgstr "ISBN"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/pages/SettingsPage.tsx:42
-#: src/features/settings/pages/SettingsPage.tsx:44
-msgid "Language"
+#: src/features/settings/pages/SettingsPage.tsx:67
+#: src/features/settings/pages/SettingsPage.tsx:70
+msgid "common.language"
 msgstr "Язык"
 
-#: src/features/ebook/components/SelectionBar.tsx:68
-#: src/features/ebook/components/SelectionBar.tsx:69
-msgid "Leave select mode"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:86
+#: src/features/ebook/components/SelectionBar.tsx:90
+msgid "selection.leave"
 msgstr "Выйти из режима выбора"
 
-#: src/features/settings/pages/SettingsPage.tsx:17
-msgid "Light"
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:33
+msgid "settings.themeOption.light"
 msgstr "Светлая"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/NewPasswordPage.tsx:58
-msgid "Link has expired"
+msgid "auth.newPassword.expired"
 msgstr "Срок действия ссылки истёк"
 
-#: src/features/ebook/catalog.ts:31
-msgid "List"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:171
+msgid "fieldType.list"
 msgstr "Список"
 
-#: src/features/metadata/field-values.ts:155
-msgctxt "field type"
-msgid "List"
+#. js-lingui-explicit-id
+#: src/features/ebook/catalog.ts:37
+msgid "catalog.viewOption.list"
 msgstr "Список"
 
+#. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:50
 #: src/features/ebook/pages/EbookDetailPage.tsx:99
-#: src/features/ebook/pages/EbookListPage.tsx:256
+#: src/features/ebook/pages/EbookListPage.tsx:259
 #: src/features/metadata/pages/FieldListPage.tsx:92
-#: src/features/metadata/pages/FieldValuesPage.tsx:51
-#: src/features/organization/pages/CategoriesPage.tsx:82
+#: src/features/metadata/pages/FieldValuesPage.tsx:56
+#: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:88
-msgid "Loading…"
+msgid "common.loading"
 msgstr "Загрузка…"
 
+#. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:22
 #: src/features/auth/pages/LogInPage.tsx:101
-msgid "Log in"
+msgid "auth.logIn"
 msgstr "Войти"
 
-#: src/features/account/AccountPage.tsx:111
-msgid "Log out"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:129
+msgid "account.logOut"
 msgstr "Выйти"
 
-#: src/features/metadata/field-values.ts:150
-msgctxt "field type"
-msgid "Long text"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:166
+msgid "fieldType.longText"
 msgstr "Длинный текст"
 
-#: src/layout/Sidebar.tsx:30
-msgid "Main"
+#. js-lingui-explicit-id
+#: src/layout/Sidebar.tsx:32
+msgid "nav.label"
 msgstr "Основная навигация"
 
-#: src/features/ebook/pages/EbookDetailPage.tsx:200
-#: src/features/ebook/pages/EbookDetailPage.tsx:201
-#: src/features/ebook/pages/EbookDetailPage.tsx:242
-msgid "More actions"
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookDetailPage.tsx:203
+#: src/features/ebook/pages/EbookDetailPage.tsx:207
+#: src/features/ebook/pages/EbookDetailPage.tsx:254
+msgid "common.moreActions"
 msgstr "Другие действия"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
 #: src/features/metadata/components/EditFieldDialog.tsx:127
 #: src/features/metadata/pages/FieldListPage.tsx:109
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
-#: src/features/organization/pages/CategoriesPage.tsx:103
-#: src/features/organization/pages/StatusesPage.tsx:113
-msgid "Name"
+#: src/features/organization/pages/CategoriesPage.tsx:106
+#: src/features/organization/pages/StatusesPage.tsx:119
+msgid "common.name"
 msgstr "Название"
 
+#. js-lingui-explicit-id
 #: src/layout/AppShell.tsx:54
-msgid "Navigation"
+msgid "nav.title"
 msgstr "Навигация"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:159
-msgid "New e-books get {0}"
+#: src/features/organization/pages/StatusesPage.tsx:169
+msgid "statuses.defaultFor"
 msgstr "Новые книги получают статус «{0}»"
 
-#: src/features/organization/pages/StatusesPage.tsx:131
-msgid "New e-books get no status"
+#. js-lingui-explicit-id
+#: src/features/organization/pages/StatusesPage.tsx:137
+msgid "statuses.defaultNone"
 msgstr "Новые книги не получают статус"
 
-#: src/features/auth/pages/NewPasswordPage.tsx:125
-#: src/features/auth/pages/NewPasswordPage.tsx:131
-msgid "New password"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/NewPasswordPage.tsx:127
+#: src/features/auth/pages/NewPasswordPage.tsx:133
+msgid "auth.newPassword.title"
 msgstr "Новый пароль"
 
-#: src/features/metadata/components/FieldValueInput.tsx:102
-#: src/features/metadata/field-values.ts:126
-msgid "No"
+#. js-lingui-explicit-id
+#: src/features/metadata/components/FieldValueInput.tsx:107
+#: src/features/metadata/field-values.ts:140
+msgid "common.no"
 msgstr "Нет"
 
-#: src/features/organization/pages/CategoriesPage.tsx:97
-msgid "No categories yet."
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:100
+msgid "categories.empty"
 msgstr "Категорий пока нет."
 
-#: src/features/metadata/pages/FieldValuesPage.tsx:63
-msgid "No e-book has a value in this field."
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldValuesPage.tsx:68
+msgid "field.values.empty"
 msgstr "Ни у одной книги нет значения в этом поле."
 
-#: src/features/metadata/components/DeleteFieldDialog.tsx:49
-msgid "No e-book has a value in this field. This cannot be undone."
+#. js-lingui-explicit-id
+#: src/features/metadata/components/DeleteFieldDialog.tsx:51
+msgid "field.delete.noValues"
 msgstr "Ни у одной книги нет значения в этом поле. Это действие нельзя отменить."
 
-#: src/features/ebook/pages/EbookListPage.tsx:268
-msgid "No e-books match the search or filter."
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookListPage.tsx:271
+msgid "catalog.noMatches"
 msgstr "Нет книг, соответствующих поиску или фильтру."
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookCover.tsx:53
-msgid "No file"
+msgid "ebook.noFile"
 msgstr "Нет файла"
 
+#. js-lingui-explicit-id
 #: src/ui/button-look.ts:26
-msgid "Not available yet"
+msgid "common.notAvailable"
 msgstr "Пока недоступно"
 
-#: src/features/auth/session.store.ts:84
-msgid "Not signed in"
+#. js-lingui-explicit-id
+#: src/features/auth/session.store.ts:86
+msgid "auth.notSignedIn"
 msgstr "Вход не выполнен"
 
-#: src/features/ebook/components/SelectionBar.tsx:29
-msgid "Nothing is selected"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:31
+msgid "selection.empty"
 msgstr "Ничего не выбрано"
 
-#: src/features/metadata/field-values.ts:151
-msgctxt "field type"
-msgid "Number"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:167
+msgid "fieldType.number"
 msgstr "Число"
 
-#: src/features/ebook/components/EbookEditForm.tsx:349
-msgid "Number in series"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:361
+msgid "ebook.edit.seriesNumber"
 msgstr "Номер в серии"
 
-#: src/lib/validation.ts:79
-msgid "Only a select field has options"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:124
+msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Варианты есть только у поля выбора"
 
+#. js-lingui-explicit-id
 #: src/layout/PageHeader.tsx:87
-msgid "Open navigation"
+msgid "nav.open"
 msgstr "Открыть навигацию"
 
-#: src/features/ebook/components/FilterConditions.tsx:154
-msgid "Operator"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:165
+msgid "filter.operatorLabel"
 msgstr "Оператор"
 
-#: src/features/metadata/components/CreateFieldDialog.tsx:139
+#. js-lingui-explicit-id
+#: src/features/metadata/components/CreateFieldDialog.tsx:142
 #: src/features/metadata/components/EditFieldDialog.tsx:140
-msgid "Options"
+msgid "field.options"
 msgstr "Варианты"
 
-#: src/lib/validation.ts:83
-msgid "Options must be unique"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:152
+msgid "validation.contract.uniqueOptions"
 msgstr "Варианты должны быть уникальными"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:103
-#: src/features/auth/pages/SignUpPage.tsx:90
-msgid "or"
+#: src/features/auth/pages/SignUpPage.tsx:93
+msgid "common.or"
 msgstr "или"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:155
-msgid "or <0>browse</0>"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:165
+msgid "upload.browse"
 msgstr "или <0>выберите</0>"
 
-#: src/features/organization/components/CategoryDialog.tsx:163
-msgid "Parent"
+#. js-lingui-explicit-id
+#: src/features/organization/components/CategoryDialog.tsx:165
+msgid "categories.parent"
 msgstr "Родительская категория"
 
-#: src/features/account/AccountPage.tsx:98
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:111
 #: src/features/auth/pages/LogInPage.tsx:87
 #: src/features/auth/pages/SignUpPage.tsx:73
-msgid "Password"
+msgid "common.password"
 msgstr "Пароль"
 
-#: src/features/auth/password-form.schema.ts:18
-msgid "Passwords do not match"
+#. js-lingui-explicit-id
+#: src/features/auth/password-form.schema.ts:22
+msgid "auth.password.mismatch"
 msgstr "Пароли не совпадают"
 
-#: src/features/metadata/components/CreateFieldDialog.tsx:140
-msgid "Press Enter after each option."
+#. js-lingui-explicit-id
+#: src/features/metadata/components/CreateFieldDialog.tsx:146
+msgid "field.create.optionsHint"
 msgstr "Нажимайте Enter после каждого варианта."
 
+#. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:62
-msgid "Primary"
+msgid "account.primaryEmail"
 msgstr "Основной"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:20
-msgid "Publisher"
+msgid "field.publisher"
 msgstr "Издатель"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:44
-msgctxt "bulk edit operation"
-msgid "Remove"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:43
+msgid "bulkEdit.operation.remove"
 msgstr "Удалить"
 
+#. js-lingui-explicit-id
 #: src/ui/ChipInput.tsx:68
-#: src/ui/ChipInput.tsx:69
-msgid "Remove {item}"
+#: src/ui/ChipInput.tsx:72
+msgid "chips.remove"
 msgstr "Удалить «{item}»"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:294
-#: src/features/ebook/components/BulkEditDialog.tsx:295
-msgid "Remove change"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:311
+#: src/features/ebook/components/BulkEditDialog.tsx:315
+msgid "bulkEdit.removeChange"
 msgstr "Удалить изменение"
 
-#: src/features/ebook/components/FilterConditions.tsx:189
-#: src/features/ebook/components/FilterConditions.tsx:190
-msgid "Remove condition"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:203
+#: src/features/ebook/components/FilterConditions.tsx:207
+msgid "filter.removeCondition"
 msgstr "Удалить условие"
 
-#: src/features/auth/pages/NewPasswordPage.tsx:138
+#. js-lingui-explicit-id
+#: src/features/auth/pages/NewPasswordPage.tsx:143
 #: src/features/auth/pages/SignUpPage.tsx:79
-msgid "Repeat password"
+msgid "auth.repeatPassword"
 msgstr "Повторите пароль"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookEditForm.tsx:261
-msgid "Replace file"
+msgid "ebook.edit.replaceFile"
 msgstr "Заменить файл"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:36
-msgid "Request a new confirmation link for <0>{email}</0>."
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:38
+msgid "auth.confirmEmail.requestNew"
 msgstr "Запросите новую ссылку подтверждения для <0>{email}</0>."
 
+#. js-lingui-explicit-id
 #: src/lib/api.ts:135
-msgid "Request failed with status {status}"
+msgid "api.requestFailed"
 msgstr "Запрос завершился ошибкой со статусом {status}"
 
-#: src/lib/validation.ts:24
-#: src/lib/validation.ts:36
-msgid "Required"
+#. js-lingui-explicit-id
+#: src/lib/validation.ts:30
+#: src/lib/validation.ts:48
+msgid "validation.required"
 msgstr "Обязательное поле"
 
-#: src/features/auth/components/ResendEmailButton.tsx:63
-msgid "Resend email"
+#. js-lingui-explicit-id
+#: src/features/auth/components/ResendEmailButton.tsx:66
+msgid "auth.resendEmail"
 msgstr "Отправить письмо ещё раз"
 
+#. js-lingui-explicit-id
 #. placeholder {0}: formatCountdown(remainingSeconds)
 #: src/features/auth/components/ResendEmailButton.tsx:62
-msgid "Resend email · {0}"
+msgid "auth.resendEmailCountdown"
 msgstr "Отправить письмо ещё раз · {0}"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ResetPasswordCheckEmailPage.tsx:19
-msgid "Reset link sent to <0>{email}</0>"
+msgid "auth.resetPassword.linkSent"
 msgstr "Ссылка для сброса отправлена на <0>{email}</0>"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ResetPasswordPage.tsx:66
-msgid "Reset password"
+msgid "auth.resetPassword.title"
 msgstr "Сброс пароля"
 
-#: src/features/ebook/pages/EbookDetailPage.tsx:152
-#: src/features/metadata/components/EditFieldDialog.tsx:171
-#: src/features/organization/components/CategoryDialog.tsx:183
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookDetailPage.tsx:155
+#: src/features/metadata/components/EditFieldDialog.tsx:175
+#: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
-msgid "Save"
+msgid "common.save"
 msgstr "Сохранить"
 
-#: src/features/auth/pages/NewPasswordPage.tsx:147
-msgid "Save and log in"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/NewPasswordPage.tsx:155
+msgid "auth.newPassword.submit"
 msgstr "Сохранить и войти"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookListPage.tsx:186
-msgid "Search"
+msgid "common.search"
 msgstr "Поиск"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:109
-#: src/features/ebook/components/CatalogToolbar.tsx:110
-msgid "Search by title"
+#: src/features/ebook/components/CatalogToolbar.tsx:113
+msgid "catalog.searchByTitle"
 msgstr "Поиск по названию"
 
-#: src/features/ebook/components/CatalogToolbar.tsx:78
-msgid "Select"
-msgstr "Выбрать"
-
-#: src/features/metadata/field-values.ts:154
-msgctxt "field type"
-msgid "Select"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:170
+msgid "fieldType.select"
 msgstr "Выбор из списка"
 
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogToolbar.tsx:78
+msgid "catalog.select"
+msgstr "Выбрать"
+
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookGrid.tsx:71
-#: src/features/ebook/components/EbookTable.tsx:143
-#: src/features/ebook/components/EbookTree.tsx:211
-msgid "Select {title}"
+#: src/features/ebook/components/EbookTable.tsx:146
+#: src/features/ebook/components/EbookTree.tsx:223
+msgid "selection.selectEbook"
 msgstr "Выбрать «{title}»"
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookTable.tsx:60
-msgid "Select all"
+msgid "selection.selectAll"
 msgstr "Выбрать все"
 
-#: src/features/ebook/components/SelectionBar.tsx:36
-msgid "Selection"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:46
+msgid "selection.label"
 msgstr "Выбранные"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:47
-#: src/features/auth/pages/NewPasswordPage.tsx:66
-msgid "Send new link"
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:49
+#: src/features/auth/pages/NewPasswordPage.tsx:68
+msgid "auth.sendNewLink"
 msgstr "Отправить новую ссылку"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ResetPasswordPage.tsx:86
-msgid "Send reset link"
+msgid "auth.resetPassword.submit"
 msgstr "Отправить ссылку для сброса"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:23
-msgid "Series"
+msgid "field.series"
 msgstr "Серия"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:24
-msgid "Series number"
+msgid "field.seriesNumber"
 msgstr "Номер в серии"
 
-#: src/features/account/AccountPage.tsx:103
-msgid "Session"
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:120
+msgid "account.session"
 msgstr "Сеанс"
 
-#: src/features/ebook/components/SelectionBar.tsx:54
-msgid "Set category"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:65
+msgid "selection.setCategory"
 msgstr "Задать категорию"
 
-#: src/features/ebook/components/SelectionBar.tsx:48
-msgid "Set status"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SelectionBar.tsx:59
+msgid "selection.setStatus"
 msgstr "Задать статус"
 
-#: src/features/ebook/components/BulkEditDialog.tsx:41
-msgctxt "bulk edit operation"
-msgid "Set to"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BulkEditDialog.tsx:40
+msgid "bulkEdit.operation.set"
 msgstr "Установить"
 
-#: src/features/settings/pages/SettingsPage.tsx:30
-#: src/layout/Sidebar.tsx:104
-msgid "Settings"
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:49
+#: src/layout/Sidebar.tsx:110
+msgid "nav.settings"
 msgstr "Настройки"
 
-#: src/ui/PasswordField.tsx:54
-msgid "Show password"
+#. js-lingui-explicit-id
+#: src/ui/PasswordField.tsx:60
+msgid "password.show"
 msgstr "Показать пароль"
 
+#. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:31
-#: src/features/auth/pages/SignUpPage.tsx:88
-msgid "Sign up"
+#: src/features/auth/pages/SignUpPage.tsx:91
+msgid "auth.signUp"
 msgstr "Регистрация"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/GoogleSignInPage.tsx:15
-msgid "Signing in…"
+msgid "auth.signingIn"
 msgstr "Выполняется вход…"
 
-#: src/lib/forms.ts:20
-msgid "Something went wrong"
+#. js-lingui-explicit-id
+#: src/lib/forms.ts:25
+msgid "common.somethingWentWrong"
 msgstr "Что-то пошло не так"
 
-#: src/features/ebook/components/CatalogToolbar.tsx:141
-msgid "Sort"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogToolbar.tsx:147
+msgid "sort.title"
 msgstr "Сортировка"
 
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:67
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:80
-msgid "Sort and filter"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:69
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:92
+msgid "catalog.sortAndFilter"
 msgstr "Сортировка и фильтр"
 
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:120
-#: src/features/ebook/components/CatalogToolbar.tsx:154
-#: src/features/ebook/components/SortOptions.tsx:68
-msgid "Sort by"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:137
+#: src/features/ebook/components/CatalogToolbar.tsx:160
+#: src/features/ebook/components/SortOptions.tsx:77
+msgid "sort.by"
 msgstr "Сортировать по"
 
-#: src/features/ebook/components/SortOptions.tsx:89
-msgid "Sort direction"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/SortOptions.tsx:98
+msgid "sort.direction"
 msgstr "Направление сортировки"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:33
 #: src/features/organization/pages/StatusesPage.tsx:68
-#: src/layout/Sidebar.tsx:72
-msgid "Status"
+#: src/layout/Sidebar.tsx:75
+msgid "field.status"
 msgstr "Статус"
 
-#: src/features/settings/pages/SettingsPage.tsx:19
-msgid "System"
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:41
+msgid "settings.themeOption.system"
 msgstr "Системная"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:26
-msgid "Tags"
+msgid "field.tags"
 msgstr "Теги"
 
-#: src/features/metadata/field-values.ts:149
-msgctxt "field type"
-msgid "Text"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:165
+msgid "fieldType.text"
 msgstr "Текст"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:124
-msgid "The type cannot be changed later."
+msgid "field.create.typeHint"
 msgstr "Тип нельзя будет изменить позже."
 
-#: src/features/settings/pages/SettingsPage.tsx:34
-#: src/features/settings/pages/SettingsPage.tsx:36
-msgid "Theme"
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:54
+#: src/features/settings/pages/SettingsPage.tsx:57
+msgid "settings.themeLabel"
 msgstr "Тема"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:74
-msgid "This address was already confirmed."
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:80
+msgid "auth.confirmEmail.alreadyConfirmed"
 msgstr "Этот адрес уже был подтверждён."
 
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:45
-msgid "This cannot be undone."
+#. js-lingui-explicit-id
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:47
+msgid "common.cannotBeUndone"
 msgstr "Это действие нельзя отменить."
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:31
-msgid "This link has expired"
+msgid "auth.confirmEmail.expired"
 msgstr "Срок действия этой ссылки истёк"
 
-#: src/features/ebook/components/DeleteEbookDialog.tsx:39
-msgid "This removes the e-book and its file. This cannot be undone."
+#. js-lingui-explicit-id
+#: src/features/ebook/components/DeleteEbookDialog.tsx:41
+msgid "ebook.delete.description"
 msgstr "Книга и её файл будут удалены. Это действие нельзя отменить."
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:17
-msgid "Title"
+msgid "field.title"
 msgstr "Название"
 
-#: src/features/ebook/catalog.ts:32
-msgid "Tree"
+#. js-lingui-explicit-id
+#: src/features/ebook/catalog.ts:42
+msgid "catalog.viewOption.tree"
 msgstr "Дерево"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
 #: src/features/metadata/components/EditFieldDialog.tsx:132
 #: src/features/metadata/pages/FieldListPage.tsx:112
-msgid "Type"
+msgid "common.type"
 msgstr "Тип"
 
-#: src/features/ebook/components/EbookTree.tsx:141
-msgid "Uncategorized"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookTree.tsx:150
+msgid "catalog.tree.uncategorized"
 msgstr "Без категории"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:74
-msgid "Unsupported format"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:77
+msgid "upload.unsupportedFormat"
 msgstr "Неподдерживаемый формат"
 
-#: src/features/ebook/components/AddEbooksDialog.tsx:247
-msgid "Uploading {filename}"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:259
+msgid "upload.uploading"
 msgstr "Загрузка {filename}"
 
+#. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:43
-#: src/layout/Sidebar.tsx:95
-msgid "User"
+#: src/layout/Sidebar.tsx:98
+msgid "nav.user"
 msgstr "Пользователь"
 
-#: src/features/ebook/components/FilterConditions.tsx:173
-msgid "Value"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/FilterConditions.tsx:187
+msgid "common.value"
 msgstr "Значение"
 
-#: src/features/ebook/components/EbookEditForm.tsx:451
-msgid "Variants"
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:472
+msgid "ebook.edit.variants"
 msgstr "Варианты книги"
 
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:102
-#: src/features/ebook/components/CatalogOptionsSheet.tsx:105
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:116
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:119
 #: src/features/ebook/components/CatalogToolbar.tsx:64
-msgid "View"
+msgid "catalog.viewLabel"
 msgstr "Вид"
 
+#. js-lingui-explicit-id
 #: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
-msgid "We sent a confirmation link to<0/><1>{email}</1>"
+msgid "auth.signUpCheckEmail.text"
 msgstr "Мы отправили ссылку подтверждения на<0/><1>{email}</1>"
 
+#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:21
-msgid "Year"
+msgid "field.year"
 msgstr "Год"
 
-#: src/features/metadata/components/FieldValueInput.tsx:101
-#: src/features/metadata/field-values.ts:126
-msgid "Yes"
+#. js-lingui-explicit-id
+#: src/features/metadata/components/FieldValueInput.tsx:104
+#: src/features/metadata/field-values.ts:139
+msgid "common.yes"
 msgstr "Да"
 
-#: src/features/metadata/field-values.ts:153
-msgctxt "field type"
-msgid "Yes/no"
+#. js-lingui-explicit-id
+#: src/features/metadata/field-values.ts:169
+msgid "fieldType.boolean"
 msgstr "Да/нет"
 
-#: src/features/auth/pages/ConfirmEmailPage.tsx:72
-msgid "Your account is ready."
+#. js-lingui-explicit-id
+#: src/features/auth/pages/ConfirmEmailPage.tsx:76
+msgid "auth.confirmEmail.ready"
 msgstr "Ваш аккаунт готов."
 
+#. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogEmptyState.tsx:26
-msgid "Your catalog is empty"
+msgid "catalog.empty.title"
 msgstr "Ваш каталог пуст"

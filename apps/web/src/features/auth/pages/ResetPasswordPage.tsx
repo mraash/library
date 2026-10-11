@@ -63,16 +63,16 @@ export function ResetPasswordPage(): ReactElement {
                 }}
             >
                 <AuthHeading>
-                    <Trans>Reset password</Trans>
+                    <Trans id="auth.resetPassword.title">Reset password</Trans>
                 </AuthHeading>
                 <AuthText muted>
-                    <Trans>
+                    <Trans id="auth.resetPassword.text">
                         Enter the email you use for Library. We will send a link
                         to set a new password.
                     </Trans>
                 </AuthText>
                 <TextField
-                    label={t`Email`}
+                    label={t({ id: 'auth.email', message: 'Email' })}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -83,11 +83,13 @@ export function ResetPasswordPage(): ReactElement {
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    <Trans>Send reset link</Trans>
+                    <Trans id="auth.resetPassword.submit">
+                        Send reset link
+                    </Trans>
                 </Button>
                 <div className={styles.rowCenter}>
                     <Link to="/login" className={linkStyles.link}>
-                        <Trans>Back to log in</Trans>
+                        <Trans id="auth.backToLogIn">Back to log in</Trans>
                     </Link>
                 </div>
             </AuthPanel>

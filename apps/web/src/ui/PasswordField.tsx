@@ -51,7 +51,17 @@ export function PasswordField({
                 <button
                     type="button"
                     className={styles.reveal}
-                    aria-label={revealed ? t`Hide password` : t`Show password`}
+                    aria-label={
+                        revealed
+                            ? t({
+                                  id: 'password.hide',
+                                  message: 'Hide password',
+                              })
+                            : t({
+                                  id: 'password.show',
+                                  message: 'Show password',
+                              })
+                    }
                     onClick={() => {
                         setRevealed((current) => !current);
                     }}

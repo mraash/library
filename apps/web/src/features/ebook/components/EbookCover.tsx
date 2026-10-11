@@ -50,7 +50,7 @@ export function EbookCover({
                     <>
                         <Icon name="draft" size={NO_FILE_ICON_SIZE} />
                         <span className={styles.noFileLabel}>
-                            <Trans>No file</Trans>
+                            <Trans id="ebook.noFile">No file</Trans>
                         </span>
                     </>
                 )}

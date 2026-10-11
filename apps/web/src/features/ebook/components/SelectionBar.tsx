@@ -26,47 +26,71 @@ export function SelectionBar({
     onClose,
 }: SelectionBarProps): ReactElement {
     const { t } = useLingui();
-    const emptyReason = count === 0 ? t`Nothing is selected` : undefined;
+    const emptyReason =
+        count === 0
+            ? t({ id: 'selection.empty', message: 'Nothing is selected' })
+            : undefined;
+    const limit = String(MAX_DOWNLOAD_MANY);
     const downloadBlockedReason =
         count > MAX_DOWNLOAD_MANY
-            ? t`At most ${MAX_DOWNLOAD_MANY} e-books can be downloaded at once`
+            ? t({
+                  id: 'selection.downloadLimit',
+                  message: `At most ${limit} e-books can be downloaded at once`,
+              })
             : undefined;
 
     return (
-        <div className={styles.bar} role="toolbar" aria-label={t`Selection`}>
+        <div
+            className={styles.bar}
+            role="toolbar"
+            aria-label={t({ id: 'selection.label', message: 'Selection' })}
+        >
             <b className={styles.count}>
-                <Trans>{count} selected</Trans>
+                <Trans id="selection.count">{count} selected</Trans>
             </b>
             <Action
                 icon="edit"
-                label={t`Edit`}
+                label={t({ id: 'common.edit', message: 'Edit' })}
                 blockedReason={emptyReason}
                 onClick={onEdit}
             />
             <Action
                 icon="label"
-                label={t`Set status`}
+                label={t({ id: 'selection.setStatus', message: 'Set status' })}
                 blockedReason={emptyReason}
                 onClick={onSetStatus}
             />
             <Action
                 icon="folder"
-                label={t`Set category`}
+                label={t({
+                    id: 'selection.setCategory',
+                    message: 'Set category',
+                })}
                 blockedReason={emptyReason}
                 onClick={onSetCategory}
             />
             <Action
                 icon="download"
-                label={t`Download`}
+                label={t({ id: 'common.download', message: 'Download' })}
                 blockedReason={emptyReason ?? downloadBlockedReason}
                 onClick={onDownload}
             />
-            <Action icon="delete" label={t`Delete`} unavailable />
+            <Action
+                icon="delete"
+                label={t({ id: 'common.delete', message: 'Delete' })}
+                unavailable
+            />
             <span className={styles.divider} />
             <button
                 type="button"
-                aria-label={t`Leave select mode`}
-                title={t`Leave select mode`}
+                aria-label={t({
+                    id: 'selection.leave',
+                    message: 'Leave select mode',
+                })}
+                title={t({
+                    id: 'selection.leave',
+                    message: 'Leave select mode',
+                })}
                 className={classNames(styles.action, styles.iconOnly)}
                 onClick={onClose}
             >

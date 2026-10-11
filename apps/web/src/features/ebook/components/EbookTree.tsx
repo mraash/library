@@ -76,7 +76,15 @@ export function EbookTree({
                         setCollapsed(anyOpen ? new Set(keys) : new Set());
                     }}
                 >
-                    {anyOpen ? t`Collapse all` : t`Expand all`}
+                    {anyOpen
+                        ? t({
+                              id: 'catalog.tree.collapseAll',
+                              message: 'Collapse all',
+                          })
+                        : t({
+                              id: 'catalog.tree.expandAll',
+                              message: 'Expand all',
+                          })}
                 </Button>
             </div>
             <GroupList groups={groups} {...rows} />
@@ -138,7 +146,11 @@ function Group({
                         group.category === null && styles.uncategorized,
                     )}
                 >
-                    {group.category?.name ?? t`Uncategorized`}
+                    {group.category?.name ??
+                        t({
+                            id: 'catalog.tree.uncategorized',
+                            message: 'Uncategorized',
+                        })}
                 </span>
             </button>
             {open ? (
@@ -208,7 +220,10 @@ function EbookRow({
             >
                 <input
                     type="checkbox"
-                    aria-label={t`Select ${title}`}
+                    aria-label={t({
+                        id: 'selection.selectEbook',
+                        message: `Select ${title}`,
+                    })}
                     className={choiceStyles.checkbox}
                     checked={isSelected}
                     onChange={() => {

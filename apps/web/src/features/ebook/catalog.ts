@@ -27,9 +27,21 @@ export type CatalogField = MetadataField | OrganizationField;
 /** The tree view groups the e-books under the category tree. */
 export function viewOptions(): readonly SegmentedOption<CatalogView>[] {
     return [
-        { value: 'grid', label: t`Grid`, icon: 'grid_view' },
-        { value: 'list', label: t`List`, icon: 'view_list' },
-        { value: 'tree', label: t`Tree`, icon: 'account_tree' },
+        {
+            value: 'grid',
+            label: t({ id: 'catalog.viewOption.grid', message: 'Grid' }),
+            icon: 'grid_view',
+        },
+        {
+            value: 'list',
+            label: t({ id: 'catalog.viewOption.list', message: 'List' }),
+            icon: 'view_list',
+        },
+        {
+            value: 'tree',
+            label: t({ id: 'catalog.viewOption.tree', message: 'Tree' }),
+            icon: 'account_tree',
+        },
     ];
 }
 
