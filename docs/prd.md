@@ -105,5 +105,5 @@ Serves 2-10 test users.
 
 #### E-09. Interface customization
 - Choose the theme: light, dark, or system
-- Choose the interface language: English or Latin
+- Choose the interface language: English, Russian, Latvian or Latin
 - Both choices are not synchronized between devices
