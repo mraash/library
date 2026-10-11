@@ -2,8 +2,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
-import { type Locale, LOCALE_NAMES, LOCALES } from '../../../lib/locale';
+import { LOCALE_NAMES, LOCALES, localeSchema } from '../../../lib/locale';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
+import { Select } from '../../../ui/Select';
 import { useSettings } from '../settings.context';
 import type { Theme } from '../theme';
 import styles from './SettingsPage.module.css';
@@ -18,10 +19,6 @@ export function SettingsPage(): ReactElement {
         { value: 'dark', label: t`Dark` },
         { value: 'system', label: t`System` },
     ];
-
-    const localeOptions: readonly SegmentedOption<Locale>[] = LOCALES.map(
-        (value) => ({ value, label: LOCALE_NAMES[value] }),
-    );
 
     return (
         <>
@@ -40,14 +37,22 @@ export function SettingsPage(): ReactElement {
                     />
                 </Section>
                 <Section title={t`Language`}>
-                    <Segmented
-                        label={t`Language`}
-                        options={localeOptions}
+                    <Select
+                        aria-label={t`Language`}
+                        className={styles.languageSelect}
                         value={locale}
-                        onChange={(next) => {
+                        onChange={(event) => {
+                            const next = localeSchema.parse(event.target.value);
+
                             void setLocale(next);
                         }}
-                    />
+                    >
+                        {LOCALES.map((value) => (
+                            <option key={value} value={value} lang={value}>
+                                {LOCALE_NAMES[value]}
+                            </option>
+                        ))}
+                    </Select>
                 </Section>
                 <p className={styles.note}>
                     <Trans>Both choices apply only on this device.</Trans>
