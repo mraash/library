@@ -1,0 +1,1099 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-11 13:30+0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: la\n"
+
+#: src/features/organization/components/CategoryDialog.tsx:165
+msgid "— Top level —"
+msgstr "— Gradus summus —"
+
+#. placeholder {0}: ids.length
+#: src/features/ebook/components/BulkEditDialog.tsx:218
+msgid "{0, plural, one {Edit # e-book} other {Edit # e-books}}"
+msgstr "{0, plural, one {Recensere # librum electronicum} other {Recensere # libros electronicos}}"
+
+#. placeholder {0}: field.name
+#: src/features/ebook/components/BulkEditDialog.tsx:305
+msgid "{0} value"
+msgstr "{0}: valor"
+
+#: src/features/ebook/components/SelectionBar.tsx:38
+msgid "{count} selected"
+msgstr "Delecti: {count}"
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:54
+msgid "{ebookCount, plural, one {Its value is removed from # e-book. This cannot be undone.} other {Its value is removed from # e-books. This cannot be undone.}}"
+msgstr "{ebookCount, plural, one {Valor ex # libro electronico delebitur. Hoc rescindi non potest.} other {Valor ex # libris electronicis delebitur. Hoc rescindi non potest.}}"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:80
+msgid "{fieldName}: {problem}"
+msgstr "{fieldName}: {problem}"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:84
+msgid "{fieldName}: enter a value"
+msgstr "{fieldName}: valorem inscribe"
+
+#: src/lib/validation.ts:55
+msgid "{maximum, plural, one {At most # character} other {At most # characters}}"
+msgstr "{maximum, plural, one {Non plus quam # littera} other {Non plus quam # litterae}}"
+
+#: src/lib/validation.ts:62
+msgid "{maximum, plural, one {At most # item} other {At most # items}}"
+msgstr "{maximum, plural, one {Non plus quam # res} other {Non plus quam # res}}"
+
+#: src/lib/validation.ts:37
+msgid "{minimum, plural, one {At least # character} other {At least # characters}}"
+msgstr "{minimum, plural, one {Saltem # littera} other {Saltem # litterae}}"
+
+#: src/lib/validation.ts:44
+msgid "{minimum, plural, one {At least # item} other {At least # items}}"
+msgstr "{minimum, plural, one {Saltem # res} other {Saltem # res}}"
+
+#: src/features/auth/password-form.schema.ts:10
+msgid "{PASSWORD_MIN_LENGTH, plural, one {At least # character} other {At least # characters}}"
+msgstr "{PASSWORD_MIN_LENGTH, plural, one {Saltem # littera} other {Saltem # litterae}}"
+
+#: src/features/ebook/file-size.ts:15
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: src/features/ebook/file-size.ts:23
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: src/features/metadata/field-values.ts:144
+msgid "{yearsBefore} BCE"
+msgstr "{yearsBefore} a.C.n."
+
+#: src/lib/validation.ts:77
+msgid "A default field already has this name"
+msgstr "Campus praefinitus iam hoc nomen habet"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:178
+msgid "A field no longer exists"
+msgstr "Campus quidam iam non exstat"
+
+#: src/lib/validation.ts:78
+msgid "A select field needs at least one option"
+msgstr "Campus electionis saltem unam optionem requirit"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:87
+#: src/features/ebook/components/EbookEditForm.tsx:513
+#: src/features/metadata/components/FieldValueInput.tsx:49
+msgid "Add"
+msgstr "Addere"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:43
+msgctxt "bulk edit operation"
+msgid "Add"
+msgstr "Addere"
+
+#: src/features/organization/pages/CategoriesPage.tsx:216
+msgid "Add a sub-category to {name}"
+msgstr "Subcategoriam categoriae “{name}” addere"
+
+#: src/features/organization/components/CategoryDialog.tsx:68
+#: src/features/organization/components/CategoryDialog.tsx:185
+#: src/features/organization/pages/CategoriesPage.tsx:67
+#: src/features/organization/pages/CategoriesPage.tsx:73
+msgid "Add category"
+msgstr "Categoriam addere"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:332
+msgid "Add change"
+msgstr "Mutationem addere"
+
+#: src/features/ebook/components/FilterConditions.tsx:91
+msgid "Add condition"
+msgstr "Condicionem addere"
+
+#: src/features/ebook/components/EbookEditForm.tsx:375
+msgid "Add description"
+msgstr "Descriptionem adde"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:116
+#: src/features/ebook/components/CatalogEmptyState.tsx:33
+#: src/features/ebook/pages/EbookListPage.tsx:203
+msgid "Add e-books"
+msgstr "Libros electronicos addere"
+
+#: src/features/ebook/components/CatalogEmptyState.tsx:29
+msgid "Add e-books by uploading files."
+msgstr "Libros electronicos adde, fasciculos imponendo."
+
+#: src/features/account/AccountPage.tsx:85
+msgid "Add email"
+msgstr "Inscriptionem electronicam addere"
+
+#: src/features/ebook/components/EbookEditForm.tsx:440
+#: src/features/metadata/components/CreateFieldDialog.tsx:104
+#: src/features/metadata/components/CreateFieldDialog.tsx:176
+#: src/features/metadata/pages/FieldListPage.tsx:75
+#: src/features/metadata/pages/FieldListPage.tsx:81
+msgid "Add field"
+msgstr "Campum addere"
+
+#: src/features/ebook/components/EbookEditForm.tsx:338
+msgid "Add ISBN"
+msgstr "ISBN adde"
+
+#: src/features/ebook/components/EbookEditForm.tsx:350
+msgid "Add number"
+msgstr "Numerum adde"
+
+#: src/features/ebook/components/EbookEditForm.tsx:325
+msgid "Add publisher"
+msgstr "Editorem adde"
+
+#: src/features/ebook/components/EbookEditForm.tsx:344
+msgid "Add series"
+msgstr "Seriem adde"
+
+#: src/features/organization/components/StatusDialog.tsx:58
+#: src/features/organization/components/StatusDialog.tsx:138
+#: src/features/organization/pages/StatusesPage.tsx:73
+#: src/features/organization/pages/StatusesPage.tsx:79
+msgid "Add status"
+msgstr "Statum addere"
+
+#: src/features/organization/pages/CategoriesPage.tsx:217
+msgid "Add sub-category"
+msgstr "Subcategoriam addere"
+
+#: src/features/ebook/components/EbookEditForm.tsx:459
+msgid "Add variant"
+msgstr "Formam addere"
+
+#: src/features/ebook/components/EbookEditForm.tsx:331
+msgid "Add year"
+msgstr "Annum adde"
+
+#: src/features/metadata/components/EditFieldDialog.tsx:141
+msgid "An option still chosen on an e-book cannot be removed."
+msgstr "Optio adhuc in libro electronico electa removeri non potest."
+
+#: src/features/ebook/components/BulkEditDialog.tsx:352
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:96
+#: src/features/ebook/components/CatalogToolbar.tsx:250
+msgid "Apply"
+msgstr "Adhibere"
+
+#: src/features/ebook/components/SortOptions.tsx:44
+msgid "Ascending"
+msgstr "Ascendens"
+
+#: src/lib/validation.ts:50
+msgid "At least {minimum}"
+msgstr "Saltem {minimum}"
+
+#: src/features/ebook/components/SelectionBar.tsx:32
+msgid "At most {MAX_DOWNLOAD_MANY} e-books can be downloaded at once"
+msgstr "Non plus quam {MAX_DOWNLOAD_MANY} libri electronici simul depromi possunt"
+
+#: src/lib/validation.ts:68
+msgid "At most {maximum}"
+msgstr "Non plus quam {maximum}"
+
+#: src/features/metadata/field-names.ts:18
+#: src/layout/Sidebar.tsx:85
+msgid "Authors"
+msgstr "Auctores"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:290
+#: src/features/ebook/pages/EbookDetailPage.tsx:291
+msgid "Back to catalog"
+msgstr "Ad catalogum redire"
+
+#: src/features/metadata/pages/FieldValuesPage.tsx:36
+#: src/features/metadata/pages/FieldValuesPage.tsx:37
+msgid "Back to fields"
+msgstr "Ad campos redire"
+
+#: src/features/auth/components/CheckEmailScreen.tsx:36
+#: src/features/auth/pages/ConfirmEmailPage.tsx:52
+#: src/features/auth/pages/NewPasswordPage.tsx:69
+#: src/features/auth/pages/ResetPasswordPage.tsx:90
+msgid "Back to log in"
+msgstr "Ad introitum redire"
+
+#: src/features/settings/pages/SettingsPage.tsx:53
+msgid "Both choices apply only on this device."
+msgstr "Utraque electio in hoc tantum instrumento valet."
+
+#: src/features/ebook/components/BulkEditDialog.tsx:343
+#: src/features/ebook/components/CatalogToolbar.tsx:242
+#: src/features/ebook/components/DeleteEbookDialog.tsx:47
+#: src/features/ebook/pages/EbookDetailPage.tsx:130
+#: src/features/ebook/pages/EbookDetailPage.tsx:148
+#: src/features/metadata/components/CreateFieldDialog.tsx:168
+#: src/features/metadata/components/DeleteFieldDialog.tsx:64
+#: src/features/metadata/components/EditFieldDialog.tsx:167
+#: src/features/organization/components/CategoryDialog.tsx:178
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:50
+#: src/features/organization/components/StatusDialog.tsx:131
+msgid "Cancel"
+msgstr "Abrogare"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:285
+#: src/features/ebook/pages/EbookListPage.tsx:152
+#: src/layout/Sidebar.tsx:39
+msgid "Catalog"
+msgstr "Catalogus"
+
+#: src/features/organization/pages/CategoriesPage.tsx:62
+#: src/layout/Sidebar.tsx:60
+msgid "Categories"
+msgstr "Categoriae"
+
+#: src/features/metadata/field-names.ts:32
+msgid "Category"
+msgstr "Categoria"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:273
+msgid "Change"
+msgstr "Mutatio"
+
+#: src/features/ebook/components/EbookEditForm.tsx:253
+msgid "Change cover"
+msgstr "Tegumentum mutare"
+
+#: src/features/account/AccountPage.tsx:100
+msgid "Change password"
+msgstr "Tesseram mutare"
+
+#: src/features/auth/components/CheckEmailScreen.tsx:28
+msgid "Check your email"
+msgstr "Epistulas tuas inspice"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:42
+msgctxt "bulk edit operation"
+msgid "Clear"
+msgstr "Vacuefacere"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:234
+msgid "Clear all"
+msgstr "Omnia vacuefacere"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:124
+#: src/features/ebook/components/BulkEditDialog.tsx:230
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:77
+msgid "Close"
+msgstr "Claudere"
+
+#: src/features/ebook/components/EbookTree.tsx:79
+msgid "Collapse all"
+msgstr "Omnia contrahere"
+
+#: src/features/account/AccountPage.tsx:67
+msgid "Confirmed"
+msgstr "Confirmata"
+
+#: src/features/account/AccountPage.tsx:94
+msgid "Connect Google"
+msgstr "Google coniungere"
+
+#: src/features/ebook/components/FilterConditions.tsx:34
+msgctxt "filter operator"
+msgid "contains"
+msgstr "continet"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:84
+msgid "Continue to catalog"
+msgstr "Ad catalogum pergere"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:86
+msgid "Continue to log in"
+msgstr "Ad introitum pergere"
+
+#: src/features/auth/components/GoogleSignInButton.tsx:24
+msgid "Continue with Google"
+msgstr "Per Google pergere"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:199
+#: src/features/ebook/components/CatalogEmptyState.tsx:36
+msgid "Create empty e-book"
+msgstr "Librum electronicum vacuum creare"
+
+#: src/features/settings/pages/SettingsPage.tsx:18
+msgid "Dark"
+msgstr "Obscurum"
+
+#: src/features/metadata/field-values.ts:152
+msgctxt "field type"
+msgid "Date"
+msgstr "Dies"
+
+#: src/features/ebook/components/SortOptions.tsx:35
+msgid "Date added"
+msgstr "Dies additionis"
+
+#: src/features/metadata/pages/FieldListPage.tsx:141
+#: src/features/organization/pages/StatusesPage.tsx:110
+msgid "Default"
+msgstr "Praefinitum"
+
+#: src/features/organization/pages/StatusesPage.tsx:102
+msgid "Default status"
+msgstr "Status praefinitus"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:52
+#: src/features/ebook/components/SelectionBar.tsx:64
+#: src/features/ebook/pages/EbookDetailPage.tsx:331
+#: src/features/metadata/components/DeleteFieldDialog.tsx:75
+#: src/features/metadata/pages/FieldListPage.tsx:176
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:55
+#: src/features/organization/pages/CategoriesPage.tsx:235
+#: src/features/organization/pages/StatusesPage.tsx:205
+msgid "Delete"
+msgstr "Delere"
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:43
+msgid "Delete “{fieldName}”?"
+msgstr "Delerene “{fieldName}”?"
+
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:40
+msgid "Delete “{name}”?"
+msgstr "Delerene “{name}”?"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:34
+msgid "Delete “{title}”?"
+msgstr "Delerene “{title}”?"
+
+#. placeholder {0}: field.name
+#. placeholder {0}: status.name
+#: src/features/metadata/pages/FieldListPage.tsx:175
+#: src/features/organization/pages/StatusesPage.tsx:201
+msgid "Delete {0}"
+msgstr "Delere “{0}”"
+
+#: src/features/organization/pages/CategoriesPage.tsx:234
+msgid "Delete {name}"
+msgstr "Delere “{name}”"
+
+#: src/features/ebook/components/SortOptions.tsx:45
+msgid "Descending"
+msgstr "Descendens"
+
+#: src/features/metadata/field-names.ts:25
+msgid "Description"
+msgstr "Descriptio"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:204
+msgid "Done"
+msgstr "Factum"
+
+#: src/features/ebook/components/SelectionBar.tsx:60
+#: src/features/ebook/pages/EbookDetailPage.tsx:186
+#: src/features/ebook/pages/EbookDetailPage.tsx:224
+msgid "Download"
+msgstr "Depromere"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:152
+msgid "Drop files here"
+msgstr "Fasciculos huc demitte"
+
+#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:121
+msgid "E-books"
+msgstr "Libri electronici"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:235
+msgid "Each change applies to every selected e-book."
+msgstr "Quaeque mutatio ad omnes libros electronicos delectos pertinet."
+
+#: src/lib/validation.ts:84
+msgid "Each custom field may change only once"
+msgstr "Quisque campus proprius semel tantum mutari potest"
+
+#: src/lib/validation.ts:85
+msgid "Each field may change only once"
+msgstr "Quisque campus semel tantum mutari potest"
+
+#: src/features/ebook/components/SelectionBar.tsx:42
+#: src/features/ebook/pages/EbookDetailPage.tsx:195
+#: src/features/ebook/pages/EbookDetailPage.tsx:232
+#: src/features/metadata/pages/FieldListPage.tsx:165
+#: src/features/organization/pages/CategoriesPage.tsx:226
+#: src/features/organization/pages/StatusesPage.tsx:188
+msgid "Edit"
+msgstr "Recensere"
+
+#. placeholder {0}: field.name
+#. placeholder {0}: status.name
+#: src/features/metadata/pages/FieldListPage.tsx:164
+#: src/features/organization/pages/StatusesPage.tsx:187
+msgid "Edit {0}"
+msgstr "Recensere “{0}”"
+
+#: src/features/organization/pages/CategoriesPage.tsx:225
+msgid "Edit {name}"
+msgstr "Recensere “{name}”"
+
+#: src/features/organization/components/CategoryDialog.tsx:66
+msgid "Edit category"
+msgstr "Categoriam recensere"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:137
+msgid "Edit e-book"
+msgstr "Librum electronicum recensere"
+
+#: src/features/metadata/components/EditFieldDialog.tsx:60
+msgid "Edit field"
+msgstr "Campum recensere"
+
+#: src/features/organization/components/StatusDialog.tsx:56
+msgid "Edit status"
+msgstr "Statum recensere"
+
+#: src/features/auth/pages/LogInPage.tsx:79
+#: src/features/auth/pages/ResetPasswordPage.tsx:75
+#: src/features/auth/pages/SignUpPage.tsx:65
+msgid "Email"
+msgstr "Inscriptio electronica"
+
+#: src/features/account/AccountPage.tsx:74
+msgid "Email actions"
+msgstr "Actiones inscriptionis"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:68
+msgid "Email confirmed"
+msgstr "Inscriptio confirmata"
+
+#: src/features/account/AccountPage.tsx:47
+msgid "Emails"
+msgstr "Inscriptiones electronicae"
+
+#: src/features/metadata/field-values.ts:89
+msgid "Enter a date"
+msgstr "Diem inscribe"
+
+#: src/features/metadata/field-values.ts:84
+msgid "Enter a number"
+msgstr "Numerum inscribe"
+
+#: src/lib/validation.ts:20
+msgid "Enter a valid email address"
+msgstr "Inscriptionem electronicam validam inscribe"
+
+#: src/lib/validation.ts:81
+msgid "Enter a year as a whole number"
+msgstr "Annum ut numerum integrum inscribe"
+
+#: src/lib/validation.ts:82
+msgid "Enter an ISBN of 10 or 13 digits"
+msgstr "ISBN decem vel tredecim notarum inscribe"
+
+#: src/lib/validation.ts:80
+msgid "Enter an ISO 639 language code"
+msgstr "Notam linguae ISO 639 inscribe"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:69
+msgid "Enter the email you use for Library. We will send a link to set a new password."
+msgstr "Inscriptionem electronicam inscribe qua in Library uteris. Nexum mittemus quo novam tesseram constituas."
+
+#: src/features/ebook/components/EbookTree.tsx:79
+msgid "Expand all"
+msgstr "Omnia explicare"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:244
+#: src/features/ebook/components/FilterConditions.tsx:122
+#: src/features/metadata/pages/FieldValuesPage.tsx:46
+msgid "Field"
+msgstr "Campus"
+
+#: src/features/metadata/pages/FieldListPage.tsx:65
+#: src/layout/Sidebar.tsx:48
+msgid "Fields"
+msgstr "Campi"
+
+#: src/features/ebook/components/EbookDetails.tsx:86
+msgid "File"
+msgstr "Fasciculus"
+
+#: src/features/ebook/components/EbookEditForm.tsx:539
+msgid "File name"
+msgstr "Nomen fasciculi"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:132
+#: src/features/ebook/components/CatalogToolbar.tsx:201
+#: src/features/ebook/components/CatalogToolbar.tsx:218
+msgid "Filter"
+msgstr "Colum"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:128
+msgid "For {email}"
+msgstr "Pro {email}"
+
+#: src/features/auth/pages/LogInPage.tsx:94
+msgid "Forgot password?"
+msgstr "Tesseram oblitus es?"
+
+#: src/features/ebook/components/EbookTable.tsx:92
+#: src/features/ebook/components/FilterConditions.tsx:144
+msgid "Format"
+msgstr "Forma"
+
+#: src/features/account/AccountPage.tsx:88
+msgid "Google account"
+msgstr "Ratio Google"
+
+#: src/features/ebook/catalog.ts:30
+msgid "Grid"
+msgstr "Craticula"
+
+#: src/features/organization/pages/CategoriesPage.tsx:185
+msgid "Has e-books"
+msgstr "Libros electronicos habet"
+
+#: src/features/organization/pages/CategoriesPage.tsx:181
+msgid "Has sub-categories"
+msgstr "Subcategorias habet"
+
+#: src/ui/PasswordField.tsx:54
+msgid "Hide password"
+msgstr "Tesseram celare"
+
+#: src/features/organization/pages/StatusesPage.tsx:204
+msgid "In use"
+msgstr "In usu"
+
+#: src/lib/validation.ts:21
+msgid "Invalid format"
+msgstr "Forma invalida"
+
+#: src/lib/validation.ts:25
+#: src/lib/validation.ts:27
+msgid "Invalid value"
+msgstr "Valor invalidus"
+
+#: src/features/ebook/components/FilterConditions.tsx:30
+msgctxt "filter operator"
+msgid "is"
+msgstr "est"
+
+#: src/features/ebook/components/FilterConditions.tsx:41
+msgctxt "filter operator"
+msgid "is after"
+msgstr "est post"
+
+#: src/features/ebook/components/FilterConditions.tsx:37
+msgctxt "filter operator"
+msgid "is before"
+msgstr "est ante"
+
+#: src/features/ebook/components/FilterConditions.tsx:44
+msgctxt "filter operator"
+msgid "is empty"
+msgstr "vacuum est"
+
+#: src/features/ebook/components/FilterConditions.tsx:38
+msgctxt "filter operator"
+msgid "is less than"
+msgstr "minus est quam"
+
+#: src/features/ebook/components/FilterConditions.tsx:42
+msgctxt "filter operator"
+msgid "is more than"
+msgstr "maius est quam"
+
+#: src/features/ebook/components/FilterConditions.tsx:32
+msgctxt "filter operator"
+msgid "is not"
+msgstr "non est"
+
+#: src/features/ebook/components/FilterConditions.tsx:46
+msgctxt "filter operator"
+msgid "is not empty"
+msgstr "vacuum non est"
+
+#: src/features/metadata/field-names.ts:22
+msgid "ISBN"
+msgstr "ISBN"
+
+#: src/features/metadata/field-names.ts:19
+#: src/features/settings/pages/SettingsPage.tsx:42
+#: src/features/settings/pages/SettingsPage.tsx:44
+msgid "Language"
+msgstr "Lingua"
+
+#: src/features/ebook/components/SelectionBar.tsx:68
+#: src/features/ebook/components/SelectionBar.tsx:69
+msgid "Leave select mode"
+msgstr "Modum delectus relinquere"
+
+#: src/features/settings/pages/SettingsPage.tsx:17
+msgid "Light"
+msgstr "Clarum"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:58
+msgid "Link has expired"
+msgstr "Nexus exspiravit"
+
+#: src/features/ebook/catalog.ts:31
+msgid "List"
+msgstr "Index"
+
+#: src/features/metadata/field-values.ts:155
+msgctxt "field type"
+msgid "List"
+msgstr "Index"
+
+#: src/features/account/AccountPage.tsx:50
+#: src/features/ebook/pages/EbookDetailPage.tsx:99
+#: src/features/ebook/pages/EbookListPage.tsx:256
+#: src/features/metadata/pages/FieldListPage.tsx:92
+#: src/features/metadata/pages/FieldValuesPage.tsx:51
+#: src/features/organization/pages/CategoriesPage.tsx:82
+#: src/features/organization/pages/StatusesPage.tsx:88
+msgid "Loading…"
+msgstr "Oneratur…"
+
+#: src/features/auth/components/AuthTabs.tsx:22
+#: src/features/auth/pages/LogInPage.tsx:101
+msgid "Log in"
+msgstr "Intrare"
+
+#: src/features/account/AccountPage.tsx:111
+msgid "Log out"
+msgstr "Exire"
+
+#: src/features/metadata/field-values.ts:150
+msgctxt "field type"
+msgid "Long text"
+msgstr "Textus longus"
+
+#: src/layout/Sidebar.tsx:30
+msgid "Main"
+msgstr "Navigatio principalis"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:200
+#: src/features/ebook/pages/EbookDetailPage.tsx:201
+#: src/features/ebook/pages/EbookDetailPage.tsx:242
+msgid "More actions"
+msgstr "Plures actiones"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:117
+#: src/features/metadata/components/EditFieldDialog.tsx:127
+#: src/features/metadata/pages/FieldListPage.tsx:109
+#: src/features/organization/components/CategoryDialog.tsx:159
+#: src/features/organization/components/StatusDialog.tsx:118
+#: src/features/organization/pages/CategoriesPage.tsx:103
+#: src/features/organization/pages/StatusesPage.tsx:113
+msgid "Name"
+msgstr "Nomen"
+
+#: src/layout/AppShell.tsx:54
+msgid "Navigation"
+msgstr "Navigatio"
+
+#. placeholder {0}: status.name
+#: src/features/organization/pages/StatusesPage.tsx:159
+msgid "New e-books get {0}"
+msgstr "Libri electronici novi statum “{0}” accipiunt"
+
+#: src/features/organization/pages/StatusesPage.tsx:131
+msgid "New e-books get no status"
+msgstr "Libri electronici novi nullum statum accipiunt"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:125
+#: src/features/auth/pages/NewPasswordPage.tsx:131
+msgid "New password"
+msgstr "Tessera nova"
+
+#: src/features/metadata/components/FieldValueInput.tsx:102
+#: src/features/metadata/field-values.ts:126
+msgid "No"
+msgstr "Non"
+
+#: src/features/organization/pages/CategoriesPage.tsx:97
+msgid "No categories yet."
+msgstr "Nullae categoriae adhuc."
+
+#: src/features/metadata/pages/FieldValuesPage.tsx:63
+msgid "No e-book has a value in this field."
+msgstr "Nullus liber electronicus valorem in hoc campo habet."
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:49
+msgid "No e-book has a value in this field. This cannot be undone."
+msgstr "Nullus liber electronicus valorem in hoc campo habet. Hoc rescindi non potest."
+
+#: src/features/ebook/pages/EbookListPage.tsx:268
+msgid "No e-books match the search or filter."
+msgstr "Nulli libri electronici quaestioni vel colo congruunt."
+
+#: src/features/ebook/components/EbookCover.tsx:53
+msgid "No file"
+msgstr "Nullus fasciculus"
+
+#: src/ui/button-look.ts:26
+msgid "Not available yet"
+msgstr "Nondum praesto est"
+
+#: src/features/auth/session.store.ts:84
+msgid "Not signed in"
+msgstr "Non intrasti"
+
+#: src/features/ebook/components/SelectionBar.tsx:29
+msgid "Nothing is selected"
+msgstr "Nihil delectum est"
+
+#: src/features/metadata/field-values.ts:151
+msgctxt "field type"
+msgid "Number"
+msgstr "Numerus"
+
+#: src/features/ebook/components/EbookEditForm.tsx:349
+msgid "Number in series"
+msgstr "Numerus in serie"
+
+#: src/lib/validation.ts:79
+msgid "Only a select field has options"
+msgstr "Solus campus electionis optiones habet"
+
+#: src/layout/PageHeader.tsx:87
+msgid "Open navigation"
+msgstr "Navigationem aperire"
+
+#: src/features/ebook/components/FilterConditions.tsx:154
+msgid "Operator"
+msgstr "Operator"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:139
+#: src/features/metadata/components/EditFieldDialog.tsx:140
+msgid "Options"
+msgstr "Optiones"
+
+#: src/lib/validation.ts:83
+msgid "Options must be unique"
+msgstr "Optiones singulares esse debent"
+
+#: src/features/auth/pages/LogInPage.tsx:103
+#: src/features/auth/pages/SignUpPage.tsx:90
+msgid "or"
+msgstr "vel"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:155
+msgid "or <0>browse</0>"
+msgstr "vel <0>elige</0>"
+
+#: src/features/organization/components/CategoryDialog.tsx:163
+msgid "Parent"
+msgstr "Categoria superior"
+
+#: src/features/account/AccountPage.tsx:98
+#: src/features/auth/pages/LogInPage.tsx:87
+#: src/features/auth/pages/SignUpPage.tsx:73
+msgid "Password"
+msgstr "Tessera"
+
+#: src/features/auth/password-form.schema.ts:18
+msgid "Passwords do not match"
+msgstr "Tesserae non congruunt"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:140
+msgid "Press Enter after each option."
+msgstr "Post quamque optionem Enter preme."
+
+#: src/features/account/AccountPage.tsx:62
+msgid "Primary"
+msgstr "Prima"
+
+#: src/features/metadata/field-names.ts:20
+msgid "Publisher"
+msgstr "Editor"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:44
+msgctxt "bulk edit operation"
+msgid "Remove"
+msgstr "Removere"
+
+#: src/ui/ChipInput.tsx:68
+#: src/ui/ChipInput.tsx:69
+msgid "Remove {item}"
+msgstr "Removere “{item}”"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:294
+#: src/features/ebook/components/BulkEditDialog.tsx:295
+msgid "Remove change"
+msgstr "Mutationem removere"
+
+#: src/features/ebook/components/FilterConditions.tsx:189
+#: src/features/ebook/components/FilterConditions.tsx:190
+msgid "Remove condition"
+msgstr "Condicionem removere"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:138
+#: src/features/auth/pages/SignUpPage.tsx:79
+msgid "Repeat password"
+msgstr "Tesseram itera"
+
+#: src/features/ebook/components/EbookEditForm.tsx:261
+msgid "Replace file"
+msgstr "Fasciculum substituere"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:36
+msgid "Request a new confirmation link for <0>{email}</0>."
+msgstr "Novum nexum confirmationis pro <0>{email}</0> pete."
+
+#: src/lib/api.ts:135
+msgid "Request failed with status {status}"
+msgstr "Petitio defecit statu {status}"
+
+#: src/lib/validation.ts:24
+#: src/lib/validation.ts:36
+msgid "Required"
+msgstr "Necessarium"
+
+#: src/features/auth/components/ResendEmailButton.tsx:63
+msgid "Resend email"
+msgstr "Epistulam iterum mittere"
+
+#. placeholder {0}: formatCountdown(remainingSeconds)
+#: src/features/auth/components/ResendEmailButton.tsx:62
+msgid "Resend email · {0}"
+msgstr "Epistulam iterum mittere · {0}"
+
+#: src/features/auth/pages/ResetPasswordCheckEmailPage.tsx:19
+msgid "Reset link sent to <0>{email}</0>"
+msgstr "Nexus restituendi ad <0>{email}</0> missus est"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:66
+msgid "Reset password"
+msgstr "Tesseram restituere"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:152
+#: src/features/metadata/components/EditFieldDialog.tsx:171
+#: src/features/organization/components/CategoryDialog.tsx:183
+#: src/features/organization/components/StatusDialog.tsx:136
+msgid "Save"
+msgstr "Servare"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:147
+msgid "Save and log in"
+msgstr "Servare et intrare"
+
+#: src/features/ebook/pages/EbookListPage.tsx:186
+msgid "Search"
+msgstr "Quaerere"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:109
+#: src/features/ebook/components/CatalogToolbar.tsx:110
+msgid "Search by title"
+msgstr "Per titulum quaerere"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:78
+msgid "Select"
+msgstr "Deligere"
+
+#: src/features/metadata/field-values.ts:154
+msgctxt "field type"
+msgid "Select"
+msgstr "Electio"
+
+#: src/features/ebook/components/EbookGrid.tsx:71
+#: src/features/ebook/components/EbookTable.tsx:143
+#: src/features/ebook/components/EbookTree.tsx:211
+msgid "Select {title}"
+msgstr "Deligere “{title}”"
+
+#: src/features/ebook/components/EbookTable.tsx:60
+msgid "Select all"
+msgstr "Omnes deligere"
+
+#: src/features/ebook/components/SelectionBar.tsx:36
+msgid "Selection"
+msgstr "Delectus"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:47
+#: src/features/auth/pages/NewPasswordPage.tsx:66
+msgid "Send new link"
+msgstr "Novum nexum mittere"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:86
+msgid "Send reset link"
+msgstr "Nexum restituendi mittere"
+
+#: src/features/metadata/field-names.ts:23
+msgid "Series"
+msgstr "Series"
+
+#: src/features/metadata/field-names.ts:24
+msgid "Series number"
+msgstr "Numerus in serie"
+
+#: src/features/account/AccountPage.tsx:103
+msgid "Session"
+msgstr "Sessio"
+
+#: src/features/ebook/components/SelectionBar.tsx:54
+msgid "Set category"
+msgstr "Categoriam statuere"
+
+#: src/features/ebook/components/SelectionBar.tsx:48
+msgid "Set status"
+msgstr "Statum statuere"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:41
+msgctxt "bulk edit operation"
+msgid "Set to"
+msgstr "Statuere"
+
+#: src/features/settings/pages/SettingsPage.tsx:30
+#: src/layout/Sidebar.tsx:104
+msgid "Settings"
+msgstr "Optiones"
+
+#: src/ui/PasswordField.tsx:54
+msgid "Show password"
+msgstr "Tesseram ostendere"
+
+#: src/features/auth/components/AuthTabs.tsx:31
+#: src/features/auth/pages/SignUpPage.tsx:88
+msgid "Sign up"
+msgstr "Nomen dare"
+
+#: src/features/auth/pages/GoogleSignInPage.tsx:15
+msgid "Signing in…"
+msgstr "Intratur…"
+
+#: src/lib/forms.ts:20
+msgid "Something went wrong"
+msgstr "Aliquid erravit"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:141
+msgid "Sort"
+msgstr "Ordinare"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:67
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:80
+msgid "Sort and filter"
+msgstr "Ordinare et colare"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:120
+#: src/features/ebook/components/CatalogToolbar.tsx:154
+#: src/features/ebook/components/SortOptions.tsx:68
+msgid "Sort by"
+msgstr "Ordinare per"
+
+#: src/features/ebook/components/SortOptions.tsx:89
+msgid "Sort direction"
+msgstr "Directio ordinis"
+
+#: src/features/metadata/field-names.ts:33
+#: src/features/organization/pages/StatusesPage.tsx:68
+#: src/layout/Sidebar.tsx:72
+msgid "Status"
+msgstr "Status"
+
+#: src/features/settings/pages/SettingsPage.tsx:19
+msgid "System"
+msgstr "Systematis"
+
+#: src/features/metadata/field-names.ts:26
+msgid "Tags"
+msgstr "Notae"
+
+#: src/features/metadata/field-values.ts:149
+msgctxt "field type"
+msgid "Text"
+msgstr "Textus"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:124
+msgid "The type cannot be changed later."
+msgstr "Genus postea mutari non potest."
+
+#: src/features/settings/pages/SettingsPage.tsx:34
+#: src/features/settings/pages/SettingsPage.tsx:36
+msgid "Theme"
+msgstr "Thema"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:74
+msgid "This address was already confirmed."
+msgstr "Haec inscriptio iam confirmata erat."
+
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:45
+msgid "This cannot be undone."
+msgstr "Hoc rescindi non potest."
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:31
+msgid "This link has expired"
+msgstr "Hic nexus exspiravit"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:39
+msgid "This removes the e-book and its file. This cannot be undone."
+msgstr "Liber electronicus et fasciculus eius delebuntur. Hoc rescindi non potest."
+
+#: src/features/metadata/field-names.ts:17
+msgid "Title"
+msgstr "Titulus"
+
+#: src/features/ebook/catalog.ts:32
+msgid "Tree"
+msgstr "Arbor"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:123
+#: src/features/metadata/components/EditFieldDialog.tsx:132
+#: src/features/metadata/pages/FieldListPage.tsx:112
+msgid "Type"
+msgstr "Genus"
+
+#: src/features/ebook/components/EbookTree.tsx:141
+msgid "Uncategorized"
+msgstr "Sine categoria"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:74
+msgid "Unsupported format"
+msgstr "Forma non sustentata"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:247
+msgid "Uploading {filename}"
+msgstr "{filename} imponitur"
+
+#: src/features/account/AccountPage.tsx:43
+#: src/layout/Sidebar.tsx:95
+msgid "User"
+msgstr "Usor"
+
+#: src/features/ebook/components/FilterConditions.tsx:173
+msgid "Value"
+msgstr "Valor"
+
+#: src/features/ebook/components/EbookEditForm.tsx:451
+msgid "Variants"
+msgstr "Formae"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:102
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:105
+#: src/features/ebook/components/CatalogToolbar.tsx:64
+msgid "View"
+msgstr "Aspectus"
+
+#: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
+msgid "We sent a confirmation link to<0/><1>{email}</1>"
+msgstr "Nexum confirmationis misimus ad<0/><1>{email}</1>"
+
+#: src/features/metadata/field-names.ts:21
+msgid "Year"
+msgstr "Annus"
+
+#: src/features/metadata/components/FieldValueInput.tsx:101
+#: src/features/metadata/field-values.ts:126
+msgid "Yes"
+msgstr "Ita"
+
+#: src/features/metadata/field-values.ts:153
+msgctxt "field type"
+msgid "Yes/no"
+msgstr "Ita/non"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:72
+msgid "Your account is ready."
+msgstr "Ratio tua parata est."
+
+#: src/features/ebook/components/CatalogEmptyState.tsx:26
+msgid "Your catalog is empty"
+msgstr "Catalogus tuus vacuus est"

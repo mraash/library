@@ -16,12 +16,14 @@ import {
     yearSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { type ReactElement, useId, useState } from 'react';
 import { type Control, Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import { ChipInput } from '../../../ui/ChipInput';
@@ -30,6 +32,7 @@ import fieldStyles from '../../../ui/Field.module.css';
 import { TextField } from '../../../ui/TextField';
 import { CreateFieldDialog } from '../../metadata/components/CreateFieldDialog';
 import { FieldValueInput } from '../../metadata/components/FieldValueInput';
+import { defaultFieldName } from '../../metadata/field-names';
 import {
     type DraftValue,
     ebookFieldValue,
@@ -173,6 +176,7 @@ function LoadedEbookEditForm({
 }: EbookEditFormProps & {
     readonly fields: readonly MetadataField[];
 }): ReactElement {
+    const { t } = useLingui();
     const [addingField, setAddingField] = useState(false);
     const organizationFields = useOrganizationFields();
     const customFields = fields.filter((field) => field.isCustom);
@@ -183,7 +187,7 @@ function LoadedEbookEditForm({
         setError,
         formState: { errors },
     } = useForm<EbookFormInput, unknown, EbookForm>({
-        resolver: zodResolver(ebookFormSchema),
+        resolver: localizedResolver(zodResolver(ebookFormSchema)),
         defaultValues: defaultValues(ebook, fields),
     });
 
@@ -246,7 +250,7 @@ function LoadedEbookEditForm({
                         fullWidth
                         unavailable
                     >
-                        Change cover
+                        <Trans>Change cover</Trans>
                     </Button>
                     <Button
                         variant="secondary"
@@ -254,7 +258,7 @@ function LoadedEbookEditForm({
                         fullWidth
                         unavailable
                     >
-                        Replace file
+                        <Trans>Replace file</Trans>
                     </Button>
                 </div>
                 <FileNameField ebook={ebook} />
@@ -265,7 +269,7 @@ function LoadedEbookEditForm({
                 <div className={styles.fields}>
                     <div className={styles.wide}>
                         <TextField
-                            label="Title"
+                            label={defaultFieldName('title')}
                             className={styles.titleInput}
                             error={errors.title?.message}
                             {...register('title')}
@@ -274,7 +278,7 @@ function LoadedEbookEditForm({
                     <ListField
                         control={control}
                         name="authors"
-                        label="Authors"
+                        label={defaultFieldName('authors')}
                         error={errors.authors?.message}
                     />
                     {organizationFields.map((field) => (
@@ -297,7 +301,7 @@ function LoadedEbookEditForm({
                         name="language"
                         render={({ field }) => (
                             <DraftField
-                                label="Language"
+                                label={defaultFieldName('language')}
                                 error={errors.language?.message}
                             >
                                 {(id) => (
@@ -317,33 +321,33 @@ function LoadedEbookEditForm({
                         )}
                     />
                     <TextField
-                        label="Publisher"
-                        placeholder="Add publisher"
+                        label={defaultFieldName('publisher')}
+                        placeholder={t`Add publisher`}
                         error={errors.publisher?.message}
                         {...register('publisher')}
                     />
                     <TextField
-                        label="Year"
-                        placeholder="Add year"
+                        label={defaultFieldName('year')}
+                        placeholder={t`Add year`}
                         inputMode="numeric"
                         error={errors.year?.message}
                         {...register('year')}
                     />
                     <TextField
-                        label="ISBN"
-                        placeholder="Add ISBN"
+                        label={defaultFieldName('isbn')}
+                        placeholder={t`Add ISBN`}
                         error={errors.isbn?.message}
                         {...register('isbn')}
                     />
                     <TextField
-                        label="Series"
-                        placeholder="Add series"
+                        label={defaultFieldName('series')}
+                        placeholder={t`Add series`}
                         error={errors.series?.message}
                         {...register('series')}
                     />
                     <TextField
-                        label="Number in series"
-                        placeholder="Add number"
+                        label={t`Number in series`}
+                        placeholder={t`Add number`}
                         inputMode="decimal"
                         error={errors.seriesNumber?.message}
                         {...register('seriesNumber')}
@@ -351,12 +355,12 @@ function LoadedEbookEditForm({
                     <ListField
                         control={control}
                         name="tags"
-                        label="Tags"
+                        label={defaultFieldName('tags')}
                         error={errors.tags?.message}
                     />
                     <div className={styles.wide}>
                         <DraftField
-                            label="Description"
+                            label={defaultFieldName('description')}
                             error={errors.description?.message}
                         >
                             {(id) => (
@@ -368,7 +372,7 @@ function LoadedEbookEditForm({
                                         errors.description !== undefined &&
                                             fieldStyles.controlInvalid,
                                     )}
-                                    placeholder="Add description"
+                                    placeholder={t`Add description`}
                                     rows={6}
                                     {...register('description')}
                                 />
@@ -433,7 +437,7 @@ function LoadedEbookEditForm({
                                 setAddingField(true);
                             }}
                         >
-                            Add field
+                            <Trans>Add field</Trans>
                         </Button>
                     </div>
                 </div>
@@ -443,14 +447,16 @@ function LoadedEbookEditForm({
                     </p>
                 )}
                 <div className={styles.variants}>
-                    <h2 className={styles.variantsTitle}>Variants</h2>
+                    <h2 className={styles.variantsTitle}>
+                        <Trans>Variants</Trans>
+                    </h2>
                     <Button
                         variant="secondary"
                         size="small"
                         leadingIcon="library_add"
                         unavailable
                     >
-                        Add variant
+                        <Trans>Add variant</Trans>
                     </Button>
                 </div>
             </div>
@@ -492,6 +498,8 @@ function ListField({
     label,
     error,
 }: ListFieldProps): ReactElement {
+    const { t } = useLingui();
+
     return (
         <div className={styles.wide}>
             <Controller
@@ -502,7 +510,7 @@ function ListField({
                         {(id) => (
                             <ChipInput
                                 id={id}
-                                placeholder="Add"
+                                placeholder={t`Add`}
                                 maxLength={LIST_ITEM_MAX_LENGTH}
                                 value={field.value}
                                 invalid={error !== undefined}
@@ -518,6 +526,7 @@ function ListField({
 
 /** The file's name without its extension; renaming is not possible yet. */
 function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
+    const { t } = useLingui();
     const id = useId();
     const filename = ebook.originalFilename ?? '';
     const dot = filename.lastIndexOf('.');
@@ -527,7 +536,7 @@ function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
     return (
         <div className={classNames(fieldStyles.field, styles.fileName)}>
             <label className={fieldStyles.label} htmlFor={id}>
-                File name
+                <Trans>File name</Trans>
             </label>
             <div
                 className={classNames(
@@ -539,7 +548,7 @@ function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
                     id={id}
                     className={fieldStyles.bareInput}
                     value={stem}
-                    title={UNAVAILABLE_TITLE}
+                    title={t(UNAVAILABLE_TITLE)}
                     disabled
                     readOnly
                 />

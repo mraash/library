@@ -1,4 +1,6 @@
 import type { EbookSortField, SortDirection } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react/macro';
 import { type ReactElement, useId } from 'react';
 
 import choiceStyles from '../../../ui/Choice.module.css';
@@ -30,17 +32,19 @@ function sortChoices(fields: readonly CatalogField[]): SortChoice[] {
         ...sortable
             .filter((field) => LEADING_FIELDS.includes(field.key))
             .map(choice),
-        { field: 'createdAt', label: 'Date added' },
+        { field: 'createdAt', label: t`Date added` },
         ...sortable
             .filter((field) => !LEADING_FIELDS.includes(field.key))
             .map(choice),
     ];
 }
 
-const DIRECTION_OPTIONS: readonly SegmentedOption<SortDirection>[] = [
-    { value: 'asc', label: 'Ascending' },
-    { value: 'desc', label: 'Descending' },
-];
+function directionOptions(): readonly SegmentedOption<SortDirection>[] {
+    return [
+        { value: 'asc', label: t`Ascending` },
+        { value: 'desc', label: t`Descending` },
+    ];
+}
 
 interface SortOptionsProps {
     readonly fields: readonly CatalogField[];
@@ -55,12 +59,13 @@ export function SortOptions({
     onChange,
 }: SortOptionsProps): ReactElement {
     const name = useId();
+    const { t } = useLingui();
 
     return (
         <>
             <div
                 role="radiogroup"
-                aria-label="Sort by"
+                aria-label={t`Sort by`}
                 className={styles.choices}
             >
                 {sortChoices(fields).map((choice) => (
@@ -81,8 +86,8 @@ export function SortOptions({
             <div className={overlayStyles.separator} />
             <div className={styles.direction}>
                 <Segmented
-                    label="Sort direction"
-                    options={DIRECTION_OPTIONS}
+                    label={t`Sort direction`}
+                    options={directionOptions()}
                     value={value.direction}
                     fullWidth
                     onChange={(direction) => {

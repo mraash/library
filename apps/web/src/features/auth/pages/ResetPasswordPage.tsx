@@ -4,10 +4,12 @@ import {
     emailRequestSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Link, useNavigate } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { TextField } from '../../../ui/TextField';
 import linkStyles from '../../../ui/TextLink.module.css';
@@ -25,6 +27,7 @@ import { toFormError } from './submit';
 /** Screen a-06. */
 export function ResetPasswordPage(): ReactElement {
     const navigate = useNavigate();
+    const { t } = useLingui();
 
     const {
         register,
@@ -32,7 +35,7 @@ export function ResetPasswordPage(): ReactElement {
         setError,
         formState: { errors, isSubmitting },
     } = useForm<EmailInput, unknown, EmailRequest>({
-        resolver: zodResolver(emailRequestSchema),
+        resolver: localizedResolver(zodResolver(emailRequestSchema)),
     });
 
     const submit = async (values: EmailRequest): Promise<void> => {
@@ -59,13 +62,17 @@ export function ResetPasswordPage(): ReactElement {
                     void handleSubmit(submit)(event);
                 }}
             >
-                <AuthHeading>Reset password</AuthHeading>
+                <AuthHeading>
+                    <Trans>Reset password</Trans>
+                </AuthHeading>
                 <AuthText muted>
-                    Enter the email you use for Library. We will send a link to
-                    set a new password.
+                    <Trans>
+                        Enter the email you use for Library. We will send a link
+                        to set a new password.
+                    </Trans>
                 </AuthText>
                 <TextField
-                    label="Email"
+                    label={t`Email`}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -76,11 +83,11 @@ export function ResetPasswordPage(): ReactElement {
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    Send reset link
+                    <Trans>Send reset link</Trans>
                 </Button>
                 <div className={styles.rowCenter}>
                     <Link to="/login" className={linkStyles.link}>
-                        Back to log in
+                        <Trans>Back to log in</Trans>
                     </Link>
                 </div>
             </AuthPanel>

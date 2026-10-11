@@ -1,0 +1,1099 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-11 13:30+0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/features/organization/components/CategoryDialog.tsx:165
+msgid "— Top level —"
+msgstr "— Top level —"
+
+#. placeholder {0}: ids.length
+#: src/features/ebook/components/BulkEditDialog.tsx:218
+msgid "{0, plural, one {Edit # e-book} other {Edit # e-books}}"
+msgstr "{0, plural, one {Edit # e-book} other {Edit # e-books}}"
+
+#. placeholder {0}: field.name
+#: src/features/ebook/components/BulkEditDialog.tsx:305
+msgid "{0} value"
+msgstr "{0} value"
+
+#: src/features/ebook/components/SelectionBar.tsx:38
+msgid "{count} selected"
+msgstr "{count} selected"
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:54
+msgid "{ebookCount, plural, one {Its value is removed from # e-book. This cannot be undone.} other {Its value is removed from # e-books. This cannot be undone.}}"
+msgstr "{ebookCount, plural, one {Its value is removed from # e-book. This cannot be undone.} other {Its value is removed from # e-books. This cannot be undone.}}"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:80
+msgid "{fieldName}: {problem}"
+msgstr "{fieldName}: {problem}"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:84
+msgid "{fieldName}: enter a value"
+msgstr "{fieldName}: enter a value"
+
+#: src/lib/validation.ts:55
+msgid "{maximum, plural, one {At most # character} other {At most # characters}}"
+msgstr "{maximum, plural, one {At most # character} other {At most # characters}}"
+
+#: src/lib/validation.ts:62
+msgid "{maximum, plural, one {At most # item} other {At most # items}}"
+msgstr "{maximum, plural, one {At most # item} other {At most # items}}"
+
+#: src/lib/validation.ts:37
+msgid "{minimum, plural, one {At least # character} other {At least # characters}}"
+msgstr "{minimum, plural, one {At least # character} other {At least # characters}}"
+
+#: src/lib/validation.ts:44
+msgid "{minimum, plural, one {At least # item} other {At least # items}}"
+msgstr "{minimum, plural, one {At least # item} other {At least # items}}"
+
+#: src/features/auth/password-form.schema.ts:10
+msgid "{PASSWORD_MIN_LENGTH, plural, one {At least # character} other {At least # characters}}"
+msgstr "{PASSWORD_MIN_LENGTH, plural, one {At least # character} other {At least # characters}}"
+
+#: src/features/ebook/file-size.ts:15
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: src/features/ebook/file-size.ts:23
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: src/features/metadata/field-values.ts:144
+msgid "{yearsBefore} BCE"
+msgstr "{yearsBefore} BCE"
+
+#: src/lib/validation.ts:77
+msgid "A default field already has this name"
+msgstr "A default field already has this name"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:178
+msgid "A field no longer exists"
+msgstr "A field no longer exists"
+
+#: src/lib/validation.ts:78
+msgid "A select field needs at least one option"
+msgstr "A select field needs at least one option"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:87
+#: src/features/ebook/components/EbookEditForm.tsx:513
+#: src/features/metadata/components/FieldValueInput.tsx:49
+msgid "Add"
+msgstr "Add"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:43
+msgctxt "bulk edit operation"
+msgid "Add"
+msgstr "Add"
+
+#: src/features/organization/pages/CategoriesPage.tsx:216
+msgid "Add a sub-category to {name}"
+msgstr "Add a sub-category to {name}"
+
+#: src/features/organization/components/CategoryDialog.tsx:68
+#: src/features/organization/components/CategoryDialog.tsx:185
+#: src/features/organization/pages/CategoriesPage.tsx:67
+#: src/features/organization/pages/CategoriesPage.tsx:73
+msgid "Add category"
+msgstr "Add category"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:332
+msgid "Add change"
+msgstr "Add change"
+
+#: src/features/ebook/components/FilterConditions.tsx:91
+msgid "Add condition"
+msgstr "Add condition"
+
+#: src/features/ebook/components/EbookEditForm.tsx:375
+msgid "Add description"
+msgstr "Add description"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:116
+#: src/features/ebook/components/CatalogEmptyState.tsx:33
+#: src/features/ebook/pages/EbookListPage.tsx:203
+msgid "Add e-books"
+msgstr "Add e-books"
+
+#: src/features/ebook/components/CatalogEmptyState.tsx:29
+msgid "Add e-books by uploading files."
+msgstr "Add e-books by uploading files."
+
+#: src/features/account/AccountPage.tsx:85
+msgid "Add email"
+msgstr "Add email"
+
+#: src/features/ebook/components/EbookEditForm.tsx:440
+#: src/features/metadata/components/CreateFieldDialog.tsx:104
+#: src/features/metadata/components/CreateFieldDialog.tsx:176
+#: src/features/metadata/pages/FieldListPage.tsx:75
+#: src/features/metadata/pages/FieldListPage.tsx:81
+msgid "Add field"
+msgstr "Add field"
+
+#: src/features/ebook/components/EbookEditForm.tsx:338
+msgid "Add ISBN"
+msgstr "Add ISBN"
+
+#: src/features/ebook/components/EbookEditForm.tsx:350
+msgid "Add number"
+msgstr "Add number"
+
+#: src/features/ebook/components/EbookEditForm.tsx:325
+msgid "Add publisher"
+msgstr "Add publisher"
+
+#: src/features/ebook/components/EbookEditForm.tsx:344
+msgid "Add series"
+msgstr "Add series"
+
+#: src/features/organization/components/StatusDialog.tsx:58
+#: src/features/organization/components/StatusDialog.tsx:138
+#: src/features/organization/pages/StatusesPage.tsx:73
+#: src/features/organization/pages/StatusesPage.tsx:79
+msgid "Add status"
+msgstr "Add status"
+
+#: src/features/organization/pages/CategoriesPage.tsx:217
+msgid "Add sub-category"
+msgstr "Add sub-category"
+
+#: src/features/ebook/components/EbookEditForm.tsx:459
+msgid "Add variant"
+msgstr "Add variant"
+
+#: src/features/ebook/components/EbookEditForm.tsx:331
+msgid "Add year"
+msgstr "Add year"
+
+#: src/features/metadata/components/EditFieldDialog.tsx:141
+msgid "An option still chosen on an e-book cannot be removed."
+msgstr "An option still chosen on an e-book cannot be removed."
+
+#: src/features/ebook/components/BulkEditDialog.tsx:352
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:96
+#: src/features/ebook/components/CatalogToolbar.tsx:250
+msgid "Apply"
+msgstr "Apply"
+
+#: src/features/ebook/components/SortOptions.tsx:44
+msgid "Ascending"
+msgstr "Ascending"
+
+#: src/lib/validation.ts:50
+msgid "At least {minimum}"
+msgstr "At least {minimum}"
+
+#: src/features/ebook/components/SelectionBar.tsx:32
+msgid "At most {MAX_DOWNLOAD_MANY} e-books can be downloaded at once"
+msgstr "At most {MAX_DOWNLOAD_MANY} e-books can be downloaded at once"
+
+#: src/lib/validation.ts:68
+msgid "At most {maximum}"
+msgstr "At most {maximum}"
+
+#: src/features/metadata/field-names.ts:18
+#: src/layout/Sidebar.tsx:85
+msgid "Authors"
+msgstr "Authors"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:290
+#: src/features/ebook/pages/EbookDetailPage.tsx:291
+msgid "Back to catalog"
+msgstr "Back to catalog"
+
+#: src/features/metadata/pages/FieldValuesPage.tsx:36
+#: src/features/metadata/pages/FieldValuesPage.tsx:37
+msgid "Back to fields"
+msgstr "Back to fields"
+
+#: src/features/auth/components/CheckEmailScreen.tsx:36
+#: src/features/auth/pages/ConfirmEmailPage.tsx:52
+#: src/features/auth/pages/NewPasswordPage.tsx:69
+#: src/features/auth/pages/ResetPasswordPage.tsx:90
+msgid "Back to log in"
+msgstr "Back to log in"
+
+#: src/features/settings/pages/SettingsPage.tsx:53
+msgid "Both choices apply only on this device."
+msgstr "Both choices apply only on this device."
+
+#: src/features/ebook/components/BulkEditDialog.tsx:343
+#: src/features/ebook/components/CatalogToolbar.tsx:242
+#: src/features/ebook/components/DeleteEbookDialog.tsx:47
+#: src/features/ebook/pages/EbookDetailPage.tsx:130
+#: src/features/ebook/pages/EbookDetailPage.tsx:148
+#: src/features/metadata/components/CreateFieldDialog.tsx:168
+#: src/features/metadata/components/DeleteFieldDialog.tsx:64
+#: src/features/metadata/components/EditFieldDialog.tsx:167
+#: src/features/organization/components/CategoryDialog.tsx:178
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:50
+#: src/features/organization/components/StatusDialog.tsx:131
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:285
+#: src/features/ebook/pages/EbookListPage.tsx:152
+#: src/layout/Sidebar.tsx:39
+msgid "Catalog"
+msgstr "Catalog"
+
+#: src/features/organization/pages/CategoriesPage.tsx:62
+#: src/layout/Sidebar.tsx:60
+msgid "Categories"
+msgstr "Categories"
+
+#: src/features/metadata/field-names.ts:32
+msgid "Category"
+msgstr "Category"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:273
+msgid "Change"
+msgstr "Change"
+
+#: src/features/ebook/components/EbookEditForm.tsx:253
+msgid "Change cover"
+msgstr "Change cover"
+
+#: src/features/account/AccountPage.tsx:100
+msgid "Change password"
+msgstr "Change password"
+
+#: src/features/auth/components/CheckEmailScreen.tsx:28
+msgid "Check your email"
+msgstr "Check your email"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:42
+msgctxt "bulk edit operation"
+msgid "Clear"
+msgstr "Clear"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:234
+msgid "Clear all"
+msgstr "Clear all"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:124
+#: src/features/ebook/components/BulkEditDialog.tsx:230
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:77
+msgid "Close"
+msgstr "Close"
+
+#: src/features/ebook/components/EbookTree.tsx:79
+msgid "Collapse all"
+msgstr "Collapse all"
+
+#: src/features/account/AccountPage.tsx:67
+msgid "Confirmed"
+msgstr "Confirmed"
+
+#: src/features/account/AccountPage.tsx:94
+msgid "Connect Google"
+msgstr "Connect Google"
+
+#: src/features/ebook/components/FilterConditions.tsx:34
+msgctxt "filter operator"
+msgid "contains"
+msgstr "contains"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:84
+msgid "Continue to catalog"
+msgstr "Continue to catalog"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:86
+msgid "Continue to log in"
+msgstr "Continue to log in"
+
+#: src/features/auth/components/GoogleSignInButton.tsx:24
+msgid "Continue with Google"
+msgstr "Continue with Google"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:199
+#: src/features/ebook/components/CatalogEmptyState.tsx:36
+msgid "Create empty e-book"
+msgstr "Create empty e-book"
+
+#: src/features/settings/pages/SettingsPage.tsx:18
+msgid "Dark"
+msgstr "Dark"
+
+#: src/features/metadata/field-values.ts:152
+msgctxt "field type"
+msgid "Date"
+msgstr "Date"
+
+#: src/features/ebook/components/SortOptions.tsx:35
+msgid "Date added"
+msgstr "Date added"
+
+#: src/features/metadata/pages/FieldListPage.tsx:141
+#: src/features/organization/pages/StatusesPage.tsx:110
+msgid "Default"
+msgstr "Default"
+
+#: src/features/organization/pages/StatusesPage.tsx:102
+msgid "Default status"
+msgstr "Default status"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:52
+#: src/features/ebook/components/SelectionBar.tsx:64
+#: src/features/ebook/pages/EbookDetailPage.tsx:331
+#: src/features/metadata/components/DeleteFieldDialog.tsx:75
+#: src/features/metadata/pages/FieldListPage.tsx:176
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:55
+#: src/features/organization/pages/CategoriesPage.tsx:235
+#: src/features/organization/pages/StatusesPage.tsx:205
+msgid "Delete"
+msgstr "Delete"
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:43
+msgid "Delete “{fieldName}”?"
+msgstr "Delete “{fieldName}”?"
+
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:40
+msgid "Delete “{name}”?"
+msgstr "Delete “{name}”?"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:34
+msgid "Delete “{title}”?"
+msgstr "Delete “{title}”?"
+
+#. placeholder {0}: field.name
+#. placeholder {0}: status.name
+#: src/features/metadata/pages/FieldListPage.tsx:175
+#: src/features/organization/pages/StatusesPage.tsx:201
+msgid "Delete {0}"
+msgstr "Delete {0}"
+
+#: src/features/organization/pages/CategoriesPage.tsx:234
+msgid "Delete {name}"
+msgstr "Delete {name}"
+
+#: src/features/ebook/components/SortOptions.tsx:45
+msgid "Descending"
+msgstr "Descending"
+
+#: src/features/metadata/field-names.ts:25
+msgid "Description"
+msgstr "Description"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:204
+msgid "Done"
+msgstr "Done"
+
+#: src/features/ebook/components/SelectionBar.tsx:60
+#: src/features/ebook/pages/EbookDetailPage.tsx:186
+#: src/features/ebook/pages/EbookDetailPage.tsx:224
+msgid "Download"
+msgstr "Download"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:152
+msgid "Drop files here"
+msgstr "Drop files here"
+
+#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:121
+msgid "E-books"
+msgstr "E-books"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:235
+msgid "Each change applies to every selected e-book."
+msgstr "Each change applies to every selected e-book."
+
+#: src/lib/validation.ts:84
+msgid "Each custom field may change only once"
+msgstr "Each custom field may change only once"
+
+#: src/lib/validation.ts:85
+msgid "Each field may change only once"
+msgstr "Each field may change only once"
+
+#: src/features/ebook/components/SelectionBar.tsx:42
+#: src/features/ebook/pages/EbookDetailPage.tsx:195
+#: src/features/ebook/pages/EbookDetailPage.tsx:232
+#: src/features/metadata/pages/FieldListPage.tsx:165
+#: src/features/organization/pages/CategoriesPage.tsx:226
+#: src/features/organization/pages/StatusesPage.tsx:188
+msgid "Edit"
+msgstr "Edit"
+
+#. placeholder {0}: field.name
+#. placeholder {0}: status.name
+#: src/features/metadata/pages/FieldListPage.tsx:164
+#: src/features/organization/pages/StatusesPage.tsx:187
+msgid "Edit {0}"
+msgstr "Edit {0}"
+
+#: src/features/organization/pages/CategoriesPage.tsx:225
+msgid "Edit {name}"
+msgstr "Edit {name}"
+
+#: src/features/organization/components/CategoryDialog.tsx:66
+msgid "Edit category"
+msgstr "Edit category"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:137
+msgid "Edit e-book"
+msgstr "Edit e-book"
+
+#: src/features/metadata/components/EditFieldDialog.tsx:60
+msgid "Edit field"
+msgstr "Edit field"
+
+#: src/features/organization/components/StatusDialog.tsx:56
+msgid "Edit status"
+msgstr "Edit status"
+
+#: src/features/auth/pages/LogInPage.tsx:79
+#: src/features/auth/pages/ResetPasswordPage.tsx:75
+#: src/features/auth/pages/SignUpPage.tsx:65
+msgid "Email"
+msgstr "Email"
+
+#: src/features/account/AccountPage.tsx:74
+msgid "Email actions"
+msgstr "Email actions"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:68
+msgid "Email confirmed"
+msgstr "Email confirmed"
+
+#: src/features/account/AccountPage.tsx:47
+msgid "Emails"
+msgstr "Emails"
+
+#: src/features/metadata/field-values.ts:89
+msgid "Enter a date"
+msgstr "Enter a date"
+
+#: src/features/metadata/field-values.ts:84
+msgid "Enter a number"
+msgstr "Enter a number"
+
+#: src/lib/validation.ts:20
+msgid "Enter a valid email address"
+msgstr "Enter a valid email address"
+
+#: src/lib/validation.ts:81
+msgid "Enter a year as a whole number"
+msgstr "Enter a year as a whole number"
+
+#: src/lib/validation.ts:82
+msgid "Enter an ISBN of 10 or 13 digits"
+msgstr "Enter an ISBN of 10 or 13 digits"
+
+#: src/lib/validation.ts:80
+msgid "Enter an ISO 639 language code"
+msgstr "Enter an ISO 639 language code"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:69
+msgid "Enter the email you use for Library. We will send a link to set a new password."
+msgstr "Enter the email you use for Library. We will send a link to set a new password."
+
+#: src/features/ebook/components/EbookTree.tsx:79
+msgid "Expand all"
+msgstr "Expand all"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:244
+#: src/features/ebook/components/FilterConditions.tsx:122
+#: src/features/metadata/pages/FieldValuesPage.tsx:46
+msgid "Field"
+msgstr "Field"
+
+#: src/features/metadata/pages/FieldListPage.tsx:65
+#: src/layout/Sidebar.tsx:48
+msgid "Fields"
+msgstr "Fields"
+
+#: src/features/ebook/components/EbookDetails.tsx:86
+msgid "File"
+msgstr "File"
+
+#: src/features/ebook/components/EbookEditForm.tsx:539
+msgid "File name"
+msgstr "File name"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:132
+#: src/features/ebook/components/CatalogToolbar.tsx:201
+#: src/features/ebook/components/CatalogToolbar.tsx:218
+msgid "Filter"
+msgstr "Filter"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:128
+msgid "For {email}"
+msgstr "For {email}"
+
+#: src/features/auth/pages/LogInPage.tsx:94
+msgid "Forgot password?"
+msgstr "Forgot password?"
+
+#: src/features/ebook/components/EbookTable.tsx:92
+#: src/features/ebook/components/FilterConditions.tsx:144
+msgid "Format"
+msgstr "Format"
+
+#: src/features/account/AccountPage.tsx:88
+msgid "Google account"
+msgstr "Google account"
+
+#: src/features/ebook/catalog.ts:30
+msgid "Grid"
+msgstr "Grid"
+
+#: src/features/organization/pages/CategoriesPage.tsx:185
+msgid "Has e-books"
+msgstr "Has e-books"
+
+#: src/features/organization/pages/CategoriesPage.tsx:181
+msgid "Has sub-categories"
+msgstr "Has sub-categories"
+
+#: src/ui/PasswordField.tsx:54
+msgid "Hide password"
+msgstr "Hide password"
+
+#: src/features/organization/pages/StatusesPage.tsx:204
+msgid "In use"
+msgstr "In use"
+
+#: src/lib/validation.ts:21
+msgid "Invalid format"
+msgstr "Invalid format"
+
+#: src/lib/validation.ts:25
+#: src/lib/validation.ts:27
+msgid "Invalid value"
+msgstr "Invalid value"
+
+#: src/features/ebook/components/FilterConditions.tsx:30
+msgctxt "filter operator"
+msgid "is"
+msgstr "is"
+
+#: src/features/ebook/components/FilterConditions.tsx:41
+msgctxt "filter operator"
+msgid "is after"
+msgstr "is after"
+
+#: src/features/ebook/components/FilterConditions.tsx:37
+msgctxt "filter operator"
+msgid "is before"
+msgstr "is before"
+
+#: src/features/ebook/components/FilterConditions.tsx:44
+msgctxt "filter operator"
+msgid "is empty"
+msgstr "is empty"
+
+#: src/features/ebook/components/FilterConditions.tsx:38
+msgctxt "filter operator"
+msgid "is less than"
+msgstr "is less than"
+
+#: src/features/ebook/components/FilterConditions.tsx:42
+msgctxt "filter operator"
+msgid "is more than"
+msgstr "is more than"
+
+#: src/features/ebook/components/FilterConditions.tsx:32
+msgctxt "filter operator"
+msgid "is not"
+msgstr "is not"
+
+#: src/features/ebook/components/FilterConditions.tsx:46
+msgctxt "filter operator"
+msgid "is not empty"
+msgstr "is not empty"
+
+#: src/features/metadata/field-names.ts:22
+msgid "ISBN"
+msgstr "ISBN"
+
+#: src/features/metadata/field-names.ts:19
+#: src/features/settings/pages/SettingsPage.tsx:42
+#: src/features/settings/pages/SettingsPage.tsx:44
+msgid "Language"
+msgstr "Language"
+
+#: src/features/ebook/components/SelectionBar.tsx:68
+#: src/features/ebook/components/SelectionBar.tsx:69
+msgid "Leave select mode"
+msgstr "Leave select mode"
+
+#: src/features/settings/pages/SettingsPage.tsx:17
+msgid "Light"
+msgstr "Light"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:58
+msgid "Link has expired"
+msgstr "Link has expired"
+
+#: src/features/ebook/catalog.ts:31
+msgid "List"
+msgstr "List"
+
+#: src/features/metadata/field-values.ts:155
+msgctxt "field type"
+msgid "List"
+msgstr "List"
+
+#: src/features/account/AccountPage.tsx:50
+#: src/features/ebook/pages/EbookDetailPage.tsx:99
+#: src/features/ebook/pages/EbookListPage.tsx:256
+#: src/features/metadata/pages/FieldListPage.tsx:92
+#: src/features/metadata/pages/FieldValuesPage.tsx:51
+#: src/features/organization/pages/CategoriesPage.tsx:82
+#: src/features/organization/pages/StatusesPage.tsx:88
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/features/auth/components/AuthTabs.tsx:22
+#: src/features/auth/pages/LogInPage.tsx:101
+msgid "Log in"
+msgstr "Log in"
+
+#: src/features/account/AccountPage.tsx:111
+msgid "Log out"
+msgstr "Log out"
+
+#: src/features/metadata/field-values.ts:150
+msgctxt "field type"
+msgid "Long text"
+msgstr "Long text"
+
+#: src/layout/Sidebar.tsx:30
+msgid "Main"
+msgstr "Main"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:200
+#: src/features/ebook/pages/EbookDetailPage.tsx:201
+#: src/features/ebook/pages/EbookDetailPage.tsx:242
+msgid "More actions"
+msgstr "More actions"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:117
+#: src/features/metadata/components/EditFieldDialog.tsx:127
+#: src/features/metadata/pages/FieldListPage.tsx:109
+#: src/features/organization/components/CategoryDialog.tsx:159
+#: src/features/organization/components/StatusDialog.tsx:118
+#: src/features/organization/pages/CategoriesPage.tsx:103
+#: src/features/organization/pages/StatusesPage.tsx:113
+msgid "Name"
+msgstr "Name"
+
+#: src/layout/AppShell.tsx:54
+msgid "Navigation"
+msgstr "Navigation"
+
+#. placeholder {0}: status.name
+#: src/features/organization/pages/StatusesPage.tsx:159
+msgid "New e-books get {0}"
+msgstr "New e-books get {0}"
+
+#: src/features/organization/pages/StatusesPage.tsx:131
+msgid "New e-books get no status"
+msgstr "New e-books get no status"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:125
+#: src/features/auth/pages/NewPasswordPage.tsx:131
+msgid "New password"
+msgstr "New password"
+
+#: src/features/metadata/components/FieldValueInput.tsx:102
+#: src/features/metadata/field-values.ts:126
+msgid "No"
+msgstr "No"
+
+#: src/features/organization/pages/CategoriesPage.tsx:97
+msgid "No categories yet."
+msgstr "No categories yet."
+
+#: src/features/metadata/pages/FieldValuesPage.tsx:63
+msgid "No e-book has a value in this field."
+msgstr "No e-book has a value in this field."
+
+#: src/features/metadata/components/DeleteFieldDialog.tsx:49
+msgid "No e-book has a value in this field. This cannot be undone."
+msgstr "No e-book has a value in this field. This cannot be undone."
+
+#: src/features/ebook/pages/EbookListPage.tsx:268
+msgid "No e-books match the search or filter."
+msgstr "No e-books match the search or filter."
+
+#: src/features/ebook/components/EbookCover.tsx:53
+msgid "No file"
+msgstr "No file"
+
+#: src/ui/button-look.ts:26
+msgid "Not available yet"
+msgstr "Not available yet"
+
+#: src/features/auth/session.store.ts:84
+msgid "Not signed in"
+msgstr "Not signed in"
+
+#: src/features/ebook/components/SelectionBar.tsx:29
+msgid "Nothing is selected"
+msgstr "Nothing is selected"
+
+#: src/features/metadata/field-values.ts:151
+msgctxt "field type"
+msgid "Number"
+msgstr "Number"
+
+#: src/features/ebook/components/EbookEditForm.tsx:349
+msgid "Number in series"
+msgstr "Number in series"
+
+#: src/lib/validation.ts:79
+msgid "Only a select field has options"
+msgstr "Only a select field has options"
+
+#: src/layout/PageHeader.tsx:87
+msgid "Open navigation"
+msgstr "Open navigation"
+
+#: src/features/ebook/components/FilterConditions.tsx:154
+msgid "Operator"
+msgstr "Operator"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:139
+#: src/features/metadata/components/EditFieldDialog.tsx:140
+msgid "Options"
+msgstr "Options"
+
+#: src/lib/validation.ts:83
+msgid "Options must be unique"
+msgstr "Options must be unique"
+
+#: src/features/auth/pages/LogInPage.tsx:103
+#: src/features/auth/pages/SignUpPage.tsx:90
+msgid "or"
+msgstr "or"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:155
+msgid "or <0>browse</0>"
+msgstr "or <0>browse</0>"
+
+#: src/features/organization/components/CategoryDialog.tsx:163
+msgid "Parent"
+msgstr "Parent"
+
+#: src/features/account/AccountPage.tsx:98
+#: src/features/auth/pages/LogInPage.tsx:87
+#: src/features/auth/pages/SignUpPage.tsx:73
+msgid "Password"
+msgstr "Password"
+
+#: src/features/auth/password-form.schema.ts:18
+msgid "Passwords do not match"
+msgstr "Passwords do not match"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:140
+msgid "Press Enter after each option."
+msgstr "Press Enter after each option."
+
+#: src/features/account/AccountPage.tsx:62
+msgid "Primary"
+msgstr "Primary"
+
+#: src/features/metadata/field-names.ts:20
+msgid "Publisher"
+msgstr "Publisher"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:44
+msgctxt "bulk edit operation"
+msgid "Remove"
+msgstr "Remove"
+
+#: src/ui/ChipInput.tsx:68
+#: src/ui/ChipInput.tsx:69
+msgid "Remove {item}"
+msgstr "Remove {item}"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:294
+#: src/features/ebook/components/BulkEditDialog.tsx:295
+msgid "Remove change"
+msgstr "Remove change"
+
+#: src/features/ebook/components/FilterConditions.tsx:189
+#: src/features/ebook/components/FilterConditions.tsx:190
+msgid "Remove condition"
+msgstr "Remove condition"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:138
+#: src/features/auth/pages/SignUpPage.tsx:79
+msgid "Repeat password"
+msgstr "Repeat password"
+
+#: src/features/ebook/components/EbookEditForm.tsx:261
+msgid "Replace file"
+msgstr "Replace file"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:36
+msgid "Request a new confirmation link for <0>{email}</0>."
+msgstr "Request a new confirmation link for <0>{email}</0>."
+
+#: src/lib/api.ts:135
+msgid "Request failed with status {status}"
+msgstr "Request failed with status {status}"
+
+#: src/lib/validation.ts:24
+#: src/lib/validation.ts:36
+msgid "Required"
+msgstr "Required"
+
+#: src/features/auth/components/ResendEmailButton.tsx:63
+msgid "Resend email"
+msgstr "Resend email"
+
+#. placeholder {0}: formatCountdown(remainingSeconds)
+#: src/features/auth/components/ResendEmailButton.tsx:62
+msgid "Resend email · {0}"
+msgstr "Resend email · {0}"
+
+#: src/features/auth/pages/ResetPasswordCheckEmailPage.tsx:19
+msgid "Reset link sent to <0>{email}</0>"
+msgstr "Reset link sent to <0>{email}</0>"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:66
+msgid "Reset password"
+msgstr "Reset password"
+
+#: src/features/ebook/pages/EbookDetailPage.tsx:152
+#: src/features/metadata/components/EditFieldDialog.tsx:171
+#: src/features/organization/components/CategoryDialog.tsx:183
+#: src/features/organization/components/StatusDialog.tsx:136
+msgid "Save"
+msgstr "Save"
+
+#: src/features/auth/pages/NewPasswordPage.tsx:147
+msgid "Save and log in"
+msgstr "Save and log in"
+
+#: src/features/ebook/pages/EbookListPage.tsx:186
+msgid "Search"
+msgstr "Search"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:109
+#: src/features/ebook/components/CatalogToolbar.tsx:110
+msgid "Search by title"
+msgstr "Search by title"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:78
+msgid "Select"
+msgstr "Select"
+
+#: src/features/metadata/field-values.ts:154
+msgctxt "field type"
+msgid "Select"
+msgstr "Select"
+
+#: src/features/ebook/components/EbookGrid.tsx:71
+#: src/features/ebook/components/EbookTable.tsx:143
+#: src/features/ebook/components/EbookTree.tsx:211
+msgid "Select {title}"
+msgstr "Select {title}"
+
+#: src/features/ebook/components/EbookTable.tsx:60
+msgid "Select all"
+msgstr "Select all"
+
+#: src/features/ebook/components/SelectionBar.tsx:36
+msgid "Selection"
+msgstr "Selection"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:47
+#: src/features/auth/pages/NewPasswordPage.tsx:66
+msgid "Send new link"
+msgstr "Send new link"
+
+#: src/features/auth/pages/ResetPasswordPage.tsx:86
+msgid "Send reset link"
+msgstr "Send reset link"
+
+#: src/features/metadata/field-names.ts:23
+msgid "Series"
+msgstr "Series"
+
+#: src/features/metadata/field-names.ts:24
+msgid "Series number"
+msgstr "Series number"
+
+#: src/features/account/AccountPage.tsx:103
+msgid "Session"
+msgstr "Session"
+
+#: src/features/ebook/components/SelectionBar.tsx:54
+msgid "Set category"
+msgstr "Set category"
+
+#: src/features/ebook/components/SelectionBar.tsx:48
+msgid "Set status"
+msgstr "Set status"
+
+#: src/features/ebook/components/BulkEditDialog.tsx:41
+msgctxt "bulk edit operation"
+msgid "Set to"
+msgstr "Set to"
+
+#: src/features/settings/pages/SettingsPage.tsx:30
+#: src/layout/Sidebar.tsx:104
+msgid "Settings"
+msgstr "Settings"
+
+#: src/ui/PasswordField.tsx:54
+msgid "Show password"
+msgstr "Show password"
+
+#: src/features/auth/components/AuthTabs.tsx:31
+#: src/features/auth/pages/SignUpPage.tsx:88
+msgid "Sign up"
+msgstr "Sign up"
+
+#: src/features/auth/pages/GoogleSignInPage.tsx:15
+msgid "Signing in…"
+msgstr "Signing in…"
+
+#: src/lib/forms.ts:20
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#: src/features/ebook/components/CatalogToolbar.tsx:141
+msgid "Sort"
+msgstr "Sort"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:67
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:80
+msgid "Sort and filter"
+msgstr "Sort and filter"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:120
+#: src/features/ebook/components/CatalogToolbar.tsx:154
+#: src/features/ebook/components/SortOptions.tsx:68
+msgid "Sort by"
+msgstr "Sort by"
+
+#: src/features/ebook/components/SortOptions.tsx:89
+msgid "Sort direction"
+msgstr "Sort direction"
+
+#: src/features/metadata/field-names.ts:33
+#: src/features/organization/pages/StatusesPage.tsx:68
+#: src/layout/Sidebar.tsx:72
+msgid "Status"
+msgstr "Status"
+
+#: src/features/settings/pages/SettingsPage.tsx:19
+msgid "System"
+msgstr "System"
+
+#: src/features/metadata/field-names.ts:26
+msgid "Tags"
+msgstr "Tags"
+
+#: src/features/metadata/field-values.ts:149
+msgctxt "field type"
+msgid "Text"
+msgstr "Text"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:124
+msgid "The type cannot be changed later."
+msgstr "The type cannot be changed later."
+
+#: src/features/settings/pages/SettingsPage.tsx:34
+#: src/features/settings/pages/SettingsPage.tsx:36
+msgid "Theme"
+msgstr "Theme"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:74
+msgid "This address was already confirmed."
+msgstr "This address was already confirmed."
+
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:45
+msgid "This cannot be undone."
+msgstr "This cannot be undone."
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:31
+msgid "This link has expired"
+msgstr "This link has expired"
+
+#: src/features/ebook/components/DeleteEbookDialog.tsx:39
+msgid "This removes the e-book and its file. This cannot be undone."
+msgstr "This removes the e-book and its file. This cannot be undone."
+
+#: src/features/metadata/field-names.ts:17
+msgid "Title"
+msgstr "Title"
+
+#: src/features/ebook/catalog.ts:32
+msgid "Tree"
+msgstr "Tree"
+
+#: src/features/metadata/components/CreateFieldDialog.tsx:123
+#: src/features/metadata/components/EditFieldDialog.tsx:132
+#: src/features/metadata/pages/FieldListPage.tsx:112
+msgid "Type"
+msgstr "Type"
+
+#: src/features/ebook/components/EbookTree.tsx:141
+msgid "Uncategorized"
+msgstr "Uncategorized"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:74
+msgid "Unsupported format"
+msgstr "Unsupported format"
+
+#: src/features/ebook/components/AddEbooksDialog.tsx:247
+msgid "Uploading {filename}"
+msgstr "Uploading {filename}"
+
+#: src/features/account/AccountPage.tsx:43
+#: src/layout/Sidebar.tsx:95
+msgid "User"
+msgstr "User"
+
+#: src/features/ebook/components/FilterConditions.tsx:173
+msgid "Value"
+msgstr "Value"
+
+#: src/features/ebook/components/EbookEditForm.tsx:451
+msgid "Variants"
+msgstr "Variants"
+
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:102
+#: src/features/ebook/components/CatalogOptionsSheet.tsx:105
+#: src/features/ebook/components/CatalogToolbar.tsx:64
+msgid "View"
+msgstr "View"
+
+#: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
+msgid "We sent a confirmation link to<0/><1>{email}</1>"
+msgstr "We sent a confirmation link to<0/><1>{email}</1>"
+
+#: src/features/metadata/field-names.ts:21
+msgid "Year"
+msgstr "Year"
+
+#: src/features/metadata/components/FieldValueInput.tsx:101
+#: src/features/metadata/field-values.ts:126
+msgid "Yes"
+msgstr "Yes"
+
+#: src/features/metadata/field-values.ts:153
+msgctxt "field type"
+msgid "Yes/no"
+msgstr "Yes/no"
+
+#: src/features/auth/pages/ConfirmEmailPage.tsx:72
+msgid "Your account is ready."
+msgstr "Your account is ready."
+
+#: src/features/ebook/components/CatalogEmptyState.tsx:26
+msgid "Your catalog is empty"
+msgstr "Your catalog is empty"

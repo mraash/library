@@ -7,6 +7,8 @@ import {
     type MetadataFieldType,
     type OrganizationFieldKey,
 } from '@coorpus/rest-contract';
+import { i18n, type MessageDescriptor } from '@lingui/core';
+import { msg, t } from '@lingui/core/macro';
 
 import { languageName } from './language';
 
@@ -79,12 +81,12 @@ export function parseDraft(
 
             return Number.isFinite(number)
                 ? { ok: true, value: number }
-                : { ok: false, message: 'Enter a number' };
+                : { ok: false, message: t`Enter a number` };
         }
         case 'date':
             return DATE_PATTERN.test(text)
                 ? { ok: true, value: text }
-                : { ok: false, message: 'Enter a date' };
+                : { ok: false, message: t`Enter a date` };
         case 'boolean':
             return { ok: true, value: text === 'true' };
         case 'list':
@@ -121,7 +123,7 @@ export function formatFieldValue(
     }
 
     if (typeof value === 'boolean') {
-        return value ? 'Yes' : 'No';
+        return value ? t`Yes` : t`No`;
     }
 
     if (field.key === 'language' && typeof value === 'string') {
@@ -137,15 +139,22 @@ export function formatFieldValue(
 
 /** A negative year is before the common era. */
 export function formatYear(year: number): string {
-    return year < 0 ? `${String(-year)} BCE` : String(year);
+    const yearsBefore = -year;
+
+    return year < 0 ? t`${yearsBefore} BCE` : String(year);
 }
 
-export const FIELD_TYPE_NAMES: Readonly<Record<MetadataFieldType, string>> = {
-    text: 'Text',
-    longText: 'Long text',
-    number: 'Number',
-    date: 'Date',
-    boolean: 'Yes/no',
-    select: 'Select',
-    list: 'List',
-};
+const FIELD_TYPE_NAMES: Readonly<Record<MetadataFieldType, MessageDescriptor>> =
+    {
+        text: msg({ message: 'Text', context: 'field type' }),
+        longText: msg({ message: 'Long text', context: 'field type' }),
+        number: msg({ message: 'Number', context: 'field type' }),
+        date: msg({ message: 'Date', context: 'field type' }),
+        boolean: msg({ message: 'Yes/no', context: 'field type' }),
+        select: msg({ message: 'Select', context: 'field type' }),
+        list: msg({ message: 'List', context: 'field type' }),
+    };
+
+export function fieldTypeName(type: MetadataFieldType): string {
+    return i18n._(FIELD_TYPE_NAMES[type]);
+}

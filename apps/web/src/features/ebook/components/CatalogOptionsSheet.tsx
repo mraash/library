@@ -1,4 +1,5 @@
 import type { FilterCondition } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { type ReactElement, useState } from 'react';
 
@@ -13,7 +14,7 @@ import {
     type DraftCondition,
     toDraftConditions,
     toFilterConditions,
-    VIEW_OPTIONS,
+    viewOptions,
 } from '../catalog';
 import styles from './CatalogOptionsSheet.module.css';
 import { FilterConditions } from './FilterConditions';
@@ -47,6 +48,7 @@ export function CatalogOptionsSheet({
     value,
     onApply,
 }: CatalogOptionsSheetProps): ReactElement {
+    const { t } = useLingui();
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState<DraftOptions>(toDraft(value));
 
@@ -62,7 +64,7 @@ export function CatalogOptionsSheet({
             }}
         >
             <Dialog.Trigger asChild>
-                <HeaderIconButton icon="tune" label="Sort and filter" />
+                <HeaderIconButton icon="tune" label={t`Sort and filter`} />
             </Dialog.Trigger>
             <Dialog.Portal>
                 <Dialog.Overlay className={overlayStyles.scrim} />
@@ -72,10 +74,10 @@ export function CatalogOptionsSheet({
                 >
                     <div className={styles.header}>
                         <Dialog.Close asChild>
-                            <HeaderIconButton icon="close" label="Close" />
+                            <HeaderIconButton icon="close" label={t`Close`} />
                         </Dialog.Close>
                         <Dialog.Title className={styles.title}>
-                            Sort and filter
+                            <Trans>Sort and filter</Trans>
                         </Dialog.Title>
                         <Button
                             size="small"
@@ -91,15 +93,17 @@ export function CatalogOptionsSheet({
                                 setOpen(false);
                             }}
                         >
-                            Apply
+                            <Trans>Apply</Trans>
                         </Button>
                     </div>
                     <div className={styles.body}>
                         <section className={styles.section}>
-                            <h2 className={styles.sectionTitle}>View</h2>
+                            <h2 className={styles.sectionTitle}>
+                                <Trans>View</Trans>
+                            </h2>
                             <Segmented
-                                label="View"
-                                options={VIEW_OPTIONS.map((option) => ({
+                                label={t`View`}
+                                options={viewOptions().map((option) => ({
                                     value: option.value,
                                     label: option.label,
                                     unavailable: option.unavailable ?? false,
@@ -112,7 +116,9 @@ export function CatalogOptionsSheet({
                             />
                         </section>
                         <section className={styles.section}>
-                            <h2 className={styles.sectionTitle}>Sort by</h2>
+                            <h2 className={styles.sectionTitle}>
+                                <Trans>Sort by</Trans>
+                            </h2>
                             <SortOptions
                                 fields={fields}
                                 value={draft.sort}
@@ -122,7 +128,9 @@ export function CatalogOptionsSheet({
                             />
                         </section>
                         <section className={styles.section}>
-                            <h2 className={styles.sectionTitle}>Filter</h2>
+                            <h2 className={styles.sectionTitle}>
+                                <Trans>Filter</Trans>
+                            </h2>
                             <FilterConditions
                                 fields={fields}
                                 value={draft.conditions}

@@ -1,4 +1,5 @@
 import type { UpdateEbookRequest } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
@@ -37,6 +38,7 @@ const MENU_OFFSET = 6;
 export function EbookDetailPage(): ReactElement {
     const { ebookId } = useParams({ from: '/app/ebooks/$ebookId' });
     const navigate = useNavigate();
+    const { t } = useLingui();
     const queryClient = useQueryClient();
     const formId = useId();
     const [editing, setEditing] = useState(false);
@@ -92,7 +94,11 @@ export function EbookDetailPage(): ReactElement {
                 <PageHeader>
                     <BackToCatalog />
                 </PageHeader>
-                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {isPending ? (
+                    <p className={styles.notice}>
+                        <Trans>Loading…</Trans>
+                    </p>
+                ) : null}
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
@@ -121,14 +127,14 @@ export function EbookDetailPage(): ReactElement {
                     <span className={responsiveStyles.mobileOnly}>
                         <HeaderIconButton
                             icon="close"
-                            label="Cancel"
+                            label={t`Cancel`}
                             onClick={() => {
                                 setEditing(false);
                             }}
                         />
                     </span>
                     <PageTitle className={responsiveStyles.mobileOnly}>
-                        Edit e-book
+                        <Trans>Edit e-book</Trans>
                     </PageTitle>
                     <PageHeaderSpacer />
                     <div className={styles.headerActions}>
@@ -139,11 +145,11 @@ export function EbookDetailPage(): ReactElement {
                                     setEditing(false);
                                 }}
                             >
-                                Cancel
+                                <Trans>Cancel</Trans>
                             </Button>
                         </span>
                         <Button type="submit" form={formId}>
-                            Save
+                            <Trans>Save</Trans>
                         </Button>
                     </div>
                 </PageHeader>
@@ -177,7 +183,7 @@ export function EbookDetailPage(): ReactElement {
                             void download();
                         }}
                     >
-                        Download
+                        <Trans>Download</Trans>
                     </Button>
                     <Button
                         variant="secondary"
@@ -186,13 +192,13 @@ export function EbookDetailPage(): ReactElement {
                             setEditing(true);
                         }}
                     >
-                        Edit
+                        <Trans>Edit</Trans>
                     </Button>
                     <ActionsMenu
                         trigger={
                             <DropdownMenu.Trigger
-                                aria-label="More actions"
-                                title="More actions"
+                                aria-label={t`More actions`}
+                                title={t`More actions`}
                                 className={buttonClassName({
                                     variant: 'secondary',
                                     iconOnly: true,
@@ -215,7 +221,7 @@ export function EbookDetailPage(): ReactElement {
                 >
                     <HeaderIconButton
                         icon="download"
-                        label="Download"
+                        label={t`Download`}
                         disabled={data.format === null}
                         onClick={() => {
                             void download();
@@ -223,7 +229,7 @@ export function EbookDetailPage(): ReactElement {
                     />
                     <HeaderIconButton
                         icon="edit"
-                        label="Edit"
+                        label={t`Edit`}
                         onClick={() => {
                             setEditing(true);
                         }}
@@ -233,7 +239,7 @@ export function EbookDetailPage(): ReactElement {
                             <DropdownMenu.Trigger asChild>
                                 <HeaderIconButton
                                     icon="more_horiz"
-                                    label="More actions"
+                                    label={t`More actions`}
                                 />
                             </DropdownMenu.Trigger>
                         }
@@ -260,6 +266,8 @@ export function EbookDetailPage(): ReactElement {
 
 /** Desktop: a labelled link back; phone: an arrow before the e-book title. */
 function BackToCatalog(): ReactElement {
+    const { t } = useLingui();
+
     return (
         <>
             <Link
@@ -273,12 +281,14 @@ function BackToCatalog(): ReactElement {
                     responsiveStyles.desktopOnly,
                 )}
             >
-                <ButtonContent leadingIcon="arrow_back">Catalog</ButtonContent>
+                <ButtonContent leadingIcon="arrow_back">
+                    <Trans>Catalog</Trans>
+                </ButtonContent>
             </Link>
             <Link
                 to="/"
-                aria-label="Back to catalog"
-                title="Back to catalog"
+                aria-label={t`Back to catalog`}
+                title={t`Back to catalog`}
                 className={classNames(
                     buttonClassName({
                         variant: 'ghost',
@@ -318,7 +328,7 @@ function ActionsMenu({ trigger, onDelete }: ActionsMenuProps): ReactElement {
                         onSelect={onDelete}
                     >
                         <Icon name="delete" />
-                        Delete
+                        <Trans>Delete</Trans>
                     </DropdownMenu.Item>
                 </DropdownMenu.Content>
             </DropdownMenu.Portal>

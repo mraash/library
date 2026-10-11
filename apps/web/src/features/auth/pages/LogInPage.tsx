@@ -4,10 +4,12 @@ import {
     credentialsRequestSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { Divider } from '../../../ui/Divider';
 import { PasswordField } from '../../../ui/PasswordField';
@@ -24,6 +26,7 @@ import { toFormError, UNCONFIRMED_EMAIL_STATUS } from './submit';
 /** Screen a-01. */
 export function LogInPage(): ReactElement {
     const navigate = useNavigate();
+    const { t } = useLingui();
     // Google sign-in reports a failure by sending the browser back with the
     // reason in the URL fragment.
     const hash = useRouterState({ select: (state) => state.location.hash });
@@ -35,7 +38,7 @@ export function LogInPage(): ReactElement {
         setError,
         formState: { errors, isSubmitting },
     } = useForm<CredentialsInput, unknown, CredentialsRequest>({
-        resolver: zodResolver(credentialsRequestSchema),
+        resolver: localizedResolver(zodResolver(credentialsRequestSchema)),
     });
 
     const submit = async (values: CredentialsRequest): Promise<void> => {
@@ -73,7 +76,7 @@ export function LogInPage(): ReactElement {
             >
                 <AuthTabs active="log-in" />
                 <TextField
-                    label="Email"
+                    label={t`Email`}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -81,23 +84,23 @@ export function LogInPage(): ReactElement {
                     {...register('email')}
                 />
                 <PasswordField
-                    label="Password"
+                    label={t`Password`}
                     autoComplete="current-password"
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <div className={styles.rowEnd}>
                     <Link to="/reset-password" className={linkStyles.link}>
-                        Forgot password?
+                        <Trans>Forgot password?</Trans>
                     </Link>
                 </div>
                 {formError === null ? null : (
                     <AuthFormError>{formError}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    Log in
+                    <Trans>Log in</Trans>
                 </Button>
-                <Divider label="or" />
+                <Divider label={t`or`} />
                 <GoogleSignInButton />
             </AuthPanel>
         </AuthScreen>

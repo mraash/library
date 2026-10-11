@@ -1,3 +1,4 @@
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useRef, useState } from 'react';
@@ -40,6 +41,7 @@ export function AddEbooksDialog({
     onOpenChange,
 }: AddEbooksDialogProps): ReactElement {
     const queryClient = useQueryClient();
+    const { t } = useLingui();
     const [uploads, setUploads] = useState<readonly Upload[]>([]);
     const [dragging, setDragging] = useState(false);
     const nextKey = useRef(0);
@@ -69,7 +71,7 @@ export function AddEbooksDialog({
 
         for (const upload of added) {
             if (formatOf(upload.file.name) === null) {
-                setStatus(upload.key, 'failed', 'Unsupported format');
+                setStatus(upload.key, 'failed', t`Unsupported format`);
                 continue;
             }
 
@@ -111,7 +113,7 @@ export function AddEbooksDialog({
                 >
                     <div className={overlayStyles.dialogHeader}>
                         <Dialog.Title className={overlayStyles.dialogTitle}>
-                            Add e-books
+                            <Trans>Add e-books</Trans>
                         </Dialog.Title>
                         <Dialog.Close asChild>
                             <Button
@@ -119,7 +121,7 @@ export function AddEbooksDialog({
                                 size="small"
                                 iconOnly
                                 leadingIcon="close"
-                                aria-label="Close"
+                                aria-label={t`Close`}
                             />
                         </Dialog.Close>
                     </div>
@@ -147,19 +149,21 @@ export function AddEbooksDialog({
                             className={styles.dropIcon}
                         />
                         <span className={styles.dropTitle}>
-                            Drop files here
+                            <Trans>Drop files here</Trans>
                         </span>
                         <span className={styles.dropAlternative}>
-                            or{' '}
-                            <button
-                                type="button"
-                                className={linkStyles.link}
-                                onClick={() => {
-                                    fileInput.current?.click();
-                                }}
-                            >
-                                browse
-                            </button>
+                            <Trans>
+                                or{' '}
+                                <button
+                                    type="button"
+                                    className={linkStyles.link}
+                                    onClick={() => {
+                                        fileInput.current?.click();
+                                    }}
+                                >
+                                    browse
+                                </button>
+                            </Trans>
                         </span>
                         <span className={styles.formats}>
                             {EBOOK_FORMATS.join(', ')}
@@ -192,11 +196,13 @@ export function AddEbooksDialog({
                             className={styles.createEmpty}
                             unavailable
                         >
-                            Create empty e-book
+                            <Trans>Create empty e-book</Trans>
                         </Button>
                         <span className={styles.spacer} />
                         <Dialog.Close asChild>
-                            <Button>Done</Button>
+                            <Button>
+                                <Trans>Done</Trans>
+                            </Button>
                         </Dialog.Close>
                     </div>
                 </Dialog.Content>
@@ -224,6 +230,9 @@ function UploadRow({ upload }: { readonly upload: Upload }): ReactElement {
 }
 
 function UploadState({ upload }: { readonly upload: Upload }): ReactElement {
+    const { t } = useLingui();
+    const filename = upload.file.name;
+
     switch (upload.status) {
         case 'waiting':
             return (
@@ -235,7 +244,7 @@ function UploadState({ upload }: { readonly upload: Upload }): ReactElement {
             return (
                 <span
                     role="progressbar"
-                    aria-label={`Uploading ${upload.file.name}`}
+                    aria-label={t`Uploading ${filename}`}
                     className={styles.progress}
                 />
             );

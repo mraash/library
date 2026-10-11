@@ -1,4 +1,5 @@
 import { NO_STATUS_LABEL, type Status } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId, useState } from 'react';
 
@@ -31,6 +32,7 @@ import styles from './OrganizationPages.module.css';
 export function StatusesPage(): ReactElement {
     const queryClient = useQueryClient();
     const radioName = useId();
+    const { t } = useLingui();
     const { data, error, isPending } = useStatuses();
     const [dialog, setDialog] = useState<StatusDialogTarget | null>(null);
     const [deleting, setDeleting] = useState<Status | null>(null);
@@ -62,24 +64,30 @@ export function StatusesPage(): ReactElement {
     return (
         <>
             <PageHeader withMenu>
-                <PageTitle>Status</PageTitle>
+                <PageTitle>
+                    <Trans>Status</Trans>
+                </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={add}>
-                        Add status
+                        <Trans>Add status</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label="Add status"
+                        label={t`Add status`}
                         variant="primary"
                         onClick={add}
                     />
                 </span>
             </PageHeader>
             <main className={styles.content}>
-                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {isPending ? (
+                    <p className={styles.notice}>
+                        <Trans>Loading…</Trans>
+                    </p>
+                ) : null}
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
@@ -91,7 +99,7 @@ export function StatusesPage(): ReactElement {
                     </p>
                 )}
                 {data === undefined ? null : (
-                    <div role="radiogroup" aria-label="Default status">
+                    <div role="radiogroup" aria-label={t`Default status`}>
                         <div className={styles.statusRow}>
                             <span
                                 className={classNames(
@@ -99,16 +107,18 @@ export function StatusesPage(): ReactElement {
                                     styles.center,
                                 )}
                             >
-                                Default
+                                <Trans>Default</Trans>
                             </span>
-                            <span className={styles.heading}>Name</span>
+                            <span className={styles.heading}>
+                                <Trans>Name</Trans>
+                            </span>
                             <span
                                 className={classNames(
                                     styles.heading,
                                     styles.number,
                                 )}
                             >
-                                E-books
+                                <Trans>E-books</Trans>
                             </span>
                             <span />
                         </div>
@@ -118,7 +128,7 @@ export function StatusesPage(): ReactElement {
                                     <input
                                         type="radio"
                                         name={radioName}
-                                        aria-label="New e-books get no status"
+                                        aria-label={t`New e-books get no status`}
                                         className={choiceStyles.radio}
                                         checked={data.defaultStatusId === null}
                                         onChange={() => {
@@ -146,7 +156,7 @@ export function StatusesPage(): ReactElement {
                                         <input
                                             type="radio"
                                             name={radioName}
-                                            aria-label={`New e-books get ${status.name}`}
+                                            aria-label={t`New e-books get ${status.name}`}
                                             className={choiceStyles.radio}
                                             checked={
                                                 data.defaultStatusId ===
@@ -174,8 +184,8 @@ export function StatusesPage(): ReactElement {
                                             size="small"
                                             iconOnly
                                             leadingIcon="edit"
-                                            aria-label={`Edit ${status.name}`}
-                                            title="Edit"
+                                            aria-label={t`Edit ${status.name}`}
+                                            title={t`Edit`}
                                             onClick={() => {
                                                 setDialog({
                                                     kind: 'edit',
@@ -188,11 +198,11 @@ export function StatusesPage(): ReactElement {
                                             size="small"
                                             iconOnly
                                             leadingIcon="delete"
-                                            aria-label={`Delete ${status.name}`}
+                                            aria-label={t`Delete ${status.name}`}
                                             title={
                                                 status.ebookCount > 0
-                                                    ? 'In use'
-                                                    : 'Delete'
+                                                    ? t`In use`
+                                                    : t`Delete`
                                             }
                                             disabled={status.ebookCount > 0}
                                             onClick={() => {

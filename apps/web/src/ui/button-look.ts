@@ -1,3 +1,5 @@
+import { msg } from '@lingui/core/macro';
+
 import { classNames } from '../lib/class-names';
 import styles from './Button.module.css';
 import type { IconName } from './Icon';
@@ -21,7 +23,7 @@ export interface ButtonLook {
     readonly unavailable?: boolean | undefined;
 }
 
-export const UNAVAILABLE_TITLE = 'Not available yet';
+export const UNAVAILABLE_TITLE = msg`Not available yet`;
 
 /** The class list of a button, for elements that only look like one. */
 export function buttonClassName({

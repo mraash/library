@@ -1,12 +1,25 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactElement, ReactNode } from 'react';
 
+import { SettingsProvider } from '../features/settings/SettingsProvider';
+import type { Locale } from '../lib/locale';
+
 const queryClient = new QueryClient();
 
-export function Providers({ children }: { children: ReactNode }): ReactElement {
+interface ProvidersProps {
+    readonly initialLocale: Locale;
+    readonly children: ReactNode;
+}
+
+export function Providers({
+    initialLocale,
+    children,
+}: ProvidersProps): ReactElement {
     return (
         <QueryClientProvider client={queryClient}>
-            {children}
+            <SettingsProvider initialLocale={initialLocale}>
+                {children}
+            </SettingsProvider>
         </QueryClientProvider>
     );
 }

@@ -1,5 +1,6 @@
 import { type Status, statusNameSchema } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
@@ -7,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { toFormError } from '../../../lib/forms';
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { TextField } from '../../../ui/TextField';
@@ -50,7 +52,11 @@ export function StatusDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        {target?.kind === 'edit' ? 'Edit status' : 'Add status'}
+                        {target?.kind === 'edit' ? (
+                            <Trans>Edit status</Trans>
+                        ) : (
+                            <Trans>Add status</Trans>
+                        )}
                     </Dialog.Title>
                     {target === null ? null : (
                         <StatusFormBody target={target} onDone={onClose} />
@@ -70,13 +76,14 @@ function StatusFormBody({
 }): ReactElement {
     const queryClient = useQueryClient();
     const formId = useId();
+    const { t } = useLingui();
     const {
         register,
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
     } = useForm<StatusForm>({
-        resolver: zodResolver(statusFormSchema),
+        resolver: localizedResolver(zodResolver(statusFormSchema)),
         defaultValues: {
             name: target.kind === 'edit' ? target.status.name : '',
         },
@@ -108,7 +115,7 @@ function StatusFormBody({
                 }}
             >
                 <TextField
-                    label="Name"
+                    label={t`Name`}
                     error={errors.name?.message}
                     {...register('name')}
                 />
@@ -120,10 +127,16 @@ function StatusFormBody({
             </form>
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
-                    <Button variant="secondary">Cancel</Button>
+                    <Button variant="secondary">
+                        <Trans>Cancel</Trans>
+                    </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
-                    {target.kind === 'edit' ? 'Save' : 'Add status'}
+                    {target.kind === 'edit' ? (
+                        <Trans>Save</Trans>
+                    ) : (
+                        <Trans>Add status</Trans>
+                    )}
                 </Button>
             </div>
         </>

@@ -1,16 +1,19 @@
 import {
-    defaultMetadataField,
     type Ebook,
     type EbookSortField,
     NO_STATUS_LABEL,
-    ORGANIZATION_FIELD_NAMES,
 } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
 import choiceStyles from '../../../ui/Choice.module.css';
 import { Icon } from '../../../ui/Icon';
+import {
+    defaultFieldName,
+    organizationFieldName,
+} from '../../metadata/field-names';
 import { formatYear } from '../../metadata/field-values';
 import {
     type OrganizationLabels,
@@ -42,6 +45,7 @@ export function EbookTable({
     onToggleSelected,
     onToggleAll,
 }: EbookTableProps): ReactElement {
+    const { t } = useLingui();
     const labels = useOrganizationLabels();
     const selectedCount = ebooks.filter((ebook) =>
         selected.has(ebook.id),
@@ -53,7 +57,7 @@ export function EbookTable({
                 {selecting ? (
                     <input
                         type="checkbox"
-                        aria-label="Select all"
+                        aria-label={t`Select all`}
                         className={choiceStyles.checkbox}
                         checked={
                             ebooks.length > 0 && selectedCount === ebooks.length
@@ -70,21 +74,23 @@ export function EbookTable({
                 ) : null}
                 <span />
                 <Heading field="title" sort={sort}>
-                    {defaultMetadataField('title').name}
+                    {defaultFieldName('title')}
                 </Heading>
                 <Heading wide field="authors" sort={sort}>
-                    {defaultMetadataField('authors').name}
+                    {defaultFieldName('authors')}
                 </Heading>
                 <Heading wide field="category" sort={sort}>
-                    {ORGANIZATION_FIELD_NAMES.category}
+                    {organizationFieldName('category')}
                 </Heading>
                 <Heading wide field="status" sort={sort}>
-                    {ORGANIZATION_FIELD_NAMES.status}
+                    {organizationFieldName('status')}
                 </Heading>
                 <Heading wide field="year" sort={sort}>
-                    {defaultMetadataField('year').name}
+                    {defaultFieldName('year')}
                 </Heading>
-                <Heading>Format</Heading>
+                <Heading>
+                    <Trans>Format</Trans>
+                </Heading>
             </div>
             <ul className={styles.table}>
                 {ebooks.map((ebook) => (
@@ -127,11 +133,14 @@ function SelectableRow({
     selected,
     onToggle,
 }: SelectableRowProps): ReactElement {
+    const { t } = useLingui();
+    const title = ebook.title;
+
     return (
         <label className={classNames(styles.row, selected && styles.selected)}>
             <input
                 type="checkbox"
-                aria-label={`Select ${ebook.title}`}
+                aria-label={t`Select ${title}`}
                 className={choiceStyles.checkbox}
                 checked={selected}
                 onChange={onToggle}

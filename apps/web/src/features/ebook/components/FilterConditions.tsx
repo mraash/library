@@ -4,6 +4,8 @@ import {
     isOrganizationFieldKey,
     VALUELESS_FILTER_OPERATORS,
 } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { Button } from '../../../ui/Button';
@@ -20,26 +22,28 @@ import {
 } from '../catalog';
 import styles from './FilterConditions.module.css';
 
-const FORMAT_LABEL = 'Format';
-
 function operatorLabel(operator: FilterOperator, shape: FieldShape): string {
     const dated = shape.type === 'date';
 
     switch (operator) {
         case 'is':
-            return 'is';
+            return t({ message: 'is', context: 'filter operator' });
         case 'isNot':
-            return 'is not';
+            return t({ message: 'is not', context: 'filter operator' });
         case 'contains':
-            return 'contains';
+            return t({ message: 'contains', context: 'filter operator' });
         case 'lessThan':
-            return dated ? 'is before' : 'is less than';
+            return dated
+                ? t({ message: 'is before', context: 'filter operator' })
+                : t({ message: 'is less than', context: 'filter operator' });
         case 'greaterThan':
-            return dated ? 'is after' : 'is more than';
+            return dated
+                ? t({ message: 'is after', context: 'filter operator' })
+                : t({ message: 'is more than', context: 'filter operator' });
         case 'isEmpty':
-            return 'is empty';
+            return t({ message: 'is empty', context: 'filter operator' });
         case 'isNotEmpty':
-            return 'is not empty';
+            return t({ message: 'is not empty', context: 'filter operator' });
     }
 }
 
@@ -84,7 +88,7 @@ export function FilterConditions({
                     onChange([...value, NEW_CONDITION]);
                 }}
             >
-                Add condition
+                <Trans>Add condition</Trans>
             </Button>
         </div>
     );
@@ -103,6 +107,7 @@ function ConditionRow({
     onChange,
     onRemove,
 }: ConditionRowProps): ReactElement | null {
+    const { t } = useLingui();
     const shape = filterFieldShape(condition.field, fields);
 
     if (shape === null) {
@@ -114,7 +119,7 @@ function ConditionRow({
     return (
         <div className={styles.condition}>
             <Select
-                aria-label="Field"
+                aria-label={t`Field`}
                 value={condition.field}
                 onChange={(event) => {
                     const field = event.target.value as EbookFilterField;
@@ -136,7 +141,7 @@ function ConditionRow({
                             {field.name}
                         </option>
                     ))}
-                <option value="format">{FORMAT_LABEL}</option>
+                <option value="format">{t`Format`}</option>
                 {fields
                     .filter((field) => isOrganizationFieldKey(field.key))
                     .map((field) => (
@@ -146,7 +151,7 @@ function ConditionRow({
                     ))}
             </Select>
             <Select
-                aria-label="Operator"
+                aria-label={t`Operator`}
                 value={condition.operator}
                 onChange={(event) => {
                     onChange({
@@ -165,7 +170,7 @@ function ConditionRow({
                 <span />
             ) : (
                 <FieldValueInput
-                    aria-label="Value"
+                    aria-label={t`Value`}
                     field={conditionValueShape(shape)}
                     value={condition.value}
                     onChange={(next) => {
@@ -181,8 +186,8 @@ function ConditionRow({
                 size="small"
                 iconOnly
                 leadingIcon="close"
-                aria-label="Remove condition"
-                title="Remove condition"
+                aria-label={t`Remove condition`}
+                title={t`Remove condition`}
                 onClick={onRemove}
             />
         </div>

@@ -1,6 +1,8 @@
 import type { Ebook, MetadataField } from '@coorpus/rest-contract';
+import { useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
+import { defaultFieldName } from '../../metadata/field-names';
 import { ebookFieldValue, formatFieldValue } from '../../metadata/field-values';
 import { useMetadataFields } from '../../metadata/metadata.queries';
 import { formatFileSize } from '../file-size';
@@ -27,6 +29,7 @@ export function EbookDetails({
 }: {
     readonly ebook: Ebook;
 }): ReactElement {
+    const { t } = useLingui();
     const fields = useMetadataFields().data ?? [];
     const leading = fields.filter((field) =>
         LEADING_PROPERTIES.includes(field.key),
@@ -61,7 +64,7 @@ export function EbookDetails({
                             field={field}
                         />
                     ))}
-                    <Property name="Series">
+                    <Property name={defaultFieldName('series')}>
                         {ebook.series === null ? (
                             <span className={styles.missing}>—</span>
                         ) : (
@@ -80,7 +83,7 @@ export function EbookDetails({
                             field={field}
                         />
                     ))}
-                    <Property name="File">
+                    <Property name={t`File`}>
                         {ebook.originalFilename === null ? (
                             <span className={styles.missing}>—</span>
                         ) : (
@@ -97,7 +100,9 @@ export function EbookDetails({
                 </dl>
                 {ebook.description === null ? null : (
                     <section className={styles.description}>
-                        <h2 className={styles.descriptionTitle}>Description</h2>
+                        <h2 className={styles.descriptionTitle}>
+                            {defaultFieldName('description')}
+                        </h2>
                         {ebook.description.split('\n\n').map((paragraph) => (
                             <p key={paragraph} className={styles.paragraph}>
                                 {paragraph}

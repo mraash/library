@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import type { ReactElement } from 'react';
 
@@ -30,20 +31,26 @@ export function DeleteEbookDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        Delete &ldquo;{title}&rdquo;?
+                        <Trans>Delete &ldquo;{title}&rdquo;?</Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
-                        This removes the e-book and its file. This cannot be
-                        undone.
+                        <Trans>
+                            This removes the e-book and its file. This cannot be
+                            undone.
+                        </Trans>
                     </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
-                            <Button variant="secondary">Cancel</Button>
+                            <Button variant="secondary">
+                                <Trans>Cancel</Trans>
+                            </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
-                            <Button onClick={onConfirm}>Delete</Button>
+                            <Button onClick={onConfirm}>
+                                <Trans>Delete</Trans>
+                            </Button>
                         </AlertDialog.Action>
                     </div>
                 </AlertDialog.Content>

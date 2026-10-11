@@ -1,7 +1,8 @@
+/* Gives way first when longer labels (Russian) crowd the header. */
 .search {
     display: flex;
     width: 240px;
-    min-width: 140px;
+    min-width: 80px;
     height: 36px;
     flex: 0 1 auto;
     align-items: center;

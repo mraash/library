@@ -1,4 +1,5 @@
 import type { MetadataField } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { type ReactElement, useState } from 'react';
@@ -17,7 +18,7 @@ import { sessionStore } from '../../auth/session.store';
 import { CreateFieldDialog } from '../components/CreateFieldDialog';
 import { DeleteFieldDialog } from '../components/DeleteFieldDialog';
 import { EditFieldDialog } from '../components/EditFieldDialog';
-import { FIELD_TYPE_NAMES } from '../field-values';
+import { fieldTypeName } from '../field-values';
 import { deleteMetadataField } from '../metadata.api';
 import {
     METADATA_FIELDS_QUERY_KEY,
@@ -32,6 +33,7 @@ import styles from './FieldPages.module.css';
  */
 export function FieldListPage(): ReactElement {
     const queryClient = useQueryClient();
+    const { t } = useLingui();
     const { data, error, isPending } = useMetadataFields();
     const [creating, setCreating] = useState(false);
     const [editing, setEditing] = useState<MetadataField | null>(null);
@@ -59,7 +61,9 @@ export function FieldListPage(): ReactElement {
     return (
         <>
             <PageHeader withMenu>
-                <PageTitle>Fields</PageTitle>
+                <PageTitle>
+                    <Trans>Fields</Trans>
+                </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button
@@ -68,13 +72,13 @@ export function FieldListPage(): ReactElement {
                             setCreating(true);
                         }}
                     >
-                        Add field
+                        <Trans>Add field</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label="Add field"
+                        label={t`Add field`}
                         variant="primary"
                         onClick={() => {
                             setCreating(true);
@@ -83,7 +87,11 @@ export function FieldListPage(): ReactElement {
                 </span>
             </PageHeader>
             <main className={styles.content}>
-                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {isPending ? (
+                    <p className={styles.notice}>
+                        <Trans>Loading…</Trans>
+                    </p>
+                ) : null}
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
@@ -97,15 +105,19 @@ export function FieldListPage(): ReactElement {
                 {data === undefined ? null : (
                     <div>
                         <div className={styles.fieldRow}>
-                            <span className={styles.heading}>Name</span>
-                            <span className={styles.heading}>Type</span>
+                            <span className={styles.heading}>
+                                <Trans>Name</Trans>
+                            </span>
+                            <span className={styles.heading}>
+                                <Trans>Type</Trans>
+                            </span>
                             <span
                                 className={classNames(
                                     styles.heading,
                                     styles.number,
                                 )}
                             >
-                                E-books
+                                <Trans>E-books</Trans>
                             </span>
                             <span />
                         </div>
@@ -126,12 +138,12 @@ export function FieldListPage(): ReactElement {
                                         )}
                                         {field.isCustom ? null : (
                                             <span className={styles.badge}>
-                                                Default
+                                                <Trans>Default</Trans>
                                             </span>
                                         )}
                                     </span>
                                     <span className={styles.muted}>
-                                        {FIELD_TYPE_NAMES[field.type]}
+                                        {fieldTypeName(field.type)}
                                     </span>
                                     <span
                                         className={classNames(
@@ -149,8 +161,8 @@ export function FieldListPage(): ReactElement {
                                                     size="small"
                                                     iconOnly
                                                     leadingIcon="edit"
-                                                    aria-label={`Edit ${field.name}`}
-                                                    title="Edit"
+                                                    aria-label={t`Edit ${field.name}`}
+                                                    title={t`Edit`}
                                                     onClick={() => {
                                                         setEditing(field);
                                                     }}
@@ -160,8 +172,8 @@ export function FieldListPage(): ReactElement {
                                                     size="small"
                                                     iconOnly
                                                     leadingIcon="delete"
-                                                    aria-label={`Delete ${field.name}`}
-                                                    title="Delete"
+                                                    aria-label={t`Delete ${field.name}`}
+                                                    title={t`Delete`}
                                                     onClick={() => {
                                                         setDeleting(field);
                                                     }}

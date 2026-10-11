@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
@@ -15,7 +16,10 @@ export function ResetPasswordCheckEmailPage(): ReactElement {
             initialCooldownSeconds={state.retryAfterSeconds ?? 0}
             description={
                 <>
-                    Reset link sent to <b className={styles.strong}>{email}</b>
+                    <Trans>
+                        Reset link sent to{' '}
+                        <b className={styles.strong}>{email}</b>
+                    </Trans>
                 </>
             }
             onResend={async () =>

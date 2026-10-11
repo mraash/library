@@ -1,4 +1,5 @@
 import type { Ebook } from '@coorpus/rest-contract';
+import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
 
@@ -59,12 +60,15 @@ function SelectableCard({
     selected,
     onToggle,
 }: SelectableCardProps): ReactElement {
+    const { t } = useLingui();
+    const title = ebook.title;
+
     return (
         <label className={classNames(styles.card, selected && styles.selected)}>
             <CardBody ebook={ebook}>
                 <input
                     type="checkbox"
-                    aria-label={`Select ${ebook.title}`}
+                    aria-label={t`Select ${title}`}
                     className={classNames(
                         choiceStyles.checkbox,
                         styles.checkbox,

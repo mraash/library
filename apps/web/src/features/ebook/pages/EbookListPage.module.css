@@ -41,3 +41,10 @@
         padding: 16px 12px;
     }
 }
+
+/* The search field gives way to the toolbar, never the page title. */
+@media (width >= 1024px) {
+    .title {
+        flex: none;
+    }
+}

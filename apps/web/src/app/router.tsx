@@ -32,6 +32,7 @@ import { FieldListPage } from '../features/metadata/pages/FieldListPage';
 import { FieldValuesPage } from '../features/metadata/pages/FieldValuesPage';
 import { CategoriesPage } from '../features/organization/pages/CategoriesPage';
 import { StatusesPage } from '../features/organization/pages/StatusesPage';
+import { SettingsPage } from '../features/settings/pages/SettingsPage';
 import { AppShell } from '../layout/AppShell';
 
 /** Both email links carry their token in the query string. */
@@ -116,6 +117,12 @@ const accountRoute = createRoute({
     getParentRoute: () => appRoute,
     path: '/account',
     component: AccountPage,
+});
+
+const settingsRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/settings',
+    component: SettingsPage,
 });
 
 const logInRoute = createRoute({
@@ -239,6 +246,7 @@ const routeTree = rootRoute.addChildren([
         categoriesRoute,
         statusesRoute,
         accountRoute,
+        settingsRoute,
     ]),
     logInRoute,
     signUpRoute,

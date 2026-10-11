@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import { type ReactElement, useEffect, useState } from 'react';
 
 import { Button } from '../../../ui/Button';
@@ -21,6 +22,7 @@ export function ResendEmailButton({
         initialCooldownSeconds,
     );
     const [sending, setSending] = useState(false);
+    const { t } = useLingui();
 
     useEffect(() => {
         if (remainingSeconds <= 0) {
@@ -57,8 +59,8 @@ export function ResendEmailButton({
             }}
         >
             {counting
-                ? `Resend email · ${formatCountdown(remainingSeconds)}`
-                : 'Resend email'}
+                ? t`Resend email · ${formatCountdown(remainingSeconds)}`
+                : t`Resend email`}
         </Button>
     );
 }

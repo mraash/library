@@ -1,4 +1,5 @@
 import type { FilterCondition } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Popover from '@radix-ui/react-popover';
 import { type ReactElement, useState } from 'react';
 
@@ -16,7 +17,7 @@ import {
     type DraftCondition,
     toDraftConditions,
     toFilterConditions,
-    VIEW_OPTIONS,
+    viewOptions,
 } from '../catalog';
 import styles from './CatalogToolbar.module.css';
 import { FilterConditions } from './FilterConditions';
@@ -54,12 +55,14 @@ export function CatalogToolbar({
     onConditionsChange,
     onAdd,
 }: CatalogToolbarProps): ReactElement {
+    const { t } = useLingui();
+
     return (
         <>
             <SearchField value={search} onChange={onSearchChange} />
             <Segmented
-                label="View"
-                options={VIEW_OPTIONS}
+                label={t`View`}
+                options={viewOptions()}
                 value={view}
                 onChange={onViewChange}
             />
@@ -72,7 +75,7 @@ export function CatalogToolbar({
                     onSelectingChange(!selecting);
                 }}
             >
-                Select
+                <Trans>Select</Trans>
             </Button>
             <SortMenu fields={fields} value={sort} onChange={onSortChange} />
             <FilterMenu
@@ -81,7 +84,7 @@ export function CatalogToolbar({
                 onApply={onConditionsChange}
             />
             <Button leadingIcon="add" onClick={onAdd}>
-                Add
+                <Trans>Add</Trans>
             </Button>
         </>
     );
@@ -96,13 +99,15 @@ export function SearchField({
     value,
     onChange,
 }: SearchFieldProps): ReactElement {
+    const { t } = useLingui();
+
     return (
         <label className={styles.search}>
             <Icon name="search" />
             <input
                 type="search"
-                aria-label="Search by title"
-                placeholder="Search by title"
+                aria-label={t`Search by title`}
+                placeholder={t`Search by title`}
                 className={styles.searchInput}
                 value={value}
                 onChange={(event) => {
@@ -132,7 +137,9 @@ function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
                     active: open,
                 })}
             >
-                <ButtonContent trailingIcon="expand_more">Sort</ButtonContent>
+                <ButtonContent trailingIcon="expand_more">
+                    <Trans>Sort</Trans>
+                </ButtonContent>
             </Popover.Trigger>
             <Popover.Portal>
                 <Popover.Content
@@ -143,7 +150,9 @@ function SortMenu({ fields, value, onChange }: SortMenuProps): ReactElement {
                         styles.sortPanel,
                     )}
                 >
-                    <div className={overlayStyles.sectionLabel}>Sort by</div>
+                    <div className={overlayStyles.sectionLabel}>
+                        <Trans>Sort by</Trans>
+                    </div>
                     <SortOptions
                         fields={fields}
                         value={value}
@@ -189,7 +198,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                 )}
             >
                 <ButtonContent leadingIcon="filter_list">
-                    Filter
+                    <Trans>Filter</Trans>
                     {count > 0 ? (
                         <span className={styles.count}>{count}</span>
                     ) : null}
@@ -205,7 +214,9 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                     )}
                 >
                     <div className={styles.filterBody}>
-                        <span className={styles.filterTitle}>Filter</span>
+                        <span className={styles.filterTitle}>
+                            <Trans>Filter</Trans>
+                        </span>
                         <FilterConditions
                             fields={fields}
                             value={draft}
@@ -220,7 +231,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     setDraft([]);
                                 }}
                             >
-                                Clear all
+                                <Trans>Clear all</Trans>
                             </button>
                             <span className={styles.filterFooterSpacer} />
                             <Popover.Close
@@ -228,7 +239,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     variant: 'secondary',
                                 })}
                             >
-                                Cancel
+                                <Trans>Cancel</Trans>
                             </Popover.Close>
                             <Button
                                 onClick={() => {
@@ -236,7 +247,7 @@ function FilterMenu({ fields, value, onApply }: FilterMenuProps): ReactElement {
                                     setOpen(false);
                                 }}
                             >
-                                Apply
+                                <Trans>Apply</Trans>
                             </Button>
                         </div>
                     </div>

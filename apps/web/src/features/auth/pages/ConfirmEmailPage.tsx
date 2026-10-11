@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
@@ -26,12 +27,16 @@ export function ConfirmEmailPage(): ReactElement {
         return (
             <AuthScreen>
                 <AuthPanel centered>
-                    <AuthHeading>This link has expired</AuthHeading>
+                    <AuthHeading>
+                        <Trans>This link has expired</Trans>
+                    </AuthHeading>
                     {email === null ? null : (
                         <>
                             <AuthText muted>
-                                Request a new confirmation link for{' '}
-                                <b className={styles.strong}>{email}</b>.
+                                <Trans>
+                                    Request a new confirmation link for{' '}
+                                    <b className={styles.strong}>{email}</b>.
+                                </Trans>
                             </AuthText>
                             <Button
                                 fullWidth
@@ -39,12 +44,12 @@ export function ConfirmEmailPage(): ReactElement {
                                     void sendNewLink(email, navigate);
                                 }}
                             >
-                                Send new link
+                                <Trans>Send new link</Trans>
                             </Button>
                         </>
                     )}
                     <Link to="/login" className={linkStyles.link}>
-                        Back to log in
+                        <Trans>Back to log in</Trans>
                     </Link>
                 </AuthPanel>
             </AuthScreen>
@@ -59,11 +64,15 @@ export function ConfirmEmailPage(): ReactElement {
                 <span className={styles.confirmedMark}>
                     <Icon name="check" size={22} weight={600} />
                 </span>
-                <AuthHeading>Email confirmed</AuthHeading>
+                <AuthHeading>
+                    <Trans>Email confirmed</Trans>
+                </AuthHeading>
                 <AuthText muted>
-                    {confirmed
-                        ? 'Your account is ready.'
-                        : 'This address was already confirmed.'}
+                    {confirmed ? (
+                        <Trans>Your account is ready.</Trans>
+                    ) : (
+                        <Trans>This address was already confirmed.</Trans>
+                    )}
                 </AuthText>
                 <Button
                     fullWidth
@@ -71,7 +80,11 @@ export function ConfirmEmailPage(): ReactElement {
                         void navigate({ to: confirmed ? '/' : '/login' });
                     }}
                 >
-                    {confirmed ? 'Continue to catalog' : 'Continue to log in'}
+                    {confirmed ? (
+                        <Trans>Continue to catalog</Trans>
+                    ) : (
+                        <Trans>Continue to log in</Trans>
+                    )}
                 </Button>
             </AuthPanel>
         </AuthScreen>

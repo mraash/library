@@ -1,8 +1,6 @@
-import {
-    ORGANIZATION_FIELD_NAMES,
-    type OrganizationFieldKey,
-} from '@coorpus/rest-contract';
+import type { OrganizationFieldKey } from '@coorpus/rest-contract';
 
+import { organizationFieldName } from '../metadata/field-names';
 import type { FieldShape } from '../metadata/field-values';
 import { categoryPath, flattenTree } from './category-tree';
 import { useCategories, useStatuses } from './organization.queries';
@@ -27,7 +25,7 @@ export function useOrganizationFields(): readonly OrganizationField[] {
     return [
         {
             key: 'category',
-            name: ORGANIZATION_FIELD_NAMES.category,
+            name: organizationFieldName('category'),
             type: 'select',
             options: categoryIds,
             optionLabels: new Map(
@@ -39,7 +37,7 @@ export function useOrganizationFields(): readonly OrganizationField[] {
         },
         {
             key: 'status',
-            name: ORGANIZATION_FIELD_NAMES.status,
+            name: organizationFieldName('status'),
             type: 'select',
             options: statuses.map((status) => status.id),
             optionLabels: new Map(

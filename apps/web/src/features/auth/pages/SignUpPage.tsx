@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useNavigate } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { Divider } from '../../../ui/Divider';
 import { PasswordField } from '../../../ui/PasswordField';
@@ -20,6 +22,7 @@ import { toFormError } from './submit';
 /** Screen a-02. */
 export function SignUpPage(): ReactElement {
     const navigate = useNavigate();
+    const { t } = useLingui();
 
     const {
         register,
@@ -27,7 +30,7 @@ export function SignUpPage(): ReactElement {
         setError,
         formState: { errors, isSubmitting },
     } = useForm<SignUpFormValues, unknown, SignUpFormValues>({
-        resolver: zodResolver(signUpFormSchema),
+        resolver: localizedResolver(zodResolver(signUpFormSchema)),
     });
 
     const submit = async (values: SignUpFormValues): Promise<void> => {
@@ -59,7 +62,7 @@ export function SignUpPage(): ReactElement {
             >
                 <AuthTabs active="sign-up" />
                 <TextField
-                    label="Email"
+                    label={t`Email`}
                     type="email"
                     autoComplete="email"
                     placeholder="name@example.com"
@@ -67,13 +70,13 @@ export function SignUpPage(): ReactElement {
                     {...register('email')}
                 />
                 <PasswordField
-                    label="Password"
+                    label={t`Password`}
                     autoComplete="new-password"
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <PasswordField
-                    label="Repeat password"
+                    label={t`Repeat password`}
                     autoComplete="new-password"
                     error={errors.repeatPassword?.message}
                     {...register('repeatPassword')}
@@ -82,9 +85,9 @@ export function SignUpPage(): ReactElement {
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    Sign up
+                    <Trans>Sign up</Trans>
                 </Button>
-                <Divider label="or" />
+                <Divider label={t`or`} />
                 <GoogleSignInButton />
             </AuthPanel>
         </AuthScreen>

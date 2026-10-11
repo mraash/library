@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 import { classNames } from '../lib/class-names';
@@ -19,12 +20,14 @@ export function Select({
     className,
     ...rest
 }: SelectProps): ReactElement {
+    const { t } = useLingui();
+
     return (
         <span className={classNames(styles.wrapper, className)}>
             <select
                 className={classNames(fieldStyles.control, styles.select)}
                 disabled={unavailable || disabled}
-                title={unavailable ? UNAVAILABLE_TITLE : title}
+                title={unavailable ? t(UNAVAILABLE_TITLE) : title}
                 {...rest}
             />
             <Icon name="expand_more" className={styles.chevron} />

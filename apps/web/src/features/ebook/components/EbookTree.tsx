@@ -1,4 +1,5 @@
 import type { Ebook } from '@coorpus/rest-contract';
+import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import { type CSSProperties, type ReactElement, useState } from 'react';
 
@@ -13,7 +14,6 @@ import { EbookCover } from './EbookCover';
 import styles from './EbookTree.module.css';
 
 const CHEVRON_SIZE = 18;
-const UNCATEGORIZED_LABEL = 'Uncategorized';
 
 interface EbookTreeProps {
     /** Every e-book the search and filters match, in the catalog's order. */
@@ -34,6 +34,7 @@ export function EbookTree({
     selected,
     onToggleSelected,
 }: EbookTreeProps): ReactElement {
+    const { t } = useLingui();
     const categories = useCategories().data ?? [];
     const statusNames = useOrganizationLabels().status;
     const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
@@ -75,7 +76,7 @@ export function EbookTree({
                         setCollapsed(anyOpen ? new Set(keys) : new Set());
                     }}
                 >
-                    {anyOpen ? 'Collapse all' : 'Expand all'}
+                    {anyOpen ? t`Collapse all` : t`Expand all`}
                 </Button>
             </div>
             <GroupList groups={groups} {...rows} />
@@ -111,6 +112,7 @@ function Group({
     group,
     ...rows
 }: RowsProps & { readonly group: EbookTreeGroup }): ReactElement {
+    const { t } = useLingui();
     const open = !rows.collapsed.has(group.key);
     const depthStyle = { '--depth': group.depth } as CSSProperties;
 
@@ -136,7 +138,7 @@ function Group({
                         group.category === null && styles.uncategorized,
                     )}
                 >
-                    {group.category?.name ?? UNCATEGORIZED_LABEL}
+                    {group.category?.name ?? t`Uncategorized`}
                 </span>
             </button>
             {open ? (
@@ -174,6 +176,8 @@ function EbookRow({
     readonly ebook: Ebook;
     readonly depthStyle: CSSProperties;
 }): ReactElement {
+    const { t } = useLingui();
+    const title = ebook.title;
     const status =
         ebook.statusId === null ? undefined : statusNames.get(ebook.statusId);
     const cells = (
@@ -204,7 +208,7 @@ function EbookRow({
             >
                 <input
                     type="checkbox"
-                    aria-label={`Select ${ebook.title}`}
+                    aria-label={t`Select ${title}`}
                     className={choiceStyles.checkbox}
                     checked={isSelected}
                     onChange={() => {

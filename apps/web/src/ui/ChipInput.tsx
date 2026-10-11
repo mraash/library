@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import { type ReactElement, useState } from 'react';
 
 import { classNames } from '../lib/class-names';
@@ -31,6 +32,7 @@ export function ChipInput({
     maxLength,
     'aria-label': ariaLabel,
 }: ChipInputProps): ReactElement {
+    const { t } = useLingui();
     const [draft, setDraft] = useState('');
 
     const commit = (): void => {
@@ -63,8 +65,8 @@ export function ChipInput({
                     {item}
                     <button
                         type="button"
-                        aria-label={`Remove ${item}`}
-                        title={`Remove ${item}`}
+                        aria-label={t`Remove ${item}`}
+                        title={t`Remove ${item}`}
                         className={styles.remove}
                         onClick={() => {
                             onChange(

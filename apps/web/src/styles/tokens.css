@@ -1,7 +1,8 @@
 /*
- * Taken from the design (Library Figma). The light palette is the default;
- * the dark one follows the system setting, which is the design's default
- * theme choice (E-09).
+ * Taken from the design (Library Figma). The light palette is the default.
+ * The dark one applies when chosen (data-theme="dark"), or when no theme is
+ * chosen and the system is dark: following the system is the design's
+ * default theme choice (E-09).
  */
 :root {
     color-scheme: light;
@@ -44,8 +45,37 @@
     --radius-dialog: 10px;
 }
 
+/* The two dark blocks hold the same values; change them together. */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-bg: #181512;
+    --color-surface: #211d19;
+    --color-sunk: #2a251f;
+    --color-sunk-active: #36302a;
+    --color-line: #322c26;
+    --color-strong: #4b433a;
+    --color-strong-hover: #655b50;
+    --color-ink: #ece5dc;
+    --color-muted: #a69c90;
+    --color-faint: #7d746a;
+    --color-accent: #b08566;
+    --color-accent-hover: #c29a7c;
+    --color-accent-soft: #35291f;
+    --color-accent-text: #d0aa8a;
+    --color-danger: #e0816d;
+    --color-danger-soft: #3b231d;
+    --color-ok: #9db787;
+    --color-on-fill: #1a1512;
+    --color-scrim: rgb(0 0 0 / 55%);
+
+    --shadow-overlay: 0 1px 2px rgb(0 0 0 / 35%), 0 10px 28px rgb(0 0 0 / 40%);
+
+    --cover-lightness: 0.42;
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
         color-scheme: dark;
 
         --color-bg: #181512;

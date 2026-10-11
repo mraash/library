@@ -1,0 +1,21 @@
+import { i18n, type Messages } from '@lingui/core';
+
+import type { Locale } from './locale';
+
+type CatalogModule = Readonly<{ messages: Messages }>;
+
+/** Each catalog is its own chunk, loaded only when its language is chosen. */
+const CATALOGS: Readonly<Record<Locale, () => Promise<CatalogModule>>> = {
+    en: () => import('../locales/en.po'),
+    ru: () => import('../locales/ru.po'),
+    lv: () => import('../locales/lv.po'),
+    la: () => import('../locales/la.po'),
+};
+
+/** Loads a language's catalog, then switches the interface to it. */
+export async function activateLocale(locale: Locale): Promise<void> {
+    const { messages } = await CATALOGS[locale]();
+
+    i18n.loadAndActivate({ locale, messages });
+    document.documentElement.lang = locale;
+}

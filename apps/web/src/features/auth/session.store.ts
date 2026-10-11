@@ -1,4 +1,5 @@
 import type { Session } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
 import { useSyncExternalStore } from 'react';
 
 import { ApiError } from '../../lib/api';
@@ -80,7 +81,7 @@ class SessionStore {
         const current = this.snapshot.session;
 
         if (current === null) {
-            throw new ApiError(UNAUTHORIZED, 'Not signed in');
+            throw new ApiError(UNAUTHORIZED, t`Not signed in`);
         }
 
         try {

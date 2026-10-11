@@ -4,6 +4,19 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Coorpus</title>
+        <script>
+            // Applies the stored theme before the first paint; the app owns
+            // it afterwards. The key and values mirror settings.storage.ts.
+            try {
+                const theme = localStorage.getItem('coorpus.theme');
+
+                if (theme === 'light' || theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', theme);
+                }
+            } catch {
+                // Without storage the theme follows the system.
+            }
+        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
             rel="preconnect"

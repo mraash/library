@@ -9,6 +9,7 @@ import {
     type SortDirection,
     VALUELESS_FILTER_OPERATORS,
 } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
 import { z } from 'zod';
 
 import type { SegmentedOption } from '../../ui/Segmented';
@@ -24,11 +25,13 @@ export type CatalogView = z.infer<typeof catalogViewSchema>;
 export type CatalogField = MetadataField | OrganizationField;
 
 /** The tree view groups the e-books under the category tree. */
-export const VIEW_OPTIONS: readonly SegmentedOption<CatalogView>[] = [
-    { value: 'grid', label: 'Grid', icon: 'grid_view' },
-    { value: 'list', label: 'List', icon: 'view_list' },
-    { value: 'tree', label: 'Tree', icon: 'account_tree' },
-];
+export function viewOptions(): readonly SegmentedOption<CatalogView>[] {
+    return [
+        { value: 'grid', label: t`Grid`, icon: 'grid_view' },
+        { value: 'list', label: t`List`, icon: 'view_list' },
+        { value: 'tree', label: t`Tree`, icon: 'account_tree' },
+    ];
+}
 
 export interface CatalogSort {
     readonly field: EbookSortField;

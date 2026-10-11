@@ -1,4 +1,11 @@
 {
   "extends": "@coorpus/tsconfig/react-app.json",
-  "include": ["src", "vite-env.d.ts", "vite.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "vite-env.d.ts",
+    "vite.config.ts",
+    "vitest.config.mts",
+    "lingui.config.ts"
+  ]
 }

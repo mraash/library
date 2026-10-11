@@ -4,6 +4,7 @@ import {
     selectOptionsSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
@@ -11,13 +12,14 @@ import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { toFormError } from '../../../lib/forms';
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
-import { FIELD_TYPE_NAMES } from '../field-values';
+import { fieldTypeName } from '../field-values';
 import { updateMetadataField } from '../metadata.api';
 import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
 import styles from './FieldDialog.module.css';
@@ -55,7 +57,7 @@ export function EditFieldDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        Edit field
+                        <Trans>Edit field</Trans>
                     </Dialog.Title>
                     {field === null ? null : (
                         <EditFieldForm field={field} onDone={onClose} />
@@ -76,6 +78,7 @@ function EditFieldForm({
     const queryClient = useQueryClient();
     const formId = useId();
     const optionsId = useId();
+    const { t } = useLingui();
     const {
         register,
         control,
@@ -83,7 +86,7 @@ function EditFieldForm({
         setError,
         formState: { errors, isSubmitting },
     } = useForm<EditFieldForm>({
-        resolver: zodResolver(editFieldFormSchema),
+        resolver: localizedResolver(zodResolver(editFieldFormSchema)),
         defaultValues: { name: field.name, options: field.options },
     });
 
@@ -121,21 +124,21 @@ function EditFieldForm({
                 }}
             >
                 <TextField
-                    label="Name"
+                    label={t`Name`}
                     error={errors.name?.message}
                     {...register('name')}
                 />
                 <TextField
-                    label="Type"
-                    value={FIELD_TYPE_NAMES[field.type]}
+                    label={t`Type`}
+                    value={fieldTypeName(field.type)}
                     disabled
                     readOnly
                 />
                 {field.type === 'select' ? (
                     <Field
                         id={optionsId}
-                        label="Options"
-                        hint="An option still chosen on an e-book cannot be removed."
+                        label={t`Options`}
+                        hint={t`An option still chosen on an e-book cannot be removed.`}
                         error={errors.options?.message}
                     >
                         <Controller
@@ -160,10 +163,12 @@ function EditFieldForm({
             </form>
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
-                    <Button variant="secondary">Cancel</Button>
+                    <Button variant="secondary">
+                        <Trans>Cancel</Trans>
+                    </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
-                    Save
+                    <Trans>Save</Trans>
                 </Button>
             </div>
         </>

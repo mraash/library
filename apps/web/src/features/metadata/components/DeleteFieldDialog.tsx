@@ -1,4 +1,5 @@
 import type { MetadataField } from '@coorpus/rest-contract';
+import { Plural, Trans } from '@lingui/react/macro';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import type { ReactElement } from 'react';
 
@@ -18,6 +19,9 @@ export function DeleteFieldDialog({
     onClose,
     onConfirm,
 }: DeleteFieldDialogProps): ReactElement {
+    const fieldName = field?.name;
+    const ebookCount = field?.ebookCount ?? 0;
+
     return (
         <AlertDialog.Root
             open={field !== null}
@@ -36,19 +40,29 @@ export function DeleteFieldDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        Delete &ldquo;{field?.name}&rdquo;?
+                        <Trans>Delete &ldquo;{fieldName}&rdquo;?</Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
-                        {field === null || field.ebookCount === 0
-                            ? 'No e-book has a value in this field.'
-                            : `Its value is removed from ${String(field.ebookCount)} e-book${field.ebookCount === 1 ? '' : 's'}.`}{' '}
-                        This cannot be undone.
+                        {ebookCount === 0 ? (
+                            <Trans>
+                                No e-book has a value in this field. This cannot
+                                be undone.
+                            </Trans>
+                        ) : (
+                            <Plural
+                                value={ebookCount}
+                                one="Its value is removed from # e-book. This cannot be undone."
+                                other="Its value is removed from # e-books. This cannot be undone."
+                            />
+                        )}
                     </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
-                            <Button variant="secondary">Cancel</Button>
+                            <Button variant="secondary">
+                                <Trans>Cancel</Trans>
+                            </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
                             <Button
@@ -58,7 +72,7 @@ export function DeleteFieldDialog({
                                     }
                                 }}
                             >
-                                Delete
+                                <Trans>Delete</Trans>
                             </Button>
                         </AlertDialog.Action>
                     </div>

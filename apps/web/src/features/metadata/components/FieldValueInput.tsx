@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -27,6 +28,7 @@ export function FieldValueInput({
     placeholder,
     'aria-label': ariaLabel,
 }: FieldValueInputProps): ReactElement {
+    const { t } = useLingui();
     const controlClassName = classNames(
         fieldStyles.control,
         invalid && fieldStyles.controlInvalid,
@@ -44,7 +46,7 @@ export function FieldValueInput({
                 id={id}
                 aria-label={ariaLabel}
                 invalid={invalid}
-                placeholder={placeholder ?? 'Add'}
+                placeholder={placeholder ?? t`Add`}
                 value={typeof value === 'string' ? [] : value}
                 onChange={onChange}
             />
@@ -96,8 +98,8 @@ export function FieldValueInput({
                     }}
                 >
                     <option value="">—</option>
-                    <option value="true">Yes</option>
-                    <option value="false">No</option>
+                    <option value="true">{t`Yes`}</option>
+                    <option value="false">{t`No`}</option>
                 </Select>
             );
         case 'select':

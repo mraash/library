@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { type ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { PasswordField } from '../../../ui/PasswordField';
 import linkStyles from '../../../ui/TextLink.module.css';
@@ -17,7 +19,7 @@ import {
 import {
     newPasswordFormSchema,
     type NewPasswordFormValues,
-    PASSWORD_HINT,
+    passwordHint,
 } from '../password-form.schema';
 import { sessionStore } from '../session.store';
 import { toFormError } from './submit';
@@ -52,17 +54,19 @@ function LinkExpired(): ReactElement {
     return (
         <AuthScreen>
             <AuthPanel centered>
-                <AuthHeading>Link has expired</AuthHeading>
+                <AuthHeading>
+                    <Trans>Link has expired</Trans>
+                </AuthHeading>
                 <Button
                     fullWidth
                     onClick={() => {
                         void navigate({ to: '/reset-password' });
                     }}
                 >
-                    Send new link
+                    <Trans>Send new link</Trans>
                 </Button>
                 <Link to="/login" className={linkStyles.link}>
-                    Back to log in
+                    <Trans>Back to log in</Trans>
                 </Link>
             </AuthPanel>
         </AuthScreen>
@@ -82,6 +86,7 @@ function NewPasswordForm({
     onExpired,
 }: NewPasswordFormProps): ReactElement {
     const navigate = useNavigate();
+    const { t } = useLingui();
 
     const {
         register,
@@ -89,7 +94,7 @@ function NewPasswordForm({
         setError,
         formState: { errors, isSubmitting },
     } = useForm<NewPasswordFormValues, unknown, NewPasswordFormValues>({
-        resolver: zodResolver(newPasswordFormSchema),
+        resolver: localizedResolver(zodResolver(newPasswordFormSchema)),
     });
 
     const submit = async (values: NewPasswordFormValues): Promise<void> => {
@@ -116,17 +121,21 @@ function NewPasswordForm({
                     void handleSubmit(submit)(event);
                 }}
             >
-                <AuthHeading>New password</AuthHeading>
-                <AuthText muted>For {email}</AuthText>
+                <AuthHeading>
+                    <Trans>New password</Trans>
+                </AuthHeading>
+                <AuthText muted>
+                    <Trans>For {email}</Trans>
+                </AuthText>
                 <PasswordField
-                    label="New password"
+                    label={t`New password`}
                     autoComplete="new-password"
-                    hint={PASSWORD_HINT}
+                    hint={passwordHint()}
                     error={errors.password?.message}
                     {...register('password')}
                 />
                 <PasswordField
-                    label="Repeat password"
+                    label={t`Repeat password`}
                     autoComplete="new-password"
                     error={errors.repeatPassword?.message}
                     {...register('repeatPassword')}
@@ -135,7 +144,7 @@ function NewPasswordForm({
                     <AuthFormError>{errors.root.message}</AuthFormError>
                 )}
                 <Button type="submit" fullWidth disabled={isSubmitting}>
-                    Save and log in
+                    <Trans>Save and log in</Trans>
                 </Button>
             </AuthPanel>
         </AuthScreen>

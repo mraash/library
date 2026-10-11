@@ -1,3 +1,4 @@
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
@@ -20,6 +21,7 @@ const CONFIRMED_ICON_SIZE = 14;
 export function AccountPage(): ReactElement {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
+    const { t } = useLingui();
     const { data, error, isPending } = useQuery({
         queryKey: ['current-user'],
         queryFn: () =>
@@ -37,12 +39,16 @@ export function AccountPage(): ReactElement {
     return (
         <>
             <PageHeader withMenu>
-                <PageTitle>User</PageTitle>
+                <PageTitle>
+                    <Trans>User</Trans>
+                </PageTitle>
             </PageHeader>
             <main className={styles.content}>
-                <Section title="Emails">
+                <Section title={t`Emails`}>
                     {isPending ? (
-                        <p className={styles.notice}>Loading…</p>
+                        <p className={styles.notice}>
+                            <Trans>Loading…</Trans>
+                        </p>
                     ) : null}
                     {error === null ? null : (
                         <p role="alert" className={styles.error}>
@@ -52,18 +58,20 @@ export function AccountPage(): ReactElement {
                     {data === undefined ? null : (
                         <div className={styles.card}>
                             <span className={styles.email}>{data.email}</span>
-                            <span className={styles.primary}>Primary</span>
+                            <span className={styles.primary}>
+                                <Trans>Primary</Trans>
+                            </span>
                             <span className={styles.spacer} />
                             <span className={styles.confirmed}>
                                 <Icon name="check" size={CONFIRMED_ICON_SIZE} />
-                                Confirmed
+                                <Trans>Confirmed</Trans>
                             </span>
                             <Button
                                 variant="ghost"
                                 size="small"
                                 iconOnly
                                 leadingIcon="more_horiz"
-                                aria-label="Email actions"
+                                aria-label={t`Email actions`}
                                 unavailable
                             />
                         </div>
@@ -74,25 +82,25 @@ export function AccountPage(): ReactElement {
                         className={styles.ghostStart}
                         unavailable
                     >
-                        Add email
+                        <Trans>Add email</Trans>
                     </Button>
                 </Section>
-                <Section title="Google account">
+                <Section title={t`Google account`}>
                     <div className={styles.card}>
                         <GoogleMark />
                         <span className={styles.muted}>Google</span>
                         <span className={styles.spacer} />
                         <Button variant="secondary" unavailable>
-                            Connect Google
+                            <Trans>Connect Google</Trans>
                         </Button>
                     </div>
                 </Section>
-                <Section title="Password">
+                <Section title={t`Password`}>
                     <Button variant="secondary" leadingIcon="key" unavailable>
-                        Change password
+                        <Trans>Change password</Trans>
                     </Button>
                 </Section>
-                <Section title="Session">
+                <Section title={t`Session`}>
                     <Button
                         variant="secondary"
                         leadingIcon="logout"
@@ -100,7 +108,7 @@ export function AccountPage(): ReactElement {
                             void logOut();
                         }}
                     >
-                        Log out
+                        <Trans>Log out</Trans>
                     </Button>
                 </Section>
             </main>

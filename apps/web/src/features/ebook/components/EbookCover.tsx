@@ -1,4 +1,5 @@
 import type { Ebook } from '@coorpus/rest-contract';
+import { Trans } from '@lingui/react/macro';
 import type { CSSProperties, ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -48,7 +49,9 @@ export function EbookCover({
                 {TEXTLESS_SIZES.includes(size) ? null : (
                     <>
                         <Icon name="draft" size={NO_FILE_ICON_SIZE} />
-                        <span className={styles.noFileLabel}>No file</span>
+                        <span className={styles.noFileLabel}>
+                            <Trans>No file</Trans>
+                        </span>
                     </>
                 )}
             </span>

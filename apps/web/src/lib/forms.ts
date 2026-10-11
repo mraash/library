@@ -1,4 +1,7 @@
+import { t } from '@lingui/core/macro';
+
 import { ApiError } from './api';
+import { localizeMessage } from './validation';
 
 export interface FormError {
     readonly status: number | null;
@@ -8,12 +11,15 @@ export interface FormError {
 /** Turns whatever a request threw into something a form can show. */
 export function toFormError(error: unknown): FormError {
     if (error instanceof ApiError) {
-        return { status: error.status, message: error.message };
+        return {
+            status: error.status,
+            message: localizeMessage(error.message),
+        };
     }
 
     return {
         status: null,
         message:
-            error instanceof Error ? error.message : 'Something went wrong',
+            error instanceof Error ? error.message : t`Something went wrong`,
     };
 }

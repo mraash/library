@@ -1,8 +1,8 @@
+import { Trans, useLingui } from '@lingui/react/macro';
 import { Link, useRouterState } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../lib/class-names';
-import { UNAVAILABLE_TITLE } from '../ui/button-look';
 import { Icon, type IconName } from '../ui/Icon';
 import styles from './Sidebar.module.css';
 
@@ -23,9 +23,11 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
     const inFields = pathname.startsWith('/fields') && !inAuthors;
     const inCategories = pathname === '/categories';
     const inStatuses = pathname === '/statuses';
+    const inSettings = pathname === '/settings';
+    const { t } = useLingui();
 
     return (
-        <nav className={styles.sidebar} aria-label="Main">
+        <nav className={styles.sidebar} aria-label={t`Main`}>
             <div className={styles.wordmark}>Library</div>
             <Link
                 to="/"
@@ -34,7 +36,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="auto_stories" />
-                Catalog
+                <Trans>Catalog</Trans>
             </Link>
             <Link
                 to="/fields"
@@ -43,7 +45,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="tune" />
-                Fields
+                <Trans>Fields</Trans>
             </Link>
             <Link
                 to="/categories"
@@ -55,7 +57,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inCategories ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                Categories
+                <Trans>Categories</Trans>
             </Link>
             <Link
                 to="/statuses"
@@ -67,7 +69,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inStatuses ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                Status
+                <Trans>Status</Trans>
             </Link>
             <Link
                 to="/fields/$fieldKey"
@@ -80,7 +82,7 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 aria-current={inAuthors ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                Authors
+                <Trans>Authors</Trans>
             </Link>
             <div className={styles.spacer} />
             <Link
@@ -90,34 +92,21 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 onClick={onNavigate}
             >
                 <ItemIcon name="person" />
-                User
+                <Trans>User</Trans>
             </Link>
-            <UnavailableItem icon="settings" label="Settings" />
+            <Link
+                to="/settings"
+                className={classNames(
+                    styles.item,
+                    inSettings && styles.current,
+                )}
+                aria-current={inSettings ? 'page' : undefined}
+                onClick={onNavigate}
+            >
+                <ItemIcon name="settings" />
+                <Trans>Settings</Trans>
+            </Link>
         </nav>
-    );
-}
-
-interface UnavailableItemProps {
-    /** Top-level items carry an icon; the items under Fields do not. */
-    readonly icon?: IconName;
-    readonly label: string;
-}
-
-/** A destination whose page does not exist yet. */
-function UnavailableItem({ icon, label }: UnavailableItemProps): ReactElement {
-    return (
-        <button
-            type="button"
-            disabled
-            title={UNAVAILABLE_TITLE}
-            className={classNames(
-                styles.item,
-                icon === undefined && styles.subItem,
-            )}
-        >
-            {icon === undefined ? null : <ItemIcon name={icon} />}
-            {label}
-        </button>
     );
 }
 

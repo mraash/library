@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../lib/class-names';
@@ -32,6 +33,8 @@ export function Segmented<T extends string>({
     onChange,
     fullWidth = false,
 }: SegmentedProps<T>): ReactElement {
+    const { t } = useLingui();
+
     return (
         <div
             role="radiogroup"
@@ -53,7 +56,7 @@ export function Segmented<T extends string>({
                         }
                         title={
                             unavailable
-                                ? UNAVAILABLE_TITLE
+                                ? t(UNAVAILABLE_TITLE)
                                 : option.icon === undefined
                                   ? undefined
                                   : option.label

@@ -1,5 +1,6 @@
 import { type Category, categoryNameSchema } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
@@ -7,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { toFormError } from '../../../lib/forms';
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { Field } from '../../../ui/Field';
 import overlayStyles from '../../../ui/Overlay.module.css';
@@ -60,9 +62,11 @@ export function CategoryDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        {target?.kind === 'edit'
-                            ? 'Edit category'
-                            : 'Add category'}
+                        {target?.kind === 'edit' ? (
+                            <Trans>Edit category</Trans>
+                        ) : (
+                            <Trans>Add category</Trans>
+                        )}
                     </Dialog.Title>
                     {target === null ? null : (
                         <CategoryFormBody
@@ -91,13 +95,14 @@ function CategoryFormBody({
     const queryClient = useQueryClient();
     const formId = useId();
     const parentFieldId = useId();
+    const { t } = useLingui();
     const {
         register,
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
     } = useForm<CategoryForm>({
-        resolver: zodResolver(categoryFormSchema),
+        resolver: localizedResolver(zodResolver(categoryFormSchema)),
         defaultValues:
             target.kind === 'edit'
                 ? {
@@ -151,13 +156,13 @@ function CategoryFormBody({
                 }}
             >
                 <TextField
-                    label="Name"
+                    label={t`Name`}
                     error={errors.name?.message}
                     {...register('name')}
                 />
-                <Field id={parentFieldId} label="Parent">
+                <Field id={parentFieldId} label={t`Parent`}>
                     <Select id={parentFieldId} {...register('parentId')}>
-                        <option value="">— Top level —</option>
+                        <option value="">{t`— Top level —`}</option>
                         <CategoryOptions nodes={parents} />
                     </Select>
                 </Field>
@@ -169,10 +174,16 @@ function CategoryFormBody({
             </form>
             <div className={overlayStyles.dialogFooter}>
                 <Dialog.Close asChild>
-                    <Button variant="secondary">Cancel</Button>
+                    <Button variant="secondary">
+                        <Trans>Cancel</Trans>
+                    </Button>
                 </Dialog.Close>
                 <Button type="submit" form={formId} disabled={isSubmitting}>
-                    {target.kind === 'edit' ? 'Save' : 'Add category'}
+                    {target.kind === 'edit' ? (
+                        <Trans>Save</Trans>
+                    ) : (
+                        <Trans>Add category</Trans>
+                    )}
                 </Button>
             </div>
         </>

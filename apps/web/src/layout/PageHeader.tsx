@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../lib/class-names';
@@ -77,12 +78,13 @@ export function HeaderIconButton({
 
 function MenuButton(): ReactElement {
     const drawer = useNavigationDrawer();
+    const { t } = useLingui();
 
     return (
         <span className={responsiveStyles.mobileOnly}>
             <HeaderIconButton
                 icon="menu"
-                label="Open navigation"
+                label={t`Open navigation`}
                 onClick={drawer.open}
             />
         </span>

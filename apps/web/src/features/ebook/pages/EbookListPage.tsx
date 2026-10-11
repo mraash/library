@@ -1,4 +1,5 @@
 import type { BulkEditField, FilterCondition } from '@coorpus/rest-contract';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { type ReactElement, useState } from 'react';
 
@@ -35,6 +36,7 @@ import {
 import styles from './EbookListPage.module.css';
 
 export function EbookListPage(): ReactElement {
+    const { t } = useLingui();
     const [search, setSearch] = useState('');
     const [view, setView] = useState<CatalogView>(readStoredCatalogView);
     const [sort, setSort] = useState<CatalogSort>(DEFAULT_SORT);
@@ -146,7 +148,9 @@ export function EbookListPage(): ReactElement {
     return (
         <>
             <PageHeader withMenu>
-                <PageTitle>Catalog</PageTitle>
+                <PageTitle className={styles.title}>
+                    <Trans>Catalog</Trans>
+                </PageTitle>
                 <PageHeaderSpacer />
                 <div
                     className={classNames(
@@ -179,7 +183,7 @@ export function EbookListPage(): ReactElement {
                 >
                     <HeaderIconButton
                         icon="search"
-                        label="Search"
+                        label={t`Search`}
                         aria-pressed={mobileSearchOpen}
                         onClick={() => {
                             setMobileSearchOpen((current) => !current);
@@ -196,7 +200,7 @@ export function EbookListPage(): ReactElement {
                     />
                     <HeaderIconButton
                         icon="add"
-                        label="Add e-books"
+                        label={t`Add e-books`}
                         variant="primary"
                         onClick={() => {
                             setAdding(true);
@@ -248,7 +252,9 @@ export function EbookListPage(): ReactElement {
                         />
                     ) : null}
                     {isPending ? (
-                        <p className={styles.notice}>Loading…</p>
+                        <p className={styles.notice}>
+                            <Trans>Loading…</Trans>
+                        </p>
                     ) : null}
                     {error === null ? null : (
                         <p role="alert" className={styles.error}>
@@ -259,7 +265,9 @@ export function EbookListPage(): ReactElement {
                         <>
                             {items.length === 0 ? (
                                 <p className={styles.notice}>
-                                    No e-books match the search or filter.
+                                    <Trans>
+                                        No e-books match the search or filter.
+                                    </Trans>
                                 </p>
                             ) : null}
                             {items.length > 0 && view === 'list' ? (

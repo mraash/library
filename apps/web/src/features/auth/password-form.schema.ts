@@ -3,13 +3,19 @@ import {
     PASSWORD_MIN_LENGTH,
     passwordSchema,
 } from '@coorpus/rest-contract';
+import { plural, t } from '@lingui/core/macro';
 import { z } from 'zod';
 
-export const PASSWORD_HINT = `At least ${String(PASSWORD_MIN_LENGTH)} characters`;
+export function passwordHint(): string {
+    return plural(PASSWORD_MIN_LENGTH, {
+        one: 'At least # character',
+        other: 'At least # characters',
+    });
+}
 
 const REPEAT_MISMATCH = {
     path: ['repeatPassword'],
-    error: 'Passwords do not match',
+    error: () => t`Passwords do not match`,
 };
 
 /**

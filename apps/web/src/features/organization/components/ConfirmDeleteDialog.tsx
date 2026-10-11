@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import type { ReactElement } from 'react';
 
@@ -36,19 +37,23 @@ export function ConfirmDeleteDialog({
                     )}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
-                        Delete &ldquo;{name}&rdquo;?
+                        <Trans>Delete &ldquo;{name}&rdquo;?</Trans>
                     </AlertDialog.Title>
                     <AlertDialog.Description
                         className={overlayStyles.dialogDescription}
                     >
-                        This cannot be undone.
+                        <Trans>This cannot be undone.</Trans>
                     </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
-                            <Button variant="secondary">Cancel</Button>
+                            <Button variant="secondary">
+                                <Trans>Cancel</Trans>
+                            </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
-                            <Button onClick={onConfirm}>Delete</Button>
+                            <Button onClick={onConfirm}>
+                                <Trans>Delete</Trans>
+                            </Button>
                         </AlertDialog.Action>
                     </div>
                 </AlertDialog.Content>

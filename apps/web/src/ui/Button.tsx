@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../lib/class-names';
@@ -63,6 +64,8 @@ export function Button({
     children,
     ...rest
 }: ButtonProps): ReactElement {
+    const { t } = useLingui();
+
     return (
         <button
             type={type}
@@ -81,7 +84,7 @@ export function Button({
                 className,
             )}
             disabled={unavailable || disabled}
-            title={unavailable ? UNAVAILABLE_TITLE : title}
+            title={unavailable ? t(UNAVAILABLE_TITLE) : title}
             {...rest}
         >
             <ButtonContent

@@ -1,4 +1,6 @@
 import type { Category } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { type CSSProperties, type ReactElement, useState } from 'react';
 
@@ -27,6 +29,7 @@ import styles from './OrganizationPages.module.css';
  */
 export function CategoriesPage(): ReactElement {
     const queryClient = useQueryClient();
+    const { t } = useLingui();
     const { data, error, isPending } = useCategories();
     const [dialog, setDialog] = useState<CategoryDialogTarget | null>(null);
     const [deleting, setDeleting] = useState<Category | null>(null);
@@ -55,24 +58,30 @@ export function CategoriesPage(): ReactElement {
     return (
         <>
             <PageHeader withMenu>
-                <PageTitle>Categories</PageTitle>
+                <PageTitle>
+                    <Trans>Categories</Trans>
+                </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={addTopLevel}>
-                        Add category
+                        <Trans>Add category</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>
                     <HeaderIconButton
                         icon="add"
-                        label="Add category"
+                        label={t`Add category`}
                         variant="primary"
                         onClick={addTopLevel}
                     />
                 </span>
             </PageHeader>
             <main className={styles.content}>
-                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {isPending ? (
+                    <p className={styles.notice}>
+                        <Trans>Loading…</Trans>
+                    </p>
+                ) : null}
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
@@ -84,11 +93,15 @@ export function CategoriesPage(): ReactElement {
                     </p>
                 )}
                 {data === undefined ? null : data.length === 0 ? (
-                    <p className={styles.notice}>No categories yet.</p>
+                    <p className={styles.notice}>
+                        <Trans>No categories yet.</Trans>
+                    </p>
                 ) : (
                     <div>
                         <div className={styles.categoryRow}>
-                            <span className={styles.heading}>Name</span>
+                            <span className={styles.heading}>
+                                <Trans>Name</Trans>
+                            </span>
                             <span />
                         </div>
                         <ul className={styles.list}>
@@ -165,11 +178,11 @@ function deleteBlockedReason(
     categories: readonly Category[],
 ): string | undefined {
     if (hasChildren(category.id, categories)) {
-        return 'Has sub-categories';
+        return t`Has sub-categories`;
     }
 
     if (category.ebookCount > 0) {
-        return 'Has e-books';
+        return t`Has e-books`;
     }
 
     return undefined;
@@ -190,6 +203,9 @@ function CategoryActions({
     onEdit,
     onDelete,
 }: CategoryActionsProps): ReactElement {
+    const { t } = useLingui();
+    const name = category.name;
+
     return (
         <span className={styles.actions}>
             <Button
@@ -197,8 +213,8 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="add"
-                aria-label={`Add a sub-category to ${category.name}`}
-                title="Add sub-category"
+                aria-label={t`Add a sub-category to ${name}`}
+                title={t`Add sub-category`}
                 onClick={onAdd}
             />
             <Button
@@ -206,8 +222,8 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="edit"
-                aria-label={`Edit ${category.name}`}
-                title="Edit"
+                aria-label={t`Edit ${name}`}
+                title={t`Edit`}
                 onClick={onEdit}
             />
             <Button
@@ -215,8 +231,8 @@ function CategoryActions({
                 size="small"
                 iconOnly
                 leadingIcon="delete"
-                aria-label={`Delete ${category.name}`}
-                title={blockedReason ?? 'Delete'}
+                aria-label={t`Delete ${name}`}
+                title={blockedReason ?? t`Delete`}
                 disabled={blockedReason !== undefined}
                 onClick={onDelete}
             />

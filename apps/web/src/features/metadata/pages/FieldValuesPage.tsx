@@ -1,3 +1,4 @@
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
@@ -16,6 +17,7 @@ import styles from './FieldPages.module.css';
 export function FieldValuesPage(): ReactElement {
     const { fieldKey: key } = useParams({ from: '/app/fields/$fieldKey' });
     const fields = useMetadataFields();
+    const { t } = useLingui();
     const field = fields.data?.find((candidate) => candidate.key === key);
 
     const { data, error, isPending } = useQuery({
@@ -31,8 +33,8 @@ export function FieldValuesPage(): ReactElement {
             <PageHeader>
                 <Link
                     to="/fields"
-                    aria-label="Back to fields"
-                    title="Back to fields"
+                    aria-label={t`Back to fields`}
+                    title={t`Back to fields`}
                     className={buttonClassName({
                         variant: 'ghost',
                         iconOnly: true,
@@ -41,10 +43,14 @@ export function FieldValuesPage(): ReactElement {
                 >
                     <ButtonContent leadingIcon="arrow_back" />
                 </Link>
-                <PageTitle>{field?.name ?? 'Field'}</PageTitle>
+                <PageTitle>{field?.name ?? t`Field`}</PageTitle>
             </PageHeader>
             <main className={styles.content}>
-                {isPending ? <p className={styles.notice}>Loading…</p> : null}
+                {isPending ? (
+                    <p className={styles.notice}>
+                        <Trans>Loading…</Trans>
+                    </p>
+                ) : null}
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
@@ -54,7 +60,9 @@ export function FieldValuesPage(): ReactElement {
                     <>
                         {data.items.length === 0 ? (
                             <p className={styles.notice}>
-                                No e-book has a value in this field.
+                                <Trans>
+                                    No e-book has a value in this field.
+                                </Trans>
                             </p>
                         ) : (
                             <ul className={styles.list}>

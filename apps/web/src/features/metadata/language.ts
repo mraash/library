@@ -1,3 +1,7 @@
+import { i18n } from '@lingui/core';
+
+import { SOURCE_LOCALE } from '../../lib/locale';
+
 /** Every ISO 639-1 code: the languages a picker offers. */
 // prettier-ignore
 const ISO_639_1_CODES: readonly string[] = [
@@ -19,15 +23,31 @@ const ISO_639_1_CODES: readonly string[] = [
     'za', 'zh', 'zu',
 ];
 
-const DISPLAY_NAMES = new Intl.DisplayNames(['en'], {
-    type: 'language',
-    fallback: 'none',
-});
+const displayNamesByLocale = new Map<string, Intl.DisplayNames>();
+
+/**
+ * Language names in the interface language. A browser without names in it
+ * (Latin, mostly) gives them in the source language instead.
+ */
+function displayNames(): Intl.DisplayNames {
+    const locale = i18n.locale;
+    let names = displayNamesByLocale.get(locale);
+
+    if (names === undefined) {
+        names = new Intl.DisplayNames([locale, SOURCE_LOCALE], {
+            type: 'language',
+            fallback: 'none',
+        });
+        displayNamesByLocale.set(locale, names);
+    }
+
+    return names;
+}
 
 /** A language's name, or null when the browser knows none for the code. */
 function knownName(code: string): string | null {
     try {
-        return DISPLAY_NAMES.of(code) ?? null;
+        return displayNames().of(code) ?? null;
     } catch {
         return null;
     }
@@ -58,5 +78,7 @@ export function languageOptions(current: string | null): LanguageOption[] {
         options.push({ code: current, name: languageName(current) });
     }
 
-    return options.sort((left, right) => left.name.localeCompare(right.name));
+    return options.sort((left, right) =>
+        left.name.localeCompare(right.name, i18n.locale),
+    );
 }

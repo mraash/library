@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { AuthPanel, AuthScreen, AuthText } from '../components/AuthScreen';
@@ -10,7 +11,9 @@ export function GoogleSignInPage(): ReactElement {
     return (
         <AuthScreen>
             <AuthPanel centered>
-                <AuthText muted>Signing in…</AuthText>
+                <AuthText muted>
+                    <Trans>Signing in…</Trans>
+                </AuthText>
             </AuthPanel>
         </AuthScreen>
     );

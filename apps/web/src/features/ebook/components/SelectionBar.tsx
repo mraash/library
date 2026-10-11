@@ -1,3 +1,4 @@
+import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -24,45 +25,48 @@ export function SelectionBar({
     onDownload,
     onClose,
 }: SelectionBarProps): ReactElement {
-    const emptyReason = count === 0 ? 'Nothing is selected' : undefined;
+    const { t } = useLingui();
+    const emptyReason = count === 0 ? t`Nothing is selected` : undefined;
     const downloadBlockedReason =
         count > MAX_DOWNLOAD_MANY
-            ? `At most ${String(MAX_DOWNLOAD_MANY)} e-books can be downloaded at once`
+            ? t`At most ${MAX_DOWNLOAD_MANY} e-books can be downloaded at once`
             : undefined;
 
     return (
-        <div className={styles.bar} role="toolbar" aria-label="Selection">
-            <b className={styles.count}>{count} selected</b>
+        <div className={styles.bar} role="toolbar" aria-label={t`Selection`}>
+            <b className={styles.count}>
+                <Trans>{count} selected</Trans>
+            </b>
             <Action
                 icon="edit"
-                label="Edit"
+                label={t`Edit`}
                 blockedReason={emptyReason}
                 onClick={onEdit}
             />
             <Action
                 icon="label"
-                label="Set status"
+                label={t`Set status`}
                 blockedReason={emptyReason}
                 onClick={onSetStatus}
             />
             <Action
                 icon="folder"
-                label="Set category"
+                label={t`Set category`}
                 blockedReason={emptyReason}
                 onClick={onSetCategory}
             />
             <Action
                 icon="download"
-                label="Download"
+                label={t`Download`}
                 blockedReason={emptyReason ?? downloadBlockedReason}
                 onClick={onDownload}
             />
-            <Action icon="delete" label="Delete" unavailable />
+            <Action icon="delete" label={t`Delete`} unavailable />
             <span className={styles.divider} />
             <button
                 type="button"
-                aria-label="Leave select mode"
-                title="Leave select mode"
+                aria-label={t`Leave select mode`}
+                title={t`Leave select mode`}
                 className={classNames(styles.action, styles.iconOnly)}
                 onClick={onClose}
             >
@@ -89,13 +93,16 @@ function Action({
     blockedReason,
     onClick,
 }: ActionProps): ReactElement {
+    const { t } = useLingui();
     const blocked = blockedReason !== undefined;
 
     return (
         <button
             type="button"
             aria-label={label}
-            title={unavailable ? UNAVAILABLE_TITLE : (blockedReason ?? label)}
+            title={
+                unavailable ? t(UNAVAILABLE_TITLE) : (blockedReason ?? label)
+            }
             disabled={unavailable || blocked}
             className={classNames(styles.action, blocked && styles.blocked)}
             onClick={onClick}

@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import {
     type ComponentPropsWithRef,
     type ReactElement,
@@ -26,6 +27,7 @@ export function PasswordField({
     id,
     ...rest
 }: PasswordFieldProps): ReactElement {
+    const { t } = useLingui();
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const [revealed, setRevealed] = useState(false);
@@ -49,7 +51,7 @@ export function PasswordField({
                 <button
                     type="button"
                     className={styles.reveal}
-                    aria-label={revealed ? 'Hide password' : 'Show password'}
+                    aria-label={revealed ? t`Hide password` : t`Show password`}
                     onClick={() => {
                         setRevealed((current) => !current);
                     }}

@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
 
@@ -23,14 +24,16 @@ export function CheckEmailScreen({
         <AuthScreen>
             <AuthPanel centered>
                 <Icon name="mail" size={32} className={styles.mailMark} />
-                <AuthHeading>Check your email</AuthHeading>
+                <AuthHeading>
+                    <Trans>Check your email</Trans>
+                </AuthHeading>
                 <AuthText>{description}</AuthText>
                 <ResendEmailButton
                     initialCooldownSeconds={initialCooldownSeconds}
                     onResend={onResend}
                 />
                 <Link to="/login" className={linkStyles.link}>
-                    Back to log in
+                    <Trans>Back to log in</Trans>
                 </Link>
             </AuthPanel>
         </AuthScreen>

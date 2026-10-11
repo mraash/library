@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -20,7 +21,7 @@ export function GoogleSignInButton(): ReactElement {
             )}
         >
             <GoogleMark />
-            Continue with Google
+            <Trans>Continue with Google</Trans>
         </a>
     );
 }

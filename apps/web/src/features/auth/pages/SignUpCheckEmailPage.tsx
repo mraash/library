@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import { useLocation } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
@@ -14,11 +15,11 @@ export function SignUpCheckEmailPage(): ReactElement {
         <CheckEmailScreen
             initialCooldownSeconds={state.retryAfterSeconds ?? 0}
             description={
-                <>
+                <Trans>
                     We sent a confirmation link to
                     <br />
                     <b className={styles.strong}>{email}</b>
-                </>
+                </Trans>
             }
             onResend={async () =>
                 (await resendEmailConfirmation(email)).retryAfterSeconds

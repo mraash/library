@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
@@ -18,7 +19,7 @@ export function AuthTabs({ active }: AuthTabsProps): ReactElement {
                     active === 'log-in' && styles.tabActive,
                 )}
             >
-                Log in
+                <Trans>Log in</Trans>
             </Link>
             <Link
                 to="/signup"
@@ -27,7 +28,7 @@ export function AuthTabs({ active }: AuthTabsProps): ReactElement {
                     active === 'sign-up' && styles.tabActive,
                 )}
             >
-                Sign up
+                <Trans>Sign up</Trans>
             </Link>
         </nav>
     );

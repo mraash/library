@@ -6,12 +6,14 @@ import {
     metadataFieldTypeSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import { toFormError } from '../../../lib/forms';
+import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
 import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
@@ -19,7 +21,7 @@ import overlayStyles from '../../../ui/Overlay.module.css';
 import { Select } from '../../../ui/Select';
 import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
-import { FIELD_TYPE_NAMES } from '../field-values';
+import { fieldTypeName } from '../field-values';
 import { createMetadataField } from '../metadata.api';
 import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
 import styles from './FieldDialog.module.css';
@@ -39,6 +41,7 @@ export function CreateFieldDialog({
     const queryClient = useQueryClient();
     const formId = useId();
     const optionsId = useId();
+    const { t } = useLingui();
     const {
         register,
         control,
@@ -47,7 +50,9 @@ export function CreateFieldDialog({
         setError,
         formState: { errors, isSubmitting },
     } = useForm<CreateMetadataFieldInput, unknown, CreateMetadataFieldRequest>({
-        resolver: zodResolver(createMetadataFieldRequestSchema),
+        resolver: localizedResolver(
+            zodResolver(createMetadataFieldRequestSchema),
+        ),
         defaultValues: { name: '', type: 'text', options: [] },
     });
     const type = useWatch({ control, name: 'type' });
@@ -96,7 +101,7 @@ export function CreateFieldDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        Add field
+                        <Trans>Add field</Trans>
                     </Dialog.Title>
                     <form
                         id={formId}
@@ -109,20 +114,20 @@ export function CreateFieldDialog({
                         }}
                     >
                         <TextField
-                            label="Name"
+                            label={t`Name`}
                             error={errors.name?.message}
                             {...register('name')}
                         />
                         <Field
                             id={`${formId}-type`}
-                            label="Type"
-                            hint="The type cannot be changed later."
+                            label={t`Type`}
+                            hint={t`The type cannot be changed later.`}
                         >
                             <Select id={`${formId}-type`} {...register('type')}>
                                 {metadataFieldTypeSchema.options.map(
                                     (option) => (
                                         <option key={option} value={option}>
-                                            {FIELD_TYPE_NAMES[option]}
+                                            {fieldTypeName(option)}
                                         </option>
                                     ),
                                 )}
@@ -131,8 +136,8 @@ export function CreateFieldDialog({
                         {type === 'select' ? (
                             <Field
                                 id={optionsId}
-                                label="Options"
-                                hint="Press Enter after each option."
+                                label={t`Options`}
+                                hint={t`Press Enter after each option.`}
                                 error={errors.options?.message}
                             >
                                 <Controller
@@ -159,14 +164,16 @@ export function CreateFieldDialog({
                     </form>
                     <div className={overlayStyles.dialogFooter}>
                         <Dialog.Close asChild>
-                            <Button variant="secondary">Cancel</Button>
+                            <Button variant="secondary">
+                                <Trans>Cancel</Trans>
+                            </Button>
                         </Dialog.Close>
                         <Button
                             type="submit"
                             form={formId}
                             disabled={isSubmitting}
                         >
-                            Add field
+                            <Trans>Add field</Trans>
                         </Button>
                     </div>
                 </Dialog.Content>

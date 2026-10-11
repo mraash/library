@@ -1,3 +1,4 @@
+import { Trans } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Outlet } from '@tanstack/react-router';
 import { type ReactElement, useMemo, useState } from 'react';
@@ -50,7 +51,7 @@ export function AppShell(): ReactElement {
                         aria-describedby={undefined}
                     >
                         <Dialog.Title className={styles.visuallyHidden}>
-                            Navigation
+                            <Trans>Navigation</Trans>
                         </Dialog.Title>
                         <Sidebar
                             onNavigate={() => {

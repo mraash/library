@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { z, type ZodType } from 'zod';
 
 import { config } from './config';
@@ -130,7 +131,8 @@ function filenameFrom(response: Response): string {
 }
 
 async function readErrorMessage(response: Response): Promise<string> {
-    const fallback = `Request failed with status ${String(response.status)}`;
+    const status = response.status;
+    const fallback = t`Request failed with status ${status}`;
 
     let body: unknown;
 
