@@ -2,12 +2,25 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
-import { LOCALE_NAMES, LOCALES, localeSchema } from '../../../lib/locale';
+import {
+    LOCALE_NAMES,
+    LOCALES,
+    localeSchema,
+    SOURCE_LOCALE,
+} from '../../../lib/locale';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
 import { Select } from '../../../ui/Select';
 import { useSettings } from '../settings.context';
 import type { Theme } from '../theme';
 import styles from './SettingsPage.module.css';
+
+/**
+ * The languages alphabetically by their own names: Latin script first, then
+ * Cyrillic. The order is the same whichever language is active.
+ */
+const SORTED_LOCALES = [...LOCALES].sort((left, right) =>
+    LOCALE_NAMES[left].localeCompare(LOCALE_NAMES[right], SOURCE_LOCALE),
+);
 
 /** E-09: the theme and the interface language, both kept on this device. */
 export function SettingsPage(): ReactElement {
@@ -47,7 +60,7 @@ export function SettingsPage(): ReactElement {
                             void setLocale(next);
                         }}
                     >
-                        {LOCALES.map((value) => (
+                        {SORTED_LOCALES.map((value) => (
                             <option key={value} value={value} lang={value}>
                                 {LOCALE_NAMES[value]}
                             </option>
