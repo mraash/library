@@ -10,6 +10,7 @@ import styles from './Icon.module.css';
 export type IconName =
     | 'account_tree'
     | 'add'
+    | 'add_photo_alternate'
     | 'arrow_back'
     | 'arrow_downward'
     | 'arrow_upward'

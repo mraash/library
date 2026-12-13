@@ -1,5 +1,8 @@
 import { posix } from 'node:path';
 
+import type { CoverPlacement } from '@coorpus/rest-contract';
+
+import type { CoverImage } from './cover-image';
 import type {
     FileCustomField,
     FileMetadata,
@@ -42,6 +45,8 @@ const DC_PREFIX = 'dc';
 const COVER_META_NAME = 'cover';
 /** EPUB 3 marks the cover's manifest item with this property. */
 const COVER_IMAGE_PROPERTY = 'cover-image';
+/** The id and file name a cover added to a package without one gets. */
+const ADDED_COVER_NAME = 'cover-image';
 
 const CALIBRE_SERIES = 'calibre:series';
 const CALIBRE_SERIES_INDEX = 'calibre:series_index';
@@ -142,36 +147,100 @@ export class EpubMetadataHandler implements FileMetadataHandler {
         const pkg = await readPackage(zip);
         const opf = buildXml(replacePackageMetadata(pkg, metadata));
 
-        const entries: ZipEntry[] = [];
-        const names = zip.names.filter((name) => !name.endsWith('/'));
-
-        // The mimetype entry must come first for the archive to be an EPUB.
-        names.sort(
-            (left, right) =>
-                Number(right === 'mimetype') - Number(left === 'mimetype'),
+        return rebuildZip(
+            zip,
+            new Map([[pkg.opfPath, Buffer.from(opf, 'utf8')]]),
         );
-
-        for (const name of names) {
-            const content =
-                name === pkg.opfPath
-                    ? Buffer.from(opf, 'utf8')
-                    : await zip.read(name);
-
-            if (content !== null) {
-                entries.push({ name, data: content });
-            }
-        }
-
-        return writeZip(entries);
     }
 
     public async readCover(data: Buffer): Promise<Buffer | null> {
         const zip = await ZipReader.open(data);
         const pkg = await readPackage(zip);
-        const href = coverHref(pkg);
+        const item = coverItem(pkg);
 
-        return href === null ? null : zip.read(resolveHref(pkg.opfPath, href));
+        return item === null
+            ? null
+            : zip.read(resolveHref(pkg.opfPath, item.href));
     }
+
+    /**
+     * The cover item's image is replaced, the item keeping its path, so
+     * whatever shows it (a cover page, say) shows the new one. A package
+     * without a cover gets a new image item, named as the cover in both the
+     * EPUB 2 and the EPUB 3 way.
+     */
+    public async writeCover(
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer> {
+        if (placement !== 'replace') {
+            throw new Error('An EPUB cover can only be replaced');
+        }
+
+        const zip = await ZipReader.open(data);
+        const pkg = await readPackage(zip);
+        const item = coverItem(pkg);
+        const { document, href } =
+            item === null
+                ? addCoverItem(pkg, zip, cover)
+                : {
+                      document: replaceInPackage(pkg, [
+                          [
+                              item.node,
+                              withAttribute(
+                                  item.node,
+                                  'media-type',
+                                  cover.type.mediaType,
+                              ),
+                          ],
+                      ]),
+                      href: item.href,
+                  };
+
+        return rebuildZip(
+            zip,
+            new Map([
+                [pkg.opfPath, Buffer.from(buildXml(document), 'utf8')],
+                [resolveHref(pkg.opfPath, href), cover.data],
+            ]),
+        );
+    }
+}
+
+/**
+ * The archive with some entries' content replaced; replaced names the
+ * archive lacks are added at the end. The mimetype entry goes first, as an
+ * EPUB requires.
+ */
+async function rebuildZip(
+    zip: ZipReader,
+    replaced: ReadonlyMap<string, Buffer>,
+): Promise<Buffer> {
+    const names = zip.names.filter((name) => !name.endsWith('/'));
+
+    names.sort(
+        (left, right) =>
+            Number(right === 'mimetype') - Number(left === 'mimetype'),
+    );
+
+    const entries: ZipEntry[] = [];
+
+    for (const name of names) {
+        const content = replaced.get(name) ?? (await zip.read(name));
+
+        if (content !== null) {
+            entries.push({ name, data: content });
+        }
+    }
+
+    for (const [name, content] of replaced) {
+        if (!names.includes(name)) {
+            entries.push({ name, data: content });
+        }
+    }
+
+    return writeZip(entries);
 }
 
 async function readPackage(zip: ZipReader): Promise<Package> {
@@ -217,34 +286,156 @@ async function readPackage(zip: ZipReader): Promise<Package> {
 }
 
 /**
- * The path of the cover image, relative to the package document: the item
- * EPUB 3 marks as the cover image, or else the one EPUB 2 names.
+ * The cover image's manifest item and its path, relative to the package
+ * document: the item EPUB 3 marks as the cover image, or else the one
+ * EPUB 2 names.
  */
-function coverHref(pkg: Package): string | null {
+function coverItem(pkg: Package): { node: XmlNode; href: string } | null {
     const items =
         pkg.manifest === null ? [] : childElements(pkg.manifest, 'item');
-    const marked = items.find((item) =>
-        (attributeOf(item, 'properties') ?? '')
-            .split(/\s+/)
-            .includes(COVER_IMAGE_PROPERTY),
-    );
-
-    if (marked !== undefined) {
-        return attributeOf(marked, 'href');
-    }
-
     const named = namedMetas(pkg.metadata).get(COVER_META_NAME);
+    const item =
+        items.find((candidate) =>
+            (attributeOf(candidate, 'properties') ?? '')
+                .split(/\s+/)
+                .includes(COVER_IMAGE_PROPERTY),
+        ) ??
+        (named === undefined
+            ? undefined
+            : // The meta should name the item's id, but some name its path.
+              (items.find(
+                  (candidate) => attributeOf(candidate, 'id') === named,
+              ) ??
+              items.find(
+                  (candidate) => attributeOf(candidate, 'href') === named,
+              )));
+    const href = item === undefined ? null : attributeOf(item, 'href');
 
-    if (named === undefined) {
-        return null;
+    return item === undefined || href === null ? null : { node: item, href };
+}
+
+/**
+ * The OPF document with a new image item for the cover, and the path the
+ * image goes to. The item gets an id and a path nothing else uses; the
+ * cover meta, if there is one naming nothing, is pointed at it.
+ */
+function addCoverItem(
+    pkg: Package,
+    zip: ZipReader,
+    cover: CoverImage,
+): { document: XmlNode[]; href: string } {
+    if (pkg.manifest === null) {
+        throw new Error('The EPUB package has no manifest');
     }
 
-    // The meta should name the item's id, but some files name its path.
-    const item =
-        items.find((candidate) => attributeOf(candidate, 'id') === named) ??
-        items.find((candidate) => attributeOf(candidate, 'href') === named);
+    const items = childElements(pkg.manifest, 'item');
+    const ids = new Set(
+        [...items, ...childrenOf(pkg.metadata)]
+            .map((node) => attributeOf(node, 'id'))
+            .filter((id) => id !== null),
+    );
+    const paths = new Set([
+        ...zip.names,
+        ...items
+            .map((item) => attributeOf(item, 'href'))
+            .filter((href) => href !== null)
+            .map((href) => resolveHref(pkg.opfPath, href)),
+    ]);
+    const id = unique(ADDED_COVER_NAME, '', (candidate) => ids.has(candidate));
+    const href = unique(ADDED_COVER_NAME, cover.type.extension, (candidate) =>
+        paths.has(resolveHref(pkg.opfPath, candidate)),
+    );
+    const isEpub3 = (attributeOf(pkg.root, 'version') ?? '').startsWith('3');
+    const item = element(
+        'item',
+        isEpub3
+            ? {
+                  id,
+                  href,
+                  'media-type': cover.type.mediaType,
+                  properties: COVER_IMAGE_PROPERTY,
+              }
+            : { id, href, 'media-type': cover.type.mediaType },
+        [],
+    );
+    const coverMeta = childElements(pkg.metadata, 'meta').find(
+        (meta) => attributeOf(meta, 'name') === COVER_META_NAME,
+    );
+    const metadata =
+        coverMeta === undefined
+            ? withAppendedChild(
+                  pkg.metadata,
+                  element('meta', { name: COVER_META_NAME, content: id }, []),
+              )
+            : withChildren(
+                  pkg.metadata,
+                  childrenOf(pkg.metadata).map((child) =>
+                      child === coverMeta
+                          ? withAttribute(child, 'content', id)
+                          : child,
+                  ),
+              );
 
-    return item === undefined ? null : attributeOf(item, 'href');
+    return {
+        document: replaceInPackage(pkg, [
+            [pkg.manifest, withAppendedChild(pkg.manifest, item)],
+            [pkg.metadata, metadata],
+        ]),
+        href,
+    };
+}
+
+/** The OPF document with nodes replaced, at any depth below <package>. */
+function replaceInPackage(
+    pkg: Package,
+    replacements: readonly (readonly [XmlNode, XmlNode])[],
+): XmlNode[] {
+    const replacement = new Map(replacements);
+    const rebuilt = (node: XmlNode): XmlNode => {
+        const replaced = replacement.get(node);
+
+        if (replaced !== undefined) {
+            return replaced;
+        }
+
+        return tagOf(node) === null
+            ? node
+            : withChildren(node, childrenOf(node).map(rebuilt));
+    };
+
+    return pkg.document.map((node) =>
+        node === pkg.root ? rebuilt(node) : node,
+    );
+}
+
+/** The element with a child added last, on a line of its own. */
+function withAppendedChild(parent: XmlNode, child: XmlNode): XmlNode {
+    const children = childrenOf(parent);
+    const indent = indentationOf(children);
+    const trailing = trailingWhitespace(children);
+    const body = trailing === null ? children : children.slice(0, -1);
+
+    return withChildren(parent, [
+        ...body,
+        text(indent === '' ? '\n' : indent),
+        child,
+        trailing ?? text('\n'),
+    ]);
+}
+
+/** The name, or the name with the lowest counter, that is not taken. */
+function unique(
+    name: string,
+    extension: string,
+    isTaken: (candidate: string) => boolean,
+): string {
+    let candidate = `${name}${extension}`;
+
+    for (let counter = 2; isTaken(candidate); counter += 1) {
+        candidate = `${name}-${String(counter)}${extension}`;
+    }
+
+    return candidate;
 }
 
 /** A manifest href as an archive entry name: relative to the package, decoded. */

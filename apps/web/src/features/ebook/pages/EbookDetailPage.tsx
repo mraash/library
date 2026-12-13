@@ -21,16 +21,19 @@ import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
 import { invalidateOrganization } from '../../organization/organization.queries';
+import type { CoverChange } from '../components/ChangeCoverButton';
 import { DeleteEbookDialog } from '../components/DeleteEbookDialog';
 import { EbookDetails } from '../components/EbookDetails';
 import { EbookEditForm } from '../components/EbookEditForm';
 import {
+    changeEbookCover,
     deleteEbook,
     downloadEbook,
     getEbook,
     triggerDownload,
     updateEbook,
 } from '../ebook.api';
+import { refreshEbookCover } from '../use-ebook-cover';
 import styles from './EbookDetailPage.module.css';
 
 const MENU_OFFSET = 6;
@@ -52,10 +55,30 @@ export function EbookDetailPage(): ReactElement {
             ),
     });
 
-    const save = async (request: UpdateEbookRequest): Promise<void> => {
+    /**
+     * The metadata goes first: sending it again is harmless, so if the
+     * cover then fails, saving once more repeats nothing that took effect.
+     */
+    const save = async (
+        request: UpdateEbookRequest,
+        cover: CoverChange | null,
+    ): Promise<void> => {
         await sessionStore.authorizedRequest((accessToken) =>
             updateEbook(ebookId, request, accessToken),
         );
+
+        if (cover !== null) {
+            await sessionStore.authorizedRequest((accessToken) =>
+                changeEbookCover(
+                    ebookId,
+                    cover.image,
+                    cover.placement,
+                    accessToken,
+                ),
+            );
+            await refreshEbookCover(queryClient, ebookId);
+        }
+
         await Promise.all([
             // Also how many e-books each category and status holds.
             invalidateOrganization(queryClient),

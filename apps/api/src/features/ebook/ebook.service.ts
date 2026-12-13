@@ -223,8 +223,8 @@ export class EbookService {
     }
 
     /**
-     * The stored file with the metadata written in. The stored file itself
-     * is never changed: what the user uploaded stays intact.
+     * The stored file with the metadata written in. Metadata edits are not
+     * written into the stored file, so they are written in on the way out.
      */
     public async fileWithMetadata(
         userId: string,

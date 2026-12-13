@@ -39,6 +39,21 @@ export const createEbookRequestSchema = z.object({
 export type CreateEbookRequest = z.infer<typeof createEbookRequestSchema>;
 
 /**
+ * Where a new cover image goes: in place of the current cover (in a PDF,
+ * the first page), or, in a PDF only, as a new first page.
+ */
+export const coverPlacementSchema = z.enum(['replace', 'add']);
+
+export type CoverPlacement = z.infer<typeof coverPlacementSchema>;
+
+/** The image itself travels as multipart; this only says where it goes. */
+export const changeCoverRequestSchema = z.object({
+    placement: coverPlacementSchema,
+});
+
+export type ChangeCoverRequest = z.infer<typeof changeCoverRequestSchema>;
+
+/**
  * A partial update: an absent field stays as it is, null clears it. The
  * title is required on every e-book, so it can change but not be cleared.
  */

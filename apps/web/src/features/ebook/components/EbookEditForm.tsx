@@ -48,6 +48,7 @@ import {
 } from '../../organization/organization.queries';
 import { useOrganizationFields } from '../../organization/organization-fields';
 import { formatFileSize } from '../file-size';
+import { ChangeCoverButton, type CoverChange } from './ChangeCoverButton';
 import { EbookCover } from './EbookCover';
 import styles from './EbookEditForm.module.css';
 import layoutStyles from './EbookLayout.module.css';
@@ -137,7 +138,11 @@ interface EbookEditFormProps {
     readonly ebook: Ebook;
     /** Lets the Save button in the page header submit this form. */
     readonly formId: string;
-    readonly onSubmit: (request: UpdateEbookRequest) => Promise<void>;
+    /** The metadata changes, and a new cover when one was chosen. */
+    readonly onSubmit: (
+        request: UpdateEbookRequest,
+        cover: CoverChange | null,
+    ) => Promise<void>;
 }
 
 /**
@@ -178,6 +183,7 @@ function LoadedEbookEditForm({
 }): ReactElement {
     const { t } = useLingui();
     const [addingField, setAddingField] = useState(false);
+    const [cover, setCover] = useState<CoverChange | null>(null);
     const organizationFields = useOrganizationFields();
     const customFields = fields.filter((field) => field.isCustom);
     const {
@@ -226,7 +232,7 @@ function LoadedEbookEditForm({
         }
 
         try {
-            await onSubmit({ ...defaults, customFields: changes });
+            await onSubmit({ ...defaults, customFields: changes }, cover);
         } catch (caught: unknown) {
             setError('root', { message: toFormError(caught).message });
         }
@@ -242,16 +248,9 @@ function LoadedEbookEditForm({
             }}
         >
             <div className={layoutStyles.side}>
-                <EbookCover ebook={ebook} size="large" />
+                <EbookCover ebook={ebook} size="large" preview={cover?.image} />
                 <div className={styles.sideButtons}>
-                    <Button
-                        variant="secondary"
-                        leadingIcon="image"
-                        fullWidth
-                        unavailable
-                    >
-                        <Trans id="ebook.edit.changeCover">Change cover</Trans>
-                    </Button>
+                    <ChangeCoverButton ebook={ebook} onChange={setCover} />
                     <Button
                         variant="secondary"
                         leadingIcon="attach_file"

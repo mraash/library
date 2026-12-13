@@ -18,6 +18,7 @@ import {
     Param,
     Patch,
     Post,
+    Put,
     Query,
     StreamableFile,
     UploadedFile,
@@ -34,6 +35,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import {
     BulkEditDto,
     BulkEditResponseDto,
+    ChangeCoverDto,
     CreateEbookDto,
     DownloadManyDto,
     EbookListQueryDto,
@@ -174,6 +176,30 @@ export class EbookController {
         const cover = await this.covers.read(user.id, id);
 
         return new StreamableFile(cover.data, { type: cover.type.mediaType });
+    }
+
+    @Put(':id/cover')
+    @UseInterceptors(
+        FileInterceptor('image', { limits: { fileSize: MAX_UPLOAD_BYTES } }),
+    )
+    @ZodResponse({
+        status: 200,
+        description: 'The e-book with the image written into its file.',
+        type: EbookResponseDto,
+    })
+    public async changeCover(
+        @Param('id') id: string,
+        @UploadedFile() image: Express.Multer.File | undefined,
+        @Body() body: ChangeCoverDto,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        if (image === undefined) {
+            throw new BadRequestException('An image is required');
+        }
+
+        await this.covers.change(user.id, id, image.buffer, body.placement);
+
+        return this.ebooks.findOne(user.id, id);
     }
 
     @Post('download')

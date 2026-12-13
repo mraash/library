@@ -35,6 +35,8 @@ const NO_FILE_ICON_SIZE = 20;
 interface EbookCoverProps {
     readonly ebook: Pick<Ebook, 'id' | 'title' | 'format' | 'hasCover'>;
     readonly size: EbookCoverSize;
+    /** Shown instead of the e-book's cover: a new one, not saved yet. */
+    readonly preview?: Blob | undefined;
     readonly className?: string | undefined;
 }
 
@@ -75,10 +77,19 @@ function NoFileCover({ size, className }: EbookCoverProps): ReactElement {
 }
 
 /** The cover image is loaded only once the cover comes near the viewport. */
-function FileCover({ ebook, size, className }: EbookCoverProps): ReactElement {
+function FileCover({
+    ebook,
+    size,
+    preview,
+    className,
+}: EbookCoverProps): ReactElement {
     const frame = useRef<HTMLSpanElement>(null);
     const visible = useHasBeenVisible(frame);
-    const image = useEbookCover(ebook.id, ebook.hasCover && visible);
+    const saved = useEbookCover(
+        ebook.id,
+        preview === undefined && ebook.hasCover && visible,
+    );
+    const image = preview ?? saved;
 
     const style = {
         '--cover-hue': String(coverHue(ebook.id)),

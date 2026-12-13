@@ -92,6 +92,10 @@ Serves 2-10 test users.
 - A custom field is given a type: text, long text, number, date, yes/no, select, list
 - Show the cover image read from the file (epub, fb2; for pdf, the first page)
 - An e-book without a cover image shows a generated cover
+- Change the cover with a jpeg or png image; the change is applied on save and written into the stored file
+  - epub, fb2: the image replaces the file's cover, or becomes its cover when the file has none
+  - pdf: a choice between Replace (the image replaces the first page) and Add (the image is added as a new first page, after confirmation). Once a page has been added, only Replace is offered.
+  - pdf: the new page is as wide as the current first page; its height follows the image's proportions
 
 #### E-06. Empty e-book
 - Create an e-book with no file attached

@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { type QueryClient, useQuery } from '@tanstack/react-query';
 
 import { sessionStore } from '../auth/session.store';
 import { getEbookCover } from './ebook.api';
@@ -11,7 +11,8 @@ const EBOOK_COVERS_QUERY_KEY = 'ebook-covers';
 
 /**
  * The e-book's cover image, or null while it is not wanted, is loading or
- * could not be loaded. A cover never changes, so it is fetched only once.
+ * could not be loaded. A cover changes only when the user changes it, which
+ * refreshes it, so it is otherwise fetched only once.
  */
 export function useEbookCover(ebookId: string, enabled: boolean): Blob | null {
     const query = useQuery({
@@ -25,4 +26,14 @@ export function useEbookCover(ebookId: string, enabled: boolean): Blob | null {
     });
 
     return query.data ?? null;
+}
+
+/** Fetches the e-book's cover again, after the user changed it. */
+export async function refreshEbookCover(
+    queryClient: QueryClient,
+    ebookId: string,
+): Promise<void> {
+    await queryClient.invalidateQueries({
+        queryKey: [EBOOK_COVERS_QUERY_KEY, ebookId],
+    });
 }

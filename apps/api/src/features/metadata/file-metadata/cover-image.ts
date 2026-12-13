@@ -20,6 +20,24 @@ export interface CoverImage {
     readonly type: CoverImageType;
 }
 
+export const JPEG_IMAGE: CoverImageType = {
+    mediaType: 'image/jpeg',
+    extension: '.jpg',
+};
+export const PNG_IMAGE: CoverImageType = {
+    mediaType: 'image/png',
+    extension: '.png',
+};
+
+/**
+ * The types a new cover may have: every supported format can hold them, and
+ * a PDF page can be drawn from them.
+ */
+export const WRITABLE_COVER_TYPES: readonly CoverImageType[] = [
+    JPEG_IMAGE,
+    PNG_IMAGE,
+];
+
 interface Signature {
     readonly type: CoverImageType;
     readonly matches: (data: Buffer) => boolean;
@@ -40,11 +58,11 @@ const WEBP_MAGIC_OFFSET = 8;
  */
 const SIGNATURES: readonly Signature[] = [
     {
-        type: { mediaType: 'image/jpeg', extension: '.jpg' },
+        type: JPEG_IMAGE,
         matches: (data) => startsWith(data, JPEG_MAGIC, 0),
     },
     {
-        type: { mediaType: 'image/png', extension: '.png' },
+        type: PNG_IMAGE,
         matches: (data) => startsWith(data, PNG_MAGIC, 0),
     },
     {

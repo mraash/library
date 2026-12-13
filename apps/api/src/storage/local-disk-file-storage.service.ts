@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, normalize, relative } from 'node:path';
 import type { Readable } from 'node:stream';
 
@@ -23,11 +24,23 @@ export class LocalDiskFileStorage implements FileStorage {
         this.root = config.get('FILE_STORAGE_ROOT', { infer: true });
     }
 
+    /**
+     * Written beside the target and renamed into place, so a file being
+     * replaced is never left half written.
+     */
     public async save(key: string, data: Buffer): Promise<void> {
         const path = this.resolve(key);
+        const temporary = `${path}.${randomUUID()}.tmp`;
 
         await mkdir(dirname(path), { recursive: true });
-        await writeFile(path, data);
+
+        try {
+            await writeFile(temporary, data);
+            await rename(temporary, path);
+        } catch (error) {
+            await rm(temporary, { force: true });
+            throw error;
+        }
     }
 
     public read(key: string): Promise<Readable> {

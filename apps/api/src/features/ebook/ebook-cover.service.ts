@@ -1,13 +1,22 @@
 import { buffer as readStream } from 'node:stream/consumers';
 
-import type { EbookFormat } from '@coorpus/prisma-client';
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { EbookFormat } from '@coorpus/prisma-client';
+import type { CoverPlacement } from '@coorpus/rest-contract';
+import {
+    BadRequestException,
+    Inject,
+    Injectable,
+    Logger,
+    NotFoundException,
+    UnprocessableEntityException,
+} from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import { FILE_STORAGE, type FileStorage } from '../../storage/file-storage';
 import {
     type CoverImage,
     detectCoverImageType,
+    WRITABLE_COVER_TYPES,
 } from '../metadata/file-metadata/cover-image';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 
@@ -53,6 +62,103 @@ export class EbookCoverService {
         return reading.kind === 'found'
             ? this.save(userId, ebookId, reading.cover)
             : null;
+    }
+
+    /**
+     * Writes the image into the e-book's stored file as its cover, then
+     * reads the cover back from the changed file, so what is shown is what
+     * the file holds.
+     */
+    public async change(
+        userId: string,
+        ebookId: string,
+        image: Buffer,
+        placement: CoverPlacement,
+    ): Promise<void> {
+        const ebook = await this.prisma.ebook.findFirst({
+            where: { id: ebookId, userId },
+            select: {
+                storageKey: true,
+                format: true,
+                coverStorageKey: true,
+                coverPageAdded: true,
+            },
+        });
+
+        if (ebook === null) {
+            throw new NotFoundException('E-book not found');
+        }
+
+        if (ebook.storageKey === null || ebook.format === null) {
+            throw new BadRequestException('This e-book has no file attached');
+        }
+
+        const type = detectCoverImageType(image);
+
+        if (type === null || !WRITABLE_COVER_TYPES.includes(type)) {
+            throw new BadRequestException(
+                'The cover must be a JPEG or PNG image',
+            );
+        }
+
+        if (
+            placement === 'add' &&
+            (ebook.format !== EbookFormat.PDF || ebook.coverPageAdded)
+        ) {
+            throw new BadRequestException(
+                'A cover page can be added only to a PDF, and only once',
+            );
+        }
+
+        const data = await readStream(await this.files.read(ebook.storageKey));
+        let changed: Buffer;
+
+        try {
+            changed = await this.fileMetadata.writeCover(
+                ebook.format,
+                data,
+                { data: image, type },
+                placement,
+            );
+        } catch (error) {
+            this.logger.warn(
+                `Could not change the cover of e-book ${ebookId}: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+
+            throw new UnprocessableEntityException(
+                'The cover of this file cannot be changed',
+            );
+        }
+
+        await this.files.save(ebook.storageKey, changed);
+
+        const reading = await this.fileMetadata.readCover(
+            ebook.format,
+            changed,
+        );
+        const coverStorageKey =
+            reading.kind === 'found'
+                ? await this.save(userId, ebookId, reading.cover)
+                : null;
+
+        if (
+            ebook.coverStorageKey !== null &&
+            ebook.coverStorageKey !== coverStorageKey
+        ) {
+            await this.files.delete(ebook.coverStorageKey);
+        }
+
+        await this.prisma.ebook.update({
+            where: { id: ebookId },
+            data: {
+                fileSizeBytes: changed.length,
+                coverStorageKey,
+                coverPageAdded: ebook.coverPageAdded || placement === 'add',
+                updatedAt: new Date(),
+            },
+        });
     }
 
     public async read(userId: string, ebookId: string): Promise<CoverImage> {

@@ -1,6 +1,7 @@
 import {
     bulkEditRequestSchema,
     bulkEditResponseSchema,
+    changeCoverRequestSchema,
     createEbookRequestSchema,
     downloadManyRequestSchema,
     ebookListQuerySchema,
@@ -13,6 +14,8 @@ import { createZodDto } from 'nestjs-zod';
 export class CreateEbookDto extends createZodDto(createEbookRequestSchema) {}
 
 export class UpdateEbookDto extends createZodDto(updateEbookRequestSchema) {}
+
+export class ChangeCoverDto extends createZodDto(changeCoverRequestSchema) {}
 
 export class EbookListQueryDto extends createZodDto(ebookListQuerySchema) {}
 

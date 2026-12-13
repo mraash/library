@@ -1,3 +1,6 @@
+import type { CoverPlacement } from '@coorpus/rest-contract';
+
+import type { CoverImage } from './cover-image';
 import type { FileMetadata, FileMetadataHandler } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import {
@@ -25,6 +28,13 @@ const DESCRIPTION_TAG = 'description';
 const BINARY_OPENING = /<binary(\s[^>]*)?>/g;
 const BINARY_CLOSING = '</binary>';
 const ID_ATTRIBUTE = /(?:^|\s)id\s*=\s*(["'])(.*?)\1/;
+const ROOT_CLOSING = '</FictionBook>';
+
+const XLINK_NAMESPACE = 'http://www.w3.org/1999/xlink';
+/** The prefix FictionBook files conventionally bind XLink to. */
+const DEFAULT_XLINK_PREFIX = 'l';
+/** The binary id a cover added to a document without one gets. */
+const ADDED_COVER_ID = 'cover';
 
 /** The order FictionBook 2.0 requires inside <title-info>. */
 const TITLE_INFO_ORDER: readonly string[] = [
@@ -131,27 +141,174 @@ export class Fb2MetadataHandler implements FileMetadataHandler {
     /** The image <coverpage> links to, kept base64-encoded in a <binary>. */
     public readCover(data: Buffer): Promise<Buffer | null> {
         const source = decode(data);
-        const description = parseDescription(source);
-        const titleInfo = firstChildElement(description.node, 'title-info');
-        const coverpage =
-            titleInfo === null
-                ? null
-                : firstChildElement(titleInfo, 'coverpage');
-        const image =
-            coverpage === null ? null : firstChildElement(coverpage, 'image');
-        const href = image === null ? null : attributeOf(image, 'href');
-
-        // Only a link into the document itself can be followed.
-        if (!href?.startsWith('#')) {
-            return Promise.resolve(null);
-        }
-
-        const content = binaryContent(source, href.slice(1));
+        const titleInfo = firstChildElement(
+            parseDescription(source).node,
+            'title-info',
+        );
+        const id = titleInfo === null ? null : coverBinaryId(titleInfo);
+        const content =
+            id === null ? null : (findBinary(source, id)?.content ?? null);
 
         return Promise.resolve(
             content === null ? null : Buffer.from(content, 'base64'),
         );
     }
+
+    public writeCover(
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer> {
+        // Run inside a promise, so that a file it cannot change rejects.
+        return Promise.resolve().then(() => withCover(data, cover, placement));
+    }
+}
+
+/**
+ * The document with the image as its cover: the <binary> the cover page
+ * links to takes it. A document without a cover page gets one, linking to a
+ * new <binary> at its end.
+ */
+function withCover(
+    data: Buffer,
+    cover: CoverImage,
+    placement: CoverPlacement,
+): Buffer {
+    if (placement !== 'replace') {
+        throw new Error('An FB2 cover can only be replaced');
+    }
+
+    const source = toUtf8Declaration(decode(data));
+    const titleInfo = firstChildElement(
+        parseDescription(source).node,
+        'title-info',
+    );
+
+    if (titleInfo === null) {
+        throw new Error('The FB2 document has no title-info');
+    }
+
+    const linkedId = coverBinaryId(titleInfo);
+    const id = linkedId ?? uniqueBinaryId(source);
+    const binary = binaryElement(id, cover);
+    const existing = findBinary(source, id);
+    // Binaries follow the body, so the description keeps its offsets.
+    const withBinary =
+        existing === null
+            ? insertBeforeRootClosing(source, binary)
+            : source.slice(0, existing.start) +
+              binary +
+              source.slice(existing.end);
+
+    return Buffer.from(
+        linkedId === null ? withCoverpage(withBinary, id) : withBinary,
+        'utf8',
+    );
+}
+
+/**
+ * The id of the <binary> the cover page links to, or null when there is no
+ * cover page or it links outside the document, which cannot be followed.
+ */
+function coverBinaryId(titleInfo: XmlNode): string | null {
+    const coverpage = firstChildElement(titleInfo, 'coverpage');
+    const image =
+        coverpage === null ? null : firstChildElement(coverpage, 'image');
+    const href = image === null ? null : attributeOf(image, 'href');
+
+    return href?.startsWith('#') ? href.slice(1) : null;
+}
+
+/** The document with a cover page, linking to the binary, in title-info. */
+function withCoverpage(source: string, id: string): string {
+    const description = parseDescription(source);
+    const titleInfo = firstChildElement(description.node, 'title-info');
+
+    if (titleInfo === null) {
+        throw new Error('The FB2 document has no title-info');
+    }
+
+    const prefix = xlinkPrefixOf(source);
+    const image = element(
+        'image',
+        prefix === null
+            ? {
+                  [`xmlns:${DEFAULT_XLINK_PREFIX}`]: XLINK_NAMESPACE,
+                  [`${DEFAULT_XLINK_PREFIX}:href`]: `#${id}`,
+              }
+            : { [`${prefix}:href`]: `#${id}` },
+        [],
+    );
+    const rewritten = withChildren(
+        description.node,
+        childrenOf(description.node).map((child) =>
+            child === titleInfo
+                ? rebuild(titleInfo, TITLE_INFO_ORDER, {
+                      coverpage: [element('coverpage', {}, [image])],
+                  })
+                : child,
+        ),
+    );
+
+    return (
+        source.slice(0, description.start) +
+        buildXml([rewritten]) +
+        source.slice(description.end)
+    );
+}
+
+/** The prefix the root element binds XLink to, or null when it binds none. */
+function xlinkPrefixOf(source: string): string | null {
+    const root = /<FictionBook(\s[^>]*)?>/.exec(source)?.[1] ?? '';
+    const declaration = new RegExp(
+        `xmlns:([\\w.-]+)\\s*=\\s*["']${escapeRegExp(XLINK_NAMESPACE)}["']`,
+    ).exec(root);
+
+    return declaration?.[1] ?? null;
+}
+
+/** A binary id no <binary> in the document has yet. */
+function uniqueBinaryId(source: string): string {
+    let candidate = ADDED_COVER_ID;
+
+    for (
+        let counter = 2;
+        findBinary(source, candidate) !== null;
+        counter += 1
+    ) {
+        candidate = `${ADDED_COVER_ID}-${String(counter)}`;
+    }
+
+    return candidate;
+}
+
+function binaryElement(id: string, cover: CoverImage): string {
+    return (
+        `<binary id="${escapeAttribute(id)}" ` +
+        `content-type="${cover.type.mediaType}">` +
+        `${cover.data.toString('base64')}${BINARY_CLOSING}`
+    );
+}
+
+function insertBeforeRootClosing(source: string, content: string): string {
+    const at = source.lastIndexOf(ROOT_CLOSING);
+
+    if (at === -1) {
+        throw new Error('The FB2 document has no closing FictionBook tag');
+    }
+
+    return `${source.slice(0, at)}${content}\n${source.slice(at)}`;
+}
+
+function escapeAttribute(value: string): string {
+    return value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('"', '&quot;');
+}
+
+function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /** The document as text, decoded with the encoding its prolog declares. */
@@ -193,11 +350,15 @@ function parseDescription(source: string): {
 }
 
 /**
- * The text of the <binary> with this id. Binaries hold every image of the
- * document, often megabytes in all, so only the one asked for is cut out of
- * the source instead of parsing them all.
+ * The <binary> with this id: its span in the source and its text, which is
+ * null for a self-closing one. Binaries hold every image of the document,
+ * often megabytes in all, so only the one asked for is cut out of the
+ * source instead of parsing them all.
  */
-function binaryContent(source: string, id: string): string | null {
+function findBinary(
+    source: string,
+    id: string,
+): { start: number; end: number; content: string | null } | null {
     for (const match of source.matchAll(BINARY_OPENING)) {
         const attributes = match[1] ?? '';
 
@@ -205,15 +366,21 @@ function binaryContent(source: string, id: string): string | null {
             continue;
         }
 
-        // A self-closing binary holds nothing.
+        const openingEnd = match.index + match[0].length;
+
         if (attributes.trimEnd().endsWith('/')) {
-            return null;
+            return { start: match.index, end: openingEnd, content: null };
         }
 
-        const start = match.index + match[0].length;
-        const end = source.indexOf(BINARY_CLOSING, start);
+        const closeAt = source.indexOf(BINARY_CLOSING, openingEnd);
 
-        return end === -1 ? null : source.slice(start, end);
+        return closeAt === -1
+            ? null
+            : {
+                  start: match.index,
+                  end: closeAt + BINARY_CLOSING.length,
+                  content: source.slice(openingEnd, closeAt),
+              };
     }
 
     return null;

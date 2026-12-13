@@ -3,8 +3,10 @@ import { access, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { Ebook } from '@coorpus/rest-contract';
+import { createCanvas } from '@napi-rs/canvas';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { PDFDocument } from 'pdf-lib';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -19,6 +21,21 @@ const PNG = Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     Buffer.from('image body'),
 ]);
+
+/** A JPEG signature followed by bytes no EPUB reader looks at. */
+const JPEG = Buffer.concat([
+    Buffer.from([0xff, 0xd8, 0xff]),
+    Buffer.from('new cover'),
+]);
+
+/** A one-page A4 document. */
+async function pdf(): Promise<Buffer> {
+    const document = await PDFDocument.create();
+
+    document.addPage([595, 842]);
+
+    return Buffer.from(await document.save());
+}
 
 /** An EPUB 2 package; with a cover, its meta names a PNG in the manifest. */
 async function epub(withCover: boolean): Promise<Buffer> {
@@ -79,6 +96,40 @@ describe('e-book covers (e2e)', () => {
             .expect(201);
 
         return response.body as Ebook;
+    }
+
+    async function uploadPdf(): Promise<Ebook> {
+        const response = await request(server)
+            .post('/ebooks')
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .attach('file', await pdf(), 'elements.pdf')
+            .expect(201);
+
+        return response.body as Ebook;
+    }
+
+    function changeCover(
+        ebookId: string,
+        image: Buffer,
+        placement: string,
+        as: LoggedIn = owner,
+    ): request.Test {
+        return request(server)
+            .put(`/ebooks/${ebookId}/cover`)
+            .set('Authorization', `Bearer ${as.accessToken}`)
+            .field('placement', placement)
+            .attach('image', image, 'cover');
+    }
+
+    async function pageCountOf(ebookId: string): Promise<number> {
+        const response = await request(server)
+            .get(`/ebooks/${ebookId}/download`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .buffer(true)
+            .parse(binary)
+            .expect(200);
+
+        return (await PDFDocument.load(response.body as Buffer)).getPageCount();
     }
 
     async function coverKeyOf(ebookId: string): Promise<string | null> {
@@ -181,5 +232,76 @@ describe('e-book covers (e2e)', () => {
 
         expect(after.coverStorageKey).not.toBeNull();
         expect(after.updatedAt).toEqual(before.updatedAt);
+    });
+
+    it('writes a new cover image into an EPUB', async () => {
+        const ebook = await upload(true);
+        const oldCoverKey = await coverKeyOf(ebook.id);
+        const response = await changeCover(ebook.id, JPEG, 'replace').expect(
+            200,
+        );
+        const changed = response.body as Ebook;
+
+        expect(changed.hasCover).toBe(true);
+        expect(changed.coverPageAdded).toBe(false);
+        expect(changed.fileSizeBytes).not.toBe(ebook.fileSizeBytes);
+
+        const cover = await request(server)
+            .get(`/ebooks/${ebook.id}/cover`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .buffer(true)
+            .parse(binary)
+            .expect(200);
+
+        expect(cover.headers['content-type']).toBe('image/jpeg');
+        expect(cover.body).toEqual(JPEG);
+        await expect(
+            access(join(process.cwd(), 'storage', oldCoverKey ?? '')),
+        ).rejects.toThrow();
+    });
+
+    it('takes only a JPEG or PNG image', async () => {
+        const ebook = await upload(false);
+
+        await changeCover(ebook.id, Buffer.from('GIF89a...'), 'replace').expect(
+            400,
+        );
+        await changeCover(
+            ebook.id,
+            Buffer.from('not an image'),
+            'replace',
+        ).expect(400);
+    });
+
+    it('adds no cover page to an EPUB', async () => {
+        const ebook = await upload(true);
+
+        await changeCover(ebook.id, JPEG, 'add').expect(400);
+    });
+
+    it('adds a cover page to a PDF once, then replaces it', async () => {
+        const ebook = await uploadPdf();
+        const image = await createCanvas(300, 450).encode('png');
+
+        const added = await changeCover(ebook.id, image, 'add').expect(200);
+
+        expect((added.body as Ebook).coverPageAdded).toBe(true);
+        expect((added.body as Ebook).hasCover).toBe(true);
+        expect(await pageCountOf(ebook.id)).toBe(2);
+
+        await changeCover(ebook.id, image, 'add').expect(400);
+
+        const replaced = await changeCover(ebook.id, image, 'replace').expect(
+            200,
+        );
+
+        expect((replaced.body as Ebook).coverPageAdded).toBe(true);
+        expect(await pageCountOf(ebook.id)).toBe(2);
+    });
+
+    it('changes no cover of another user', async () => {
+        const ebook = await upload(true);
+
+        await changeCover(ebook.id, JPEG, 'replace', other).expect(404);
     });
 });

@@ -1,12 +1,16 @@
+import type { CoverPlacement } from '@coorpus/rest-contract';
 import {
     PDFDict,
     PDFDocument,
     PDFHexString,
+    type PDFImage,
     PDFName,
     type PDFObject,
+    type PDFPage,
     PDFString,
 } from 'pdf-lib';
 
+import { type CoverImage, JPEG_IMAGE, PNG_IMAGE } from './cover-image';
 import {
     EMPTY_FILE_METADATA,
     type FileMetadata,
@@ -114,6 +118,65 @@ export class PdfMetadataHandler implements FileMetadataHandler {
     public readCover(data: Buffer): Promise<Buffer | null> {
         return renderFirstPage(data);
     }
+
+    /**
+     * The image becomes a page of its own, as wide as the current first
+     * page and as high as the image's proportions make it. It replaces the
+     * first page or goes before it.
+     */
+    public async writeCover(
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer> {
+        const document = await load(data);
+
+        if (document.isEncrypted) {
+            throw new Error('An encrypted PDF cannot be changed');
+        }
+
+        if (document.getPageCount() === 0) {
+            throw new Error('The PDF has no pages');
+        }
+
+        const image = await embedImage(document, cover);
+        const width = displayedWidth(document.getPage(0));
+        const height = (width * image.height) / image.width;
+
+        if (placement === 'replace') {
+            document.removePage(0);
+        }
+
+        document
+            .insertPage(0, [width, height])
+            .drawImage(image, { x: 0, y: 0, width, height });
+
+        return Buffer.from(await document.save());
+    }
+}
+
+function embedImage(
+    document: PDFDocument,
+    cover: CoverImage,
+): Promise<PDFImage> {
+    switch (cover.type.mediaType) {
+        case JPEG_IMAGE.mediaType:
+            return document.embedJpg(cover.data);
+        case PNG_IMAGE.mediaType:
+            return document.embedPng(cover.data);
+        default:
+            throw new Error(
+                `A PDF page cannot be drawn from ${cover.type.mediaType}`,
+            );
+    }
+}
+
+/** The page's visible width, as a reader shows it, rotation included. */
+function displayedWidth(page: PDFPage): number {
+    const { width, height } = page.getCropBox();
+    const quarterTurns = Math.round(page.getRotation().angle / 90);
+
+    return Math.abs(quarterTurns) % 2 === 1 ? height : width;
 }
 
 /**

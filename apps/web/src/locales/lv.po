@@ -101,7 +101,7 @@ msgstr "Izvēles laukam vajag vismaz vienu iespēju"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
-#: src/features/ebook/components/EbookEditForm.tsx:534
+#: src/features/ebook/components/EbookEditForm.tsx:533
 #: src/features/metadata/components/FieldValueInput.tsx:50
 msgid "common.add"
 msgstr "Pievienot"
@@ -110,6 +110,11 @@ msgstr "Pievienot"
 #: src/features/ebook/components/BulkEditDialog.tsx:42
 msgid "bulkEdit.operation.add"
 msgstr "Pievienot"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/ChangeCoverButton.tsx:164
+msgid "ebook.edit.addCoverPage.title"
+msgstr "Pievienot vāka lappusi?"
 
 #. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:225
@@ -135,7 +140,12 @@ msgid "filter.addCondition"
 msgstr "Pievienot nosacījumu"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:393
+#: src/features/ebook/components/ChangeCoverButton.tsx:93
+msgid "ebook.edit.addCoverPage"
+msgstr "Pievienot vāka lappusi"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/EbookEditForm.tsx:392
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Pievienojiet aprakstu"
 
@@ -157,7 +167,7 @@ msgid "account.addEmail"
 msgstr "Pievienot e-pastu"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:461
+#: src/features/ebook/components/EbookEditForm.tsx:460
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/pages/FieldListPage.tsx:75
@@ -166,22 +176,22 @@ msgid "fields.add"
 msgstr "Pievienot lauku"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:344
+#: src/features/ebook/components/EbookEditForm.tsx:343
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "Pievienojiet ISBN"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:365
+#: src/features/ebook/components/EbookEditForm.tsx:364
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Pievienojiet numuru"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:325
+#: src/features/ebook/components/EbookEditForm.tsx:324
 msgid "ebook.edit.publisherPlaceholder"
 msgstr "Pievienojiet izdevēju"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:353
+#: src/features/ebook/components/EbookEditForm.tsx:352
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Pievienojiet sēriju"
 
@@ -199,12 +209,12 @@ msgid "categories.addSubcategory"
 msgstr "Pievienot apakškategoriju"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:480
+#: src/features/ebook/components/EbookEditForm.tsx:479
 msgid "ebook.edit.addVariant"
 msgstr "Pievienot variantu"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:334
+#: src/features/ebook/components/EbookEditForm.tsx:333
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Pievienojiet gadu"
 
@@ -247,8 +257,8 @@ msgid "field.authors"
 msgstr "Autori"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:305
-#: src/features/ebook/pages/EbookDetailPage.tsx:309
+#: src/features/ebook/pages/EbookDetailPage.tsx:328
+#: src/features/ebook/pages/EbookDetailPage.tsx:332
 msgid "ebook.backToCatalog"
 msgstr "Atpakaļ uz katalogu"
 
@@ -274,9 +284,10 @@ msgstr "Abas izvēles darbojas tikai šajā ierīcē."
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:369
 #: src/features/ebook/components/CatalogToolbar.tsx:248
+#: src/features/ebook/components/ChangeCoverButton.tsx:180
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
-#: src/features/ebook/pages/EbookDetailPage.tsx:130
-#: src/features/ebook/pages/EbookDetailPage.tsx:151
+#: src/features/ebook/pages/EbookDetailPage.tsx:153
+#: src/features/ebook/pages/EbookDetailPage.tsx:174
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
 #: src/features/metadata/components/EditFieldDialog.tsx:171
@@ -287,7 +298,7 @@ msgid "common.cancel"
 msgstr "Atcelt"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:300
+#: src/features/ebook/pages/EbookDetailPage.tsx:323
 #: src/features/ebook/pages/EbookListPage.tsx:152
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
@@ -310,7 +321,7 @@ msgid "bulkEdit.operationLabel"
 msgstr "Izmaiņa"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:253
+#: src/features/ebook/components/ChangeCoverButton.tsx:50
 msgid "ebook.edit.changeCover"
 msgstr "Mainīt vāku"
 
@@ -323,6 +334,11 @@ msgstr "Mainīt paroli"
 #: src/features/auth/components/CheckEmailScreen.tsx:28
 msgid "auth.checkEmail.title"
 msgstr "Pārbaudiet e-pastu"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/ChangeCoverButton.tsx:189
+msgid "ebook.edit.chooseImage"
+msgstr "Izvēlēties attēlu"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:41
@@ -411,7 +427,7 @@ msgstr "Noklusējuma statuss"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:54
 #: src/features/ebook/components/SelectionBar.tsx:80
-#: src/features/ebook/pages/EbookDetailPage.tsx:352
+#: src/features/ebook/pages/EbookDetailPage.tsx:375
 #: src/features/metadata/components/DeleteFieldDialog.tsx:78
 #: src/features/metadata/pages/FieldListPage.tsx:187
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
@@ -465,8 +481,8 @@ msgstr "Gatavs"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:74
-#: src/features/ebook/pages/EbookDetailPage.tsx:189
-#: src/features/ebook/pages/EbookDetailPage.tsx:233
+#: src/features/ebook/pages/EbookDetailPage.tsx:212
+#: src/features/ebook/pages/EbookDetailPage.tsx:256
 msgid "common.download"
 msgstr "Lejupielādēt"
 
@@ -498,8 +514,8 @@ msgstr "Katru lauku var mainīt tikai vienreiz"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:53
-#: src/features/ebook/pages/EbookDetailPage.tsx:198
-#: src/features/ebook/pages/EbookDetailPage.tsx:244
+#: src/features/ebook/pages/EbookDetailPage.tsx:221
+#: src/features/ebook/pages/EbookDetailPage.tsx:267
 #: src/features/metadata/pages/FieldListPage.tsx:170
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:204
@@ -525,7 +541,7 @@ msgid "categories.edit"
 msgstr "Rediģēt kategoriju"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:140
+#: src/features/ebook/pages/EbookDetailPage.tsx:163
 msgid "ebook.edit.title"
 msgstr "Rediģēt e-grāmatu"
 
@@ -620,7 +636,7 @@ msgid "ebook.file"
 msgstr "Fails"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:563
+#: src/features/ebook/components/EbookEditForm.tsx:562
 msgid "ebook.edit.fileName"
 msgstr "Faila nosaukums"
 
@@ -768,7 +784,7 @@ msgstr "Saraksts"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:50
-#: src/features/ebook/pages/EbookDetailPage.tsx:99
+#: src/features/ebook/pages/EbookDetailPage.tsx:122
 #: src/features/ebook/pages/EbookListPage.tsx:259
 #: src/features/metadata/pages/FieldListPage.tsx:92
 #: src/features/metadata/pages/FieldValuesPage.tsx:56
@@ -799,9 +815,9 @@ msgid "nav.label"
 msgstr "Galvenā navigācija"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:203
-#: src/features/ebook/pages/EbookDetailPage.tsx:207
-#: src/features/ebook/pages/EbookDetailPage.tsx:254
+#: src/features/ebook/pages/EbookDetailPage.tsx:226
+#: src/features/ebook/pages/EbookDetailPage.tsx:230
+#: src/features/ebook/pages/EbookDetailPage.tsx:277
 msgid "common.moreActions"
 msgstr "Citas darbības"
 
@@ -865,7 +881,7 @@ msgid "catalog.noMatches"
 msgstr "Meklēšanai vai filtram neatbilst neviena e-grāmata."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookCover.tsx:53
+#: src/features/ebook/components/EbookCover.tsx:71
 msgid "ebook.noFile"
 msgstr "Nav faila"
 
@@ -890,9 +906,14 @@ msgid "fieldType.number"
 msgstr "Skaitlis"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:361
+#: src/features/ebook/components/EbookEditForm.tsx:360
 msgid "ebook.edit.seriesNumber"
 msgstr "Numurs sērijā"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/ChangeCoverButton.tsx:171
+msgid "ebook.edit.addCoverPage.description"
+msgstr "Saglabājot attēls tiek pievienots pirms PDF pirmās lappuses. Pēc tam vāku var tikai aizstāt."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:124
@@ -993,9 +1014,14 @@ msgid "auth.repeatPassword"
 msgstr "Atkārtojiet paroli"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:261
+#: src/features/ebook/components/EbookEditForm.tsx:260
 msgid "ebook.edit.replaceFile"
 msgstr "Aizstāt failu"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/ChangeCoverButton.tsx:82
+msgid "ebook.edit.replaceFirstPage"
+msgstr "Aizstāt pirmo lappusi"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:38
@@ -1003,7 +1029,7 @@ msgid "auth.confirmEmail.requestNew"
 msgstr "Pieprasiet jaunu apstiprinājuma saiti adresei <0>{email}</0>."
 
 #. js-lingui-explicit-id
-#: src/lib/api.ts:135
+#: src/lib/api.ts:137
 msgid "api.requestFailed"
 msgstr "Pieprasījums neizdevās ar statusu {status}"
 
@@ -1035,7 +1061,7 @@ msgid "auth.resetPassword.title"
 msgstr "Atiestatīt paroli"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:155
+#: src/features/ebook/pages/EbookDetailPage.tsx:178
 #: src/features/metadata/components/EditFieldDialog.tsx:175
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
@@ -1199,6 +1225,11 @@ msgid "fieldType.text"
 msgstr "Teksts"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/ChangeCoverButton.tsx:130
+msgid "ebook.edit.coverType"
+msgstr "Vākam jābūt JPEG vai PNG attēlam"
+
+#. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:124
 msgid "field.create.typeHint"
 msgstr "Tipu vēlāk nevarēs mainīt."
@@ -1273,7 +1304,7 @@ msgid "common.value"
 msgstr "Vērtība"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:472
+#: src/features/ebook/components/EbookEditForm.tsx:471
 msgid "ebook.edit.variants"
 msgstr "Varianti"
 

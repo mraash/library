@@ -1,3 +1,7 @@
+import type { CoverPlacement } from '@coorpus/rest-contract';
+
+import type { CoverImage } from './cover-image';
+
 /**
  * Metadata as an e-book file carries it, already normalised to what the
  * application stores: invalid values are dropped, lists are deduplicated.
@@ -42,6 +46,16 @@ export interface FileMetadataHandler {
      * none. The bytes are not checked to be an image.
      */
     readCover(data: Buffer): Promise<Buffer | null>;
+    /**
+     * Returns the file with the image as its cover: in place of the current
+     * cover (in a PDF, the first page), or, in a PDF only, added as a new
+     * first page. Throws when the file cannot be changed.
+     */
+    writeCover(
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer>;
 }
 
 export const EMPTY_FILE_METADATA: FileMetadata = {

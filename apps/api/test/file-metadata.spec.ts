@@ -1,5 +1,5 @@
 import { EbookFormat } from '@coorpus/prisma-client';
-import { loadImage } from '@napi-rs/canvas';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { degrees, PDFDict, PDFDocument, PDFHexString, PDFName } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
@@ -18,6 +18,17 @@ import {
 } from '../src/features/metadata/file-metadata/zip';
 
 const JPEG_MAGIC = Buffer.from([0xff, 0xd8, 0xff]);
+
+/** A real image of this size, for formats that decode what they embed. */
+function realImage(
+    width: number,
+    height: number,
+    type: 'png' | 'jpeg',
+): Promise<Buffer> {
+    const canvas = createCanvas(width, height);
+
+    return type === 'png' ? canvas.encode('png') : canvas.encode('jpeg');
+}
 
 /** A PNG signature followed by bytes no reader looks at. */
 const PNG = Buffer.concat([
@@ -191,6 +202,70 @@ ${metadata}
     it('reads no cover image when the cover names no item', async () => {
         expect(await handler.readCover(await epub(SOURCE))).toBeNull();
     });
+
+    const NEW_COVER = {
+        data: Buffer.concat([JPEG_MAGIC, Buffer.from('new cover')]),
+        type: { mediaType: 'image/jpeg', extension: '.jpg' },
+    };
+
+    it('replaces the cover image in place', async () => {
+        const file = await epub(
+            SOURCE,
+            '<item id="cover-image" href="cover.png" media-type="image/png"/>',
+            [{ name: 'OEBPS/cover.png', data: PNG }],
+        );
+        const written = await handler.writeCover(file, NEW_COVER, 'replace');
+        const zip = await ZipReader.open(written);
+        const opf = (await zip.read('OEBPS/content.opf'))?.toString() ?? '';
+
+        expect(await zip.read('OEBPS/cover.png')).toEqual(NEW_COVER.data);
+        expect(opf).toContain(
+            '<item id="cover-image" href="cover.png" media-type="image/jpeg"',
+        );
+        expect(zip.names[0]).toBe('mimetype');
+        expect(await zip.read('OEBPS/c1.xhtml')).toEqual(
+            Buffer.from('<html/>'),
+        );
+        expect(await handler.read(written)).toEqual(await handler.read(file));
+    });
+
+    it('adds a cover image to a package without one', async () => {
+        const file = await epub(
+            '    <dc:title>T</dc:title>',
+            '<item id="cover-image" href="cover-image.jpg" media-type="application/xhtml+xml"/>',
+            [{ name: 'OEBPS/cover-image.jpg', data: Buffer.from('taken') }],
+        );
+        const written = await handler.writeCover(file, NEW_COVER, 'replace');
+        const zip = await ZipReader.open(written);
+        const opf = (await zip.read('OEBPS/content.opf'))?.toString() ?? '';
+
+        expect(await handler.readCover(written)).toEqual(NEW_COVER.data);
+        expect(await zip.read('OEBPS/cover-image.jpg')).toEqual(
+            Buffer.from('taken'),
+        );
+        expect(opf).toContain(
+            '<item id="cover-image-2" href="cover-image-2.jpg" media-type="image/jpeg" properties="cover-image"',
+        );
+        expect(opf).toContain('<meta name="cover" content="cover-image-2"');
+    });
+
+    it('keeps a written cover when metadata is written', async () => {
+        const withCover = await handler.writeCover(
+            await epub(SOURCE),
+            NEW_COVER,
+            'replace',
+        );
+
+        expect(
+            await handler.readCover(await handler.write(withCover, EDITED)),
+        ).toEqual(NEW_COVER.data);
+    });
+
+    it('adds no cover page to an EPUB', async () => {
+        await expect(
+            handler.writeCover(await epub(SOURCE), NEW_COVER, 'add'),
+        ).rejects.toThrow();
+    });
 });
 
 describe('FB2 metadata', () => {
@@ -253,6 +328,96 @@ ${PNG.toString('base64')}
 
     it('reads no cover image from a document without a cover page', async () => {
         expect(await handler.readCover(windows1251(SOURCE))).toBeNull();
+    });
+
+    const NEW_COVER = {
+        data: Buffer.concat([JPEG_MAGIC, Buffer.from('new cover')]),
+        type: { mediaType: 'image/jpeg', extension: '.jpg' },
+    };
+
+    it('replaces the binary the cover page links to', async () => {
+        const file = Buffer.from(`<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+  <description>
+    <title-info>
+      <book-title>T</book-title>
+      <coverpage><image l:href="#cover.png"/></coverpage>
+    </title-info>
+  </description>
+  <body><section><p>Text.</p></section></body>
+  <binary id="cover.png" content-type="image/png">${PNG.toString('base64')}</binary>
+  <binary id="other.png" content-type="image/png">AAAA</binary>
+</FictionBook>`);
+        const written = await handler.writeCover(file, NEW_COVER, 'replace');
+        const source = written.toString('utf8');
+
+        expect(await handler.readCover(written)).toEqual(NEW_COVER.data);
+        expect(source).toContain(
+            '<binary id="cover.png" content-type="image/jpeg">',
+        );
+        expect(source).toContain(
+            '<binary id="other.png" content-type="image/png">AAAA</binary>',
+        );
+        expect(source.match(/<binary/g)).toHaveLength(2);
+    });
+
+    it('adds a cover page and its binary to a document without one', async () => {
+        const written = await handler.writeCover(
+            windows1251(SOURCE),
+            NEW_COVER,
+            'replace',
+        );
+        const source = written.toString('utf8');
+
+        expect(await handler.readCover(written)).toEqual(NEW_COVER.data);
+        expect(source).toContain(
+            '<coverpage><image l:href="#cover"/></coverpage>',
+        );
+        expect(source.indexOf('<coverpage>')).toBeGreaterThan(
+            source.indexOf('<date '),
+        );
+        expect(source.indexOf('<coverpage>')).toBeLessThan(
+            source.indexOf('<lang>'),
+        );
+        expect(source).toMatch(
+            /<binary id="cover" content-type="image\/jpeg">[^<]+<\/binary>\n<\/FictionBook>$/,
+        );
+        expect(await handler.read(written)).toEqual(
+            await handler.read(windows1251(SOURCE)),
+        );
+    });
+
+    it('declares XLink for a cover page when the root does not', async () => {
+        const written = await handler.writeCover(
+            windows1251(
+                SOURCE.replace(' xmlns:l="http://www.w3.org/1999/xlink"', ''),
+            ),
+            NEW_COVER,
+            'replace',
+        );
+
+        expect(written.toString('utf8')).toContain(
+            '<image xmlns:l="http://www.w3.org/1999/xlink" l:href="#cover"/>',
+        );
+        expect(await handler.readCover(written)).toEqual(NEW_COVER.data);
+    });
+
+    it('keeps a written cover when metadata is written', async () => {
+        const withCover = await handler.writeCover(
+            windows1251(SOURCE),
+            NEW_COVER,
+            'replace',
+        );
+
+        expect(
+            await handler.readCover(await handler.write(withCover, EDITED)),
+        ).toEqual(NEW_COVER.data);
+    });
+
+    it('adds no cover page to an FB2', async () => {
+        await expect(
+            handler.writeCover(windows1251(SOURCE), NEW_COVER, 'add'),
+        ).rejects.toThrow();
     });
 
     it('writes metadata back as UTF-8 and reads the same values', async () => {
@@ -371,6 +536,59 @@ describe('PDF metadata', () => {
         rotated.getPage(0).setRotation(degrees(90));
 
         expect(await coverSize(rotated)).toEqual({ width: 1000, height: 707 });
+    });
+
+    async function pngCover(width: number, height: number) {
+        return {
+            data: await realImage(width, height, 'png'),
+            type: { mediaType: 'image/png', extension: '.png' },
+        };
+    }
+
+    it('replaces the first page with the image', async () => {
+        const document = await pages([595, 842], [842, 595]);
+        const written = await PDFDocument.load(
+            await handler.writeCover(
+                Buffer.from(await document.save()),
+                await pngCover(200, 400),
+                'replace',
+            ),
+        );
+
+        expect(written.getPageCount()).toBe(2);
+        expect(written.getPage(0).getSize()).toEqual({
+            width: 595,
+            height: 1190,
+        });
+        expect(written.getPage(1).getSize()).toEqual({
+            width: 842,
+            height: 595,
+        });
+    });
+
+    it('adds the image as a new first page', async () => {
+        const document = await pages([595, 842]);
+
+        document.getPage(0).setRotation(degrees(90));
+
+        const written = await PDFDocument.load(
+            await handler.writeCover(
+                Buffer.from(await document.save()),
+                {
+                    data: await realImage(100, 100, 'jpeg'),
+                    type: { mediaType: 'image/jpeg', extension: '.jpg' },
+                },
+                'add',
+            ),
+        );
+
+        expect(written.getPageCount()).toBe(2);
+        // The rotated page shows 842 points wide.
+        expect(written.getPage(0).getSize()).toEqual({
+            width: 842,
+            height: 842,
+        });
+        expect(written.getPage(1).getRotation().angle).toBe(90);
     });
 });
 

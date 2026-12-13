@@ -122,6 +122,9 @@ model Ebook {
   /// Key into FileStorage of the cover image read from the file; null when
   /// the file has none. Never exposed to the client.
   coverStorageKey  String?      @unique @map("cover_storage_key")
+  /// Whether a cover page was added before a PDF's first page; from then
+  /// on the cover can only be replaced.
+  coverPageAdded   Boolean      @default(false) @map("cover_page_added")
 
   /// Organization data: never written into the file.
   categoryId String? @map("category_id") @db.Uuid

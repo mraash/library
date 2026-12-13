@@ -40,6 +40,7 @@ export function toEbookResponse(ebook: EbookWithValues): EbookResponse {
         originalFilename: ebook.originalFilename,
         fileSizeBytes: ebook.fileSizeBytes,
         hasCover: ebook.coverStorageKey !== null,
+        coverPageAdded: ebook.coverPageAdded,
 
         createdAt: ebook.createdAt.toISOString(),
         updatedAt: ebook.updatedAt.toISOString(),

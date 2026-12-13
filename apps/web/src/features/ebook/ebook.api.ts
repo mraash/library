@@ -2,6 +2,7 @@ import {
     type BulkEditRequest,
     type BulkEditResponse,
     bulkEditResponseSchema,
+    type CoverPlacement,
     type DownloadManyRequest,
     type Ebook,
     EBOOK_LIST_MAX_PAGE_SIZE,
@@ -101,6 +102,27 @@ export function createEbook(
 
     return apiUpload({
         path: '/ebooks',
+        formData,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+/** Writes the image into the e-book's file as its cover. */
+export function changeEbookCover(
+    id: string,
+    image: File,
+    placement: CoverPlacement,
+    accessToken: string,
+): Promise<Ebook> {
+    const formData = new FormData();
+
+    formData.set('placement', placement);
+    formData.set('image', image);
+
+    return apiUpload({
+        path: `/ebooks/${id}/cover`,
+        method: 'PUT',
         formData,
         schema: ebookSchema,
         accessToken,

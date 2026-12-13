@@ -42,6 +42,11 @@ export const ebookSchema = z.object({
     fileSizeBytes: z.int().nonnegative().nullable(),
     /** Whether the file holds a cover image, served at /ebooks/:id/cover. */
     hasCover: z.boolean(),
+    /**
+     * Whether a cover page was added before the PDF's first page; from then
+     * on the cover can only be replaced.
+     */
+    coverPageAdded: z.boolean(),
 
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),

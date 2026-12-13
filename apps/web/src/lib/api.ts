@@ -40,6 +40,8 @@ export async function apiRequest<T>(request: ApiRequest<T>): Promise<T> {
 
 export interface ApiUpload<T> {
     readonly path: string;
+    /** POST unless given. */
+    readonly method?: 'POST' | 'PUT';
     readonly formData: FormData;
     readonly schema: ZodType<T>;
     readonly accessToken?: string | undefined;
@@ -48,7 +50,7 @@ export interface ApiUpload<T> {
 /** Like apiRequest, but for a multipart body; the browser sets the boundary. */
 export async function apiUpload<T>(request: ApiUpload<T>): Promise<T> {
     const response = await fetch(`${config.apiUrl}${request.path}`, {
-        method: 'POST',
+        method: request.method ?? 'POST',
         headers: {
             ...(request.accessToken === undefined
                 ? {}

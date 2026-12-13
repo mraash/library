@@ -1,7 +1,12 @@
 import { EbookFormat } from '@coorpus/prisma-client';
+import type { CoverPlacement } from '@coorpus/rest-contract';
 import { Injectable, Logger } from '@nestjs/common';
 
-import { type CoverReading, detectCoverImageType } from './cover-image';
+import {
+    type CoverImage,
+    type CoverReading,
+    detectCoverImageType,
+} from './cover-image';
 import { EpubMetadataHandler } from './epub-metadata';
 import { Fb2MetadataHandler } from './fb2-metadata';
 import {
@@ -14,7 +19,8 @@ import { PdfMetadataHandler } from './pdf-metadata';
 /**
  * Reads and writes the metadata inside e-book files. A file the handler
  * cannot make sense of is never an error for the caller: reading yields no
- * metadata, writing yields the file unchanged.
+ * metadata, writing yields the file unchanged. Only a cover change, which
+ * the user asked for, fails when the file cannot take it.
  */
 @Injectable()
 export class FileMetadataService {
@@ -80,6 +86,16 @@ export class FileMetadataService {
 
             return data;
         }
+    }
+
+    /** The file with a new cover; throws when the file cannot take it. */
+    public writeCover(
+        format: EbookFormat,
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer> {
+        return this.handlers[format].writeCover(data, cover, placement);
     }
 }
 
