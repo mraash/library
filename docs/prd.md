@@ -45,11 +45,13 @@ Serves 2-10 test users.
 - **E-15. Local working environment.**
 - **E-16. Synchronization with the user's own cloud storage (Google Drive, Dropbox).**
 - **E-17. Regular and Premium users.**
+- **E-18. E-book change history.**
+  - NOTE: detail this epic later.
 
 #### 4.3. Application for full-fledged work with learning resources
 
-- **E-18. MCP connector.**
-- **E-19. Other material types: YouTube, videos, articles.**
+- **E-19. MCP connector.**
+- **E-20. Other material types: YouTube, videos, articles.**
 
 
 ## 5. Features
