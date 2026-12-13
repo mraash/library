@@ -356,7 +356,7 @@ interface ActionsMenuProps {
 
 function ActionsMenu({ trigger, onDelete }: ActionsMenuProps): ReactElement {
     return (
-        <DropdownMenu.Root>
+        <DropdownMenu.Root modal={false}>
             {trigger}
             <DropdownMenu.Portal>
                 <DropdownMenu.Content

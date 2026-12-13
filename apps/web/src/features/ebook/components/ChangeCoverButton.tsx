@@ -52,7 +52,7 @@ export function ChangeCoverButton({
     return (
         <div className={styles.root}>
             {ebook.format === 'pdf' && !ebook.coverPageAdded ? (
-                <DropdownMenu.Root>
+                <DropdownMenu.Root modal={false}>
                     <DropdownMenu.Trigger asChild>
                         <Button
                             variant="secondary"
