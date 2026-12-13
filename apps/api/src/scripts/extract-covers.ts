@@ -19,7 +19,9 @@ async function extractCovers(): Promise<void> {
         new Logger('ExtractCovers').log(
             `Checked ${String(result.checked)} e-books: ` +
                 `${String(result.stored)} covers stored, ` +
-                `${String(result.failed)} files could not be read`,
+                `${String(result.withoutCover)} files hold no cover, ` +
+                `${String(result.unparsable)} files could not be parsed, ` +
+                `${String(result.unreadable)} files could not be read`,
         );
     } finally {
         await app.close();

@@ -18,6 +18,12 @@ export type EbookCoverSize = 'mini' | 'thumbnail' | 'card' | 'large';
 /** Sizes too small to carry any text. */
 const TEXTLESS_SIZES: readonly EbookCoverSize[] = ['mini', 'thumbnail'];
 
+/**
+ * Sizes that show the whole cover image in its own proportions. The others
+ * crop it to the 2:3 frame, so that covers in a list line up.
+ */
+const UNCROPPED_SIZES: readonly EbookCoverSize[] = ['large'];
+
 /** The hues of the design's generated covers. */
 const COVER_HUES: readonly number[] = [
     12, 32, 55, 70, 85, 150, 195, 212, 232, 262, 292, 305, 350,
@@ -78,6 +84,7 @@ function FileCover({ ebook, size, className }: EbookCoverProps): ReactElement {
         '--cover-hue': String(coverHue(ebook.id)),
     } as CSSProperties;
 
+    const uncropped = image !== null && UNCROPPED_SIZES.includes(size);
     let content: ReactElement | null = null;
 
     if (image !== null) {
@@ -90,7 +97,12 @@ function FileCover({ ebook, size, className }: EbookCoverProps): ReactElement {
         <span
             ref={frame}
             aria-hidden="true"
-            className={classNames(styles.cover, styles[size], className)}
+            className={classNames(
+                styles.cover,
+                styles[size],
+                uncropped && styles.uncropped,
+                className,
+            )}
             style={style}
         >
             {content}

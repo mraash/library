@@ -13,6 +13,7 @@ import {
     type FileMetadataHandler,
 } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
+import { renderFirstPage } from './pdf-cover';
 
 const TITLE = 'Title';
 const AUTHOR = 'Author';
@@ -109,12 +110,9 @@ export class PdfMetadataHandler implements FileMetadataHandler {
         return Buffer.from(await document.save());
     }
 
-    /**
-     * A PDF names no cover image; its first page would have to be rendered.
-     * NOTE: rendering the first page is left to a later step.
-     */
-    public readCover(): Promise<Buffer | null> {
-        return Promise.resolve(null);
+    /** A PDF names no cover image, so its first page is drawn as one. */
+    public readCover(data: Buffer): Promise<Buffer | null> {
+        return renderFirstPage(data);
     }
 }
 

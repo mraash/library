@@ -1,3 +1,13 @@
+/**
+ * What reading an e-book file's cover found: the image, no cover image (none
+ * named, the named one missing, or not a raster image), or a file that could
+ * not be parsed at all.
+ */
+export type CoverReading =
+    | { readonly kind: 'found'; readonly cover: CoverImage }
+    | { readonly kind: 'none' }
+    | { readonly kind: 'unparsable' };
+
 /** A raster image type a cover may have; anything else is not kept. */
 export interface CoverImageType {
     readonly mediaType: string;

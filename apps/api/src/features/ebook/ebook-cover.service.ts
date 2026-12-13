@@ -12,12 +12,16 @@ import {
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 
 export interface CoverExtractionResult {
-    /** E-books with a file and no cover yet, whose files were read. */
+    /** E-books with a file and no cover yet. */
     readonly checked: number;
     /** Of those, the e-books a cover was found and stored for. */
     readonly stored: number;
-    /** Of those, the e-books whose file could not be read. */
-    readonly failed: number;
+    /** Of those, the e-books whose file holds no cover image. */
+    readonly withoutCover: number;
+    /** Of those, the e-books whose file could not be parsed. */
+    readonly unparsable: number;
+    /** Of those, the e-books whose file could not be read from storage. */
+    readonly unreadable: number;
 }
 
 /**
@@ -44,17 +48,11 @@ export class EbookCoverService {
         format: EbookFormat,
         data: Buffer,
     ): Promise<string | null> {
-        const cover = await this.fileMetadata.readCover(format, data);
+        const reading = await this.fileMetadata.readCover(format, data);
 
-        if (cover === null) {
-            return null;
-        }
-
-        const storageKey = `${userId}/${ebookId}-cover${cover.type.extension}`;
-
-        await this.files.save(storageKey, cover.data);
-
-        return storageKey;
+        return reading.kind === 'found'
+            ? this.save(userId, ebookId, reading.cover)
+            : null;
     }
 
     public async read(userId: string, ebookId: string): Promise<CoverImage> {
@@ -90,7 +88,8 @@ export class EbookCoverService {
      * Reads the covers of e-books stored before covers were read on upload.
      * E-books are handled one at a time, so one file is in memory at once;
      * running it again only rereads the files that hold no cover. A file
-     * that cannot be read is skipped, so one missing file stops nothing.
+     * that cannot be read or parsed is skipped, so one bad file stops
+     * nothing.
      */
     public async extractMissing(): Promise<CoverExtractionResult> {
         const ebooks = await this.prisma.ebook.findMany({
@@ -109,25 +108,20 @@ export class EbookCoverService {
             orderBy: { createdAt: 'asc' },
         });
         let stored = 0;
-        let failed = 0;
+        let withoutCover = 0;
+        let unparsable = 0;
+        let unreadable = 0;
 
         for (const ebook of ebooks) {
             if (ebook.storageKey === null || ebook.format === null) {
                 continue;
             }
 
-            let coverStorageKey: string | null;
+            let data: Buffer;
 
             try {
-                const data = await readStream(
+                data = await readStream(
                     await this.files.read(ebook.storageKey),
-                );
-
-                coverStorageKey = await this.store(
-                    ebook.userId,
-                    ebook.id,
-                    ebook.format,
-                    data,
                 );
             } catch (error) {
                 this.logger.warn(
@@ -135,14 +129,30 @@ export class EbookCoverService {
                         error instanceof Error ? error.message : String(error)
                     }`,
                 );
-                failed += 1;
+                unreadable += 1;
                 continue;
             }
 
-            if (coverStorageKey === null) {
+            const reading = await this.fileMetadata.readCover(
+                ebook.format,
+                data,
+            );
+
+            if (reading.kind === 'unparsable') {
+                unparsable += 1;
                 continue;
             }
 
+            if (reading.kind === 'none') {
+                withoutCover += 1;
+                continue;
+            }
+
+            const coverStorageKey = await this.save(
+                ebook.userId,
+                ebook.id,
+                reading.cover,
+            );
             // updateMany, as the e-book may have been deleted meanwhile.
             const { count } = await this.prisma.ebook.updateMany({
                 where: { id: ebook.id },
@@ -150,9 +160,34 @@ export class EbookCoverService {
                 data: { coverStorageKey, updatedAt: ebook.updatedAt },
             });
 
-            stored += count;
+            if (count === 0) {
+                // No e-book is left to own the cover just stored.
+                await this.files.delete(coverStorageKey);
+                continue;
+            }
+
+            stored += 1;
         }
 
-        return { checked: ebooks.length, stored, failed };
+        return {
+            checked: ebooks.length,
+            stored,
+            withoutCover,
+            unparsable,
+            unreadable,
+        };
+    }
+
+    /** Stores the cover image and returns its storage key. */
+    private async save(
+        userId: string,
+        ebookId: string,
+        cover: CoverImage,
+    ): Promise<string> {
+        const storageKey = `${userId}/${ebookId}-cover${cover.type.extension}`;
+
+        await this.files.save(storageKey, cover.data);
+
+        return storageKey;
     }
 }

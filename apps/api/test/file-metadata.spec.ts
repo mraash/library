@@ -1,5 +1,6 @@
 import { EbookFormat } from '@coorpus/prisma-client';
-import { PDFDict, PDFDocument, PDFHexString, PDFName } from 'pdf-lib';
+import { loadImage } from '@napi-rs/canvas';
+import { degrees, PDFDict, PDFDocument, PDFHexString, PDFName } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
 import { EpubMetadataHandler } from '../src/features/metadata/file-metadata/epub-metadata';
@@ -15,6 +16,8 @@ import {
     type ZipEntry,
     ZipReader,
 } from '../src/features/metadata/file-metadata/zip';
+
+const JPEG_MAGIC = Buffer.from([0xff, 0xd8, 0xff]);
 
 /** A PNG signature followed by bytes no reader looks at. */
 const PNG = Buffer.concat([
@@ -317,6 +320,58 @@ describe('PDF metadata', () => {
             custom: [{ name: 'Edition', value: 'Revised' }],
         });
     });
+
+    /** A document whose pages have these sizes, in points. */
+    async function pages(
+        ...sizes: readonly (readonly [number, number])[]
+    ): Promise<PDFDocument> {
+        const document = await PDFDocument.create();
+
+        for (const [width, height] of sizes) {
+            document.addPage([width, height]);
+        }
+
+        return document;
+    }
+
+    async function coverSize(
+        document: PDFDocument,
+    ): Promise<{ width: number; height: number }> {
+        const cover = await handler.readCover(
+            Buffer.from(await document.save()),
+        );
+
+        expect(cover?.subarray(0, 3)).toEqual(JPEG_MAGIC);
+
+        const image = await loadImage(cover ?? Buffer.alloc(0));
+
+        return { width: image.width, height: image.height };
+    }
+
+    it('draws the first page as the cover, its proportions kept', async () => {
+        const a4 = await pages([595, 842], [842, 595]);
+
+        expect(await coverSize(a4)).toEqual({ width: 1000, height: 1415 });
+    });
+
+    it('fits a page of any shape into the cover box', async () => {
+        expect(await coverSize(await pages([842, 595]))).toEqual({
+            width: 1000,
+            height: 707,
+        });
+        expect(await coverSize(await pages([100, 1000]))).toEqual({
+            width: 150,
+            height: 1500,
+        });
+    });
+
+    it('draws the first page as it is rotated', async () => {
+        const rotated = await pages([595, 842]);
+
+        rotated.getPage(0).setRotation(degrees(90));
+
+        expect(await coverSize(rotated)).toEqual({ width: 1000, height: 707 });
+    });
 });
 
 describe('FileMetadataService', () => {
@@ -335,10 +390,16 @@ describe('FileMetadataService', () => {
         );
     });
 
-    it('reads no cover from a file it cannot parse', async () => {
-        expect(await service.readCover(EbookFormat.EPUB, garbage)).toBeNull();
-        expect(await service.readCover(EbookFormat.FB2, garbage)).toBeNull();
-        expect(await service.readCover(EbookFormat.PDF, garbage)).toBeNull();
+    it('tells a file it cannot parse from one without a cover', async () => {
+        for (const format of [
+            EbookFormat.EPUB,
+            EbookFormat.FB2,
+            EbookFormat.PDF,
+        ]) {
+            expect(await service.readCover(format, garbage)).toEqual({
+                kind: 'unparsable',
+            });
+        }
     });
 
     it('reads a cover image with the type its bytes show', async () => {
@@ -361,8 +422,11 @@ describe('FileMetadataService', () => {
         ]);
 
         expect(await service.readCover(EbookFormat.EPUB, file)).toEqual({
-            data: PNG,
-            type: { mediaType: 'image/png', extension: '.png' },
+            kind: 'found',
+            cover: {
+                data: PNG,
+                type: { mediaType: 'image/png', extension: '.png' },
+            },
         });
     });
 
@@ -385,7 +449,9 @@ describe('FileMetadataService', () => {
             { name: 'cover.svg', data: Buffer.from('<svg/>') },
         ]);
 
-        expect(await service.readCover(EbookFormat.EPUB, file)).toBeNull();
+        expect(await service.readCover(EbookFormat.EPUB, file)).toEqual({
+            kind: 'none',
+        });
     });
 
     it('returns a file it cannot parse unchanged', async () => {

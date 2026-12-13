@@ -92,6 +92,25 @@
     font-size: 23px;
 }
 
+/*
+ * The whole image, in its own proportions, within the large frame: the
+ * frame shrinks to the image instead of cropping it.
+ */
+.large.uncropped {
+    width: auto;
+    height: auto;
+    padding: 0;
+}
+
+.uncropped .image {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 240px;
+    height: auto;
+    max-height: 360px;
+}
+
 @media (width < 1024px) {
     .card {
         max-width: none;
@@ -110,5 +129,10 @@
 
     .large .title {
         font-size: 14px;
+    }
+
+    .uncropped .image {
+        max-width: 150px;
+        max-height: 225px;
     }
 }
