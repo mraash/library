@@ -21,6 +21,11 @@ import {
 
 const DESCRIPTION_TAG = 'description';
 
+/** An opening <binary> tag; its attributes are the first group. */
+const BINARY_OPENING = /<binary(\s[^>]*)?>/g;
+const BINARY_CLOSING = '</binary>';
+const ID_ATTRIBUTE = /(?:^|\s)id\s*=\s*(["'])(.*?)\1/;
+
 /** The order FictionBook 2.0 requires inside <title-info>. */
 const TITLE_INFO_ORDER: readonly string[] = [
     'genre',
@@ -122,6 +127,31 @@ export class Fb2MetadataHandler implements FileMetadataHandler {
             ),
         );
     }
+
+    /** The image <coverpage> links to, kept base64-encoded in a <binary>. */
+    public readCover(data: Buffer): Promise<Buffer | null> {
+        const source = decode(data);
+        const description = parseDescription(source);
+        const titleInfo = firstChildElement(description.node, 'title-info');
+        const coverpage =
+            titleInfo === null
+                ? null
+                : firstChildElement(titleInfo, 'coverpage');
+        const image =
+            coverpage === null ? null : firstChildElement(coverpage, 'image');
+        const href = image === null ? null : attributeOf(image, 'href');
+
+        // Only a link into the document itself can be followed.
+        if (!href?.startsWith('#')) {
+            return Promise.resolve(null);
+        }
+
+        const content = binaryContent(source, href.slice(1));
+
+        return Promise.resolve(
+            content === null ? null : Buffer.from(content, 'base64'),
+        );
+    }
 }
 
 /** The document as text, decoded with the encoding its prolog declares. */
@@ -160,6 +190,33 @@ function parseDescription(source: string): {
     }
 
     return { node, ...span };
+}
+
+/**
+ * The text of the <binary> with this id. Binaries hold every image of the
+ * document, often megabytes in all, so only the one asked for is cut out of
+ * the source instead of parsing them all.
+ */
+function binaryContent(source: string, id: string): string | null {
+    for (const match of source.matchAll(BINARY_OPENING)) {
+        const attributes = match[1] ?? '';
+
+        if (ID_ATTRIBUTE.exec(attributes)?.[2] !== id) {
+            continue;
+        }
+
+        // A self-closing binary holds nothing.
+        if (attributes.trimEnd().endsWith('/')) {
+            return null;
+        }
+
+        const start = match.index + match[0].length;
+        const end = source.indexOf(BINARY_CLOSING, start);
+
+        return end === -1 ? null : source.slice(start, end);
+    }
+
+    return null;
 }
 
 function optionalText(node: XmlNode | null): string | null {

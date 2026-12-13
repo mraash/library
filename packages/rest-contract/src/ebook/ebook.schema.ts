@@ -40,6 +40,8 @@ export const ebookSchema = z.object({
     format: ebookFormatSchema.nullable(),
     originalFilename: z.string().nullable(),
     fileSizeBytes: z.int().nonnegative().nullable(),
+    /** Whether the file holds a cover image, served at /ebooks/:id/cover. */
+    hasCover: z.boolean(),
 
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),

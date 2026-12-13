@@ -21,6 +21,7 @@ import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
 import { StatusService } from '../organization/status.service';
+import { EbookCoverService } from './ebook-cover.service';
 import { toFileMetadata } from './ebook-file-metadata';
 import { detectFormat } from './ebook-format';
 import { ebookOrderSql, ebookWhereSql } from './ebook-query';
@@ -38,14 +39,15 @@ export class EbookService {
         private readonly fileMetadata: FileMetadataService,
         private readonly categories: CategoryService,
         private readonly statuses: StatusService,
+        private readonly covers: EbookCoverService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
     /**
      * Creates an e-book from an uploaded file, taking its metadata from the
      * file. Custom fields the file holds go to the user's fields of the same
-     * name, which are created when missing. The e-book gets the user's
-     * default status.
+     * name, which are created when missing, and so does the cover image.
+     * The e-book gets the user's default status.
      */
     public async create(
         userId: string,
@@ -71,6 +73,13 @@ export class EbookService {
 
         await this.files.save(storageKey, file.buffer);
 
+        const coverStorageKey = await this.covers.store(
+            userId,
+            id,
+            format.stored,
+            file.buffer,
+        );
+
         await this.prisma.$transaction(async (tx) => {
             await tx.ebook.create({
                 data: {
@@ -93,6 +102,7 @@ export class EbookService {
                     originalFilename: file.originalname,
                     storageKey,
                     fileSizeBytes: file.size,
+                    coverStorageKey,
                     statusId: defaultStatusId,
                 },
             });
@@ -193,6 +203,10 @@ export class EbookService {
 
         if (ebook.storageKey !== null) {
             await this.files.delete(ebook.storageKey);
+        }
+
+        if (ebook.coverStorageKey !== null) {
+            await this.files.delete(ebook.coverStorageKey);
         }
 
         await this.prisma.ebook.delete({ where: { id } });

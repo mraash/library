@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "test": "vitest run",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "covers:extract": "node dist/scripts/extract-covers.js"
   },
   "dependencies": {
     "@coorpus/prisma-client": "workspace:*",

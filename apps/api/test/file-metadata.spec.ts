@@ -12,8 +12,15 @@ import { FileMetadataService } from '../src/features/metadata/file-metadata/file
 import { PdfMetadataHandler } from '../src/features/metadata/file-metadata/pdf-metadata';
 import {
     writeZip,
+    type ZipEntry,
     ZipReader,
 } from '../src/features/metadata/file-metadata/zip';
+
+/** A PNG signature followed by bytes no reader looks at. */
+const PNG = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from('image body'),
+]);
 
 const EDITED: FileMetadata = {
     title: 'Consolation of Philosophy',
@@ -35,7 +42,11 @@ const EDITED: FileMetadata = {
 describe('EPUB metadata', () => {
     const handler = new EpubMetadataHandler();
 
-    async function epub(metadata: string): Promise<Buffer> {
+    async function epub(
+        metadata: string,
+        manifestItems = '',
+        entries: readonly ZipEntry[] = [],
+    ): Promise<Buffer> {
         return writeZip([
             { name: 'mimetype', data: Buffer.from('application/epub+zip') },
             {
@@ -54,11 +65,12 @@ describe('EPUB metadata', () => {
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf">
 ${metadata}
   </metadata>
-  <manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest>
+  <manifest><item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/>${manifestItems}</manifest>
   <spine><itemref idref="c1"/></spine>
 </package>`),
             },
             { name: 'OEBPS/c1.xhtml', data: Buffer.from('<html/>') },
+            ...entries,
         ]);
     }
 
@@ -142,6 +154,40 @@ ${metadata}
 
         expect((await handler.read(written)).language).toBe('la');
     });
+
+    it('reads the cover image an EPUB 3 manifest marks', async () => {
+        const file = await epub(
+            '    <dc:title>T</dc:title>',
+            '<item id="img" href="images/cover%20art.png" properties="cover-image" media-type="image/png"/>',
+            [{ name: 'OEBPS/images/cover art.png', data: PNG }],
+        );
+
+        expect(await handler.readCover(file)).toEqual(PNG);
+    });
+
+    it('reads the cover image an EPUB 2 meta names', async () => {
+        const file = await epub(
+            SOURCE,
+            '<item id="cover-image" href="cover.png" media-type="image/png"/>',
+            [{ name: 'OEBPS/cover.png', data: PNG }],
+        );
+
+        expect(await handler.readCover(file)).toEqual(PNG);
+    });
+
+    it('reads the cover image an EPUB 2 meta names by path', async () => {
+        const file = await epub(
+            '    <meta name="cover" content="cover.png"/>',
+            '<item id="img" href="cover.png" media-type="image/png"/>',
+            [{ name: 'OEBPS/cover.png', data: PNG }],
+        );
+
+        expect(await handler.readCover(file)).toEqual(PNG);
+    });
+
+    it('reads no cover image when the cover names no item', async () => {
+        expect(await handler.readCover(await epub(SOURCE))).toBeNull();
+    });
 });
 
 describe('FB2 metadata', () => {
@@ -181,6 +227,29 @@ describe('FB2 metadata', () => {
             tags: ['философия', 'латынь'],
             custom: [{ name: 'Shelf', value: 'B2' }],
         });
+    });
+
+    it('reads the cover image from the binary the cover page links to', async () => {
+        const file = Buffer.from(`<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+  <description>
+    <title-info>
+      <book-title>T</book-title>
+      <coverpage><image l:href="#cover.png"/></coverpage>
+    </title-info>
+  </description>
+  <body><section><p>Text.</p></section></body>
+  <binary id="other.png" content-type="image/png">AAAA</binary>
+  <binary content-type="image/png" id="cover.png">
+${PNG.toString('base64')}
+  </binary>
+</FictionBook>`);
+
+        expect(await handler.readCover(file)).toEqual(PNG);
+    });
+
+    it('reads no cover image from a document without a cover page', async () => {
+        expect(await handler.readCover(windows1251(SOURCE))).toBeNull();
     });
 
     it('writes metadata back as UTF-8 and reads the same values', async () => {
@@ -264,6 +333,59 @@ describe('FileMetadataService', () => {
         expect(await service.read(EbookFormat.PDF, garbage)).toEqual(
             EMPTY_FILE_METADATA,
         );
+    });
+
+    it('reads no cover from a file it cannot parse', async () => {
+        expect(await service.readCover(EbookFormat.EPUB, garbage)).toBeNull();
+        expect(await service.readCover(EbookFormat.FB2, garbage)).toBeNull();
+        expect(await service.readCover(EbookFormat.PDF, garbage)).toBeNull();
+    });
+
+    it('reads a cover image with the type its bytes show', async () => {
+        const file = await writeZip([
+            { name: 'mimetype', data: Buffer.from('application/epub+zip') },
+            {
+                name: 'META-INF/container.xml',
+                data: Buffer.from(
+                    '<container><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>',
+                ),
+            },
+            {
+                name: 'content.opf',
+                data: Buffer.from(`<package>
+  <metadata><meta name="cover" content="img"/></metadata>
+  <manifest><item id="img" href="cover.jpg" media-type="image/jpeg"/></manifest>
+</package>`),
+            },
+            { name: 'cover.jpg', data: PNG },
+        ]);
+
+        expect(await service.readCover(EbookFormat.EPUB, file)).toEqual({
+            data: PNG,
+            type: { mediaType: 'image/png', extension: '.png' },
+        });
+    });
+
+    it('reads no cover when the named cover is not a raster image', async () => {
+        const file = await writeZip([
+            { name: 'mimetype', data: Buffer.from('application/epub+zip') },
+            {
+                name: 'META-INF/container.xml',
+                data: Buffer.from(
+                    '<container><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>',
+                ),
+            },
+            {
+                name: 'content.opf',
+                data: Buffer.from(`<package>
+  <metadata><meta name="cover" content="img"/></metadata>
+  <manifest><item id="img" href="cover.svg" media-type="image/svg+xml"/></manifest>
+</package>`),
+            },
+            { name: 'cover.svg', data: Buffer.from('<svg/>') },
+        ]);
+
+        expect(await service.readCover(EbookFormat.EPUB, file)).toBeNull();
     });
 
     it('returns a file it cannot parse unchanged', async () => {

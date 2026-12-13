@@ -43,6 +43,7 @@ import {
 } from './ebook.dto';
 import { EbookService } from './ebook.service';
 import { EbookBulkEditService } from './ebook-bulk-edit.service';
+import { EbookCoverService } from './ebook-cover.service';
 import { formatInfoForStored } from './ebook-format';
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
@@ -56,6 +57,7 @@ export class EbookController {
     public constructor(
         private readonly ebooks: EbookService,
         private readonly bulkEdits: EbookBulkEditService,
+        private readonly covers: EbookCoverService,
     ) {}
 
     @Post()
@@ -162,6 +164,16 @@ export class EbookController {
                 ebook.originalFilename ?? ebook.title,
             ),
         });
+    }
+
+    @Get(':id/cover')
+    public async cover(
+        @Param('id') id: string,
+        @CurrentUser() user: User,
+    ): Promise<StreamableFile> {
+        const cover = await this.covers.read(user.id, id);
+
+        return new StreamableFile(cover.data, { type: cover.type.mediaType });
     }
 
     @Post('download')

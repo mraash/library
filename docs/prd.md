@@ -88,6 +88,8 @@ Serves 2-10 test users.
 - Fields are of two kinds: default (known to the application) and custom (added by the user, or already present in the e-book file). Both are editable, filterable and sortable.
 - Default fields: title, authors, language, publisher, year, ISBN, series, series number, description, tags.
 - A custom field is given a type: text, long text, number, date, yes/no, select, list
+- Show the cover image read from the file (epub, fb2; for pdf, the first page)
+- An e-book without a cover image shows a generated cover
 
 #### E-06. Empty e-book
 - Create an e-book with no file attached

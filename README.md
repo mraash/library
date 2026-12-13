@@ -89,6 +89,22 @@ On a server the same root `.env` carries the production values; the API
 container overrides `DATABASE_URL` so it reaches PostgreSQL over the Compose
 network instead of `localhost`.
 
+## Cover images
+
+The cover image is read from an e-book's file when the file is uploaded.
+E-books uploaded before that have no cover until `covers:extract` reads them.
+It runs over the built API and may be run again at any time:
+
+```bash
+# Locally
+pnpm build
+pnpm --filter @coorpus/api covers:extract
+
+# In the production stack
+docker compose -f compose.prod.yaml exec -w /app api \
+    pnpm --filter @coorpus/api covers:extract
+```
+
 ## Authentication
 
 The client is an authentication shell: the screens of E-01 built from the

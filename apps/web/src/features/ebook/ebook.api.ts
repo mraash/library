@@ -154,6 +154,19 @@ export function downloadEbook(
     });
 }
 
+/** The cover image read from the e-book's file; only when it has one. */
+export async function getEbookCover(
+    id: string,
+    accessToken: string,
+): Promise<Blob> {
+    const downloaded = await apiDownload({
+        path: `/ebooks/${id}/cover`,
+        accessToken,
+    });
+
+    return downloaded.blob;
+}
+
 export function downloadEbooks(
     request: DownloadManyRequest,
     accessToken: string,

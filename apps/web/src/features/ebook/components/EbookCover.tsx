@@ -1,9 +1,16 @@
 import type { Ebook } from '@coorpus/rest-contract';
 import { Trans } from '@lingui/react/macro';
-import type { CSSProperties, ReactElement } from 'react';
+import {
+    type CSSProperties,
+    type ReactElement,
+    useCallback,
+    useRef,
+} from 'react';
 
 import { classNames } from '../../../lib/class-names';
+import { useHasBeenVisible } from '../../../lib/use-has-been-visible';
 import { Icon } from '../../../ui/Icon';
+import { useEbookCover } from '../use-ebook-cover';
 import styles from './EbookCover.module.css';
 
 export type EbookCoverSize = 'mini' | 'thumbnail' | 'card' | 'large';
@@ -20,59 +27,104 @@ const HASH_MULTIPLIER = 31;
 const NO_FILE_ICON_SIZE = 20;
 
 interface EbookCoverProps {
-    readonly ebook: Pick<Ebook, 'id' | 'title' | 'format'>;
+    readonly ebook: Pick<Ebook, 'id' | 'title' | 'format' | 'hasCover'>;
     readonly size: EbookCoverSize;
     readonly className?: string | undefined;
 }
 
 /**
- * E-books carry no cover image yet, so one is generated: the title on a
- * colour that stays the same for the e-book. An e-book without a file shows
- * an empty frame instead.
+ * The cover image read from the e-book's file. Until it has loaded, and for
+ * a file without one, a cover is generated: the title on a colour that stays
+ * the same for the e-book. An e-book without a file shows an empty frame.
  */
-export function EbookCover({
-    ebook,
-    size,
-    className,
-}: EbookCoverProps): ReactElement {
-    if (ebook.format === null) {
-        return (
-            <span
-                aria-hidden="true"
-                className={classNames(
-                    styles.cover,
-                    styles.noFile,
-                    styles[size],
-                    className,
-                )}
-            >
-                {TEXTLESS_SIZES.includes(size) ? null : (
-                    <>
-                        <Icon name="draft" size={NO_FILE_ICON_SIZE} />
-                        <span className={styles.noFileLabel}>
-                            <Trans id="ebook.noFile">No file</Trans>
-                        </span>
-                    </>
-                )}
-            </span>
-        );
-    }
+export function EbookCover(props: EbookCoverProps): ReactElement {
+    return props.ebook.format === null ? (
+        <NoFileCover {...props} />
+    ) : (
+        <FileCover {...props} />
+    );
+}
+
+function NoFileCover({ size, className }: EbookCoverProps): ReactElement {
+    return (
+        <span
+            aria-hidden="true"
+            className={classNames(
+                styles.cover,
+                styles.noFile,
+                styles[size],
+                className,
+            )}
+        >
+            {TEXTLESS_SIZES.includes(size) ? null : (
+                <>
+                    <Icon name="draft" size={NO_FILE_ICON_SIZE} />
+                    <span className={styles.noFileLabel}>
+                        <Trans id="ebook.noFile">No file</Trans>
+                    </span>
+                </>
+            )}
+        </span>
+    );
+}
+
+/** The cover image is loaded only once the cover comes near the viewport. */
+function FileCover({ ebook, size, className }: EbookCoverProps): ReactElement {
+    const frame = useRef<HTMLSpanElement>(null);
+    const visible = useHasBeenVisible(frame);
+    const image = useEbookCover(ebook.id, ebook.hasCover && visible);
 
     const style = {
         '--cover-hue': String(coverHue(ebook.id)),
     } as CSSProperties;
 
+    let content: ReactElement | null = null;
+
+    if (image !== null) {
+        content = <CoverImage image={image} />;
+    } else if (!TEXTLESS_SIZES.includes(size)) {
+        content = <span className={styles.title}>{ebook.title}</span>;
+    }
+
     return (
         <span
+            ref={frame}
             aria-hidden="true"
             className={classNames(styles.cover, styles[size], className)}
             style={style}
         >
-            {TEXTLESS_SIZES.includes(size) ? null : (
-                <span className={styles.title}>{ebook.title}</span>
-            )}
+            {content}
         </span>
     );
+}
+
+interface CoverImageProps {
+    readonly image: Blob;
+}
+
+/**
+ * The object URL is made when the element is attached and revoked when it
+ * is detached, so no URL outlives the image that shows it.
+ */
+function CoverImage({ image }: CoverImageProps): ReactElement {
+    const attach = useCallback(
+        (element: HTMLImageElement | null) => {
+            if (element === null) {
+                return undefined;
+            }
+
+            const url = URL.createObjectURL(image);
+
+            element.src = url;
+
+            return () => {
+                URL.revokeObjectURL(url);
+            };
+        },
+        [image],
+    );
+
+    return <img ref={attach} className={styles.image} alt="" />;
 }
 
 function coverHue(id: string): number {

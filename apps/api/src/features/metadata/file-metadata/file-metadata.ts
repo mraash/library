@@ -37,6 +37,11 @@ export interface FileMetadataHandler {
      * application has no value for keeps the value the file has.
      */
     write(data: Buffer, metadata: FileMetadata): Promise<Buffer>;
+    /**
+     * The bytes of the cover image the file names, or null when it names
+     * none. The bytes are not checked to be an image.
+     */
+    readCover(data: Buffer): Promise<Buffer | null>;
 }
 
 export const EMPTY_FILE_METADATA: FileMetadata = {

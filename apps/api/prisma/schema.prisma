@@ -119,6 +119,9 @@ model Ebook {
   /// Key into FileStorage; never exposed to the client.
   storageKey       String?      @unique @map("storage_key")
   fileSizeBytes    Int?         @map("file_size_bytes")
+  /// Key into FileStorage of the cover image read from the file; null when
+  /// the file has none. Never exposed to the client.
+  coverStorageKey  String?      @unique @map("cover_storage_key")
 
   /// Organization data: never written into the file.
   categoryId String? @map("category_id") @db.Uuid

@@ -38,6 +38,11 @@ const DC_NAMESPACE = 'http://purl.org/dc/elements/1.1/';
 /** Dublin Core is bound to this prefix in every OPF seen in practice. */
 const DC_PREFIX = 'dc';
 
+/** EPUB 2 names the cover's manifest item in a <meta name="cover">. */
+const COVER_META_NAME = 'cover';
+/** EPUB 3 marks the cover's manifest item with this property. */
+const COVER_IMAGE_PROPERTY = 'cover-image';
+
 const CALIBRE_SERIES = 'calibre:series';
 const CALIBRE_SERIES_INDEX = 'calibre:series_index';
 
@@ -46,7 +51,7 @@ const CALIBRE_SERIES_INDEX = 'calibre:series_index';
  * the user: never read as custom fields, never touched on write.
  */
 const RESERVED_META_NAMES: readonly string[] = [
-    'cover',
+    COVER_META_NAME,
     'generator',
     'Sigil version',
 ];
@@ -78,6 +83,8 @@ interface Package {
     /** The <package> element. */
     readonly root: XmlNode;
     readonly metadata: XmlNode;
+    /** The <manifest> element; null in a package that lacks one. */
+    readonly manifest: XmlNode | null;
 }
 
 /**
@@ -157,6 +164,14 @@ export class EpubMetadataHandler implements FileMetadataHandler {
 
         return writeZip(entries);
     }
+
+    public async readCover(data: Buffer): Promise<Buffer | null> {
+        const zip = await ZipReader.open(data);
+        const pkg = await readPackage(zip);
+        const href = coverHref(pkg);
+
+        return href === null ? null : zip.read(resolveHref(pkg.opfPath, href));
+    }
 }
 
 async function readPackage(zip: ZipReader): Promise<Package> {
@@ -192,7 +207,51 @@ async function readPackage(zip: ZipReader): Promise<Package> {
         throw new Error('The EPUB package document has no metadata');
     }
 
-    return { opfPath: posix.normalize(opfPath), document, root, metadata };
+    return {
+        opfPath: posix.normalize(opfPath),
+        document,
+        root,
+        metadata,
+        manifest: firstChildElement(root, 'manifest'),
+    };
+}
+
+/**
+ * The path of the cover image, relative to the package document: the item
+ * EPUB 3 marks as the cover image, or else the one EPUB 2 names.
+ */
+function coverHref(pkg: Package): string | null {
+    const items =
+        pkg.manifest === null ? [] : childElements(pkg.manifest, 'item');
+    const marked = items.find((item) =>
+        (attributeOf(item, 'properties') ?? '')
+            .split(/\s+/)
+            .includes(COVER_IMAGE_PROPERTY),
+    );
+
+    if (marked !== undefined) {
+        return attributeOf(marked, 'href');
+    }
+
+    const named = namedMetas(pkg.metadata).get(COVER_META_NAME);
+
+    if (named === undefined) {
+        return null;
+    }
+
+    // The meta should name the item's id, but some files name its path.
+    const item =
+        items.find((candidate) => attributeOf(candidate, 'id') === named) ??
+        items.find((candidate) => attributeOf(candidate, 'href') === named);
+
+    return item === undefined ? null : attributeOf(item, 'href');
+}
+
+/** A manifest href as an archive entry name: relative to the package, decoded. */
+function resolveHref(opfPath: string, href: string): string {
+    const path = decodeURIComponent(href.split('#', 1)[0] ?? '');
+
+    return posix.normalize(posix.join(posix.dirname(opfPath), path));
 }
 
 /** Depth-first search for the first element with a local name. */

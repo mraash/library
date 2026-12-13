@@ -5,10 +5,11 @@ import { OrganizationModule } from '../organization/organization.module';
 import { EbookController } from './ebook.controller';
 import { EbookService } from './ebook.service';
 import { EbookBulkEditService } from './ebook-bulk-edit.service';
+import { EbookCoverService } from './ebook-cover.service';
 
 @Module({
     imports: [MetadataModule, OrganizationModule],
     controllers: [EbookController],
-    providers: [EbookService, EbookBulkEditService],
+    providers: [EbookService, EbookBulkEditService, EbookCoverService],
 })
 export class EbookModule {}

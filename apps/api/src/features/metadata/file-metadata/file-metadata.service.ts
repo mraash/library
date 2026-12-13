@@ -1,6 +1,7 @@
 import { EbookFormat } from '@coorpus/prisma-client';
 import { Injectable, Logger } from '@nestjs/common';
 
+import { type CoverImage, detectCoverImageType } from './cover-image';
 import { EpubMetadataHandler } from './epub-metadata';
 import { Fb2MetadataHandler } from './fb2-metadata';
 import {
@@ -40,6 +41,35 @@ export class FileMetadataService {
 
             return EMPTY_FILE_METADATA;
         }
+    }
+
+    /**
+     * The file's cover image, or null when it has none, names one that is
+     * missing, or the image is not a raster type.
+     */
+    public async readCover(
+        format: EbookFormat,
+        data: Buffer,
+    ): Promise<CoverImage | null> {
+        let cover: Buffer | null;
+
+        try {
+            cover = await this.handlers[format].readCover(data);
+        } catch (error) {
+            this.logger.warn(
+                `Could not read ${format} cover: ${errorMessage(error)}`,
+            );
+
+            return null;
+        }
+
+        if (cover === null) {
+            return null;
+        }
+
+        const type = detectCoverImageType(cover);
+
+        return type === null ? null : { data: cover, type };
     }
 
     public async write(
