@@ -84,11 +84,11 @@ export function EbookDetails({
                         />
                     ))}
                     <Property name={t({ id: 'ebook.file', message: 'File' })}>
-                        {ebook.originalFilename === null ? (
+                        {ebook.filename === null ? (
                             <span className={styles.missing}>—</span>
                         ) : (
                             <span className={styles.fileName}>
-                                {ebook.originalFilename}
+                                {ebook.filename}
                             </span>
                         )}
                         {ebook.fileSizeBytes === null ? null : (

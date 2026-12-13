@@ -3,6 +3,7 @@ import {
     type CustomFieldValueChange,
     descriptionSchema,
     type Ebook,
+    ebookFilenameStemSchema,
     ebookTitleSchema,
     isbnInputSchema,
     languageSchema,
@@ -18,14 +19,19 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { type ReactElement, useId, useState } from 'react';
-import { type Control, Controller, useForm } from 'react-hook-form';
+import {
+    type Control,
+    Controller,
+    type FieldError,
+    useForm,
+    type UseFormRegisterReturn,
+} from 'react-hook-form';
 import { z } from 'zod';
 
 import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
-import { localizedResolver } from '../../../lib/validation';
+import { localizedResolver, localizeMessage } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
-import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
 import fieldStyles from '../../../ui/Field.module.css';
@@ -87,10 +93,39 @@ const ebookFormSchema = z.object({
         // A field added while editing has no draft until it is touched.
         z.union([z.string(), z.array(z.string())]).optional(),
     ),
+    /** The file's name without its extension; read on submit, if changed. */
+    fileStem: z.string(),
 });
 
 type EbookFormInput = z.input<typeof ebookFormSchema>;
 type EbookForm = z.output<typeof ebookFormSchema>;
+
+/** A file's name split around the extension of the file's format. */
+interface FileNameParts {
+    readonly stem: string;
+    /** As the name spells it, or the format's own when the name lacks it. */
+    readonly extension: string;
+}
+
+/**
+ * The parts of the e-book's file name; null when no file is attached. The
+ * wire format is the extension without its dot.
+ */
+function fileNameParts(ebook: Ebook): FileNameParts | null {
+    if (ebook.format === null || ebook.filename === null) {
+        return null;
+    }
+
+    const extension = `.${ebook.format}`;
+    const split = ebook.filename.length - extension.length;
+
+    return ebook.filename.toLowerCase().endsWith(extension)
+        ? {
+              stem: ebook.filename.slice(0, split),
+              extension: ebook.filename.slice(split),
+          }
+        : { stem: ebook.filename, extension };
+}
 
 function defaultValues(
     ebook: Ebook,
@@ -122,6 +157,7 @@ function defaultValues(
                     ),
                 ]),
         ),
+        fileStem: fileNameParts(ebook)?.stem ?? '',
     };
 }
 
@@ -186,6 +222,7 @@ function LoadedEbookEditForm({
     const [cover, setCover] = useState<CoverChange | null>(null);
     const organizationFields = useOrganizationFields();
     const customFields = fields.filter((field) => field.isCustom);
+    const file = fileNameParts(ebook);
     const {
         register,
         control,
@@ -198,9 +235,29 @@ function LoadedEbookEditForm({
     });
 
     const submit = async (form: EbookForm): Promise<void> => {
-        const { custom, ...defaults } = form;
+        const { custom, fileStem, ...defaults } = form;
         const changes: CustomFieldValueChange[] = [];
+        let filename: string | undefined = undefined;
         let valid = true;
+
+        // An unchanged name is not checked, so a name the file came with
+        // never stops the rest of the form from saving.
+        if (file !== null && fileStem !== file.stem) {
+            const parsed = ebookFilenameStemSchema(file.extension).safeParse(
+                fileStem,
+            );
+
+            if (parsed.success) {
+                filename = `${parsed.data}${file.extension}`;
+            } else {
+                setError('fileStem', {
+                    message: localizeMessage(
+                        parsed.error.issues[0]?.message ?? '',
+                    ),
+                });
+                valid = false;
+            }
+        }
 
         for (const field of customFields) {
             const id = customIdOf(field);
@@ -232,7 +289,14 @@ function LoadedEbookEditForm({
         }
 
         try {
-            await onSubmit({ ...defaults, customFields: changes }, cover);
+            await onSubmit(
+                {
+                    ...defaults,
+                    customFields: changes,
+                    ...(filename === undefined ? {} : { filename }),
+                },
+                cover,
+            );
         } catch (caught: unknown) {
             setError('root', { message: toFormError(caught).message });
         }
@@ -260,7 +324,12 @@ function LoadedEbookEditForm({
                         <Trans id="ebook.edit.replaceFile">Replace file</Trans>
                     </Button>
                 </div>
-                <FileNameField ebook={ebook} />
+                <FileNameField
+                    file={file}
+                    fileSizeBytes={ebook.fileSizeBytes}
+                    error={errors.fileStem}
+                    {...register('fileStem')}
+                />
             </div>
             <div
                 className={classNames(layoutStyles.main, layoutStyles.mainWide)}
@@ -547,14 +616,21 @@ function ListField({
     );
 }
 
-/** The file's name without its extension; renaming is not possible yet. */
-function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
-    const { t } = useLingui();
+interface FileNameFieldProps extends UseFormRegisterReturn<'fileStem'> {
+    /** Null when no file is attached: there is no name to change. */
+    readonly file: FileNameParts | null;
+    readonly fileSizeBytes: number | null;
+    readonly error: FieldError | undefined;
+}
+
+/** The file's name without its extension, which cannot change. */
+function FileNameField({
+    file,
+    fileSizeBytes,
+    error,
+    ...input
+}: FileNameFieldProps): ReactElement {
     const id = useId();
-    const filename = ebook.originalFilename ?? '';
-    const dot = filename.lastIndexOf('.');
-    const stem = dot > 0 ? filename.slice(0, dot) : filename;
-    const extension = dot > 0 ? filename.slice(dot) : '';
 
     return (
         <div className={classNames(fieldStyles.field, styles.fileName)}>
@@ -565,21 +641,26 @@ function FileNameField({ ebook }: { readonly ebook: Ebook }): ReactElement {
                 className={classNames(
                     fieldStyles.control,
                     styles.fileNameControl,
+                    error !== undefined && fieldStyles.controlInvalid,
                 )}
             >
                 <input
                     id={id}
                     className={fieldStyles.bareInput}
-                    value={stem}
-                    title={t(UNAVAILABLE_TITLE)}
-                    disabled
-                    readOnly
+                    aria-invalid={error !== undefined}
+                    disabled={file === null}
+                    {...input}
                 />
-                <span className={styles.extension}>{extension}</span>
+                <span className={styles.extension}>
+                    {file?.extension ?? ''}
+                </span>
             </div>
-            {ebook.fileSizeBytes === null ? null : (
+            {error?.message === undefined ? null : (
+                <span className={fieldStyles.error}>{error.message}</span>
+            )}
+            {fileSizeBytes === null ? null : (
                 <span className={styles.fileSize}>
-                    {formatFileSize(ebook.fileSizeBytes)}
+                    {formatFileSize(fileSizeBytes)}
                 </span>
             )}
         </div>

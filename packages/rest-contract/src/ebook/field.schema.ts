@@ -6,6 +6,49 @@ import { organizationFieldKeySchema } from '../organization/organization-field.s
 /** The formats E-02 accepts; the wire form is lowercase. */
 export const ebookFormatSchema = z.enum(['pdf', 'epub', 'fb2']);
 
+/** The longest file name most file systems accept. */
+export const EBOOK_FILENAME_MAX_LENGTH = 255;
+
+/** Path separators and control characters have no place in a file name. */
+const FILENAME_FORBIDDEN_CHARACTERS = /[/\\\p{Cc}]/u;
+
+export const FILENAME_CHARACTERS_MESSAGE =
+    'A file name cannot contain slashes or control characters';
+
+function hasNoForbiddenCharacters(name: string): boolean {
+    return !FILENAME_FORBIDDEN_CHARACTERS.test(name);
+}
+
+/**
+ * A file name with its extension. The API also checks that the extension
+ * matches the e-book's format and that a name comes before it.
+ */
+export const ebookFilenameSchema = z
+    .string()
+    .trim()
+    .min(1)
+    .max(EBOOK_FILENAME_MAX_LENGTH)
+    .refine(hasNoForbiddenCharacters, {
+        message: FILENAME_CHARACTERS_MESSAGE,
+    });
+
+/**
+ * A file name without its extension, as an input holds it: with the
+ * extension added it must still be a valid file name.
+ */
+export function ebookFilenameStemSchema(
+    extension: string,
+): z.ZodType<string, string> {
+    return z
+        .string()
+        .trim()
+        .min(1)
+        .max(EBOOK_FILENAME_MAX_LENGTH - extension.length)
+        .refine(hasNoForbiddenCharacters, {
+            message: FILENAME_CHARACTERS_MESSAGE,
+        });
+}
+
 /** Fields of the e-book's file, sortable beside the metadata. */
 export const ebookFileSortFieldSchema = z.enum(['createdAt', 'fileSizeBytes']);
 

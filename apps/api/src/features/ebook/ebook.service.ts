@@ -1,14 +1,19 @@
 import { randomUUID } from 'node:crypto';
 import { buffer as readStream } from 'node:stream/consumers';
 
-import type { Prisma } from '@coorpus/prisma-client';
+import type { EbookFormat, Prisma } from '@coorpus/prisma-client';
 import type {
     Ebook as EbookResponse,
     EbookListQuery,
     EbookListResponse,
     UpdateEbookRequest,
 } from '@coorpus/rest-contract';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    Inject,
+    Injectable,
+    NotFoundException,
+} from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import { FILE_STORAGE, type FileStorage } from '../../storage/file-storage';
@@ -23,7 +28,7 @@ import { CategoryService } from '../organization/category.service';
 import { StatusService } from '../organization/status.service';
 import { EbookCoverService } from './ebook-cover.service';
 import { toFileMetadata } from './ebook-file-metadata';
-import { detectFormat } from './ebook-format';
+import { detectFormat, formatInfoForStored } from './ebook-format';
 import { ebookOrderSql, ebookWhereSql } from './ebook-query';
 import {
     EBOOK_INCLUDE,
@@ -99,7 +104,7 @@ export class EbookService {
                     description: metadata.description,
                     tags: [...metadata.tags],
                     format: format.stored,
-                    originalFilename: file.originalname,
+                    filename: file.originalname,
                     storageKey,
                     fileSizeBytes: file.size,
                     coverStorageKey,
@@ -171,7 +176,7 @@ export class EbookService {
         id: string,
         request: UpdateEbookRequest,
     ): Promise<EbookResponse> {
-        await this.findOwned(userId, id);
+        const ebook = await this.findOwned(userId, id);
 
         const customFields = await this.metadataFields.findCustomFields(userId);
         const customWrites = (request.customFields ?? []).map((change) =>
@@ -186,6 +191,7 @@ export class EbookService {
                 data: {
                     ...defaultFieldData(request),
                     ...organizationData,
+                    ...filenameData(ebook.format, request.filename),
                     updatedAt: new Date(),
                 },
             });
@@ -305,6 +311,34 @@ export class EbookService {
 
         return ebook;
     }
+}
+
+/**
+ * The new file name, once checked against the file it names: only a file
+ * has a name, and the name keeps the extension of the file's format.
+ */
+function filenameData(
+    format: EbookFormat | null,
+    filename: string | undefined,
+): Prisma.EbookUpdateInput {
+    if (filename === undefined) {
+        return {};
+    }
+
+    if (format === null) {
+        throw new BadRequestException('This e-book has no file to rename');
+    }
+
+    const { extension } = formatInfoForStored(format);
+    const stem = filename.slice(0, filename.length - extension.length);
+
+    if (!filename.toLowerCase().endsWith(extension) || stem.trim() === '') {
+        throw new BadRequestException(
+            `The file name must be a name followed by ${extension}`,
+        );
+    }
+
+    return { filename };
 }
 
 function titleFromFilename(filename: string): string {

@@ -1,3 +1,4 @@
+import { FILENAME_CHARACTERS_MESSAGE } from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg, plural, t } from '@lingui/core/macro';
 import type { FieldValues, Resolver } from 'react-hook-form';
@@ -166,6 +167,13 @@ const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
         msg({
             id: 'validation.contract.fieldOnce',
             message: 'Each field may change only once',
+        }),
+    ],
+    [
+        FILENAME_CHARACTERS_MESSAGE,
+        msg({
+            id: 'validation.contract.filenameCharacters',
+            message: 'A file name cannot contain slashes or control characters',
         }),
     ],
 ]);

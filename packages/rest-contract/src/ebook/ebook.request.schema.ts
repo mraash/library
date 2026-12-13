@@ -16,7 +16,11 @@ import {
     yearSchema,
 } from '../metadata/field.schema.js';
 import { organizationFieldKeySchema } from '../organization/organization-field.schema.js';
-import { ebookSortFieldSchema, sortDirectionSchema } from './field.schema.js';
+import {
+    ebookFilenameSchema,
+    ebookSortFieldSchema,
+    sortDirectionSchema,
+} from './field.schema.js';
 import {
     type FilterCondition,
     filterConditionSchema,
@@ -80,6 +84,11 @@ export const updateEbookRequestSchema = z.object({
         .optional(),
     categoryId: z.uuid().nullable().optional(),
     statusId: z.uuid().nullable().optional(),
+    /**
+     * Renames the file: the whole name, with an extension that matches the
+     * format. Only an e-book with a file attached has a name to change.
+     */
+    filename: ebookFilenameSchema.optional(),
 });
 
 export type UpdateEbookRequest = z.infer<typeof updateEbookRequestSchema>;

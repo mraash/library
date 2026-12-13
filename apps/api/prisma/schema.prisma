@@ -115,7 +115,9 @@ model Ebook {
   tags         String[] @default([])
 
   format           EbookFormat?
-  originalFilename String?      @map("original_filename")
+  /// The name the file downloads under; the user may rename it, but its
+  /// extension always matches the format.
+  filename         String?
   /// Key into FileStorage; never exposed to the client.
   storageKey       String?      @unique @map("storage_key")
   fileSizeBytes    Int?         @map("file_size_bytes")

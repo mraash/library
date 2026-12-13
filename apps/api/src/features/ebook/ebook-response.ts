@@ -37,7 +37,7 @@ export function toEbookResponse(ebook: EbookWithValues): EbookResponse {
         statusId: ebook.statusId,
 
         format: toWireFormat(ebook.format),
-        originalFilename: ebook.originalFilename,
+        filename: ebook.filename,
         fileSizeBytes: ebook.fileSizeBytes,
         hasCover: ebook.coverStorageKey !== null,
         coverPageAdded: ebook.coverPageAdded,

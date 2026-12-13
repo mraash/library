@@ -115,6 +115,41 @@ describe('e-book CRUD (e2e)', () => {
         expect(response.headers['content-type']).toBe('application/epub+zip');
     });
 
+    it('renames the file, which then downloads under the new name', async () => {
+        const filename = 'Consolatio philosophiae.epub';
+
+        const renamed = await request(server)
+            .patch(`/ebooks/${ebookId}`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .send({ filename })
+            .expect(200);
+
+        expect((renamed.body as { filename: string }).filename).toBe(filename);
+
+        const downloaded = await request(server)
+            .get(`/ebooks/${ebookId}/download`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .expect(200);
+
+        expect(downloaded.headers['content-disposition']).toContain(
+            `filename="${filename}"`,
+        );
+    });
+
+    it.each([
+        ['an extension of another format', 'Consolatio.pdf'],
+        ['no name before the extension', '.epub'],
+        ['a slash', 'Boethius/Consolatio.epub'],
+        ['a control character', 'Consolatio\u0007.epub'],
+        ['nothing but spaces', '   '],
+    ])('refuses a file name with %s', async (_case, filename) => {
+        await request(server)
+            .patch(`/ebooks/${ebookId}`)
+            .set('Authorization', `Bearer ${owner.accessToken}`)
+            .send({ filename })
+            .expect(400);
+    });
+
     it('keeps a non-Latin file name intact through upload and download', async () => {
         const filename = 'Боэций - Утешение философией.epub';
 
@@ -126,7 +161,7 @@ describe('e-book CRUD (e2e)', () => {
 
         expect(created.body).toMatchObject({
             title: 'Боэций - Утешение философией',
-            originalFilename: filename,
+            filename,
         });
 
         const downloaded = await request(server)

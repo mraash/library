@@ -162,9 +162,7 @@ export class EbookController {
 
         return new StreamableFile(data, {
             type: contentType,
-            disposition: attachmentDisposition(
-                ebook.originalFilename ?? ebook.title,
-            ),
+            disposition: attachmentDisposition(ebook.filename ?? ebook.title),
         });
     }
 
@@ -214,10 +212,7 @@ export class EbookController {
         const entries = ebooks
             .filter((ebook) => ebook.storageKey !== null)
             .map((ebook) => ({
-                name: uniqueName(
-                    usedNames,
-                    ebook.originalFilename ?? ebook.title,
-                ),
+                name: uniqueName(usedNames, ebook.filename ?? ebook.title),
                 read: () => this.ebooks.fileWithMetadata(user.id, ebook),
             }));
 
