@@ -12,8 +12,20 @@ import {
 import { classNames } from '../../../lib/class-names';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
-import { type CatalogSort, type CatalogView, DEFAULT_SORT } from '../catalog';
+import { useMetadataFields } from '../../metadata/metadata.queries';
+import type { CatalogSort, CatalogView } from '../catalog';
 import { useCatalogFields } from '../catalog-fields';
+import {
+    applicableQuery,
+    type CatalogFilter,
+    type CatalogQuery,
+} from '../catalog-query';
+import {
+    readStoredFilter,
+    readStoredSort,
+    storeFilter,
+    storeSort,
+} from '../catalog-query.storage';
 import {
     readStoredCatalogView,
     storeCatalogView,
@@ -37,12 +49,10 @@ import styles from './EbookListPage.module.css';
 
 export function EbookListPage(): ReactElement {
     const { t } = useLingui();
-    const [search, setSearch] = useState('');
     const [view, setView] = useState<CatalogView>(readStoredCatalogView);
-    const [sort, setSort] = useState<CatalogSort>(DEFAULT_SORT);
-    const [conditions, setConditions] = useState<readonly FilterCondition[]>(
-        [],
-    );
+    const [chosenSort, setChosenSort] = useState<CatalogSort>(readStoredSort);
+    const [chosenFilter, setChosenFilter] =
+        useState<CatalogFilter>(readStoredFilter);
     const [selecting, setSelecting] = useState(false);
     const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
     const [adding, setAdding] = useState(false);
@@ -52,14 +62,21 @@ export function EbookListPage(): ReactElement {
     >(undefined);
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
+    const fields = useCatalogFields();
+    // Until the fields are known, a stored query cannot be told to name
+    // only fields that exist, so the e-books wait for them.
+    const fieldsKnown = useMetadataFields().data !== undefined;
+    const chosenQuery: CatalogQuery = { ...chosenFilter, sort: chosenSort };
+    const { search, sort, conditions } = fieldsKnown
+        ? applicableQuery(chosenQuery, fields)
+        : chosenQuery;
+
     const matchParams: EbookMatchParams = {
         search: search === '' ? undefined : search,
         filters: conditions,
         sortBy: sort.field,
         sortDir: sort.direction,
     };
-
-    const fields = useCatalogFields();
 
     // A collection holds tens or hundreds of e-books: every match is shown.
     const {
@@ -72,6 +89,7 @@ export function EbookListPage(): ReactElement {
             sessionStore.authorizedRequest((accessToken) =>
                 listAllEbooks(matchParams, accessToken),
             ),
+        enabled: fieldsKnown,
     });
 
     const changeView = (next: CatalogView): void => {
@@ -79,16 +97,22 @@ export function EbookListPage(): ReactElement {
         storeCatalogView(next);
     };
 
+    const changeFilter = (next: CatalogFilter): void => {
+        setChosenFilter(next);
+        storeFilter(next);
+    };
+
     const changeSearch = (next: string): void => {
-        setSearch(next);
+        changeFilter({ search: next, conditions });
     };
 
     const changeSort = (next: CatalogSort): void => {
-        setSort(next);
+        setChosenSort(next);
+        storeSort(next);
     };
 
     const changeConditions = (next: readonly FilterCondition[]): void => {
-        setConditions(next);
+        changeFilter({ search, conditions: next });
     };
 
     const startBulkEdit = (field: BulkEditField | undefined): void => {
