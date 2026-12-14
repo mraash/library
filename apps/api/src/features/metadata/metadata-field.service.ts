@@ -22,6 +22,7 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 
+import { naturalSortSql } from '../../prisma/natural-sort';
 import { PrismaService } from '../../prisma/prisma.service';
 import { fromFileText, toStoredFieldType } from './custom-field-values';
 import { checkedWrite, type CustomFieldWrite } from './custom-field-writes';
@@ -231,7 +232,7 @@ export class MetadataFieldService {
                     FROM "ebooks" e CROSS JOIN LATERAL unnest(${value}) AS item
                     WHERE e."user_id" = ${userId}::uuid
                     GROUP BY item
-                    ORDER BY lower(item), item
+                    ORDER BY ${naturalSortSql(Prisma.sql`item`)}, item
                     LIMIT ${MAX_BROWSED_VALUES}`
                 : await this.prisma.$queryRaw<ValueRow[]>`
                     SELECT x."value", count(*)::int AS "ebookCount"
@@ -341,7 +342,7 @@ function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
 
 function browsedOrderSql(ref: FieldRef): Prisma.Sql {
     return ref.type === 'text' || ref.type === 'select'
-        ? Prisma.sql`lower(x."value"), x."value"`
+        ? Prisma.sql`${naturalSortSql(Prisma.sql`x."value"`)}, x."value"`
         : Prisma.sql`x."value"`;
 }
 

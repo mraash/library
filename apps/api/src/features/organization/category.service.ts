@@ -183,8 +183,12 @@ export class CategoryService {
     }
 }
 
+/** Ignores case and accents, and puts numbers in names in numeric order. */
 function compareNames(left: string, right: string): number {
-    return left.localeCompare(right, undefined, { sensitivity: 'base' });
+    return left.localeCompare(right, undefined, {
+        sensitivity: 'base',
+        numeric: true,
+    });
 }
 
 function toResponse(category: CategoryWithCount): Category {

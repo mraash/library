@@ -8,6 +8,8 @@ import {
 import { BadRequestException } from '@nestjs/common';
 import { z } from 'zod';
 
+import { NATURAL_COLLATION } from '../../prisma/natural-sort';
+
 /** Organization fields filter with the operators of a select field. */
 const ORGANIZATION_OPERATORS = FILTER_OPERATORS_BY_TYPE.select;
 
@@ -16,12 +18,10 @@ const COLUMNS: Readonly<Record<OrganizationFieldKey, Prisma.Sql>> = {
     status: Prisma.sql`e."status_id"`,
 };
 
-/** Joins the names on a category's path; sorts before any printable text. */
-const PATH_SEPARATOR = Prisma.sql`chr(1)`;
-
 /**
  * The value an organization field sorts by on the e-book aliased `e`: a
- * category's lowercased path from the top, so a sub-category follows its
+ * category's path from the top as an array of lowercased names, which
+ * compare one by one in natural order, so a sub-category follows its
  * parent; a status's position. NULL when the e-book has none.
  */
 export function organizationSortSql(key: OrganizationFieldKey): Prisma.Sql {
@@ -29,16 +29,16 @@ export function organizationSortSql(key: OrganizationFieldKey): Prisma.Sql {
         case 'category':
             return Prisma.sql`(
                 WITH RECURSIVE path AS (
-                    SELECT c."parent_id", lower(c."name") AS "value"
+                    SELECT c."parent_id", ARRAY[lower(c."name")] AS "value"
                     FROM "categories" c
                     WHERE c."id" = e."category_id"
                     UNION ALL
-                    SELECT c."parent_id",
-                        lower(c."name") || ${PATH_SEPARATOR} || path."value"
+                    SELECT c."parent_id", lower(c."name") || path."value"
                     FROM "categories" c
                     JOIN path ON c."id" = path."parent_id"
                 )
-                SELECT path."value" FROM path WHERE path."parent_id" IS NULL
+                SELECT path."value" COLLATE ${NATURAL_COLLATION}
+                FROM path WHERE path."parent_id" IS NULL
             )`;
         case 'status':
             return Prisma.sql`(

@@ -16,6 +16,7 @@ import {
 import { BadRequestException } from '@nestjs/common';
 import type { z } from 'zod';
 
+import { naturalSortSql } from '../../prisma/natural-sort';
 import { type CustomFieldMap, resolveFieldRef } from '../metadata/field-ref';
 import { fieldValueSql } from '../metadata/field-sql';
 import {
@@ -68,8 +69,9 @@ export function ebookWhereSql(
 }
 
 /**
- * The ORDER BY list: text ignores case, a list sorts by its first item, an
- * empty value goes last either way, and ties fall back to the newest first.
+ * The ORDER BY list: text ignores case and puts numbers in numeric order, a
+ * list sorts by its first item, an empty value goes last either way, and
+ * ties fall back to the newest first.
  */
 export function ebookOrderSql(
     sortBy: EbookSortField,
@@ -106,9 +108,9 @@ function sortValueSql(
         case 'text':
         case 'longText':
         case 'select':
-            return Prisma.sql`lower(${value})`;
+            return naturalSortSql(value);
         case 'list':
-            return Prisma.sql`lower((${value})[1])`;
+            return naturalSortSql(Prisma.sql`(${value})[1]`);
         case 'number':
         case 'date':
         case 'boolean':
