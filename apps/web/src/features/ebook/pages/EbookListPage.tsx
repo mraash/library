@@ -45,6 +45,7 @@ import {
     listAllEbooks,
     triggerDownload,
 } from '../ebook.api';
+import { ALL_EBOOKS_QUERY_KEY } from '../ebook.queries';
 import styles from './EbookListPage.module.css';
 
 export function EbookListPage(): ReactElement {
@@ -84,7 +85,7 @@ export function EbookListPage(): ReactElement {
         error,
         isPending,
     } = useQuery({
-        queryKey: ['ebooks', 'all', matchParams],
+        queryKey: [...ALL_EBOOKS_QUERY_KEY, matchParams],
         queryFn: () =>
             sessionStore.authorizedRequest((accessToken) =>
                 listAllEbooks(matchParams, accessToken),

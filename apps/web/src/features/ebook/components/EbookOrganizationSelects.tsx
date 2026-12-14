@@ -12,6 +12,7 @@ import {
     useOrganizationFields,
 } from '../../organization/organization-fields';
 import { updateEbook } from '../ebook.api';
+import { ebookBySlugQueryKey } from '../ebook.queries';
 import styles from './EbookDetails.module.css';
 
 interface EbookOrganizationSelectsProps {
@@ -46,7 +47,10 @@ export function EbookOrganizationSelects({
                     ),
             );
 
-            queryClient.setQueryData(['ebooks', ebook.id], updated);
+            queryClient.setQueryData(
+                ebookBySlugQueryKey(updated.slug),
+                updated,
+            );
             await invalidateOrganization(queryClient);
         } catch (caught: unknown) {
             setError(toFormError(caught).message);

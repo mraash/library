@@ -8,6 +8,9 @@ import { getEbookBySlug } from './ebook.api';
 const NOT_FOUND = 404;
 const MAX_RETRIES = 3;
 
+/** Every e-book the catalog's search and filters match, by their params. */
+export const ALL_EBOOKS_QUERY_KEY = ['ebooks', 'all'] as const;
+
 /** Under ['ebooks'], so refreshing the e-books refreshes this one too. */
 export function ebookBySlugQueryKey(
     slug: string,
