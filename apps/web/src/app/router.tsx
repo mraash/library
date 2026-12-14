@@ -26,6 +26,7 @@ import { ResetPasswordPage } from '../features/auth/pages/ResetPasswordPage';
 import { SignUpCheckEmailPage } from '../features/auth/pages/SignUpCheckEmailPage';
 import { SignUpPage } from '../features/auth/pages/SignUpPage';
 import { sessionStore } from '../features/auth/session.store';
+import { EbookCreatePage } from '../features/ebook/pages/EbookCreatePage';
 import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
 import { EbookEditPage } from '../features/ebook/pages/EbookEditPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
@@ -76,6 +77,13 @@ const ebookListRoute = createRoute({
     getParentRoute: () => appRoute,
     path: '/',
     component: EbookListPage,
+});
+
+/** Not under /book: "new" may well be the slug of a book titled "New". */
+const ebookCreateRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/new-book',
+    component: EbookCreatePage,
 });
 
 const ebookDetailRoute = createRoute({
@@ -247,6 +255,7 @@ const googleSignInRoute = createRoute({
 const routeTree = rootRoute.addChildren([
     appRoute.addChildren([
         ebookListRoute,
+        ebookCreateRoute,
         ebookDetailRoute,
         ebookEditRoute,
         fieldListRoute,

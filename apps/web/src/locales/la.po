@@ -106,7 +106,7 @@ msgstr "Campus electionis saltem unam optionem requirit"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
-#: src/features/ebook/components/EbookEditForm.tsx:602
+#: src/features/ebook/components/EbookEditForm.tsx:671
 #: src/features/metadata/components/FieldValueInput.tsx:50
 msgid "common.add"
 msgstr "Addere"
@@ -117,7 +117,7 @@ msgid "bulkEdit.operation.add"
 msgstr "Addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:163
+#: src/features/ebook/components/ChangeCoverButton.tsx:166
 msgid "ebook.edit.addCoverPage.title"
 msgstr "Paginamne tegumenti addere?"
 
@@ -127,7 +127,7 @@ msgid "categories.addSubcategoryTo"
 msgstr "Subcategoriam categoriae “{name}” addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:123
+#: src/features/ebook/components/AddEbooksDialog.tsx:128
 #: src/features/ebook/components/CatalogEmptyState.tsx:37
 #: src/features/ebook/pages/EbookListPage.tsx:228
 msgid "catalog.addEbooks"
@@ -157,12 +157,13 @@ msgid "filter.addCondition"
 msgstr "Condicionem addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:92
+#: src/features/ebook/components/AttachFileDialog.tsx:514
+#: src/features/ebook/components/ChangeCoverButton.tsx:96
 msgid "ebook.edit.addCoverPage"
 msgstr "Paginam tegumenti addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:461
+#: src/features/ebook/components/EbookEditForm.tsx:526
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Descriptionem adde"
 
@@ -172,7 +173,7 @@ msgid "account.addEmail"
 msgstr "Inscriptionem electronicam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:529
+#: src/features/ebook/components/EbookEditForm.tsx:594
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/pages/FieldListPage.tsx:75
@@ -181,22 +182,22 @@ msgid "fields.add"
 msgstr "Campum addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:412
+#: src/features/ebook/components/EbookEditForm.tsx:477
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "ISBN adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:433
+#: src/features/ebook/components/EbookEditForm.tsx:498
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Numerum adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:393
+#: src/features/ebook/components/EbookEditForm.tsx:458
 msgid "ebook.edit.publisherPlaceholder"
 msgstr "Editorem adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:421
+#: src/features/ebook/components/EbookEditForm.tsx:486
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Seriem adde"
 
@@ -214,12 +215,12 @@ msgid "categories.addSubcategory"
 msgstr "Subcategoriam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:548
+#: src/features/ebook/components/EbookEditForm.tsx:614
 msgid "ebook.edit.addVariant"
 msgstr "Formam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:402
+#: src/features/ebook/components/EbookEditForm.tsx:467
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Annum adde"
 
@@ -254,6 +255,13 @@ msgstr "Non plus quam {limit}"
 #: src/features/ebook/components/SelectionBar.tsx:36
 msgid "selection.downloadLimit"
 msgstr "Non plus quam {limit} libri simul depromi possunt"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:379
+#: src/features/ebook/pages/EbookDetailPage.tsx:130
+#: src/features/ebook/pages/EbookDetailPage.tsx:189
+msgid "ebook.attachFile"
+msgstr "Fasciculum adiungere"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:18
@@ -293,12 +301,15 @@ msgid "settings.deviceNote"
 msgstr "Utraque electio in hoc tantum instrumento valet."
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkEditDialog.tsx:369
 #: src/features/ebook/components/CatalogToolbar.tsx:248
-#: src/features/ebook/components/ChangeCoverButton.tsx:179
+#: src/features/ebook/components/ChangeCoverButton.tsx:182
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
-#: src/features/ebook/pages/EbookEditPage.tsx:121
-#: src/features/ebook/pages/EbookEditPage.tsx:142
+#: src/features/ebook/pages/EbookCreatePage.tsx:99
+#: src/features/ebook/pages/EbookCreatePage.tsx:120
+#: src/features/ebook/pages/EbookEditPage.tsx:130
+#: src/features/ebook/pages/EbookEditPage.tsx:151
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
 #: src/features/metadata/components/EditFieldDialog.tsx:171
@@ -310,6 +321,7 @@ msgstr "Abrogare"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BackToCatalog.tsx:38
+#: src/features/ebook/pages/EbookCreatePage.tsx:93
 #: src/features/ebook/pages/EbookListPage.tsx:177
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
@@ -332,7 +344,7 @@ msgid "bulkEdit.operationLabel"
 msgstr "Mutatio"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:50
+#: src/features/ebook/components/ChangeCoverButton.tsx:54
 msgid "ebook.edit.changeCover"
 msgstr "Tegumentum mutare"
 
@@ -347,7 +359,7 @@ msgid "auth.checkEmail.title"
 msgstr "Epistulas tuas inspice"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:188
+#: src/features/ebook/components/ChangeCoverButton.tsx:191
 msgid "ebook.edit.chooseImage"
 msgstr "Imaginem eligere"
 
@@ -362,14 +374,16 @@ msgid "filter.clearAll"
 msgstr "Omnia vacuefacere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:131
+#: src/features/ebook/components/AddEbooksDialog.tsx:136
+#: src/features/ebook/components/AttachFileDialog.tsx:94
+#: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:239
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 msgid "common.close"
 msgstr "Claudere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:239
+#: src/features/ebook/components/EbookTree.tsx:240
 msgid "catalog.tree.collapseAll"
 msgstr "Omnia contrahere"
 
@@ -404,7 +418,17 @@ msgid "auth.continueWithGoogle"
 msgstr "Per Google pergere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:209
+#: src/features/ebook/components/AttachFileDialog.tsx:312
+msgid "ebook.attach.cover"
+msgstr "Tegumentum"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:334
+msgid "ebook.attach.fileCover"
+msgstr "Tegumentum e fasciculo"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:218
 #: src/features/ebook/components/CatalogEmptyState.tsx:40
 msgid "catalog.createEmptyEbook"
 msgstr "Librum vacuum creare"
@@ -438,7 +462,7 @@ msgstr "Status praefinitus"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:54
 #: src/features/ebook/components/SelectionBar.tsx:80
-#: src/features/ebook/pages/EbookDetailPage.tsx:206
+#: src/features/ebook/pages/EbookDetailPage.tsx:292
 #: src/features/metadata/components/DeleteFieldDialog.tsx:78
 #: src/features/metadata/pages/FieldListPage.tsx:187
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
@@ -486,19 +510,19 @@ msgid "field.description"
 msgstr "Descriptio"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:216
+#: src/features/ebook/components/AddEbooksDialog.tsx:225
 msgid "common.done"
 msgstr "Factum"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:74
-#: src/features/ebook/pages/EbookDetailPage.tsx:89
-#: src/features/ebook/pages/EbookDetailPage.tsx:136
+#: src/features/ebook/pages/EbookDetailPage.tsx:140
+#: src/features/ebook/pages/EbookDetailPage.tsx:198
 msgid "common.download"
 msgstr "Depromere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:162
+#: src/features/ebook/components/AddEbooksDialog.tsx:167
 msgid "upload.dropFiles"
 msgstr "Fasciculos huc demitte"
 
@@ -519,8 +543,8 @@ msgstr "Quisque campus semel tantum mutari potest"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:53
-#: src/features/ebook/pages/EbookDetailPage.tsx:100
-#: src/features/ebook/pages/EbookDetailPage.tsx:147
+#: src/features/ebook/pages/EbookDetailPage.tsx:152
+#: src/features/ebook/pages/EbookDetailPage.tsx:209
 #: src/features/metadata/pages/FieldListPage.tsx:170
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:203
@@ -541,7 +565,7 @@ msgid "categories.editNamed"
 msgstr "Recensere “{name}”"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookEditPage.tsx:131
+#: src/features/ebook/pages/EbookEditPage.tsx:140
 msgid "ebook.edit.title"
 msgstr "Librum recensere"
 
@@ -618,7 +642,7 @@ msgid "auth.resetPassword.text"
 msgstr "Inscriptionem electronicam inscribe qua in Library uteris. Nexum mittemus quo novam tesseram constituas."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:243
+#: src/features/ebook/components/EbookTree.tsx:244
 msgid "catalog.tree.expandAll"
 msgstr "Omnia explicare"
 
@@ -627,6 +651,11 @@ msgstr "Omnia explicare"
 #: src/features/ebook/components/FilterConditions.tsx:131
 #: src/features/metadata/pages/FieldValuesPage.tsx:55
 msgid "common.field"
+msgstr "Campus"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:261
+msgid "ebook.attach.field"
 msgstr "Campus"
 
 #. js-lingui-explicit-id
@@ -641,7 +670,7 @@ msgid "ebook.file"
 msgstr "Fasciculus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:638
+#: src/features/ebook/components/EbookEditForm.tsx:706
 msgid "ebook.edit.fileName"
 msgstr "Nomen fasciculi"
 
@@ -667,6 +696,11 @@ msgstr "Tesseram oblitus es?"
 #: src/features/ebook/components/FilterConditions.tsx:154
 msgid "common.format"
 msgstr "Forma"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:293
+msgid "ebook.attach.fromFile"
+msgstr "E fasciculo"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:94
@@ -820,14 +854,14 @@ msgid "nav.label"
 msgstr "Navigatio principalis"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:106
-#: src/features/ebook/pages/EbookDetailPage.tsx:110
-#: src/features/ebook/pages/EbookDetailPage.tsx:155
+#: src/features/ebook/pages/EbookDetailPage.tsx:158
+#: src/features/ebook/pages/EbookDetailPage.tsx:162
+#: src/features/ebook/pages/EbookDetailPage.tsx:217
 msgid "common.moreActions"
 msgstr "Plures actiones"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:223
+#: src/features/ebook/components/EbookTree.tsx:224
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Ad summum gradum movere"
 
@@ -846,6 +880,11 @@ msgstr "Nomen"
 #: src/layout/AppShell.tsx:54
 msgid "nav.title"
 msgstr "Navigatio"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookCreatePage.tsx:109
+msgid "ebook.create.title"
+msgstr "Liber novus"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
@@ -891,7 +930,7 @@ msgid "categories.empty"
 msgstr "Nullae categoriae adhuc."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookCover.tsx:71
+#: src/features/ebook/components/EbookCover.tsx:74
 msgid "ebook.noFile"
 msgstr "Nullus fasciculus"
 
@@ -916,12 +955,12 @@ msgid "fieldType.number"
 msgstr "Numerus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:429
+#: src/features/ebook/components/EbookEditForm.tsx:494
 msgid "ebook.edit.seriesNumber"
 msgstr "Numerus in serie"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:170
+#: src/features/ebook/components/ChangeCoverButton.tsx:173
 msgid "ebook.edit.addCoverPage.description"
 msgstr "Cum servatur, imago ante primam paginam PDF additur. Postea tegumentum tantum substitui potest."
 
@@ -958,7 +997,7 @@ msgid "common.or"
 msgstr "vel"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:165
+#: src/features/ebook/components/AddEbooksDialog.tsx:170
 msgid "upload.browse"
 msgstr "vel <0>elige</0>"
 
@@ -995,6 +1034,11 @@ msgid "field.publisher"
 msgstr "Editor"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:161
+msgid "ebook.attach.reading"
+msgstr "Fasciculus legitur…"
+
+#. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:43
 msgid "bulkEdit.operation.remove"
 msgstr "Removere"
@@ -1024,12 +1068,13 @@ msgid "auth.repeatPassword"
 msgstr "Tesseram itera"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:324
+#: src/features/ebook/components/EbookEditForm.tsx:384
 msgid "ebook.edit.replaceFile"
 msgstr "Fasciculum substituere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:81
+#: src/features/ebook/components/AttachFileDialog.tsx:526
+#: src/features/ebook/components/ChangeCoverButton.tsx:85
 msgid "ebook.edit.replaceFirstPage"
 msgstr "Primam paginam substituere"
 
@@ -1071,7 +1116,8 @@ msgid "auth.resetPassword.title"
 msgstr "Tesseram restituere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookEditPage.tsx:146
+#: src/features/ebook/pages/EbookCreatePage.tsx:124
+#: src/features/ebook/pages/EbookEditPage.tsx:155
 #: src/features/metadata/components/EditFieldDialog.tsx:175
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
@@ -1082,6 +1128,16 @@ msgstr "Servare"
 #: src/features/auth/pages/NewPasswordPage.tsx:155
 msgid "auth.newPassword.submit"
 msgstr "Servare et intrare"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:277
+msgid "ebook.attach.saved"
+msgstr "Servatum"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:321
+msgid "ebook.attach.savedCover"
+msgstr "Tegumentum servatum"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookListPage.tsx:211
@@ -1235,9 +1291,29 @@ msgid "fieldType.text"
 msgstr "Textus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:129
+#: src/features/ebook/components/ChangeCoverButton.tsx:132
 msgid "ebook.edit.coverType"
 msgstr "Tegumentum imago JPEG aut PNG esse debet"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:252
+msgid "ebook.attach.nothingDiffers"
+msgstr "Fasciculus nihil continet quod a metadatis servatis differat."
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:532
+msgid "ebook.attach.addCoverPage.description"
+msgstr "Imago ante primam paginam PDF additur. Postea tegumentum tantum substitui potest."
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:537
+msgid "ebook.attach.replaceFirstPage.description"
+msgstr "Imago in locum primae paginae PDF succedit."
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:500
+msgid "ebook.attach.placement"
+msgstr "Tegumentum servatum in PDF inseritur ut"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:124
@@ -1288,18 +1364,18 @@ msgid "common.type"
 msgstr "Genus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:259
+#: src/features/ebook/components/EbookTree.tsx:260
 #: src/features/ebook/components/EbookTree.tsx:411
 msgid "catalog.tree.uncategorized"
 msgstr "Sine categoria"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:77
+#: src/features/ebook/components/AddEbooksDialog.tsx:82
 msgid "upload.unsupportedFormat"
 msgstr "Forma non sustentata"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:259
+#: src/features/ebook/components/AddEbooksDialog.tsx:268
 msgid "upload.uploading"
 msgstr "{filename} imponitur"
 
@@ -1315,7 +1391,7 @@ msgid "common.value"
 msgstr "Valor"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:540
+#: src/features/ebook/components/EbookEditForm.tsx:606
 msgid "ebook.edit.variants"
 msgstr "Formae"
 
@@ -1330,6 +1406,11 @@ msgstr "Aspectus"
 #: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
 msgid "auth.signUpCheckEmail.text"
 msgstr "Nexum confirmationis misimus ad<0/><1>{email}</1>"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AttachFileDialog.tsx:84
+msgid "ebook.attach.title"
+msgstr "Quae metadata servanda sunt?"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:21

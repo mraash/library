@@ -1,5 +1,6 @@
 import {
     authorsSchema,
+    type CreateEmptyEbookRequest,
     type CustomFieldValueChange,
     descriptionSchema,
     type Ebook,
@@ -13,7 +14,6 @@ import {
     seriesNumberSchema,
     seriesSchema,
     tagsSchema,
-    type UpdateEbookRequest,
     yearSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -127,7 +127,37 @@ function fileNameParts(ebook: Ebook): FileNameParts | null {
         : { stem: ebook.filename, extension };
 }
 
-function defaultValues(
+/** What a new e-book starts with: its default status, and nothing else. */
+function newEbookValues(
+    fields: readonly MetadataField[],
+    defaultStatusId: string | null,
+): EbookFormInput {
+    return {
+        title: '',
+        authors: [],
+        language: '',
+        publisher: '',
+        year: '',
+        isbn: '',
+        series: '',
+        seriesNumber: '',
+        description: '',
+        tags: [],
+        categoryId: '',
+        statusId: defaultStatusId ?? '',
+        custom: Object.fromEntries(
+            fields
+                .filter((field) => field.isCustom)
+                .map((field) => [
+                    customIdOf(field),
+                    toArrayOrText(emptyDraft(field.type)),
+                ]),
+        ),
+        fileStem: '',
+    };
+}
+
+function ebookValues(
     ebook: Ebook,
     fields: readonly MetadataField[],
 ): EbookFormInput {
@@ -170,21 +200,40 @@ function customIdOf(field: MetadataField): string {
     return field.key.slice(field.key.indexOf(':') + 1);
 }
 
+/** What the form holds once it is checked, ready to be sent. */
+export interface EbookFormSubmission {
+    /** Every default and custom field, the category and the status. */
+    readonly metadata: CreateEmptyEbookRequest;
+    /** The file's new name; undefined when it did not change. */
+    readonly filename: string | undefined;
+    /** A new cover, when one was chosen. */
+    readonly cover: CoverChange | null;
+}
+
+/** A new e-book's cover: an empty frame until an image is chosen. */
+const NEW_EBOOK_COVER = {
+    id: '',
+    title: '',
+    format: null,
+    hasCover: false,
+    coverPageAdded: false,
+} as const satisfies Pick<
+    Ebook,
+    'id' | 'title' | 'format' | 'hasCover' | 'coverPageAdded'
+>;
+
 interface EbookEditFormProps {
-    readonly ebook: Ebook;
+    /** Null for a new e-book, which is created with no file attached. */
+    readonly ebook: Ebook | null;
     /** Lets the Save button in the page header submit this form. */
     readonly formId: string;
-    /** The metadata changes, and a new cover when one was chosen. */
-    readonly onSubmit: (
-        request: UpdateEbookRequest,
-        cover: CoverChange | null,
-    ) => Promise<void>;
+    readonly onSubmit: (submission: EbookFormSubmission) => Promise<void>;
 }
 
 /**
- * Edits an e-book's metadata and organization: the default fields, category
- * and status, then the user's custom fields. Variants are drawn as designed,
- * but inert.
+ * Edits an e-book's metadata and organization, or describes a new e-book:
+ * the default fields, category and status, then the user's custom fields.
+ * Variants are drawn as designed, but inert.
  */
 export function EbookEditForm({
     ebook,
@@ -203,6 +252,7 @@ export function EbookEditForm({
         <LoadedEbookEditForm
             ebook={ebook}
             fields={fields.data}
+            defaultStatusId={statuses.data.defaultStatusId}
             formId={formId}
             onSubmit={onSubmit}
         />
@@ -212,17 +262,19 @@ export function EbookEditForm({
 function LoadedEbookEditForm({
     ebook,
     fields,
+    defaultStatusId,
     formId,
     onSubmit,
 }: EbookEditFormProps & {
     readonly fields: readonly MetadataField[];
+    readonly defaultStatusId: string | null;
 }): ReactElement {
     const { t } = useLingui();
     const [addingField, setAddingField] = useState(false);
     const [cover, setCover] = useState<CoverChange | null>(null);
     const organizationFields = useOrganizationFields();
     const customFields = fields.filter((field) => field.isCustom);
-    const file = fileNameParts(ebook);
+    const file = ebook === null ? null : fileNameParts(ebook);
     const {
         register,
         control,
@@ -231,7 +283,10 @@ function LoadedEbookEditForm({
         formState: { errors },
     } = useForm<EbookFormInput, unknown, EbookForm>({
         resolver: localizedResolver(zodResolver(ebookFormSchema)),
-        defaultValues: defaultValues(ebook, fields),
+        defaultValues:
+            ebook === null
+                ? newEbookValues(fields, defaultStatusId)
+                : ebookValues(ebook, fields),
     });
 
     const submit = async (form: EbookForm): Promise<void> => {
@@ -289,14 +344,11 @@ function LoadedEbookEditForm({
         }
 
         try {
-            await onSubmit(
-                {
-                    ...defaults,
-                    customFields: changes,
-                    ...(filename === undefined ? {} : { filename }),
-                },
+            await onSubmit({
+                metadata: { ...defaults, customFields: changes },
+                filename,
                 cover,
-            );
+            });
         } catch (caught: unknown) {
             setError('root', { message: toFormError(caught).message });
         }
@@ -312,24 +364,37 @@ function LoadedEbookEditForm({
             }}
         >
             <div className={layoutStyles.side}>
-                <EbookCover ebook={ebook} size="large" preview={cover?.image} />
-                <div className={styles.sideButtons}>
-                    <ChangeCoverButton ebook={ebook} onChange={setCover} />
-                    <Button
-                        variant="secondary"
-                        leadingIcon="attach_file"
-                        fullWidth
-                        unavailable
-                    >
-                        <Trans id="ebook.edit.replaceFile">Replace file</Trans>
-                    </Button>
-                </div>
-                <FileNameField
-                    file={file}
-                    fileSizeBytes={ebook.fileSizeBytes}
-                    error={errors.fileStem}
-                    {...register('fileStem')}
+                <EbookCover
+                    ebook={ebook ?? NEW_EBOOK_COVER}
+                    size="large"
+                    preview={cover?.image}
                 />
+                <div className={styles.sideButtons}>
+                    <ChangeCoverButton
+                        ebook={ebook ?? NEW_EBOOK_COVER}
+                        onChange={setCover}
+                    />
+                    {file === null ? null : (
+                        <Button
+                            variant="secondary"
+                            leadingIcon="attach_file"
+                            fullWidth
+                            unavailable
+                        >
+                            <Trans id="ebook.edit.replaceFile">
+                                Replace file
+                            </Trans>
+                        </Button>
+                    )}
+                </div>
+                {file === null ? null : (
+                    <FileNameField
+                        file={file}
+                        fileSizeBytes={ebook?.fileSizeBytes ?? null}
+                        error={errors.fileStem}
+                        {...register('fileStem')}
+                    />
+                )}
             </div>
             <div
                 className={classNames(layoutStyles.main, layoutStyles.mainWide)}
@@ -535,19 +600,23 @@ function LoadedEbookEditForm({
                         {errors.root.message}
                     </p>
                 )}
-                <div className={styles.variants}>
-                    <h2 className={styles.variantsTitle}>
-                        <Trans id="ebook.edit.variants">Variants</Trans>
-                    </h2>
-                    <Button
-                        variant="secondary"
-                        size="small"
-                        leadingIcon="library_add"
-                        unavailable
-                    >
-                        <Trans id="ebook.edit.addVariant">Add variant</Trans>
-                    </Button>
-                </div>
+                {ebook === null ? null : (
+                    <div className={styles.variants}>
+                        <h2 className={styles.variantsTitle}>
+                            <Trans id="ebook.edit.variants">Variants</Trans>
+                        </h2>
+                        <Button
+                            variant="secondary"
+                            size="small"
+                            leadingIcon="library_add"
+                            unavailable
+                        >
+                            <Trans id="ebook.edit.addVariant">
+                                Add variant
+                            </Trans>
+                        </Button>
+                    </div>
+                )}
             </div>
             <CreateFieldDialog
                 open={addingField}
@@ -617,8 +686,7 @@ function ListField({
 }
 
 interface FileNameFieldProps extends UseFormRegisterReturn<'fileStem'> {
-    /** Null when no file is attached: there is no name to change. */
-    readonly file: FileNameParts | null;
+    readonly file: FileNameParts;
     readonly fileSizeBytes: number | null;
     readonly error: FieldError | undefined;
 }
@@ -648,12 +716,9 @@ function FileNameField({
                     id={id}
                     className={fieldStyles.bareInput}
                     aria-invalid={error !== undefined}
-                    disabled={file === null}
                     {...input}
                 />
-                <span className={styles.extension}>
-                    {file?.extension ?? ''}
-                </span>
+                <span className={styles.extension}>{file.extension}</span>
             </div>
             {error?.message === undefined ? null : (
                 <span className={fieldStyles.error}>{error.message}</span>

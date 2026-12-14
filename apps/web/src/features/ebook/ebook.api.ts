@@ -1,8 +1,10 @@
 import {
+    type AttachFileChoices,
     type BulkEditRequest,
     type BulkEditResponse,
     bulkEditResponseSchema,
     type CoverPlacement,
+    type CreateEmptyEbookRequest,
     type DownloadManyRequest,
     type Ebook,
     EBOOK_LIST_MAX_PAGE_SIZE,
@@ -12,6 +14,8 @@ import {
     ebookSchema,
     type EbookSortField,
     encodeFilters,
+    type FileMetadataPreview,
+    fileMetadataPreviewSchema,
     type FilterCondition,
     type SortDirection,
     type UpdateEbookRequest,
@@ -111,7 +115,63 @@ export function createEbook(
     });
 }
 
-/** Writes the image into the e-book's file as its cover. */
+/** An e-book with no file attached, as the form describes it. */
+export function createEmptyEbook(
+    request: CreateEmptyEbookRequest,
+    accessToken: string,
+): Promise<Ebook> {
+    return apiRequest({
+        path: '/ebooks/empty',
+        method: 'POST',
+        body: request,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+/** What the file holds, read for an empty e-book; nothing is stored. */
+export function previewEbookFile(
+    id: string,
+    file: File,
+    accessToken: string,
+): Promise<FileMetadataPreview> {
+    const formData = new FormData();
+
+    formData.set('file', file);
+
+    return apiUpload({
+        path: `/ebooks/${id}/file/preview`,
+        formData,
+        schema: fileMetadataPreviewSchema,
+        accessToken,
+    });
+}
+
+/** Attaches the file to an empty e-book, keeping what the user chose. */
+export function attachEbookFile(
+    id: string,
+    file: File,
+    choices: AttachFileChoices,
+    accessToken: string,
+): Promise<Ebook> {
+    const formData = new FormData();
+
+    formData.set('choices', JSON.stringify(choices));
+    formData.set('file', file);
+
+    return apiUpload({
+        path: `/ebooks/${id}/file`,
+        method: 'PUT',
+        formData,
+        schema: ebookSchema,
+        accessToken,
+    });
+}
+
+/**
+ * Gives the e-book the image as its cover: written into its file, or kept
+ * as it is by an empty e-book.
+ */
 export function changeEbookCover(
     id: string,
     image: File,

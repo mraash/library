@@ -100,7 +100,10 @@ Serves 2-10 test users.
 #### E-06. Empty e-book
 - Create an e-book with no file attached
 - Add metadata to it
-- When attaching a file, choose between the metadata already saved and the metadata of the attached file
+- Give it a cover with a jpeg or png image
+- When attaching a file, see the file's metadata next to the saved metadata and choose, for each field that differs, which value to keep; the fields the file has no value for keep the saved value
+- When both the e-book and the file have a cover, choose which one to keep; when only one has a cover, that one is kept
+  - a saved cover that is kept is written into the attached file, as when changing the cover (E-05); for a pdf, a choice between Replace and Add
 
 #### E-07. Multiple variants of a single e-book
 - Add one or several sub-books under base e-book (e.g. in different languages, translations or file formats)

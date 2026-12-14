@@ -65,9 +65,10 @@ export class EbookCoverService {
     }
 
     /**
-     * Writes the image into the e-book's stored file as its cover, then
-     * reads the cover back from the changed file, so what is shown is what
-     * the file holds.
+     * Gives the e-book the image as its cover. An e-book with a file gets it
+     * written into the file, and the cover is then read back from the
+     * changed file, so what is shown is what the file holds. An empty e-book
+     * keeps the image as it is, until a file is attached.
      */
     public async change(
         userId: string,
@@ -89,10 +90,6 @@ export class EbookCoverService {
             throw new NotFoundException('E-book not found');
         }
 
-        if (ebook.storageKey === null || ebook.format === null) {
-            throw new BadRequestException('This e-book has no file attached');
-        }
-
         const type = detectCoverImageType(image);
 
         if (type === null || !WRITABLE_COVER_TYPES.includes(type)) {
@@ -110,14 +107,67 @@ export class EbookCoverService {
             );
         }
 
-        const data = await readStream(await this.files.read(ebook.storageKey));
-        let changed: Buffer;
+        if (ebook.storageKey === null || ebook.format === null) {
+            const coverStorageKey = await this.save(userId, ebookId, {
+                data: image,
+                type,
+            });
 
+            await this.replaceStored(
+                ebookId,
+                ebook.coverStorageKey,
+                coverStorageKey,
+                {},
+            );
+
+            return;
+        }
+
+        const data = await readStream(await this.files.read(ebook.storageKey));
+        const changed = await this.writeInto(
+            ebookId,
+            ebook.format,
+            data,
+            { data: image, type },
+            placement,
+        );
+
+        await this.files.save(ebook.storageKey, changed);
+
+        const coverStorageKey = await this.store(
+            userId,
+            ebookId,
+            ebook.format,
+            changed,
+        );
+
+        await this.replaceStored(
+            ebookId,
+            ebook.coverStorageKey,
+            coverStorageKey,
+            {
+                fileSizeBytes: changed.length,
+                coverPageAdded: ebook.coverPageAdded || placement === 'add',
+            },
+        );
+    }
+
+    /**
+     * Returns the file with the image written in as its cover. Throws an
+     * error the user is shown when the file cannot take it.
+     */
+    public async writeInto(
+        ebookId: string,
+        format: EbookFormat,
+        data: Buffer,
+        cover: CoverImage,
+        placement: CoverPlacement,
+    ): Promise<Buffer> {
         try {
-            changed = await this.fileMetadata.writeCover(
-                ebook.format,
+            return await this.fileMetadata.writeCover(
+                format,
                 data,
-                { data: image, type },
+                cover,
                 placement,
             );
         } catch (error) {
@@ -131,34 +181,6 @@ export class EbookCoverService {
                 'The cover of this file cannot be changed',
             );
         }
-
-        await this.files.save(ebook.storageKey, changed);
-
-        const reading = await this.fileMetadata.readCover(
-            ebook.format,
-            changed,
-        );
-        const coverStorageKey =
-            reading.kind === 'found'
-                ? await this.save(userId, ebookId, reading.cover)
-                : null;
-
-        if (
-            ebook.coverStorageKey !== null &&
-            ebook.coverStorageKey !== coverStorageKey
-        ) {
-            await this.files.delete(ebook.coverStorageKey);
-        }
-
-        await this.prisma.ebook.update({
-            where: { id: ebookId },
-            data: {
-                fileSizeBytes: changed.length,
-                coverStorageKey,
-                coverPageAdded: ebook.coverPageAdded || placement === 'add',
-                updatedAt: new Date(),
-            },
-        });
     }
 
     public async read(userId: string, ebookId: string): Promise<CoverImage> {
@@ -175,15 +197,18 @@ export class EbookCoverService {
             throw new NotFoundException('This e-book has no cover image');
         }
 
-        const data = await readStream(
-            await this.files.read(ebook.coverStorageKey),
-        );
+        return this.readStored(ebook.coverStorageKey);
+    }
+
+    /** The cover image stored under the key. */
+    public async readStored(coverStorageKey: string): Promise<CoverImage> {
+        const data = await readStream(await this.files.read(coverStorageKey));
         const type = detectCoverImageType(data);
 
         if (type === null) {
             // Only images that passed this check are ever stored.
             throw new Error(
-                `The stored cover is not an image: ${ebook.coverStorageKey}`,
+                `The stored cover is not an image: ${coverStorageKey}`,
             );
         }
 
@@ -282,6 +307,31 @@ export class EbookCoverService {
             unparsable,
             unreadable,
         };
+    }
+
+    /**
+     * Points the e-book at its new cover, along with the other changes the
+     * new cover brought, and deletes the old cover unless the new one was
+     * stored under the same key.
+     */
+    private async replaceStored(
+        ebookId: string,
+        oldStorageKey: string | null,
+        newStorageKey: string | null,
+        data: { fileSizeBytes?: number; coverPageAdded?: boolean },
+    ): Promise<void> {
+        if (oldStorageKey !== null && oldStorageKey !== newStorageKey) {
+            await this.files.delete(oldStorageKey);
+        }
+
+        await this.prisma.ebook.update({
+            where: { id: ebookId },
+            data: {
+                ...data,
+                coverStorageKey: newStorageKey,
+                updatedAt: new Date(),
+            },
+        });
     }
 
     /** Stores the cover image and returns its storage key. */

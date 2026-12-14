@@ -38,12 +38,15 @@ export const ebookSchema = z.object({
     /** Null when the e-book has no status. */
     statusId: z.uuid().nullable(),
 
-    /** Null until a file is attached (reserved for a future empty e-book). */
+    /** Null for an empty e-book, until a file is attached. */
     format: ebookFormatSchema.nullable(),
     /** The name the file downloads under; null until a file is attached. */
     filename: z.string().nullable(),
     fileSizeBytes: z.int().nonnegative().nullable(),
-    /** Whether the file holds a cover image, served at /ebooks/:id/cover. */
+    /**
+     * Whether the e-book has a cover image, served at /ebooks/:id/cover: the
+     * one its file holds, or for an empty e-book the one the user gave it.
+     */
     hasCover: z.boolean(),
     /**
      * Whether a cover page was added before the PDF's first page; from then

@@ -41,15 +41,18 @@ interface EbookCoverProps {
 }
 
 /**
- * The cover image read from the e-book's file. Until it has loaded, and for
- * a file without one, a cover is generated: the title on a colour that stays
- * the same for the e-book. An e-book without a file shows an empty frame.
+ * The e-book's cover image: read from its file, or for an empty e-book the
+ * one the user gave it. Until it has loaded, and for a file without one, a
+ * cover is generated: the title on a colour that stays the same for the
+ * e-book. An empty e-book without a cover image shows an empty frame.
  */
 export function EbookCover(props: EbookCoverProps): ReactElement {
-    return props.ebook.format === null ? (
+    return props.ebook.format === null &&
+        !props.ebook.hasCover &&
+        props.preview === undefined ? (
         <NoFileCover {...props} />
     ) : (
-        <FileCover {...props} />
+        <ImageCover {...props} />
     );
 }
 
@@ -77,7 +80,7 @@ function NoFileCover({ size, className }: EbookCoverProps): ReactElement {
 }
 
 /** The cover image is loaded only once the cover comes near the viewport. */
-function FileCover({
+function ImageCover({
     ebook,
     size,
     preview,

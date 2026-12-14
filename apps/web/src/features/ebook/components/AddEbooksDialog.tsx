@@ -1,6 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { type ReactElement, useRef, useState } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -35,12 +36,16 @@ interface AddEbooksDialogProps {
     readonly onOpenChange: (open: boolean) => void;
 }
 
-/** Uploads dropped or picked files one after another, one e-book each. */
+/**
+ * Uploads dropped or picked files one after another, one e-book each, or
+ * leads to the form of a new e-book with no file attached.
+ */
 export function AddEbooksDialog({
     open,
     onOpenChange,
 }: AddEbooksDialogProps): ReactElement {
     const queryClient = useQueryClient();
+    const navigate = useNavigate();
     const { t } = useLingui();
     const [uploads, setUploads] = useState<readonly Upload[]>([]);
     const [dragging, setDragging] = useState(false);
@@ -204,7 +209,11 @@ export function AddEbooksDialog({
                             variant="ghost"
                             leadingIcon="note_add"
                             className={styles.createEmpty}
-                            unavailable
+                            onClick={() => {
+                                setUploads([]);
+                                onOpenChange(false);
+                                void navigate({ to: '/new-book' });
+                            }}
                         >
                             <Trans id="catalog.createEmptyEbook">
                                 Create empty book

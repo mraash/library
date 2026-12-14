@@ -1,7 +1,9 @@
 import { Trans } from '@lingui/react/macro';
+import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
-import { Button } from '../../../ui/Button';
+import { Button, ButtonContent } from '../../../ui/Button';
+import { buttonClassName } from '../../../ui/button-look';
 import { Icon } from '../../../ui/Icon';
 import { EBOOK_FORMATS } from '../catalog';
 import styles from './CatalogEmptyState.module.css';
@@ -36,11 +38,16 @@ export function CatalogEmptyState({
                     <Button leadingIcon="upload" onClick={onAdd}>
                         <Trans id="catalog.addEbooks">Add books</Trans>
                     </Button>
-                    <Button variant="secondary" unavailable>
-                        <Trans id="catalog.createEmptyEbook">
-                            Create empty book
-                        </Trans>
-                    </Button>
+                    <Link
+                        to="/new-book"
+                        className={buttonClassName({ variant: 'secondary' })}
+                    >
+                        <ButtonContent>
+                            <Trans id="catalog.createEmptyEbook">
+                                Create empty book
+                            </Trans>
+                        </ButtonContent>
+                    </Link>
                 </div>
                 <span className={styles.formats}>
                     {EBOOK_FORMATS.join(' · ')}

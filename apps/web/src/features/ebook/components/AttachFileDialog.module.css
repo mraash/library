@@ -1,0 +1,153 @@
+.dialog {
+    max-width: 600px;
+}
+
+.file {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.fileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.progress {
+    position: relative;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-sunk);
+}
+
+.progress::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    animation: progress 1.2s ease-in-out infinite;
+    background: var(--color-accent);
+    content: '';
+}
+
+@keyframes progress {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress::after {
+        width: 100%;
+        animation: none;
+        opacity: 0.5;
+    }
+}
+
+/* Field, saved value and file value, one row per field. */
+.table {
+    display: grid;
+    grid-template-columns: minmax(72px, max-content) 1fr 1fr;
+    column-gap: 16px;
+}
+
+.row {
+    display: contents;
+}
+
+.row > * {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid var(--color-line);
+}
+
+.headerRow > * {
+    padding-top: 0;
+    border-top: 0;
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fieldName {
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.choice {
+    gap: 8px;
+    cursor: pointer;
+}
+
+.value {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.missing {
+    color: var(--color-faint);
+}
+
+.placement {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.placementLegend {
+    margin-bottom: 2px;
+    padding: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.placementOption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.placementDescription {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.nothing {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.error {
+    margin: 0;
+    color: var(--color-danger);
+}

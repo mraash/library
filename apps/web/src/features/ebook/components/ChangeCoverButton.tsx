@@ -15,7 +15,10 @@ const COVER_MEDIA_TYPES: readonly string[] = ['image/jpeg', 'image/png'];
 
 const MENU_OFFSET = 6;
 
-/** A new cover chosen in the form, written into the file on save. */
+/**
+ * A new cover chosen in the form, written into the file on save; an empty
+ * e-book keeps the image as it is.
+ */
 export interface CoverChange {
     readonly image: File;
     readonly placement: CoverPlacement;
@@ -29,7 +32,8 @@ interface ChangeCoverButtonProps {
 /**
  * Chooses a new cover image. A PDF without an added cover page offers a
  * choice: replace the first page, or add a page before it, which asks for
- * confirmation first. Every other e-book only replaces its cover.
+ * confirmation first. Every other e-book, an empty one too, only replaces
+ * its cover.
  */
 export function ChangeCoverButton({
     ebook,
@@ -101,7 +105,6 @@ export function ChangeCoverButton({
                     variant="secondary"
                     leadingIcon="image"
                     fullWidth
-                    disabled={ebook.format === null}
                     onClick={() => {
                         choose('replace');
                     }}

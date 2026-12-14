@@ -6,6 +6,7 @@ import type {
     BulkEditResponse,
     Ebook,
     EbookListResponse,
+    FileMetadataPreview,
 } from '@coorpus/rest-contract';
 import {
     BadRequestException,
@@ -25,7 +26,10 @@ import {
     UseGuards,
     UseInterceptors,
 } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import {
+    FileInterceptor,
+    type MulterModuleOptions,
+} from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ZipArchive } from 'archiver';
 import { ZodResponse } from 'nestjs-zod';
@@ -33,23 +37,33 @@ import { ZodResponse } from 'nestjs-zod';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import {
+    AttachFileDto,
     BulkEditDto,
     BulkEditResponseDto,
     ChangeCoverDto,
     CreateEbookDto,
+    CreateEmptyEbookDto,
     DownloadManyDto,
     EbookListQueryDto,
     EbookListResponseDto,
     EbookResponseDto,
+    FileMetadataPreviewDto,
     UpdateEbookDto,
 } from './ebook.dto';
 import { EbookService } from './ebook.service';
 import { EbookBulkEditService } from './ebook-bulk-edit.service';
 import { EbookCoverService } from './ebook-cover.service';
+import { EbookFileService } from './ebook-file.service';
 import { formatInfoForStored } from './ebook-format';
 
 const BYTES_PER_MEGABYTE = 1024 * 1024;
 const MAX_UPLOAD_BYTES = 200 * BYTES_PER_MEGABYTE;
+
+const EBOOK_FILE_UPLOAD: MulterModuleOptions = {
+    limits: { fileSize: MAX_UPLOAD_BYTES },
+    // Browsers send the file name as raw UTF-8; multer defaults to Latin-1.
+    defParamCharset: 'utf8',
+};
 
 @ApiTags('ebooks')
 @ApiBearerAuth()
@@ -60,16 +74,11 @@ export class EbookController {
         private readonly ebooks: EbookService,
         private readonly bulkEdits: EbookBulkEditService,
         private readonly covers: EbookCoverService,
+        private readonly ebookFiles: EbookFileService,
     ) {}
 
     @Post()
-    @UseInterceptors(
-        FileInterceptor('file', {
-            limits: { fileSize: MAX_UPLOAD_BYTES },
-            // Browsers send the file name as raw UTF-8; multer defaults to Latin-1.
-            defParamCharset: 'utf8',
-        }),
-    )
+    @UseInterceptors(FileInterceptor('file', EBOOK_FILE_UPLOAD))
     @ZodResponse({
         status: 201,
         description: 'The e-book was created from the uploaded file.',
@@ -85,6 +94,19 @@ export class EbookController {
         }
 
         return this.ebooks.create(user.id, file, body.title);
+    }
+
+    @Post('empty')
+    @ZodResponse({
+        status: 201,
+        description: 'The e-book was created with no file attached.',
+        type: EbookResponseDto,
+    })
+    public createEmpty(
+        @Body() body: CreateEmptyEbookDto,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        return this.ebooks.createEmpty(user.id, body);
     }
 
     @Get()
@@ -210,6 +232,50 @@ export class EbookController {
         }
 
         await this.covers.change(user.id, id, image.buffer, body.placement);
+
+        return this.ebooks.findOne(user.id, id);
+    }
+
+    @Post(':id/file/preview')
+    @HttpCode(HttpStatus.OK)
+    @UseInterceptors(FileInterceptor('file', EBOOK_FILE_UPLOAD))
+    @ZodResponse({
+        status: 200,
+        description:
+            'What the file holds; nothing is stored. Only for an empty e-book.',
+        type: FileMetadataPreviewDto,
+    })
+    public previewFile(
+        @Param('id') id: string,
+        @UploadedFile() file: Express.Multer.File | undefined,
+        @CurrentUser() user: User,
+    ): Promise<FileMetadataPreview> {
+        if (file === undefined) {
+            throw new BadRequestException('A file is required');
+        }
+
+        return this.ebookFiles.preview(user.id, id, file);
+    }
+
+    @Put(':id/file')
+    @UseInterceptors(FileInterceptor('file', EBOOK_FILE_UPLOAD))
+    @ZodResponse({
+        status: 200,
+        description:
+            'The empty e-book with the file attached and the choices applied.',
+        type: EbookResponseDto,
+    })
+    public async attachFile(
+        @Param('id') id: string,
+        @UploadedFile() file: Express.Multer.File | undefined,
+        @Body() body: AttachFileDto,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        if (file === undefined) {
+            throw new BadRequestException('A file is required');
+        }
+
+        await this.ebookFiles.attach(user.id, id, file, body.choices);
 
         return this.ebooks.findOne(user.id, id);
     }

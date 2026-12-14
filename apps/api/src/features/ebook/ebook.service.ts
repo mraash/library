@@ -3,6 +3,7 @@ import { buffer as readStream } from 'node:stream/consumers';
 
 import type { EbookFormat, Prisma } from '@coorpus/prisma-client';
 import type {
+    CreateEmptyEbookRequest,
     Ebook as EbookResponse,
     EbookListQuery,
     EbookListResponse,
@@ -18,6 +19,7 @@ import {
 import { PrismaService } from '../../prisma/prisma.service';
 import { FILE_STORAGE, type FileStorage } from '../../storage/file-storage';
 import {
+    type CustomFieldWrite,
     resolveCustomFieldChange,
     writeCustomField,
 } from '../metadata/custom-field-writes';
@@ -114,6 +116,47 @@ export class EbookService {
                     coverStorageKey,
                     statusId: defaultStatusId,
                 },
+            });
+
+            for (const write of customWrites) {
+                await writeCustomField(tx, id, write);
+            }
+        });
+
+        return this.findOne(userId, id);
+    }
+
+    /**
+     * Creates an e-book with no file attached (E-06), with the metadata and
+     * organization the request sets. Without a status in the request, the
+     * e-book gets the user's default one.
+     */
+    public async createEmpty(
+        userId: string,
+        request: CreateEmptyEbookRequest,
+    ): Promise<EbookResponse> {
+        const id = randomUUID();
+        const customWrites = await this.customWrites(userId, request);
+        const organizationData = await this.organizationData(userId, request);
+        const { defaultStatusId } = await this.prisma.user.findUniqueOrThrow({
+            where: { id: userId },
+            select: { defaultStatusId: true },
+        });
+
+        await this.prisma.$transaction(async (tx) => {
+            await tx.ebook.create({
+                data: {
+                    id,
+                    userId,
+                    title: request.title,
+                    slug: await uniqueSlug(tx, userId, request.title, null),
+                    statusId: defaultStatusId,
+                },
+            });
+            // The rest is set as an update sets it, checked the same way.
+            await tx.ebook.update({
+                where: { id },
+                data: { ...defaultFieldData(request), ...organizationData },
             });
 
             for (const write of customWrites) {
@@ -239,11 +282,7 @@ export class EbookService {
         request: UpdateEbookRequest,
     ): Promise<EbookResponse> {
         const ebook = await this.findOwned(userId, id);
-
-        const customFields = await this.metadataFields.findCustomFields(userId);
-        const customWrites = (request.customFields ?? []).map((change) =>
-            resolveCustomFieldChange(change, customFields),
-        );
+        const customWrites = await this.customWrites(userId, request);
         const organizationData = await this.organizationData(userId, request);
 
         await this.prisma.$transaction(async (tx) => {
@@ -341,10 +380,22 @@ export class EbookService {
         return ebooks;
     }
 
+    /** The custom field changes of the request, checked against the fields. */
+    private async customWrites(
+        userId: string,
+        request: Pick<UpdateEbookRequest, 'customFields'>,
+    ): Promise<CustomFieldWrite[]> {
+        const customFields = await this.metadataFields.findCustomFields(userId);
+
+        return (request.customFields ?? []).map((change) =>
+            resolveCustomFieldChange(change, customFields),
+        );
+    }
+
     /** The category and status the request sets, once checked as the user's. */
     private async organizationData(
         userId: string,
-        request: UpdateEbookRequest,
+        request: Pick<UpdateEbookRequest, 'categoryId' | 'statusId'>,
     ): Promise<Prisma.EbookUpdateInput> {
         let data: Prisma.EbookUpdateInput = {};
 
@@ -421,7 +472,7 @@ function titleFromFilename(filename: string): string {
 
 /** The default fields the request sets; absent ones stay as they are. */
 function defaultFieldData(
-    request: UpdateEbookRequest,
+    request: Omit<UpdateEbookRequest, 'customFields' | 'filename'>,
 ): Prisma.EbookUpdateInput {
     return {
         ...(request.title !== undefined ? { title: request.title } : {}),

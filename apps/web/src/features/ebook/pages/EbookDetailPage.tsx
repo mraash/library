@@ -1,8 +1,9 @@
+import type { Ebook } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
-import { type ReactElement, useState } from 'react';
+import { type ReactElement, useRef, useState } from 'react';
 
 import {
     HeaderIconButton,
@@ -17,13 +18,20 @@ import { Icon } from '../../../ui/Icon';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
+import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
 import { invalidateOrganization } from '../../organization/organization.queries';
+import { EBOOK_FILE_ACCEPT } from '../catalog';
+import {
+    AttachFileDialog,
+    type PickedFile,
+} from '../components/AttachFileDialog';
 import { BackToCatalog } from '../components/BackToCatalog';
 import { DeleteEbookDialog } from '../components/DeleteEbookDialog';
 import { EbookDetails } from '../components/EbookDetails';
 import { EbookPageFallback } from '../components/EbookPageFallback';
 import { deleteEbook, downloadEbook, triggerDownload } from '../ebook.api';
 import { ebookBySlugQueryKey, useEbookBySlug } from '../ebook.queries';
+import { refreshEbookCover } from '../use-ebook-cover';
 import styles from './EbookPage.module.css';
 
 const MENU_OFFSET = 6;
@@ -35,6 +43,9 @@ export function EbookDetailPage(): ReactElement {
     const queryClient = useQueryClient();
     const goBack = useGoBack();
     const [deleting, setDeleting] = useState(false);
+    const [picked, setPicked] = useState<PickedFile | null>(null);
+    const nextPickKey = useRef(0);
+    const fileInput = useRef<HTMLInputElement>(null);
     const { data, error, isPending } = useEbookBySlug(slug);
 
     if (data === undefined) {
@@ -67,6 +78,38 @@ export function EbookDetailPage(): ReactElement {
         void navigate({ to: '/book/$slug/edit', params: { slug } });
     };
 
+    const pickFile = (): void => {
+        fileInput.current?.click();
+    };
+
+    /** A title taken from the file may have moved the e-book's address. */
+    const showAttached = async (attached: Ebook): Promise<void> => {
+        queryClient.setQueryData(ebookBySlugQueryKey(attached.slug), attached);
+        setPicked(null);
+        await refreshEbookCover(queryClient, attached.id);
+
+        if (attached.slug !== slug) {
+            await navigate({
+                to: '/book/$slug',
+                params: { slug: attached.slug },
+                replace: true,
+            });
+            queryClient.removeQueries({
+                queryKey: ebookBySlugQueryKey(slug),
+                exact: true,
+            });
+        }
+
+        await Promise.all([
+            // The catalog shows the file's format and cover now.
+            invalidateOrganization(queryClient),
+            // The file may have brought values, and fields, along.
+            queryClient.invalidateQueries({
+                queryKey: METADATA_FIELDS_QUERY_KEY,
+            }),
+        ]);
+    };
+
     return (
         <>
             <PageHeader>
@@ -78,16 +121,25 @@ export function EbookDetailPage(): ReactElement {
                         responsiveStyles.desktopOnly,
                     )}
                 >
-                    <Button
-                        variant="secondary"
-                        leadingIcon="download"
-                        disabled={data.format === null}
-                        onClick={() => {
-                            void download();
-                        }}
-                    >
-                        <Trans id="common.download">Download</Trans>
-                    </Button>
+                    {data.format === null ? (
+                        <Button
+                            variant="secondary"
+                            leadingIcon="attach_file"
+                            onClick={pickFile}
+                        >
+                            <Trans id="ebook.attachFile">Attach file</Trans>
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="secondary"
+                            leadingIcon="download"
+                            onClick={() => {
+                                void download();
+                            }}
+                        >
+                            <Trans id="common.download">Download</Trans>
+                        </Button>
+                    )}
                     <Link
                         to="/book/$slug/edit"
                         params={{ slug }}
@@ -131,17 +183,27 @@ export function EbookDetailPage(): ReactElement {
                         responsiveStyles.mobileOnly,
                     )}
                 >
-                    <HeaderIconButton
-                        icon="download"
-                        label={t({
-                            id: 'common.download',
-                            message: 'Download',
-                        })}
-                        disabled={data.format === null}
-                        onClick={() => {
-                            void download();
-                        }}
-                    />
+                    {data.format === null ? (
+                        <HeaderIconButton
+                            icon="attach_file"
+                            label={t({
+                                id: 'ebook.attachFile',
+                                message: 'Attach file',
+                            })}
+                            onClick={pickFile}
+                        />
+                    ) : (
+                        <HeaderIconButton
+                            icon="download"
+                            label={t({
+                                id: 'common.download',
+                                message: 'Download',
+                            })}
+                            onClick={() => {
+                                void download();
+                            }}
+                        />
+                    )}
                     <HeaderIconButton
                         icon="edit"
                         label={t({ id: 'common.edit', message: 'Edit' })}
@@ -168,6 +230,30 @@ export function EbookDetailPage(): ReactElement {
             <main>
                 <EbookDetails ebook={data} />
             </main>
+            <input
+                ref={fileInput}
+                type="file"
+                accept={EBOOK_FILE_ACCEPT}
+                hidden
+                onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+
+                    // The same file may be picked again after a cancel.
+                    event.currentTarget.value = '';
+
+                    if (file !== undefined) {
+                        setPicked({ key: nextPickKey.current++, file });
+                    }
+                }}
+            />
+            <AttachFileDialog
+                ebook={data}
+                picked={picked}
+                onClose={() => {
+                    setPicked(null);
+                }}
+                onAttached={showAttached}
+            />
             <DeleteEbookDialog
                 open={deleting}
                 onOpenChange={setDeleting}

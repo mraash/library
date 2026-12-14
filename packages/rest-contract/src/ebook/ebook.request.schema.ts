@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { customFieldValueChangeSchema } from '../metadata/custom-field-value.schema.js';
 import {
     authorsSchema,
+    defaultMetadataFieldKeySchema,
     descriptionSchema,
     ebookTitleSchema,
     isbnInputSchema,
@@ -34,6 +35,28 @@ const MAX_FILTER_CONDITIONS = 20;
 const MAX_CUSTOM_FIELD_CHANGES = 200;
 const MAX_BULK_EDIT_IDS = 500;
 const MAX_BULK_EDIT_CHANGES = 20;
+const MAX_FILE_CUSTOM_FIELDS = 200;
+
+/**
+ * Text that holds JSON, for a value that travels where only text can: in a
+ * query string or a multipart body. The parsed value is then checked as usual.
+ */
+function jsonTextSchema(message: string): z.ZodType<unknown, string> {
+    return z.string().transform((raw, context): unknown => {
+        try {
+            return JSON.parse(raw);
+        } catch {
+            context.addIssue({ code: 'custom', message });
+
+            return z.NEVER;
+        }
+    });
+}
+
+/** Whether no item of the list appears twice. */
+function hasUniqueItems(items: readonly string[]): boolean {
+    return new Set(items).size === items.length;
+}
 
 /** The file itself travels as multipart; this only covers the title override. */
 export const createEbookRequestSchema = z.object({
@@ -56,6 +79,53 @@ export const changeCoverRequestSchema = z.object({
 });
 
 export type ChangeCoverRequest = z.infer<typeof changeCoverRequestSchema>;
+
+/** Which cover an empty e-book keeps when the file it gets has one too. */
+export const coverSourceSchema = z.enum(['saved', 'file']);
+
+export type CoverSource = z.infer<typeof coverSourceSchema>;
+
+/**
+ * What an empty e-book keeps when a file is attached to it. Every field not
+ * listed keeps the saved value, and so does a listed field the file has no
+ * value in.
+ */
+export const attachFileChoicesSchema = z.object({
+    /** The default fields that take the file's value. */
+    defaultFields: z
+        .array(defaultMetadataFieldKeySchema)
+        .refine(hasUniqueItems, { message: 'Each field may be listed once' }),
+    /**
+     * The file's own named fields that take the file's value, by the name
+     * the file gives them; each goes to the user's field of that name,
+     * ignoring case, which is created when missing.
+     */
+    customFields: z
+        .array(z.string().min(1))
+        .max(MAX_FILE_CUSTOM_FIELDS)
+        .refine(hasUniqueItems, { message: 'Each field may be listed once' }),
+    /**
+     * Only asked when both have a cover; otherwise the one cover there is
+     * is kept. A saved cover that is kept is written into the file.
+     */
+    cover: coverSourceSchema,
+    /** Where a kept saved cover goes in a PDF; any other format replaces. */
+    coverPlacement: coverPlacementSchema,
+});
+
+export type AttachFileChoices = z.infer<typeof attachFileChoicesSchema>;
+
+/**
+ * The file itself travels as multipart, and so the choices travel as JSON
+ * text beside it.
+ */
+export const attachFileRequestSchema = z.object({
+    choices: jsonTextSchema('The choices must be JSON').pipe(
+        attachFileChoicesSchema,
+    ),
+});
+
+export type AttachFileRequest = z.infer<typeof attachFileRequestSchema>;
 
 /**
  * A partial update: an absent field stays as it is, null clears it. The
@@ -95,22 +165,23 @@ export type UpdateEbookRequest = z.infer<typeof updateEbookRequestSchema>;
 
 export type UpdateEbookInput = z.input<typeof updateEbookRequestSchema>;
 
-/** A query string carries the filter as JSON: an array of conditions. */
-const filtersQuerySchema = z
-    .string()
-    .transform((raw, context): unknown => {
-        try {
-            return JSON.parse(raw);
-        } catch {
-            context.addIssue({
-                code: 'custom',
-                message: 'The filters must be JSON',
-            });
+/**
+ * An e-book with no file attached (E-06): its metadata and organization as
+ * an update sets them, with the title required. A status left out is the
+ * user's default one.
+ */
+export const createEmptyEbookRequestSchema = updateEbookRequestSchema
+    .omit({ filename: true })
+    .extend({ title: ebookTitleSchema });
 
-            return z.NEVER;
-        }
-    })
-    .pipe(z.array(filterConditionSchema).max(MAX_FILTER_CONDITIONS));
+export type CreateEmptyEbookRequest = z.infer<
+    typeof createEmptyEbookRequestSchema
+>;
+
+/** A query string carries the filter as JSON: an array of conditions. */
+const filtersQuerySchema = jsonTextSchema('The filters must be JSON').pipe(
+    z.array(filterConditionSchema).max(MAX_FILTER_CONDITIONS),
+);
 
 export const ebookListQuerySchema = z.object({
     page: z.coerce.number().int().positive().default(1),

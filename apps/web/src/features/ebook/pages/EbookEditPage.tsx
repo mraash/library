@@ -1,4 +1,3 @@
-import type { UpdateEbookRequest } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from '@tanstack/react-router';
@@ -16,8 +15,10 @@ import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { METADATA_FIELDS_QUERY_KEY } from '../../metadata/metadata.queries';
 import { invalidateOrganization } from '../../organization/organization.queries';
-import type { CoverChange } from '../components/ChangeCoverButton';
-import { EbookEditForm } from '../components/EbookEditForm';
+import {
+    EbookEditForm,
+    type EbookFormSubmission,
+} from '../components/EbookEditForm';
 import { EbookPageFallback } from '../components/EbookPageFallback';
 import { changeEbookCover, updateEbook } from '../ebook.api';
 import { ebookBySlugQueryKey, useEbookBySlug } from '../ebook.queries';
@@ -67,12 +68,20 @@ export function EbookEditPage(): ReactElement {
      * The metadata goes first: sending it again is harmless, so if the
      * cover then fails, saving once more repeats nothing that took effect.
      */
-    const save = async (
-        request: UpdateEbookRequest,
-        cover: CoverChange | null,
-    ): Promise<void> => {
+    const save = async ({
+        metadata,
+        filename,
+        cover,
+    }: EbookFormSubmission): Promise<void> => {
         let saved = await sessionStore.authorizedRequest((accessToken) =>
-            updateEbook(data.id, request, accessToken),
+            updateEbook(
+                data.id,
+                {
+                    ...metadata,
+                    ...(filename === undefined ? {} : { filename }),
+                },
+                accessToken,
+            ),
         );
 
         if (cover !== null) {
