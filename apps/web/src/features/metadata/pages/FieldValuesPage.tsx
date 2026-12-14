@@ -66,7 +66,7 @@ export function FieldValuesPage(): ReactElement {
                         {data.items.length === 0 ? (
                             <p className={styles.notice}>
                                 <Trans id="field.values.empty">
-                                    No e-book has a value in this field.
+                                    No book has a value in this field.
                                 </Trans>
                             </p>
                         ) : (

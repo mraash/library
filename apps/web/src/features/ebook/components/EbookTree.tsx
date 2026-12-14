@@ -237,8 +237,8 @@ function EbookRow({
 
     return (
         <Link
-            to="/ebooks/$ebookId"
-            params={{ ebookId: ebook.id }}
+            to="/book/$slug"
+            params={{ slug: ebook.slug }}
             className={styles.ebook}
             style={depthStyle}
         >

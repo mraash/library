@@ -120,7 +120,7 @@ export function AddEbooksDialog({
                 >
                     <div className={overlayStyles.dialogHeader}>
                         <Dialog.Title className={overlayStyles.dialogTitle}>
-                            <Trans id="catalog.addEbooks">Add e-books</Trans>
+                            <Trans id="catalog.addEbooks">Add books</Trans>
                         </Dialog.Title>
                         <Dialog.Close asChild>
                             <Button
@@ -207,7 +207,7 @@ export function AddEbooksDialog({
                             unavailable
                         >
                             <Trans id="catalog.createEmptyEbook">
-                                Create empty e-book
+                                Create empty book
                             </Trans>
                         </Button>
                         <span className={styles.spacer} />

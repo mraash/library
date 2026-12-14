@@ -141,7 +141,7 @@ function EditFieldForm({
                         hint={t({
                             id: 'field.edit.optionsHint',
                             message:
-                                'An option still chosen on an e-book cannot be removed.',
+                                'An option still chosen on a book cannot be removed.',
                         })}
                         error={errors.options?.message}
                     >

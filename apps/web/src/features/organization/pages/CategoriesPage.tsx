@@ -190,7 +190,7 @@ function deleteBlockedReason(
     if (category.ebookCount > 0) {
         return t({
             id: 'categories.deleteBlocked.hasEbooks',
-            message: 'Has e-books',
+            message: 'Has books',
         });
     }
 

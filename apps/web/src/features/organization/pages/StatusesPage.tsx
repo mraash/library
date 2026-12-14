@@ -124,7 +124,7 @@ export function StatusesPage(): ReactElement {
                                     styles.number,
                                 )}
                             >
-                                <Trans id="common.ebooks">E-books</Trans>
+                                <Trans id="common.ebooks">Books</Trans>
                             </span>
                             <span />
                         </div>
@@ -136,8 +136,7 @@ export function StatusesPage(): ReactElement {
                                         name={radioName}
                                         aria-label={t({
                                             id: 'statuses.defaultNone',
-                                            message:
-                                                'New e-books get no status',
+                                            message: 'New books get no status',
                                         })}
                                         className={choiceStyles.radio}
                                         checked={data.defaultStatusId === null}
@@ -168,7 +167,7 @@ export function StatusesPage(): ReactElement {
                                             name={radioName}
                                             aria-label={t({
                                                 id: 'statuses.defaultFor',
-                                                message: `New e-books get ${status.name}`,
+                                                message: `New books get ${status.name}`,
                                             })}
                                             className={choiceStyles.radio}
                                             checked={

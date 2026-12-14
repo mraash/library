@@ -49,15 +49,15 @@ export function DeleteFieldDialog({
                     >
                         {ebookCount === 0 ? (
                             <Trans id="field.delete.noValues">
-                                No e-book has a value in this field. This cannot
+                                No book has a value in this field. This cannot
                                 be undone.
                             </Trans>
                         ) : (
                             <Plural
                                 id="field.delete.valuesRemoved"
                                 value={ebookCount}
-                                one="Its value is removed from # e-book. This cannot be undone."
-                                other="Its value is removed from # e-books. This cannot be undone."
+                                one="Its value is removed from # book. This cannot be undone."
+                                other="Its value is removed from # books. This cannot be undone."
                             />
                         )}
                     </AlertDialog.Description>

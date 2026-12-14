@@ -226,7 +226,7 @@ export function EbookListPage(): ReactElement {
                         icon="add"
                         label={t({
                             id: 'catalog.addEbooks',
-                            message: 'Add e-books',
+                            message: 'Add books',
                         })}
                         variant="primary"
                         onClick={() => {
@@ -293,7 +293,7 @@ export function EbookListPage(): ReactElement {
                             {items.length === 0 ? (
                                 <p className={styles.notice}>
                                     <Trans id="catalog.noMatches">
-                                        No e-books match the search or filter.
+                                        No books match the search or filter.
                                     </Trans>
                                 </p>
                             ) : null}

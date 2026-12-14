@@ -35,7 +35,7 @@ export function SelectionBar({
         count > MAX_DOWNLOAD_MANY
             ? t({
                   id: 'selection.downloadLimit',
-                  message: `At most ${limit} e-books can be downloaded at once`,
+                  message: `At most ${limit} books can be downloaded at once`,
               })
             : undefined;
 

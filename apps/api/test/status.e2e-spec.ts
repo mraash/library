@@ -142,6 +142,7 @@ describe('statuses (e2e)', () => {
             data: {
                 userId: owner.userId,
                 title: 'Read already',
+                slug: 'read-already',
                 statusId: finished.id,
             },
         });

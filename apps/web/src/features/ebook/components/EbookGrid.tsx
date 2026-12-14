@@ -36,8 +36,8 @@ export function EbookGrid({
                         />
                     ) : (
                         <Link
-                            to="/ebooks/$ebookId"
-                            params={{ ebookId: ebook.id }}
+                            to="/book/$slug"
+                            params={{ slug: ebook.slug }}
                             className={styles.card}
                         >
                             <CardBody ebook={ebook} />

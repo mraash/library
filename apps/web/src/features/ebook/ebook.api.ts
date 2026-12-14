@@ -79,9 +79,12 @@ export async function listAllEbooks(
     return items;
 }
 
-export function getEbook(id: string, accessToken: string): Promise<Ebook> {
+export function getEbookBySlug(
+    slug: string,
+    accessToken: string,
+): Promise<Ebook> {
     return apiRequest({
-        path: `/ebooks/${id}`,
+        path: `/ebooks/by-slug/${encodeURIComponent(slug)}`,
         schema: ebookSchema,
         accessToken,
     });

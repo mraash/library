@@ -16,6 +16,7 @@ export type EbookWithValues = Prisma.EbookGetPayload<{
 export function toEbookResponse(ebook: EbookWithValues): EbookResponse {
     return {
         id: ebook.id,
+        slug: ebook.slug,
 
         title: ebook.title,
         authors: ebook.authors,

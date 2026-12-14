@@ -113,6 +113,20 @@ export class EbookController {
         return this.bulkEdits.bulkEdit(user.id, body);
     }
 
+    /** Declared before the routes under ":id", which would take a slug. */
+    @Get('by-slug/:slug')
+    @ZodResponse({
+        status: 200,
+        description: 'The e-book with the slug.',
+        type: EbookResponseDto,
+    })
+    public findBySlug(
+        @Param('slug') slug: string,
+        @CurrentUser() user: User,
+    ): Promise<Ebook> {
+        return this.ebooks.findBySlug(user.id, slug);
+    }
+
     @Get(':id')
     @ZodResponse({
         status: 200,

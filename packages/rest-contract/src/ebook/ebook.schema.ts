@@ -13,10 +13,12 @@ import {
     tagsSchema,
     yearSchema,
 } from '../metadata/field.schema.js';
-import { ebookFormatSchema } from './field.schema.js';
+import { ebookFormatSchema, ebookSlugSchema } from './field.schema.js';
 
 export const ebookSchema = z.object({
     id: z.uuid(),
+    /** Unique among the user's e-books; changes with the title. */
+    slug: ebookSlugSchema,
 
     title: ebookTitleSchema,
     authors: authorsSchema,

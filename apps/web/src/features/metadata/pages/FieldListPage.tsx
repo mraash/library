@@ -117,7 +117,7 @@ export function FieldListPage(): ReactElement {
                                     styles.number,
                                 )}
                             >
-                                <Trans id="common.ebooks">E-books</Trans>
+                                <Trans id="common.ebooks">Books</Trans>
                             </span>
                             <span />
                         </div>

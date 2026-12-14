@@ -39,6 +39,7 @@ import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
 import { StatusService } from '../organization/status.service';
 import { EBOOK_INCLUDE, type EbookWithValues } from './ebook-response';
+import { uniqueSlug } from './ebook-slug';
 
 /** Hundreds of e-books with a few changes each take well under this. */
 const TRANSACTION_TIMEOUT_MS = 30000;
@@ -230,6 +231,13 @@ async function applyChanges(
                 ),
             );
         }
+    }
+
+    if (typeof data.title === 'string') {
+        data = {
+            ...data,
+            slug: await uniqueSlug(tx, ebook.userId, data.title, ebook),
+        };
     }
 
     await tx.ebook.update({ where: { id: ebook.id }, data });

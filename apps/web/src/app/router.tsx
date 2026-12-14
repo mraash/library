@@ -27,6 +27,7 @@ import { SignUpCheckEmailPage } from '../features/auth/pages/SignUpCheckEmailPag
 import { SignUpPage } from '../features/auth/pages/SignUpPage';
 import { sessionStore } from '../features/auth/session.store';
 import { EbookDetailPage } from '../features/ebook/pages/EbookDetailPage';
+import { EbookEditPage } from '../features/ebook/pages/EbookEditPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
 import { FieldListPage } from '../features/metadata/pages/FieldListPage';
 import { FieldValuesPage } from '../features/metadata/pages/FieldValuesPage';
@@ -79,8 +80,14 @@ const ebookListRoute = createRoute({
 
 const ebookDetailRoute = createRoute({
     getParentRoute: () => appRoute,
-    path: '/ebooks/$ebookId',
+    path: '/book/$slug',
     component: EbookDetailPage,
+});
+
+const ebookEditRoute = createRoute({
+    getParentRoute: () => appRoute,
+    path: '/book/$slug/edit',
+    component: EbookEditPage,
 });
 
 const fieldListRoute = createRoute({
@@ -241,6 +248,7 @@ const routeTree = rootRoute.addChildren([
     appRoute.addChildren([
         ebookListRoute,
         ebookDetailRoute,
+        ebookEditRoute,
         fieldListRoute,
         fieldValuesRoute,
         categoriesRoute,

@@ -29,16 +29,16 @@ export function CatalogEmptyState({
                 </h2>
                 <p className={styles.text}>
                     <Trans id="catalog.empty.text">
-                        Add e-books by uploading files.
+                        Add books by uploading files.
                     </Trans>
                 </p>
                 <div className={styles.actions}>
                     <Button leadingIcon="upload" onClick={onAdd}>
-                        <Trans id="catalog.addEbooks">Add e-books</Trans>
+                        <Trans id="catalog.addEbooks">Add books</Trans>
                     </Button>
                     <Button variant="secondary" unavailable>
                         <Trans id="catalog.createEmptyEbook">
-                            Create empty e-book
+                            Create empty book
                         </Trans>
                     </Button>
                 </div>

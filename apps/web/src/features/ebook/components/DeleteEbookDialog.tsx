@@ -39,7 +39,7 @@ export function DeleteEbookDialog({
                         className={overlayStyles.dialogDescription}
                     >
                         <Trans id="ebook.delete.description">
-                            This removes the e-book and its file. This cannot be
+                            This removes the book and its file. This cannot be
                             undone.
                         </Trans>
                     </AlertDialog.Description>

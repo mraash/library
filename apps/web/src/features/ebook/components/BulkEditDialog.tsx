@@ -106,7 +106,7 @@ interface BulkEditDialogProps {
     readonly initialField?: BulkEditField | undefined;
 }
 
-/** Changes metadata and organization fields on every selected e-book. */
+/** Changes metadata and organization fields on every selected book. */
 export function BulkEditDialog({
     open,
     onOpenChange,
@@ -226,8 +226,8 @@ function BulkEditForm({
                     <Plural
                         id="bulkEdit.title"
                         value={ids.length}
-                        one="Edit # e-book"
-                        other="Edit # e-books"
+                        one="Edit # book"
+                        other="Edit # books"
                     />
                 </Dialog.Title>
                 <Dialog.Close asChild>
@@ -242,7 +242,7 @@ function BulkEditForm({
             </div>
             <Dialog.Description className={overlayStyles.dialogDescription}>
                 <Trans id="bulkEdit.description">
-                    Each change applies to every selected e-book.
+                    Each change applies to every selected book.
                 </Trans>
             </Dialog.Description>
             <div className={styles.changes}>

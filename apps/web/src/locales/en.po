@@ -16,7 +16,7 @@ msgstr "— Top level —"
 #. placeholder {0}: ids.length
 #: src/features/ebook/components/BulkEditDialog.tsx:226
 msgid "bulkEdit.title"
-msgstr "{0, plural, one {Edit # e-book} other {Edit # e-books}}"
+msgstr "{0, plural, one {Edit # book} other {Edit # books}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
@@ -32,7 +32,7 @@ msgstr "{count} selected"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/DeleteFieldDialog.tsx:56
 msgid "field.delete.valuesRemoved"
-msgstr "{ebookCount, plural, one {Its value is removed from # e-book. This cannot be undone.} other {Its value is removed from # e-books. This cannot be undone.}}"
+msgstr "{ebookCount, plural, one {Its value is removed from # book. This cannot be undone.} other {Its value is removed from # books. This cannot be undone.}}"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:79
@@ -127,6 +127,18 @@ msgid "categories.addSubcategoryTo"
 msgstr "Add a sub-category to {name}"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:123
+#: src/features/ebook/components/CatalogEmptyState.tsx:37
+#: src/features/ebook/pages/EbookListPage.tsx:227
+msgid "catalog.addEbooks"
+msgstr "Add books"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogEmptyState.tsx:31
+msgid "catalog.empty.text"
+msgstr "Add books by uploading files."
+
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:68
 #: src/features/organization/components/CategoryDialog.tsx:193
 #: src/features/organization/pages/CategoriesPage.tsx:67
@@ -153,18 +165,6 @@ msgstr "Add cover page"
 #: src/features/ebook/components/EbookEditForm.tsx:461
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Add description"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:123
-#: src/features/ebook/components/CatalogEmptyState.tsx:37
-#: src/features/ebook/pages/EbookListPage.tsx:203
-msgid "catalog.addEbooks"
-msgstr "Add e-books"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:31
-msgid "catalog.empty.text"
-msgstr "Add e-books by uploading files."
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:90
@@ -226,7 +226,7 @@ msgstr "Add year"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:141
 msgid "field.edit.optionsHint"
-msgstr "An option still chosen on an e-book cannot be removed."
+msgstr "An option still chosen on a book cannot be removed."
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:378
@@ -253,7 +253,7 @@ msgstr "At most {limit}"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:36
 msgid "selection.downloadLimit"
-msgstr "At most {limit} e-books can be downloaded at once"
+msgstr "At most {limit} books can be downloaded at once"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:18
@@ -262,8 +262,8 @@ msgid "field.authors"
 msgstr "Authors"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:328
-#: src/features/ebook/pages/EbookDetailPage.tsx:332
+#: src/features/ebook/components/BackToCatalog.tsx:35
+#: src/features/ebook/components/BackToCatalog.tsx:39
 msgid "ebook.backToCatalog"
 msgstr "Back to catalog"
 
@@ -282,6 +282,12 @@ msgid "auth.backToLogIn"
 msgstr "Back to log in"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:127
+msgid "common.ebooks"
+msgstr "Books"
+
+#. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:90
 msgid "settings.deviceNote"
 msgstr "Both choices apply only on this device."
@@ -291,8 +297,8 @@ msgstr "Both choices apply only on this device."
 #: src/features/ebook/components/CatalogToolbar.tsx:248
 #: src/features/ebook/components/ChangeCoverButton.tsx:179
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
-#: src/features/ebook/pages/EbookDetailPage.tsx:153
-#: src/features/ebook/pages/EbookDetailPage.tsx:174
+#: src/features/ebook/pages/EbookEditPage.tsx:136
+#: src/features/ebook/pages/EbookEditPage.tsx:157
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
 #: src/features/metadata/components/EditFieldDialog.tsx:171
@@ -303,8 +309,8 @@ msgid "common.cancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:323
-#: src/features/ebook/pages/EbookListPage.tsx:152
+#: src/features/ebook/components/BackToCatalog.tsx:30
+#: src/features/ebook/pages/EbookListPage.tsx:176
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
 msgstr "Catalog"
@@ -401,7 +407,7 @@ msgstr "Continue with Google"
 #: src/features/ebook/components/AddEbooksDialog.tsx:209
 #: src/features/ebook/components/CatalogEmptyState.tsx:40
 msgid "catalog.createEmptyEbook"
-msgstr "Create empty e-book"
+msgstr "Create empty book"
 
 #. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:37
@@ -432,12 +438,12 @@ msgstr "Default status"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:54
 #: src/features/ebook/components/SelectionBar.tsx:80
-#: src/features/ebook/pages/EbookDetailPage.tsx:375
+#: src/features/ebook/pages/EbookDetailPage.tsx:203
 #: src/features/metadata/components/DeleteFieldDialog.tsx:78
 #: src/features/metadata/pages/FieldListPage.tsx:187
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
-#: src/features/organization/pages/StatusesPage.tsx:230
+#: src/features/organization/pages/StatusesPage.tsx:229
 msgid "common.delete"
 msgstr "Delete"
 
@@ -460,7 +466,7 @@ msgstr "Delete “{title}”?"
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
 #: src/features/metadata/pages/FieldListPage.tsx:183
-#: src/features/organization/pages/StatusesPage.tsx:220
+#: src/features/organization/pages/StatusesPage.tsx:219
 msgid "common.deleteNamed"
 msgstr "Delete {0}"
 
@@ -486,8 +492,8 @@ msgstr "Done"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:74
-#: src/features/ebook/pages/EbookDetailPage.tsx:212
-#: src/features/ebook/pages/EbookDetailPage.tsx:256
+#: src/features/ebook/pages/EbookDetailPage.tsx:86
+#: src/features/ebook/pages/EbookDetailPage.tsx:133
 msgid "common.download"
 msgstr "Download"
 
@@ -497,15 +503,9 @@ msgid "upload.dropFiles"
 msgstr "Drop files here"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:120
-#: src/features/organization/pages/StatusesPage.tsx:127
-msgid "common.ebooks"
-msgstr "E-books"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:244
 msgid "bulkEdit.description"
-msgstr "Each change applies to every selected e-book."
+msgstr "Each change applies to every selected book."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:160
@@ -519,11 +519,11 @@ msgstr "Each field may change only once"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:53
-#: src/features/ebook/pages/EbookDetailPage.tsx:221
-#: src/features/ebook/pages/EbookDetailPage.tsx:267
+#: src/features/ebook/pages/EbookDetailPage.tsx:97
+#: src/features/ebook/pages/EbookDetailPage.tsx:144
 #: src/features/metadata/pages/FieldListPage.tsx:170
 #: src/features/organization/pages/CategoriesPage.tsx:244
-#: src/features/organization/pages/StatusesPage.tsx:204
+#: src/features/organization/pages/StatusesPage.tsx:203
 msgid "common.edit"
 msgstr "Edit"
 
@@ -531,7 +531,7 @@ msgstr "Edit"
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
 #: src/features/metadata/pages/FieldListPage.tsx:166
-#: src/features/organization/pages/StatusesPage.tsx:200
+#: src/features/organization/pages/StatusesPage.tsx:199
 msgid "common.editNamed"
 msgstr "Edit {0}"
 
@@ -541,14 +541,14 @@ msgid "categories.editNamed"
 msgstr "Edit {name}"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookEditPage.tsx:146
+msgid "ebook.edit.title"
+msgstr "Edit book"
+
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:66
 msgid "categories.edit"
 msgstr "Edit category"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:163
-msgid "ebook.edit.title"
-msgstr "Edit e-book"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:60
@@ -681,7 +681,7 @@ msgstr "Grid"
 #. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:191
 msgid "categories.deleteBlocked.hasEbooks"
-msgstr "Has e-books"
+msgstr "Has books"
 
 #. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:184
@@ -694,7 +694,7 @@ msgid "password.hide"
 msgstr "Hide password"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:226
+#: src/features/organization/pages/StatusesPage.tsx:225
 msgid "statuses.inUse"
 msgstr "In use"
 
@@ -789,8 +789,8 @@ msgstr "List"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:50
-#: src/features/ebook/pages/EbookDetailPage.tsx:122
-#: src/features/ebook/pages/EbookListPage.tsx:259
+#: src/features/ebook/components/EbookPageFallback.tsx:25
+#: src/features/ebook/pages/EbookListPage.tsx:283
 #: src/features/metadata/pages/FieldListPage.tsx:92
 #: src/features/metadata/pages/FieldValuesPage.tsx:56
 #: src/features/organization/pages/CategoriesPage.tsx:85
@@ -820,9 +820,9 @@ msgid "nav.label"
 msgstr "Main"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:226
-#: src/features/ebook/pages/EbookDetailPage.tsx:230
-#: src/features/ebook/pages/EbookDetailPage.tsx:277
+#: src/features/ebook/pages/EbookDetailPage.tsx:103
+#: src/features/ebook/pages/EbookDetailPage.tsx:107
+#: src/features/ebook/pages/EbookDetailPage.tsx:152
 msgid "common.moreActions"
 msgstr "More actions"
 
@@ -844,14 +844,14 @@ msgstr "Navigation"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:169
+#: src/features/organization/pages/StatusesPage.tsx:168
 msgid "statuses.defaultFor"
-msgstr "New e-books get {0}"
+msgstr "New books get {0}"
 
 #. js-lingui-explicit-id
 #: src/features/organization/pages/StatusesPage.tsx:137
 msgid "statuses.defaultNone"
-msgstr "New e-books get no status"
+msgstr "New books get no status"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/NewPasswordPage.tsx:127
@@ -866,24 +866,24 @@ msgid "common.no"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:100
-msgid "categories.empty"
-msgstr "No categories yet."
-
-#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldValuesPage.tsx:68
 msgid "field.values.empty"
-msgstr "No e-book has a value in this field."
+msgstr "No book has a value in this field."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/DeleteFieldDialog.tsx:51
 msgid "field.delete.noValues"
-msgstr "No e-book has a value in this field. This cannot be undone."
+msgstr "No book has a value in this field. This cannot be undone."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:271
+#: src/features/ebook/pages/EbookListPage.tsx:295
 msgid "catalog.noMatches"
-msgstr "No e-books match the search or filter."
+msgstr "No books match the search or filter."
+
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:100
+msgid "categories.empty"
+msgstr "No categories yet."
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/EbookCover.tsx:71
@@ -1066,7 +1066,7 @@ msgid "auth.resetPassword.title"
 msgstr "Reset password"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:178
+#: src/features/ebook/pages/EbookEditPage.tsx:161
 #: src/features/metadata/components/EditFieldDialog.tsx:175
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
@@ -1079,7 +1079,7 @@ msgid "auth.newPassword.submit"
 msgstr "Save and log in"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:186
+#: src/features/ebook/pages/EbookListPage.tsx:210
 msgid "common.search"
 msgstr "Search"
 
@@ -1263,7 +1263,7 @@ msgstr "This link has expired"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:41
 msgid "ebook.delete.description"
-msgstr "This removes the e-book and its file. This cannot be undone."
+msgstr "This removes the book and its file. This cannot be undone."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:17

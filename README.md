@@ -105,6 +105,23 @@ docker compose -f compose.prod.yaml exec -w /app api \
     pnpm --filter @coorpus/api covers:extract
 ```
 
+## Book addresses
+
+A book's page is addressed by a slug made from its title. E-books created
+before slugs existed have their id as the slug until `slugs:generate` makes
+one from each title. It runs over the built API and may be run again at any
+time:
+
+```bash
+# Locally
+pnpm build
+pnpm --filter @coorpus/api slugs:generate
+
+# In the production stack
+docker compose -f compose.prod.yaml exec -w /app api \
+    pnpm --filter @coorpus/api slugs:generate
+```
+
 ## Authentication
 
 The client is an authentication shell: the screens of E-01 built from the

@@ -109,8 +109,8 @@ export function EbookTable({
                             />
                         ) : (
                             <Link
-                                to="/ebooks/$ebookId"
-                                params={{ ebookId: ebook.id }}
+                                to="/book/$slug"
+                                params={{ slug: ebook.slug }}
                                 className={styles.row}
                             >
                                 <RowCells ebook={ebook} labels={labels} />

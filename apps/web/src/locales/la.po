@@ -16,7 +16,7 @@ msgstr "— Gradus summus —"
 #. placeholder {0}: ids.length
 #: src/features/ebook/components/BulkEditDialog.tsx:226
 msgid "bulkEdit.title"
-msgstr "{0, plural, one {Recensere # librum electronicum} other {Recensere # libros electronicos}}"
+msgstr "{0, plural, one {Recensere # librum} other {Recensere # libros}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
@@ -32,7 +32,7 @@ msgstr "Delecti: {count}"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/DeleteFieldDialog.tsx:56
 msgid "field.delete.valuesRemoved"
-msgstr "{ebookCount, plural, one {Valor ex # libro electronico delebitur. Hoc rescindi non potest.} other {Valor ex # libris electronicis delebitur. Hoc rescindi non potest.}}"
+msgstr "{ebookCount, plural, one {Valor ex # libro delebitur. Hoc rescindi non potest.} other {Valor ex # libris delebitur. Hoc rescindi non potest.}}"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:79
@@ -127,6 +127,18 @@ msgid "categories.addSubcategoryTo"
 msgstr "Subcategoriam categoriae “{name}” addere"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:123
+#: src/features/ebook/components/CatalogEmptyState.tsx:37
+#: src/features/ebook/pages/EbookListPage.tsx:227
+msgid "catalog.addEbooks"
+msgstr "Libros addere"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/CatalogEmptyState.tsx:31
+msgid "catalog.empty.text"
+msgstr "Libros adde, fasciculos imponendo."
+
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:68
 #: src/features/organization/components/CategoryDialog.tsx:193
 #: src/features/organization/pages/CategoriesPage.tsx:67
@@ -153,18 +165,6 @@ msgstr "Paginam tegumenti addere"
 #: src/features/ebook/components/EbookEditForm.tsx:461
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Descriptionem adde"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:123
-#: src/features/ebook/components/CatalogEmptyState.tsx:37
-#: src/features/ebook/pages/EbookListPage.tsx:203
-msgid "catalog.addEbooks"
-msgstr "Libros electronicos addere"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:31
-msgid "catalog.empty.text"
-msgstr "Libros electronicos adde, fasciculos imponendo."
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:90
@@ -226,7 +226,7 @@ msgstr "Annum adde"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:141
 msgid "field.edit.optionsHint"
-msgstr "Optio adhuc in libro electronico electa removeri non potest."
+msgstr "Optio adhuc in libro electa removeri non potest."
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:378
@@ -253,7 +253,7 @@ msgstr "Non plus quam {limit}"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:36
 msgid "selection.downloadLimit"
-msgstr "Non plus quam {limit} libri electronici simul depromi possunt"
+msgstr "Non plus quam {limit} libri simul depromi possunt"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:18
@@ -262,8 +262,8 @@ msgid "field.authors"
 msgstr "Auctores"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:328
-#: src/features/ebook/pages/EbookDetailPage.tsx:332
+#: src/features/ebook/components/BackToCatalog.tsx:35
+#: src/features/ebook/components/BackToCatalog.tsx:39
 msgid "ebook.backToCatalog"
 msgstr "Ad catalogum redire"
 
@@ -282,6 +282,12 @@ msgid "auth.backToLogIn"
 msgstr "Ad introitum redire"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:127
+msgid "common.ebooks"
+msgstr "Libri"
+
+#. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:90
 msgid "settings.deviceNote"
 msgstr "Utraque electio in hoc tantum instrumento valet."
@@ -291,8 +297,8 @@ msgstr "Utraque electio in hoc tantum instrumento valet."
 #: src/features/ebook/components/CatalogToolbar.tsx:248
 #: src/features/ebook/components/ChangeCoverButton.tsx:179
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
-#: src/features/ebook/pages/EbookDetailPage.tsx:153
-#: src/features/ebook/pages/EbookDetailPage.tsx:174
+#: src/features/ebook/pages/EbookEditPage.tsx:136
+#: src/features/ebook/pages/EbookEditPage.tsx:157
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
 #: src/features/metadata/components/EditFieldDialog.tsx:171
@@ -303,8 +309,8 @@ msgid "common.cancel"
 msgstr "Abrogare"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:323
-#: src/features/ebook/pages/EbookListPage.tsx:152
+#: src/features/ebook/components/BackToCatalog.tsx:30
+#: src/features/ebook/pages/EbookListPage.tsx:176
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
 msgstr "Catalogus"
@@ -401,7 +407,7 @@ msgstr "Per Google pergere"
 #: src/features/ebook/components/AddEbooksDialog.tsx:209
 #: src/features/ebook/components/CatalogEmptyState.tsx:40
 msgid "catalog.createEmptyEbook"
-msgstr "Librum electronicum vacuum creare"
+msgstr "Librum vacuum creare"
 
 #. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:37
@@ -432,12 +438,12 @@ msgstr "Status praefinitus"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:54
 #: src/features/ebook/components/SelectionBar.tsx:80
-#: src/features/ebook/pages/EbookDetailPage.tsx:375
+#: src/features/ebook/pages/EbookDetailPage.tsx:203
 #: src/features/metadata/components/DeleteFieldDialog.tsx:78
 #: src/features/metadata/pages/FieldListPage.tsx:187
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
-#: src/features/organization/pages/StatusesPage.tsx:230
+#: src/features/organization/pages/StatusesPage.tsx:229
 msgid "common.delete"
 msgstr "Delere"
 
@@ -460,7 +466,7 @@ msgstr "Delerene “{title}”?"
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
 #: src/features/metadata/pages/FieldListPage.tsx:183
-#: src/features/organization/pages/StatusesPage.tsx:220
+#: src/features/organization/pages/StatusesPage.tsx:219
 msgid "common.deleteNamed"
 msgstr "Delere “{0}”"
 
@@ -486,8 +492,8 @@ msgstr "Factum"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:74
-#: src/features/ebook/pages/EbookDetailPage.tsx:212
-#: src/features/ebook/pages/EbookDetailPage.tsx:256
+#: src/features/ebook/pages/EbookDetailPage.tsx:86
+#: src/features/ebook/pages/EbookDetailPage.tsx:133
 msgid "common.download"
 msgstr "Depromere"
 
@@ -497,15 +503,9 @@ msgid "upload.dropFiles"
 msgstr "Fasciculos huc demitte"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:120
-#: src/features/organization/pages/StatusesPage.tsx:127
-msgid "common.ebooks"
-msgstr "Libri electronici"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:244
 msgid "bulkEdit.description"
-msgstr "Quaeque mutatio ad omnes libros electronicos delectos pertinet."
+msgstr "Quaeque mutatio ad omnes libros delectos pertinet."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:160
@@ -519,11 +519,11 @@ msgstr "Quisque campus semel tantum mutari potest"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:53
-#: src/features/ebook/pages/EbookDetailPage.tsx:221
-#: src/features/ebook/pages/EbookDetailPage.tsx:267
+#: src/features/ebook/pages/EbookDetailPage.tsx:97
+#: src/features/ebook/pages/EbookDetailPage.tsx:144
 #: src/features/metadata/pages/FieldListPage.tsx:170
 #: src/features/organization/pages/CategoriesPage.tsx:244
-#: src/features/organization/pages/StatusesPage.tsx:204
+#: src/features/organization/pages/StatusesPage.tsx:203
 msgid "common.edit"
 msgstr "Recensere"
 
@@ -531,7 +531,7 @@ msgstr "Recensere"
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
 #: src/features/metadata/pages/FieldListPage.tsx:166
-#: src/features/organization/pages/StatusesPage.tsx:200
+#: src/features/organization/pages/StatusesPage.tsx:199
 msgid "common.editNamed"
 msgstr "Recensere “{0}”"
 
@@ -541,14 +541,14 @@ msgid "categories.editNamed"
 msgstr "Recensere “{name}”"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/pages/EbookEditPage.tsx:146
+msgid "ebook.edit.title"
+msgstr "Librum recensere"
+
+#. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:66
 msgid "categories.edit"
 msgstr "Categoriam recensere"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:163
-msgid "ebook.edit.title"
-msgstr "Librum electronicum recensere"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/EditFieldDialog.tsx:60
@@ -681,7 +681,7 @@ msgstr "Craticula"
 #. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:191
 msgid "categories.deleteBlocked.hasEbooks"
-msgstr "Libros electronicos habet"
+msgstr "Libros habet"
 
 #. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:184
@@ -694,7 +694,7 @@ msgid "password.hide"
 msgstr "Tesseram celare"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:226
+#: src/features/organization/pages/StatusesPage.tsx:225
 msgid "statuses.inUse"
 msgstr "In usu"
 
@@ -789,8 +789,8 @@ msgstr "Index"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:50
-#: src/features/ebook/pages/EbookDetailPage.tsx:122
-#: src/features/ebook/pages/EbookListPage.tsx:259
+#: src/features/ebook/components/EbookPageFallback.tsx:25
+#: src/features/ebook/pages/EbookListPage.tsx:283
 #: src/features/metadata/pages/FieldListPage.tsx:92
 #: src/features/metadata/pages/FieldValuesPage.tsx:56
 #: src/features/organization/pages/CategoriesPage.tsx:85
@@ -820,9 +820,9 @@ msgid "nav.label"
 msgstr "Navigatio principalis"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:226
-#: src/features/ebook/pages/EbookDetailPage.tsx:230
-#: src/features/ebook/pages/EbookDetailPage.tsx:277
+#: src/features/ebook/pages/EbookDetailPage.tsx:103
+#: src/features/ebook/pages/EbookDetailPage.tsx:107
+#: src/features/ebook/pages/EbookDetailPage.tsx:152
 msgid "common.moreActions"
 msgstr "Plures actiones"
 
@@ -844,14 +844,14 @@ msgstr "Navigatio"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:169
+#: src/features/organization/pages/StatusesPage.tsx:168
 msgid "statuses.defaultFor"
-msgstr "Libri electronici novi statum “{0}” accipiunt"
+msgstr "Libri novi statum “{0}” accipiunt"
 
 #. js-lingui-explicit-id
 #: src/features/organization/pages/StatusesPage.tsx:137
 msgid "statuses.defaultNone"
-msgstr "Libri electronici novi nullum statum accipiunt"
+msgstr "Libri novi nullum statum accipiunt"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/NewPasswordPage.tsx:127
@@ -866,24 +866,24 @@ msgid "common.no"
 msgstr "Non"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:100
-msgid "categories.empty"
-msgstr "Nullae categoriae adhuc."
-
-#. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldValuesPage.tsx:68
 msgid "field.values.empty"
-msgstr "Nullus liber electronicus valorem in hoc campo habet."
+msgstr "Nullus liber valorem in hoc campo habet."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/DeleteFieldDialog.tsx:51
 msgid "field.delete.noValues"
-msgstr "Nullus liber electronicus valorem in hoc campo habet. Hoc rescindi non potest."
+msgstr "Nullus liber valorem in hoc campo habet. Hoc rescindi non potest."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:271
+#: src/features/ebook/pages/EbookListPage.tsx:295
 msgid "catalog.noMatches"
-msgstr "Nulli libri electronici quaestioni vel colo congruunt."
+msgstr "Nulli libri quaestioni vel colo congruunt."
+
+#. js-lingui-explicit-id
+#: src/features/organization/pages/CategoriesPage.tsx:100
+msgid "categories.empty"
+msgstr "Nullae categoriae adhuc."
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/EbookCover.tsx:71
@@ -1066,7 +1066,7 @@ msgid "auth.resetPassword.title"
 msgstr "Tesseram restituere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookDetailPage.tsx:178
+#: src/features/ebook/pages/EbookEditPage.tsx:161
 #: src/features/metadata/components/EditFieldDialog.tsx:175
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
@@ -1079,7 +1079,7 @@ msgid "auth.newPassword.submit"
 msgstr "Servare et intrare"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:186
+#: src/features/ebook/pages/EbookListPage.tsx:210
 msgid "common.search"
 msgstr "Quaerere"
 
@@ -1263,7 +1263,7 @@ msgstr "Hic nexus exspiravit"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/DeleteEbookDialog.tsx:41
 msgid "ebook.delete.description"
-msgstr "Liber electronicus et fasciculus eius delebuntur. Hoc rescindi non potest."
+msgstr "Liber et fasciculus eius delebuntur. Hoc rescindi non potest."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:17

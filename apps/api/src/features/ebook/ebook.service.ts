@@ -35,6 +35,7 @@ import {
     type EbookWithValues,
     toEbookResponse,
 } from './ebook-response';
+import { uniqueSlug } from './ebook-slug';
 
 @Injectable()
 export class EbookService {
@@ -85,15 +86,18 @@ export class EbookService {
             file.buffer,
         );
 
+        const title =
+            titleOverride ??
+            metadata.title ??
+            titleFromFilename(file.originalname);
+
         await this.prisma.$transaction(async (tx) => {
             await tx.ebook.create({
                 data: {
                     id,
                     userId,
-                    title:
-                        titleOverride ??
-                        metadata.title ??
-                        titleFromFilename(file.originalname),
+                    title,
+                    slug: await uniqueSlug(tx, userId, title, null),
                     authors: [...metadata.authors],
                     language: metadata.language,
                     publisher: metadata.publisher,
@@ -171,6 +175,64 @@ export class EbookService {
         return toEbookResponse(await this.findOwned(userId, id));
     }
 
+    public async findBySlug(
+        userId: string,
+        slug: string,
+    ): Promise<EbookResponse> {
+        const ebook = await this.prisma.ebook.findUnique({
+            where: { userId_slug: { userId, slug } },
+            include: EBOOK_INCLUDE,
+        });
+
+        if (ebook === null) {
+            throw new NotFoundException('E-book not found');
+        }
+
+        return toEbookResponse(ebook);
+    }
+
+    /**
+     * Makes a slug from the title of every e-book that still has its id as
+     * the slug, as e-books created before slugs existed do. Returns how many
+     * e-books got one.
+     */
+    public async generateMissingSlugs(): Promise<number> {
+        const ebooks = await this.prisma.$queryRaw<
+            {
+                id: string;
+                userId: string;
+                title: string;
+                slug: string;
+                updatedAt: Date;
+            }[]
+        >`
+            SELECT "id", "user_id" AS "userId", "title", "slug",
+                "updated_at" AS "updatedAt"
+            FROM "ebooks"
+            WHERE "slug" = "id"::text
+            ORDER BY "created_at", "id"`;
+
+        for (const ebook of ebooks) {
+            await this.prisma.$transaction(async (tx) => {
+                await tx.ebook.update({
+                    where: { id: ebook.id },
+                    data: {
+                        slug: await uniqueSlug(
+                            tx,
+                            ebook.userId,
+                            ebook.title,
+                            ebook,
+                        ),
+                        // The e-book's own data does not change.
+                        updatedAt: ebook.updatedAt,
+                    },
+                });
+            });
+        }
+
+        return ebooks.length;
+    }
+
     public async update(
         userId: string,
         id: string,
@@ -190,6 +252,16 @@ export class EbookService {
                 // Custom fields live in other rows; the e-book changes anyway.
                 data: {
                     ...defaultFieldData(request),
+                    ...(request.title !== undefined
+                        ? {
+                              slug: await uniqueSlug(
+                                  tx,
+                                  userId,
+                                  request.title,
+                                  ebook,
+                              ),
+                          }
+                        : {}),
                     ...organizationData,
                     ...filenameData(ebook.format, request.filename),
                     updatedAt: new Date(),

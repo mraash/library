@@ -102,6 +102,9 @@ model Ebook {
   userId String @map("user_id") @db.Uuid
 
   title        String
+  /// The e-book's address in the client, made from the title. Unique among
+  /// the user's e-books and made again when the title changes.
+  slug         String
   authors      String[] @default([])
   /// ISO 639 language code: two letters where one exists, three otherwise.
   language     String?
@@ -145,6 +148,7 @@ model Ebook {
   fieldValues EbookFieldValue[]
 
   @@index([userId])
+  @@unique([userId, slug])
   @@index([userId, title])
   @@index([categoryId])
   @@index([statusId])

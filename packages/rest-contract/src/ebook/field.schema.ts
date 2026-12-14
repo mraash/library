@@ -49,6 +49,17 @@ export function ebookFilenameStemSchema(
         });
 }
 
+export const EBOOK_SLUG_MAX_LENGTH = 200;
+
+/**
+ * The e-book's address in the client: lowercase ASCII letters and digits in
+ * words joined by single hyphens.
+ */
+export const ebookSlugSchema = z
+    .string()
+    .max(EBOOK_SLUG_MAX_LENGTH)
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
 /** Fields of the e-book's file, sortable beside the metadata. */
 export const ebookFileSortFieldSchema = z.enum(['createdAt', 'fileSizeBytes']);
 

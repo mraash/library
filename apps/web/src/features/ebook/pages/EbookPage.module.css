@@ -18,15 +18,3 @@
 .menu {
     min-width: 180px;
 }
-
-.notice {
-    margin: 0;
-    padding: 32px;
-    color: var(--color-muted);
-}
-
-.error {
-    margin: 0;
-    padding: 32px;
-    color: var(--color-danger);
-}
