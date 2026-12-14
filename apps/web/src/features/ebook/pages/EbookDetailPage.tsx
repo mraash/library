@@ -10,6 +10,7 @@ import {
     PageHeaderSpacer,
 } from '../../../layout/PageHeader';
 import { classNames } from '../../../lib/class-names';
+import { useGoBack } from '../../../lib/use-history-back';
 import { Button, ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
 import { Icon } from '../../../ui/Icon';
@@ -32,6 +33,7 @@ export function EbookDetailPage(): ReactElement {
     const navigate = useNavigate();
     const { t } = useLingui();
     const queryClient = useQueryClient();
+    const goBack = useGoBack();
     const [deleting, setDeleting] = useState(false);
     const { data, error, isPending } = useEbookBySlug(slug);
 
@@ -51,12 +53,13 @@ export function EbookDetailPage(): ReactElement {
         await sessionStore.authorizedRequest((accessToken) =>
             deleteEbook(data.id, accessToken),
         );
-        // Refetching the deleted e-book would only retry into 404s.
+        // The deleted e-book's page does not stay behind in history.
+        await goBack(() => navigate({ to: '/', replace: true }));
+        // Refetching the deleted e-book would only end in a 404.
         queryClient.removeQueries({
             queryKey: ebookBySlugQueryKey(slug),
             exact: true,
         });
-        await navigate({ to: '/' });
         await invalidateOrganization(queryClient);
     };
 

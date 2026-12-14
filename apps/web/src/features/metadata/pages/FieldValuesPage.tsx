@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
 import { classNames } from '../../../lib/class-names';
+import { useBackLinkClick } from '../../../lib/use-history-back';
 import { ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
 import { sessionStore } from '../../auth/session.store';
@@ -18,6 +19,7 @@ export function FieldValuesPage(): ReactElement {
     const { fieldKey: key } = useParams({ from: '/app/fields/$fieldKey' });
     const fields = useMetadataFields();
     const { t } = useLingui();
+    const backLinkClick = useBackLinkClick();
     const field = fields.data?.find((candidate) => candidate.key === key);
 
     const { data, error, isPending } = useQuery({
@@ -31,8 +33,11 @@ export function FieldValuesPage(): ReactElement {
     return (
         <>
             <PageHeader>
+                {/* Reached from the field list, so going back returns there. */}
                 <Link
                     to="/fields"
+                    replace
+                    onClick={backLinkClick}
                     aria-label={t({
                         id: 'fields.back',
                         message: 'Back to fields',

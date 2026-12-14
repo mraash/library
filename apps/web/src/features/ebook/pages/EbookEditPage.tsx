@@ -1,12 +1,7 @@
 import type { UpdateEbookRequest } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-    useCanGoBack,
-    useNavigate,
-    useParams,
-    useRouter,
-} from '@tanstack/react-router';
+import { useNavigate, useParams } from '@tanstack/react-router';
 import { type ReactElement, useId } from 'react';
 
 import {
@@ -15,6 +10,7 @@ import {
     PageHeaderSpacer,
     PageTitle,
 } from '../../../layout/PageHeader';
+import { useGoBack } from '../../../lib/use-history-back';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
@@ -30,9 +26,8 @@ import styles from './EbookPage.module.css';
 
 export function EbookEditPage(): ReactElement {
     const { slug } = useParams({ from: '/app/book/$slug/edit' });
-    const router = useRouter();
     const navigate = useNavigate();
-    const canGoBack = useCanGoBack();
+    const goBack = useGoBack();
     const { t } = useLingui();
     const queryClient = useQueryClient();
     const formId = useId();
@@ -51,31 +46,21 @@ export function EbookEditPage(): ReactElement {
     };
 
     /**
-     * Back to the book page. The form is only reached from there, so when
-     * the app has a page to go back to, it is the book page: going back to
-     * it keeps the form out of the browser's history. If the title changed
-     * the slug, that entry is then given the new address.
+     * Back to the book page. The form is only reached from there, so going
+     * back in history returns there and keeps the form out of the browser's
+     * history. If the title changed the slug, that entry is then given the
+     * new address, since the old one no longer leads to the e-book.
      */
-    const leave = (bookSlug: string): void => {
-        if (!canGoBack) {
-            void showBook(bookSlug);
+    const leave = async (bookSlug: string): Promise<void> => {
+        const wentBack = await goBack(() => showBook(bookSlug));
 
-            return;
-        }
-
-        if (bookSlug !== slug) {
-            const unsubscribe = router.subscribe('onResolved', () => {
-                unsubscribe();
-                void showBook(bookSlug).then(() => {
-                    queryClient.removeQueries({
-                        queryKey: ebookBySlugQueryKey(slug),
-                        exact: true,
-                    });
-                });
+        if (wentBack && bookSlug !== slug) {
+            await showBook(bookSlug);
+            queryClient.removeQueries({
+                queryKey: ebookBySlugQueryKey(slug),
+                exact: true,
             });
         }
-
-        router.history.back();
     };
 
     /**
@@ -112,7 +97,7 @@ export function EbookEditPage(): ReactElement {
                 queryKey: METADATA_FIELDS_QUERY_KEY,
             }),
         ]);
-        leave(saved.slug);
+        await leave(saved.slug);
     };
 
     return (
@@ -124,7 +109,7 @@ export function EbookEditPage(): ReactElement {
                         leadingIcon="arrow_back"
                         className={styles.backLink}
                         onClick={() => {
-                            leave(slug);
+                            void leave(slug);
                         }}
                     >
                         {data.title}
@@ -138,7 +123,7 @@ export function EbookEditPage(): ReactElement {
                             message: 'Cancel',
                         })}
                         onClick={() => {
-                            leave(slug);
+                            void leave(slug);
                         }}
                     />
                 </span>
@@ -151,7 +136,7 @@ export function EbookEditPage(): ReactElement {
                         <Button
                             variant="secondary"
                             onClick={() => {
-                                leave(slug);
+                                void leave(slug);
                             }}
                         >
                             <Trans id="common.cancel">Cancel</Trans>
