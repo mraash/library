@@ -382,6 +382,7 @@ msgstr "Omnia vacuefacere"
 #: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:239
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
+#: src/features/notifications/NotificationHost.tsx:84
 msgid "common.close"
 msgstr "Claudere"
 
@@ -960,6 +961,16 @@ msgid "selection.empty"
 msgstr "Nihil delectum est"
 
 #. js-lingui-explicit-id
+#: src/features/notifications/NotificationHost.tsx:33
+msgid "notifications.label"
+msgstr "Nuntius"
+
+#. js-lingui-explicit-id
+#: src/features/notifications/NotificationHost.tsx:46
+msgid "notifications.viewportLabel"
+msgstr "Nuntii"
+
+#. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:167
 msgid "fieldType.number"
 msgstr "Numerus"
@@ -968,6 +979,11 @@ msgstr "Numerus"
 #: src/features/ebook/components/EbookEditForm.tsx:494
 msgid "ebook.edit.seriesNumber"
 msgstr "Numerus in serie"
+
+#. js-lingui-explicit-id
+#: src/features/notifications/NotificationHost.tsx:117
+msgid "common.ok"
+msgstr "Bene"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/ChangeCoverButton.tsx:173

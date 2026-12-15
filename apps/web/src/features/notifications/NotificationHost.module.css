@@ -1,0 +1,139 @@
+/* Notifications stack in the bottom right corner, newest at the bottom. */
+
+.viewport {
+    position: fixed;
+    z-index: 12;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: 380px;
+    max-width: 100vw;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    list-style: none;
+    outline: none;
+}
+
+.notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 8px 10px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+    color: var(--color-ink);
+}
+
+.notification[data-state='open'] {
+    animation: slide-in 150ms ease-out;
+}
+
+.notification[data-swipe='move'] {
+    transform: translateX(var(--radix-toast-swipe-move-x));
+}
+
+.notification[data-swipe='cancel'] {
+    transform: translateX(0);
+    transition: transform 150ms ease-out;
+}
+
+.message {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* The close button sits inside a ring that empties as the time runs out. */
+.closeWithCountdown {
+    position: relative;
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Round and just inside the ring, so its hover fill never crosses it. */
+.closeButton {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: var(--color-sunk);
+}
+
+.closeButton:focus-visible {
+    outline: none;
+    background: var(--color-sunk);
+}
+
+.countdown {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: rotate(-90deg);
+}
+
+.countdownRing {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+    animation: countdown var(--ring-duration) linear forwards;
+}
+
+.countdownPaused .countdownRing {
+    animation-play-state: paused;
+}
+
+.alertMessage {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+@keyframes countdown {
+    to {
+        stroke-dashoffset: var(--ring-circumference);
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notification[data-state='open'] {
+        animation: none;
+    }
+}

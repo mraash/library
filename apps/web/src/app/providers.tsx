@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactElement, ReactNode } from 'react';
 
+import { NotificationHost } from '../features/notifications/NotificationHost';
 import { SettingsProvider } from '../features/settings/SettingsProvider';
 import type { Locale } from '../lib/locale';
 
@@ -19,6 +20,7 @@ export function Providers({
         <QueryClientProvider client={queryClient}>
             <SettingsProvider initialLocale={initialLocale}>
                 {children}
+                <NotificationHost />
             </SettingsProvider>
         </QueryClientProvider>
     );
