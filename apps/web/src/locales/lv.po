@@ -65,7 +65,7 @@ msgid "validation.list.tooShort"
 msgstr "{minimum, plural, zero {Vismaz # vienības} one {Vismaz # vienība} other {Vismaz # vienības}}"
 
 #. js-lingui-explicit-id
-#: src/features/auth/password-form.schema.ts:10
+#: src/features/auth/password-form.schema.ts:11
 msgid "auth.password.hint"
 msgstr "{PASSWORD_MIN_LENGTH, plural, zero {Vismaz # rakstzīmes} one {Vismaz # rakstzīme} other {Vismaz # rakstzīmes}}"
 
@@ -128,13 +128,13 @@ msgstr "Pievienot apakškategoriju kategorijai “{name}”"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:128
-#: src/features/ebook/components/CatalogEmptyState.tsx:37
+#: src/features/ebook/components/CatalogEmptyState.tsx:39
 #: src/features/ebook/pages/EbookListPage.tsx:228
 msgid "catalog.addEbooks"
 msgstr "Pievienot grāmatas"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:31
+#: src/features/ebook/components/CatalogEmptyState.tsx:33
 msgid "catalog.empty.text"
 msgstr "Pievienojiet grāmatas, augšupielādējot failus."
 
@@ -168,7 +168,7 @@ msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Pievienojiet aprakstu"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:90
+#: src/features/account/AccountPage.tsx:91
 msgid "account.addEmail"
 msgstr "Pievienot e-pastu"
 
@@ -301,6 +301,7 @@ msgid "settings.deviceNote"
 msgstr "Abas izvēles darbojas tikai šajā ierīcē."
 
 #. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:190
 #: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkEditDialog.tsx:369
 #: src/features/ebook/components/CatalogToolbar.tsx:248
@@ -349,7 +350,8 @@ msgid "ebook.edit.changeCover"
 msgstr "Mainīt vāku"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:114
+#: src/features/account/AccountPage.tsx:121
+#: src/features/account/ChangePasswordDialog.tsx:57
 msgid "account.changePassword"
 msgstr "Mainīt paroli"
 
@@ -374,6 +376,7 @@ msgid "filter.clearAll"
 msgstr "Notīrīt visu"
 
 #. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:67
 #: src/features/ebook/components/AddEbooksDialog.tsx:136
 #: src/features/ebook/components/AttachFileDialog.tsx:94
 #: src/features/ebook/components/AttachFileDialog.tsx:152
@@ -388,12 +391,12 @@ msgid "catalog.tree.collapseAll"
 msgstr "Sakļaut visu"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:67
+#: src/features/account/AccountPage.tsx:68
 msgid "account.emailConfirmed"
 msgstr "Apstiprināts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:104
+#: src/features/account/AccountPage.tsx:105
 msgid "account.connectGoogle"
 msgstr "Savienot ar Google"
 
@@ -429,9 +432,19 @@ msgstr "Vāks no faila"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:218
-#: src/features/ebook/components/CatalogEmptyState.tsx:40
+#: src/features/ebook/components/CatalogEmptyState.tsx:46
 msgid "catalog.createEmptyEbook"
 msgstr "Izveidot tukšu grāmatu"
+
+#. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:154
+msgid "account.password.current"
+msgstr "Pašreizējā parole"
+
+#. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:118
+msgid "account.password.currentIncorrect"
+msgstr "Pašreizējā parole nav pareiza"
 
 #. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:37
@@ -592,7 +605,7 @@ msgid "auth.email"
 msgstr "E-pasts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:76
+#: src/features/account/AccountPage.tsx:77
 msgid "account.emailActions"
 msgstr "E-pasta darbības"
 
@@ -602,7 +615,7 @@ msgid "auth.confirmEmail.title"
 msgstr "E-pasts apstiprināts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:47
+#: src/features/account/AccountPage.tsx:48
 msgid "account.emails"
 msgstr "E-pasti"
 
@@ -703,7 +716,7 @@ msgid "ebook.attach.fromFile"
 msgstr "No faila"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:94
+#: src/features/account/AccountPage.tsx:95
 msgid "account.googleAccount"
 msgstr "Google konts"
 
@@ -822,7 +835,7 @@ msgid "catalog.viewOption.list"
 msgstr "Saraksts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:50
+#: src/features/account/AccountPage.tsx:51
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:284
 #: src/features/metadata/pages/FieldListPage.tsx:92
@@ -839,7 +852,7 @@ msgid "auth.logIn"
 msgstr "Pieteikties"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:129
+#: src/features/account/AccountPage.tsx:142
 msgid "account.logOut"
 msgstr "Atteikties"
 
@@ -898,6 +911,7 @@ msgid "statuses.defaultNone"
 msgstr "Jaunās grāmatas nesaņem statusu"
 
 #. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:163
 #: src/features/auth/pages/NewPasswordPage.tsx:127
 #: src/features/auth/pages/NewPasswordPage.tsx:133
 msgid "auth.newPassword.title"
@@ -1007,14 +1021,14 @@ msgid "categories.parent"
 msgstr "Virskategorija"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:111
+#: src/features/account/AccountPage.tsx:112
 #: src/features/auth/pages/LogInPage.tsx:87
 #: src/features/auth/pages/SignUpPage.tsx:73
 msgid "common.password"
 msgstr "Parole"
 
 #. js-lingui-explicit-id
-#: src/features/auth/password-form.schema.ts:22
+#: src/features/auth/password-form.schema.ts:23
 msgid "auth.password.mismatch"
 msgstr "Paroles nesakrīt"
 
@@ -1024,7 +1038,7 @@ msgid "field.create.optionsHint"
 msgstr "Pēc katras iespējas nospiediet Enter."
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:62
+#: src/features/account/AccountPage.tsx:63
 msgid "account.primaryEmail"
 msgstr "Galvenais"
 
@@ -1060,6 +1074,11 @@ msgstr "Noņemt izmaiņu"
 #: src/features/ebook/components/FilterConditions.tsx:207
 msgid "filter.removeCondition"
 msgstr "Noņemt nosacījumu"
+
+#. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:173
+msgid "account.password.repeatNew"
+msgstr "Atkārtojiet jauno paroli"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/NewPasswordPage.tsx:143
@@ -1128,6 +1147,11 @@ msgstr "Saglabāt"
 #: src/features/auth/pages/NewPasswordPage.tsx:155
 msgid "auth.newPassword.submit"
 msgstr "Saglabāt un pieteikties"
+
+#. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:194
+msgid "account.password.save"
+msgstr "Saglabāt paroli"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AttachFileDialog.tsx:277
@@ -1199,7 +1223,7 @@ msgid "field.seriesNumber"
 msgstr "Numurs sērijā"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:120
+#: src/features/account/AccountPage.tsx:133
 msgid "account.session"
 msgstr "Sesija"
 
@@ -1327,6 +1351,11 @@ msgid "settings.themeLabel"
 msgstr "Tēma"
 
 #. js-lingui-explicit-id
+#: src/features/account/ChangePasswordDialog.tsx:129
+msgid "account.password.none"
+msgstr "Šim kontam vēl nav paroles. Iestatiet to pieteikšanās ekrānā ar \"Aizmirsāt paroli?\""
+
+#. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:80
 msgid "auth.confirmEmail.alreadyConfirmed"
 msgstr "Šī adrese jau bija apstiprināta."
@@ -1380,7 +1409,7 @@ msgid "upload.uploading"
 msgstr "Augšupielādē {filename}"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:43
+#: src/features/account/AccountPage.tsx:44
 #: src/layout/Sidebar.tsx:98
 msgid "nav.user"
 msgstr "Lietotājs"
@@ -1434,6 +1463,6 @@ msgid "auth.confirmEmail.ready"
 msgstr "Jūsu konts ir gatavs."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:26
+#: src/features/ebook/components/CatalogEmptyState.tsx:28
 msgid "catalog.empty.title"
 msgstr "Jūsu katalogs ir tukšs"

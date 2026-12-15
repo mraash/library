@@ -14,6 +14,7 @@ import {
     HttpStatus,
     Param,
     Post,
+    Put,
     Req,
     Res,
     UseGuards,
@@ -32,6 +33,7 @@ import {
     EmailConfirmationResponseDto,
     EmailDeliveryResponseDto,
     EmailDto,
+    PasswordChangeDto,
     PasswordResetDto,
     PasswordResetResultResponseDto,
     PasswordResetTicketResponseDto,
@@ -182,6 +184,24 @@ export class AuthController {
         return {
             result: await this.auth.completePasswordReset(token, body.password),
         };
+    }
+
+    @Put('password')
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @Throttle(GUESS_THROTTLE)
+    @ZodResponse({
+        status: 200,
+        description:
+            'The password was changed; every other session has ended and ' +
+            'this one is replaced.',
+        type: SessionResponseDto,
+    })
+    public changePassword(
+        @CurrentUser() user: User,
+        @Body() body: PasswordChangeDto,
+    ): Promise<Session> {
+        return this.auth.changePassword(user, body);
     }
 
     /** Sends the browser to Google's consent screen. */

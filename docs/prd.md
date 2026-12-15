@@ -60,6 +60,7 @@ Serves 2-10 test users.
 - Sign up with an email and a password, with mandatory email confirmation
 - Sign up with Google Auth
 - Reset the password
+- Change the password while logged in, by entering the current one
 - Log in and log out
 - NOTE: adding several email addresses and one Google account to an existing user account moves to stage 4.2.
 

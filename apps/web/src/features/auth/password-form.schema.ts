@@ -2,6 +2,7 @@ import {
     emailInputSchema,
     PASSWORD_MIN_LENGTH,
     passwordSchema,
+    storedPasswordSchema,
 } from '@coorpus/rest-contract';
 import { plural, t } from '@lingui/core/macro';
 import { z } from 'zod';
@@ -50,3 +51,16 @@ export const newPasswordFormSchema = z
     );
 
 export type NewPasswordFormValues = z.input<typeof newPasswordFormSchema>;
+
+export const changePasswordFormSchema = z
+    .object({
+        currentPassword: storedPasswordSchema,
+        password: passwordSchema,
+        repeatPassword: z.string(),
+    })
+    .refine(
+        (values) => values.password === values.repeatPassword,
+        REPEAT_MISMATCH,
+    );
+
+export type ChangePasswordFormValues = z.input<typeof changePasswordFormSchema>;

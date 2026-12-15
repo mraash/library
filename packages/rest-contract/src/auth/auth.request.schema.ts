@@ -4,6 +4,7 @@ import {
     emailInputSchema,
     opaqueTokenSchema,
     passwordSchema,
+    storedPasswordSchema,
 } from './field.schema.js';
 
 export const credentialsRequestSchema = z.object({
@@ -44,3 +45,14 @@ export const passwordResetRequestSchema = z.object({
 });
 
 export type PasswordResetRequest = z.infer<typeof passwordResetRequestSchema>;
+
+/**
+ * Changing the password while signed in. The current password is checked
+ * against the stored one, so only its length is limited here.
+ */
+export const passwordChangeRequestSchema = z.object({
+    currentPassword: storedPasswordSchema,
+    newPassword: passwordSchema,
+});
+
+export type PasswordChangeRequest = z.infer<typeof passwordChangeRequestSchema>;

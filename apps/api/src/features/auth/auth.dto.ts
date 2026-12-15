@@ -4,6 +4,7 @@ import {
     emailConfirmationResponseSchema,
     emailDeliverySchema,
     emailRequestSchema,
+    passwordChangeRequestSchema,
     passwordResetRequestSchema,
     passwordResetResultResponseSchema,
     passwordResetTicketResponseSchema,
@@ -25,6 +26,10 @@ export class EmailConfirmationDto extends createZodDto(
 
 export class PasswordResetDto extends createZodDto(
     passwordResetRequestSchema,
+) {}
+
+export class PasswordChangeDto extends createZodDto(
+    passwordChangeRequestSchema,
 ) {}
 
 export class SessionResponseDto extends createZodDto(sessionSchema) {}

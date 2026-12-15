@@ -4,6 +4,7 @@ import {
     type EmailConfirmationResult,
     type EmailDelivery,
     emailDeliverySchema,
+    type PasswordChangeRequest,
     type PasswordResetResult,
     passwordResetResultResponseSchema,
     type PasswordResetTicket,
@@ -111,6 +112,20 @@ export async function completePasswordReset(
     });
 
     return response.result;
+}
+
+/** Answers with a new session: the API ends every other one. */
+export function changePassword(
+    request: PasswordChangeRequest,
+    accessToken: string,
+): Promise<Session> {
+    return apiRequest({
+        path: '/auth/password',
+        method: 'PUT',
+        body: request,
+        schema: sessionSchema,
+        accessToken,
+    });
 }
 
 export function fetchCurrentUser(accessToken: string): Promise<User> {

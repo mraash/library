@@ -1,7 +1,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import type { ReactElement, ReactNode } from 'react';
+import { type ReactElement, type ReactNode, useState } from 'react';
 
 import { PageHeader, PageTitle } from '../../layout/PageHeader';
 import { Button } from '../../ui/Button';
@@ -10,18 +10,19 @@ import { Icon } from '../../ui/Icon';
 import { fetchCurrentUser } from '../auth/auth.api';
 import { sessionStore } from '../auth/session.store';
 import styles from './AccountPage.module.css';
+import { ChangePasswordDialog } from './ChangePasswordDialog';
 
 const CONFIRMED_ICON_SIZE = 14;
 
 /**
- * The signed-in user. Only the email and logging out have something behind
- * them; adding emails, linking Google and changing the password are drawn as
- * designed, but inert.
+ * The signed-in user. Adding emails and linking Google are drawn as designed,
+ * but inert.
  */
 export function AccountPage(): ReactElement {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { t } = useLingui();
+    const [changingPassword, setChangingPassword] = useState(false);
     const { data, error, isPending } = useQuery({
         queryKey: ['current-user'],
         queryFn: () =>
@@ -110,11 +111,23 @@ export function AccountPage(): ReactElement {
                 <Section
                     title={t({ id: 'common.password', message: 'Password' })}
                 >
-                    <Button variant="secondary" leadingIcon="key" unavailable>
+                    <Button
+                        variant="secondary"
+                        leadingIcon="key"
+                        onClick={() => {
+                            setChangingPassword(true);
+                        }}
+                    >
                         <Trans id="account.changePassword">
                             Change password
                         </Trans>
                     </Button>
+                    <ChangePasswordDialog
+                        open={changingPassword}
+                        onClose={() => {
+                            setChangingPassword(false);
+                        }}
+                    />
                 </Section>
                 <Section
                     title={t({ id: 'account.session', message: 'Session' })}

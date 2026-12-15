@@ -4,6 +4,7 @@ import type {
     EmailConfirmationResult,
     EmailDelivery,
     EmailRequest,
+    PasswordChangeRequest,
     PasswordResetResult,
     PasswordResetTicket,
     Session,
@@ -242,6 +243,46 @@ export class AuthService {
         await this.sessions.revokeAllOf(user.id);
 
         return { status: 'reset', session: await this.issue(user) };
+    }
+
+    /**
+     * Sets a new password for a signed-in user who knows the current one, and
+     * ends every other session, so a device that should no longer have access
+     * loses it with the old password.
+     */
+    public async changePassword(
+        user: User,
+        request: PasswordChangeRequest,
+    ): Promise<Session> {
+        if (user.passwordHash === null) {
+            throw new ConflictException(
+                'This account has no password yet. Set one with "Forgot password?" on the log-in screen',
+            );
+        }
+
+        const matches = await this.passwordHasher.matches(
+            request.currentPassword,
+            user.passwordHash,
+        );
+
+        if (!matches) {
+            // Not 401: the access token is fine, and a 401 would make the
+            // client refresh it and send the same wrong password again.
+            throw new ForbiddenException('Current password is incorrect');
+        }
+
+        const updated = await this.prisma.user.update({
+            where: { id: user.id },
+            data: {
+                passwordHash: await this.passwordHasher.hash(
+                    request.newPassword,
+                ),
+            },
+        });
+
+        await this.sessions.revokeAllOf(updated.id);
+
+        return this.issue(updated);
     }
 
     /**

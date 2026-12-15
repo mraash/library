@@ -23,4 +23,10 @@ export const passwordSchema = z
     .min(PASSWORD_MIN_LENGTH)
     .max(PASSWORD_MAX_LENGTH);
 
+/**
+ * A password the user already has. It may predate the current minimum length,
+ * so only an empty value and one too long to be any password are refused.
+ */
+export const storedPasswordSchema = z.string().min(1).max(PASSWORD_MAX_LENGTH);
+
 export const opaqueTokenSchema = z.string().min(1);
