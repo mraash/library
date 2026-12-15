@@ -2,6 +2,7 @@ import {
     type EmailConfirmationResult,
     metadataFieldKeySchema,
 } from '@coorpus/rest-contract';
+import { t } from '@lingui/core/macro';
 import {
     createRootRoute,
     createRoute,
@@ -32,6 +33,7 @@ import { EbookEditPage } from '../features/ebook/pages/EbookEditPage';
 import { EbookListPage } from '../features/ebook/pages/EbookListPage';
 import { FieldListPage } from '../features/metadata/pages/FieldListPage';
 import { FieldValuesPage } from '../features/metadata/pages/FieldValuesPage';
+import { showAlert } from '../features/notifications/notification.store';
 import { CategoriesPage } from '../features/organization/pages/CategoriesPage';
 import { StatusesPage } from '../features/organization/pages/StatusesPage';
 import { SettingsPage } from '../features/settings/pages/SettingsPage';
@@ -246,6 +248,17 @@ const googleSignInRoute = createRoute({
             accessTokenExpiresInSeconds: expiresIn,
             refreshToken,
         });
+
+        if (fragment.get('passwordRemoved') === 'true') {
+            // Not awaited: the alert stays over the catalog until it is read.
+            void showAlert(
+                t({
+                    id: 'auth.google.passwordRemoved',
+                    message:
+                        'For security reasons your password was removed because your email address was not verified.',
+                }),
+            );
+        }
 
         throw redirect({ to: '/' });
     },

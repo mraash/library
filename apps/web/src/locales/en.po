@@ -382,7 +382,7 @@ msgstr "Clear all"
 #: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:239
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
-#: src/features/notifications/NotificationHost.tsx:84
+#: src/features/notifications/NotificationHost.tsx:121
 msgid "common.close"
 msgstr "Close"
 
@@ -691,6 +691,11 @@ msgid "auth.newPassword.forEmail"
 msgstr "For {email}"
 
 #. js-lingui-explicit-id
+#: src/app/router.tsx:255
+msgid "auth.google.passwordRemoved"
+msgstr "For security reasons your password was removed because your email address was not verified."
+
+#. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:94
 msgid "auth.forgotPassword"
 msgstr "Forgot password?"
@@ -961,12 +966,12 @@ msgid "selection.empty"
 msgstr "Nothing is selected"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:33
+#: src/features/notifications/NotificationHost.tsx:42
 msgid "notifications.label"
 msgstr "Notification"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:46
+#: src/features/notifications/NotificationHost.tsx:55
 msgid "notifications.viewportLabel"
 msgstr "Notifications"
 
@@ -981,7 +986,7 @@ msgid "ebook.edit.seriesNumber"
 msgstr "Number in series"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:117
+#: src/features/notifications/NotificationHost.tsx:156
 msgid "common.ok"
 msgstr "OK"
 

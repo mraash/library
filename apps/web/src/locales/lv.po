@@ -382,7 +382,7 @@ msgstr "Notīrīt visu"
 #: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:239
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
-#: src/features/notifications/NotificationHost.tsx:84
+#: src/features/notifications/NotificationHost.tsx:121
 msgid "common.close"
 msgstr "Aizvērt"
 
@@ -691,6 +691,11 @@ msgid "auth.newPassword.forEmail"
 msgstr "Kontam {email}"
 
 #. js-lingui-explicit-id
+#: src/app/router.tsx:255
+msgid "auth.google.passwordRemoved"
+msgstr "Drošības apsvērumu dēļ jūsu parole tika noņemta, jo e-pasta adrese nebija apstiprināta."
+
+#. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:94
 msgid "auth.forgotPassword"
 msgstr "Aizmirsāt paroli?"
@@ -961,12 +966,12 @@ msgid "selection.empty"
 msgstr "Nekas nav atlasīts"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:33
+#: src/features/notifications/NotificationHost.tsx:42
 msgid "notifications.label"
 msgstr "Paziņojums"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:46
+#: src/features/notifications/NotificationHost.tsx:55
 msgid "notifications.viewportLabel"
 msgstr "Paziņojumi"
 
@@ -981,7 +986,7 @@ msgid "ebook.edit.seriesNumber"
 msgstr "Numurs sērijā"
 
 #. js-lingui-explicit-id
-#: src/features/notifications/NotificationHost.tsx:117
+#: src/features/notifications/NotificationHost.tsx:156
 msgid "common.ok"
 msgstr "Labi"
 

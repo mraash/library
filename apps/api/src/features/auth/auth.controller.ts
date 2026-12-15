@@ -247,7 +247,8 @@ export class AuthController {
         const identity = request.user as GoogleIdentity;
 
         try {
-            const session = await this.auth.logInWithGoogle(identity);
+            const { session, passwordRemoved } =
+                await this.auth.logInWithGoogle(identity);
 
             response.redirect(
                 this.clientUrl(GOOGLE_CLIENT_PATH, {
@@ -256,6 +257,7 @@ export class AuthController {
                         session.accessTokenExpiresInSeconds,
                     ),
                     refreshToken: session.refreshToken,
+                    passwordRemoved: String(passwordRemoved),
                 }),
             );
         } catch (error: unknown) {

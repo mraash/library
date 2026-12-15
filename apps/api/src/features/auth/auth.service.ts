@@ -33,6 +33,12 @@ export interface GoogleIdentity {
     readonly emailVerified: boolean;
 }
 
+export interface GoogleSignInResult {
+    readonly session: Session;
+    /** The account's password was removed while linking; the user is told. */
+    readonly passwordRemoved: boolean;
+}
+
 @Injectable()
 export class AuthService {
     public constructor(
@@ -312,7 +318,9 @@ export class AuthService {
      * Signs in through Google, linking the Google account to an existing user
      * with the same address when there is one.
      */
-    public async logInWithGoogle(identity: GoogleIdentity): Promise<Session> {
+    public async logInWithGoogle(
+        identity: GoogleIdentity,
+    ): Promise<GoogleSignInResult> {
         if (!identity.emailVerified) {
             throw new UnauthorizedException(
                 'Google has not verified this email address',
@@ -324,7 +332,10 @@ export class AuthService {
         });
 
         if (linked !== null) {
-            return this.issue(linked);
+            return {
+                session: await this.issue(linked),
+                passwordRemoved: false,
+            };
         }
 
         const byEmail = await this.prisma.user.findUnique({
@@ -341,7 +352,10 @@ export class AuthService {
                 },
             });
 
-            return this.issue(created);
+            return {
+                session: await this.issue(created),
+                passwordRemoved: false,
+            };
         }
 
         if (byEmail.googleId !== null) {
@@ -350,15 +364,27 @@ export class AuthService {
             );
         }
 
+        // Anyone can sign up with an address they do not own; until it is
+        // confirmed, nothing proves the password belongs to the address's
+        // owner. Google proves that the person linking now is the owner, so a
+        // password set by someone else must not keep working.
+        const passwordRemoved =
+            byEmail.emailConfirmedAt === null && byEmail.passwordHash !== null;
+
         const updated = await this.prisma.user.update({
             where: { id: byEmail.id },
             data: {
                 googleId: identity.googleId,
                 emailConfirmedAt: byEmail.emailConfirmedAt ?? new Date(),
+                ...(passwordRemoved ? { passwordHash: null } : {}),
             },
         });
 
-        return this.issue(updated);
+        if (passwordRemoved) {
+            await this.sessions.revokeAllOf(updated.id);
+        }
+
+        return { session: await this.issue(updated), passwordRemoved };
     }
 
     public findById(id: string): Promise<User | null> {
