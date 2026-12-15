@@ -1,4 +1,6 @@
 import {
+    type Account,
+    accountSchema,
     type CredentialsRequest,
     emailConfirmationResponseSchema,
     type EmailConfirmationResult,
@@ -9,6 +11,7 @@ import {
     passwordResetResultResponseSchema,
     type PasswordResetTicket,
     passwordResetTicketResponseSchema,
+    type PasswordSetRequest,
     type Session,
     sessionSchema,
     type User,
@@ -114,6 +117,20 @@ export async function completePasswordReset(
     return response.result;
 }
 
+/** For an account that only signs in through Google. */
+export function setPassword(
+    request: PasswordSetRequest,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: '/auth/password',
+        method: 'POST',
+        body: request,
+        schema: z.void(),
+        accessToken,
+    });
+}
+
 /** Answers with a new session: the API ends every other one. */
 export function changePassword(
     request: PasswordChangeRequest,
@@ -132,6 +149,15 @@ export function fetchCurrentUser(accessToken: string): Promise<User> {
     return apiRequest({
         path: '/auth/me',
         schema: userSchema,
+        accessToken,
+    });
+}
+
+/** The same endpoint as fetchCurrentUser, read with everything it returns. */
+export function fetchAccount(accessToken: string): Promise<Account> {
+    return apiRequest({
+        path: '/auth/me',
+        schema: accountSchema,
         accessToken,
     });
 }

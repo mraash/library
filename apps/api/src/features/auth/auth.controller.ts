@@ -1,5 +1,6 @@
 import type { User } from '@coorpus/prisma-client';
 import type {
+    Account,
     EmailConfirmationResponse,
     EmailDelivery,
     PasswordResetResultResponse,
@@ -28,6 +29,7 @@ import { ZodResponse } from 'nestjs-zod';
 
 import type { Env } from '../../config/env';
 import {
+    AccountResponseDto,
     CredentialsDto,
     EmailConfirmationDto,
     EmailConfirmationResponseDto,
@@ -37,9 +39,9 @@ import {
     PasswordResetDto,
     PasswordResetResultResponseDto,
     PasswordResetTicketResponseDto,
+    PasswordSetDto,
     RefreshTokenDto,
     SessionResponseDto,
-    UserResponseDto,
 } from './auth.dto';
 import { AuthService, type GoogleIdentity } from './auth.service';
 import { CurrentUser } from './current-user.decorator';
@@ -108,10 +110,16 @@ export class AuthController {
     @ZodResponse({
         status: 200,
         description: 'The user the access token belongs to.',
-        type: UserResponseDto,
+        type: AccountResponseDto,
     })
-    public me(@CurrentUser() user: User): { id: string; email: string } {
-        return { id: user.id, email: user.email };
+    public me(@CurrentUser() user: User): Account {
+        return {
+            id: user.id,
+            email: user.email,
+            emailConfirmed: user.emailConfirmedAt !== null,
+            hasPassword: user.passwordHash !== null,
+            googleLinked: user.googleId !== null,
+        };
     }
 
     @Post('email-confirmations')
@@ -184,6 +192,18 @@ export class AuthController {
         return {
             result: await this.auth.completePasswordReset(token, body.password),
         };
+    }
+
+    @Post('password')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @Throttle(GUESS_THROTTLE)
+    public setPassword(
+        @CurrentUser() user: User,
+        @Body() body: PasswordSetDto,
+    ): Promise<void> {
+        return this.auth.setPassword(user, body);
     }
 
     @Put('password')

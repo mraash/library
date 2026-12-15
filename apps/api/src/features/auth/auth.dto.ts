@@ -1,4 +1,5 @@
 import {
+    accountSchema,
     credentialsRequestSchema,
     emailConfirmationRequestSchema,
     emailConfirmationResponseSchema,
@@ -8,9 +9,9 @@ import {
     passwordResetRequestSchema,
     passwordResetResultResponseSchema,
     passwordResetTicketResponseSchema,
+    passwordSetRequestSchema,
     refreshTokenRequestSchema,
     sessionSchema,
-    userSchema,
 } from '@coorpus/rest-contract';
 import { createZodDto } from 'nestjs-zod';
 
@@ -32,9 +33,11 @@ export class PasswordChangeDto extends createZodDto(
     passwordChangeRequestSchema,
 ) {}
 
+export class PasswordSetDto extends createZodDto(passwordSetRequestSchema) {}
+
 export class SessionResponseDto extends createZodDto(sessionSchema) {}
 
-export class UserResponseDto extends createZodDto(userSchema) {}
+export class AccountResponseDto extends createZodDto(accountSchema) {}
 
 export class EmailDeliveryResponseDto extends createZodDto(
     emailDeliverySchema,

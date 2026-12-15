@@ -168,7 +168,7 @@ msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Добавьте описание"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:91
+#: src/features/account/AccountPage.tsx:98
 msgid "account.addEmail"
 msgstr "Добавить email"
 
@@ -301,7 +301,7 @@ msgid "settings.deviceNote"
 msgstr "Оба параметра действуют только на этом устройстве."
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:190
+#: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkEditDialog.tsx:369
 #: src/features/ebook/components/CatalogToolbar.tsx:248
@@ -350,8 +350,8 @@ msgid "ebook.edit.changeCover"
 msgstr "Сменить обложку"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:121
-#: src/features/account/ChangePasswordDialog.tsx:57
+#: src/features/account/AccountPage.tsx:114
+#: src/features/account/PasswordDialog.tsx:73
 msgid "account.changePassword"
 msgstr "Сменить пароль"
 
@@ -376,7 +376,7 @@ msgid "filter.clearAll"
 msgstr "Очистить всё"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:67
+#: src/features/account/PasswordDialog.tsx:88
 #: src/features/ebook/components/AddEbooksDialog.tsx:136
 #: src/features/ebook/components/AttachFileDialog.tsx:94
 #: src/features/ebook/components/AttachFileDialog.tsx:152
@@ -389,16 +389,6 @@ msgstr "Закрыть"
 #: src/features/ebook/components/EbookTree.tsx:240
 msgid "catalog.tree.collapseAll"
 msgstr "Свернуть всё"
-
-#. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:68
-msgid "account.emailConfirmed"
-msgstr "Подтверждён"
-
-#. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:105
-msgid "account.connectGoogle"
-msgstr "Подключить Google"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:34
@@ -437,12 +427,12 @@ msgid "catalog.createEmptyEbook"
 msgstr "Создать пустую книгу"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:154
+#: src/features/account/PasswordDialog.tsx:182
 msgid "account.password.current"
 msgstr "Текущий пароль"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:118
+#: src/features/account/PasswordDialog.tsx:144
 msgid "account.password.currentIncorrect"
 msgstr "Неверный текущий пароль"
 
@@ -605,7 +595,7 @@ msgid "auth.email"
 msgstr "Email"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:77
+#: src/features/account/AccountPage.tsx:84
 msgid "account.emailActions"
 msgstr "Действия с email"
 
@@ -615,7 +605,7 @@ msgid "auth.confirmEmail.title"
 msgstr "Email подтверждён"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:48
+#: src/features/account/AccountPage.tsx:46
 msgid "account.emails"
 msgstr "Адреса email"
 
@@ -716,9 +706,9 @@ msgid "ebook.attach.fromFile"
 msgstr "Из файла"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:95
-msgid "account.googleAccount"
-msgstr "Аккаунт Google"
+#: src/features/account/AccountPage.tsx:67
+msgid "account.googleLinked"
+msgstr "Google"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/catalog.ts:32
@@ -835,7 +825,7 @@ msgid "catalog.viewOption.list"
 msgstr "Список"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:51
+#: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:284
 #: src/features/metadata/pages/FieldListPage.tsx:92
@@ -852,7 +842,7 @@ msgid "auth.logIn"
 msgstr "Войти"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:142
+#: src/features/account/AccountPage.tsx:143
 msgid "account.logOut"
 msgstr "Выйти"
 
@@ -911,7 +901,8 @@ msgid "statuses.defaultNone"
 msgstr "Новые книги не получают статус"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:163
+#: src/features/account/PasswordDialog.tsx:191
+#: src/features/account/PasswordDialog.tsx:275
 #: src/features/auth/pages/NewPasswordPage.tsx:127
 #: src/features/auth/pages/NewPasswordPage.tsx:133
 msgid "auth.newPassword.title"
@@ -957,6 +948,11 @@ msgstr "Пока недоступно"
 #: src/features/auth/session.store.ts:86
 msgid "auth.notSignedIn"
 msgstr "Вход не выполнен"
+
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:74
+msgid "account.emailNotVerified"
+msgstr "Не подтверждён"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:31
@@ -1021,7 +1017,7 @@ msgid "categories.parent"
 msgstr "Родительская категория"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:112
+#: src/features/account/AccountPage.tsx:102
 #: src/features/auth/pages/LogInPage.tsx:87
 #: src/features/auth/pages/SignUpPage.tsx:73
 msgid "common.password"
@@ -1038,7 +1034,7 @@ msgid "field.create.optionsHint"
 msgstr "Нажимайте Enter после каждого варианта."
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:63
+#: src/features/account/AccountPage.tsx:61
 msgid "account.primaryEmail"
 msgstr "Основной"
 
@@ -1076,7 +1072,8 @@ msgid "filter.removeCondition"
 msgstr "Удалить условие"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:173
+#: src/features/account/PasswordDialog.tsx:201
+#: src/features/account/PasswordDialog.tsx:285
 msgid "account.password.repeatNew"
 msgstr "Повторите новый пароль"
 
@@ -1149,7 +1146,7 @@ msgid "auth.newPassword.submit"
 msgstr "Сохранить и войти"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:194
+#: src/features/account/PasswordDialog.tsx:331
 msgid "account.password.save"
 msgstr "Сохранить пароль"
 
@@ -1223,7 +1220,7 @@ msgid "field.seriesNumber"
 msgstr "Номер в серии"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:133
+#: src/features/account/AccountPage.tsx:134
 msgid "account.session"
 msgstr "Сеанс"
 
@@ -1231,6 +1228,12 @@ msgstr "Сеанс"
 #: src/features/ebook/components/SelectionBar.tsx:65
 msgid "selection.setCategory"
 msgstr "Задать категорию"
+
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:118
+#: src/features/account/PasswordDialog.tsx:77
+msgid "account.setPassword"
+msgstr "Задать пароль"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:59
@@ -1351,9 +1354,14 @@ msgid "settings.themeLabel"
 msgstr "Тема"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:129
+#: src/features/account/PasswordDialog.tsx:251
+msgid "account.password.alreadySet"
+msgstr "У этой учётной записи уже есть пароль"
+
+#. js-lingui-explicit-id
+#: src/features/account/PasswordDialog.tsx:158
 msgid "account.password.none"
-msgstr "У этой учётной записи ещё нет пароля. Задайте его на экране входа через \"Забыли пароль?\""
+msgstr "У этой учётной записи ещё нет пароля"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:80
@@ -1409,7 +1417,7 @@ msgid "upload.uploading"
 msgstr "Загрузка {filename}"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:44
+#: src/features/account/AccountPage.tsx:42
 #: src/layout/Sidebar.tsx:98
 msgid "nav.user"
 msgstr "Пользователь"

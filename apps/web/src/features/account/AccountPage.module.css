@@ -54,17 +54,19 @@
     flex: 1;
 }
 
-.confirmed {
+.google {
     display: flex;
     flex: none;
     align-items: center;
-    gap: 4px;
-    color: var(--color-ok);
+    gap: 6px;
+    color: var(--color-muted);
     font-size: 12px;
 }
 
-.muted {
-    color: var(--color-muted);
+.notVerified {
+    flex: none;
+    color: var(--color-danger);
+    font-size: 12px;
 }
 
 .ghostStart {

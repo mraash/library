@@ -6,28 +6,26 @@ import { type ReactElement, type ReactNode, useState } from 'react';
 import { PageHeader, PageTitle } from '../../layout/PageHeader';
 import { Button } from '../../ui/Button';
 import { GoogleMark } from '../../ui/GoogleMark';
-import { Icon } from '../../ui/Icon';
-import { fetchCurrentUser } from '../auth/auth.api';
+import { fetchAccount } from '../auth/auth.api';
 import { sessionStore } from '../auth/session.store';
+import { ACCOUNT_QUERY_KEY } from './account.queries';
 import styles from './AccountPage.module.css';
-import { ChangePasswordDialog } from './ChangePasswordDialog';
-
-const CONFIRMED_ICON_SIZE = 14;
+import { PasswordDialog } from './PasswordDialog';
 
 /**
- * The signed-in user. Adding emails and linking Google are drawn as designed,
- * but inert.
+ * The signed-in user. Adding emails and the email actions are drawn as
+ * designed, but inert until stage 4.2.
  */
 export function AccountPage(): ReactElement {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const { t } = useLingui();
-    const [changingPassword, setChangingPassword] = useState(false);
+    const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
     const { data, error, isPending } = useQuery({
-        queryKey: ['current-user'],
+        queryKey: ACCOUNT_QUERY_KEY,
         queryFn: () =>
             sessionStore.authorizedRequest((accessToken) =>
-                fetchCurrentUser(accessToken),
+                fetchAccount(accessToken),
             ),
     });
 
@@ -63,12 +61,21 @@ export function AccountPage(): ReactElement {
                                 <Trans id="account.primaryEmail">Primary</Trans>
                             </span>
                             <span className={styles.spacer} />
-                            <span className={styles.confirmed}>
-                                <Icon name="check" size={CONFIRMED_ICON_SIZE} />
-                                <Trans id="account.emailConfirmed">
-                                    Confirmed
-                                </Trans>
-                            </span>
+                            {data.googleLinked ? (
+                                <span className={styles.google}>
+                                    <GoogleMark />
+                                    <Trans id="account.googleLinked">
+                                        Google
+                                    </Trans>
+                                </span>
+                            ) : null}
+                            {data.emailConfirmed ? null : (
+                                <span className={styles.notVerified}>
+                                    <Trans id="account.emailNotVerified">
+                                        Not verified
+                                    </Trans>
+                                </span>
+                            )}
                             <Button
                                 variant="ghost"
                                 size="small"
@@ -92,42 +99,36 @@ export function AccountPage(): ReactElement {
                     </Button>
                 </Section>
                 <Section
-                    title={t({
-                        id: 'account.googleAccount',
-                        message: 'Google account',
-                    })}
-                >
-                    <div className={styles.card}>
-                        <GoogleMark />
-                        <span className={styles.muted}>Google</span>
-                        <span className={styles.spacer} />
-                        <Button variant="secondary" unavailable>
-                            <Trans id="account.connectGoogle">
-                                Connect Google
-                            </Trans>
-                        </Button>
-                    </div>
-                </Section>
-                <Section
                     title={t({ id: 'common.password', message: 'Password' })}
                 >
-                    <Button
-                        variant="secondary"
-                        leadingIcon="key"
-                        onClick={() => {
-                            setChangingPassword(true);
-                        }}
-                    >
-                        <Trans id="account.changePassword">
-                            Change password
-                        </Trans>
-                    </Button>
-                    <ChangePasswordDialog
-                        open={changingPassword}
-                        onClose={() => {
-                            setChangingPassword(false);
-                        }}
-                    />
+                    {data === undefined ? null : (
+                        <>
+                            <Button
+                                variant="secondary"
+                                leadingIcon="key"
+                                onClick={() => {
+                                    setPasswordDialogOpen(true);
+                                }}
+                            >
+                                {data.hasPassword ? (
+                                    <Trans id="account.changePassword">
+                                        Change password
+                                    </Trans>
+                                ) : (
+                                    <Trans id="account.setPassword">
+                                        Set password
+                                    </Trans>
+                                )}
+                            </Button>
+                            <PasswordDialog
+                                mode={data.hasPassword ? 'change' : 'set'}
+                                open={passwordDialogOpen}
+                                onClose={() => {
+                                    setPasswordDialogOpen(false);
+                                }}
+                            />
+                        </>
+                    )}
                 </Section>
                 <Section
                     title={t({ id: 'account.session', message: 'Session' })}

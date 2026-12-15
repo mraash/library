@@ -56,3 +56,10 @@ export const passwordChangeRequestSchema = z.object({
 });
 
 export type PasswordChangeRequest = z.infer<typeof passwordChangeRequestSchema>;
+
+/** Giving a password to an account that only signs in through Google. */
+export const passwordSetRequestSchema = z.object({
+    newPassword: passwordSchema,
+});
+
+export type PasswordSetRequest = z.infer<typeof passwordSetRequestSchema>;

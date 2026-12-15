@@ -168,7 +168,7 @@ msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Descriptionem adde"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:91
+#: src/features/account/AccountPage.tsx:98
 msgid "account.addEmail"
 msgstr "Inscriptionem electronicam addere"
 
@@ -301,7 +301,7 @@ msgid "settings.deviceNote"
 msgstr "Utraque electio in hoc tantum instrumento valet."
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:190
+#: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkEditDialog.tsx:369
 #: src/features/ebook/components/CatalogToolbar.tsx:248
@@ -350,8 +350,8 @@ msgid "ebook.edit.changeCover"
 msgstr "Tegumentum mutare"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:121
-#: src/features/account/ChangePasswordDialog.tsx:57
+#: src/features/account/AccountPage.tsx:114
+#: src/features/account/PasswordDialog.tsx:73
 msgid "account.changePassword"
 msgstr "Tesseram mutare"
 
@@ -376,7 +376,7 @@ msgid "filter.clearAll"
 msgstr "Omnia vacuefacere"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:67
+#: src/features/account/PasswordDialog.tsx:88
 #: src/features/ebook/components/AddEbooksDialog.tsx:136
 #: src/features/ebook/components/AttachFileDialog.tsx:94
 #: src/features/ebook/components/AttachFileDialog.tsx:152
@@ -389,16 +389,6 @@ msgstr "Claudere"
 #: src/features/ebook/components/EbookTree.tsx:240
 msgid "catalog.tree.collapseAll"
 msgstr "Omnia contrahere"
-
-#. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:68
-msgid "account.emailConfirmed"
-msgstr "Confirmata"
-
-#. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:105
-msgid "account.connectGoogle"
-msgstr "Google coniungere"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:34
@@ -437,12 +427,12 @@ msgid "catalog.createEmptyEbook"
 msgstr "Librum vacuum creare"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:154
+#: src/features/account/PasswordDialog.tsx:182
 msgid "account.password.current"
 msgstr "Tessera praesens"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:118
+#: src/features/account/PasswordDialog.tsx:144
 msgid "account.password.currentIncorrect"
 msgstr "Tessera praesens non recta est"
 
@@ -605,7 +595,7 @@ msgid "auth.email"
 msgstr "Inscriptio electronica"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:77
+#: src/features/account/AccountPage.tsx:84
 msgid "account.emailActions"
 msgstr "Actiones inscriptionis"
 
@@ -615,7 +605,7 @@ msgid "auth.confirmEmail.title"
 msgstr "Inscriptio confirmata"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:48
+#: src/features/account/AccountPage.tsx:46
 msgid "account.emails"
 msgstr "Inscriptiones electronicae"
 
@@ -716,9 +706,9 @@ msgid "ebook.attach.fromFile"
 msgstr "E fasciculo"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:95
-msgid "account.googleAccount"
-msgstr "Ratio Google"
+#: src/features/account/AccountPage.tsx:67
+msgid "account.googleLinked"
+msgstr "Google"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/catalog.ts:32
@@ -835,7 +825,7 @@ msgid "catalog.viewOption.list"
 msgstr "Index"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:51
+#: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:284
 #: src/features/metadata/pages/FieldListPage.tsx:92
@@ -852,7 +842,7 @@ msgid "auth.logIn"
 msgstr "Intrare"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:142
+#: src/features/account/AccountPage.tsx:143
 msgid "account.logOut"
 msgstr "Exire"
 
@@ -911,7 +901,8 @@ msgid "statuses.defaultNone"
 msgstr "Libri novi nullum statum accipiunt"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:163
+#: src/features/account/PasswordDialog.tsx:191
+#: src/features/account/PasswordDialog.tsx:275
 #: src/features/auth/pages/NewPasswordPage.tsx:127
 #: src/features/auth/pages/NewPasswordPage.tsx:133
 msgid "auth.newPassword.title"
@@ -957,6 +948,11 @@ msgstr "Nondum praesto est"
 #: src/features/auth/session.store.ts:86
 msgid "auth.notSignedIn"
 msgstr "Non intrasti"
+
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:74
+msgid "account.emailNotVerified"
+msgstr "Non confirmata"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:31
@@ -1021,7 +1017,7 @@ msgid "categories.parent"
 msgstr "Categoria superior"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:112
+#: src/features/account/AccountPage.tsx:102
 #: src/features/auth/pages/LogInPage.tsx:87
 #: src/features/auth/pages/SignUpPage.tsx:73
 msgid "common.password"
@@ -1038,7 +1034,7 @@ msgid "field.create.optionsHint"
 msgstr "Post quamque optionem Enter preme."
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:63
+#: src/features/account/AccountPage.tsx:61
 msgid "account.primaryEmail"
 msgstr "Prima"
 
@@ -1076,7 +1072,8 @@ msgid "filter.removeCondition"
 msgstr "Condicionem removere"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:173
+#: src/features/account/PasswordDialog.tsx:201
+#: src/features/account/PasswordDialog.tsx:285
 msgid "account.password.repeatNew"
 msgstr "Tesseram novam itera"
 
@@ -1149,7 +1146,7 @@ msgid "auth.newPassword.submit"
 msgstr "Servare et intrare"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:194
+#: src/features/account/PasswordDialog.tsx:331
 msgid "account.password.save"
 msgstr "Tesseram servare"
 
@@ -1223,7 +1220,7 @@ msgid "field.seriesNumber"
 msgstr "Numerus in serie"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:133
+#: src/features/account/AccountPage.tsx:134
 msgid "account.session"
 msgstr "Sessio"
 
@@ -1231,6 +1228,12 @@ msgstr "Sessio"
 #: src/features/ebook/components/SelectionBar.tsx:65
 msgid "selection.setCategory"
 msgstr "Categoriam statuere"
+
+#. js-lingui-explicit-id
+#: src/features/account/AccountPage.tsx:118
+#: src/features/account/PasswordDialog.tsx:77
+msgid "account.setPassword"
+msgstr "Tesseram constituere"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/SelectionBar.tsx:59
@@ -1351,9 +1354,14 @@ msgid "settings.themeLabel"
 msgstr "Thema"
 
 #. js-lingui-explicit-id
-#: src/features/account/ChangePasswordDialog.tsx:129
+#: src/features/account/PasswordDialog.tsx:251
+msgid "account.password.alreadySet"
+msgstr "Huic rationi iam tessera est"
+
+#. js-lingui-explicit-id
+#: src/features/account/PasswordDialog.tsx:158
 msgid "account.password.none"
-msgstr "Huic rationi nulla adhuc tessera est. Eam in pagina intrandi per \"Tesseram oblitus es?\" constitue"
+msgstr "Huic rationi nulla adhuc tessera est"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:80
@@ -1409,7 +1417,7 @@ msgid "upload.uploading"
 msgstr "{filename} imponitur"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:44
+#: src/features/account/AccountPage.tsx:42
 #: src/layout/Sidebar.tsx:98
 msgid "nav.user"
 msgstr "Usor"
