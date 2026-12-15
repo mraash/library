@@ -22,5 +22,19 @@ services:
       - '${MAILPIT_SMTP_PORT:-1025}:1025'
       - '${MAILPIT_UI_PORT:-8025}:8025'
 
+  # Stands in for Google sign-in, as Mailpit does for email. Its login page
+  # asks for the email and account id that "Google" then reports to the API.
+  mock-google-oauth:
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
+    restart: unless-stopped
+    environment:
+      JSON_CONFIG: >-
+        {"interactiveLogin": true,
+        "loginPagePath": "/mock-google-oauth/login.html"}
+    ports:
+      - '${MOCK_GOOGLE_OAUTH_PORT:-8090}:8080'
+    volumes:
+      - ./docker/mock-google-oauth:/mock-google-oauth:ro
+
 volumes:
   postgres-data:

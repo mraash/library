@@ -18,12 +18,25 @@ export class GoogleStrategy extends PassportStrategy(
     GOOGLE_STRATEGY,
 ) {
     public constructor(config: ConfigService<Env, true>) {
+        // Undefined endpoints leave the strategy on Google's own.
         super({
             clientID: config.get('GOOGLE_CLIENT_ID', { infer: true }),
             clientSecret: config.get('GOOGLE_CLIENT_SECRET', { infer: true }),
             callbackURL: config.get('GOOGLE_CALLBACK_URL', { infer: true }),
+            authorizationURL: config.get('GOOGLE_AUTHORIZATION_URL', {
+                infer: true,
+            }),
+            tokenURL: config.get('GOOGLE_TOKEN_URL', { infer: true }),
+            userProfileURL: config.get('GOOGLE_USER_PROFILE_URL', {
+                infer: true,
+            }),
             scope: ['email', 'profile'],
         });
+
+        // The profile request carries the access token in an Authorization
+        // header instead of the URL, where it would end up in request logs.
+        // Google accepts both; the local mock server only the header.
+        this._oauth2.useAuthorizationHeaderforGET(true);
     }
 
     public validate(

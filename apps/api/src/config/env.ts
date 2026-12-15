@@ -42,15 +42,46 @@ export const envSchema = z.object({
     GOOGLE_CLIENT_ID: z.string().min(1),
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     GOOGLE_CALLBACK_URL: z.url(),
+    /**
+     * Google's own endpoints when unset. Set, all three point sign-in at a
+     * stand-in, such as the mock server Docker Compose runs locally.
+     */
+    GOOGLE_AUTHORIZATION_URL: z.url().optional(),
+    GOOGLE_TOKEN_URL: z.url().optional(),
+    GOOGLE_USER_PROFILE_URL: z.url().optional(),
 
     /** Where uploaded e-book files are kept; relative to the API process. */
     FILE_STORAGE_ROOT: z.string().min(1).default('./storage'),
 });
 
+const GOOGLE_ENDPOINT_KEYS = [
+    'GOOGLE_AUTHORIZATION_URL',
+    'GOOGLE_TOKEN_URL',
+    'GOOGLE_USER_PROFILE_URL',
+] as const;
+
+/**
+ * The Google endpoints are replaced together or not at all: a mix would send
+ * the browser to one provider and the API's requests to another.
+ */
+const envWithGoogleEndpointsSchema = envSchema.superRefine((env, context) => {
+    const setCount = GOOGLE_ENDPOINT_KEYS.filter(
+        (key) => env[key] !== undefined,
+    ).length;
+
+    if (setCount !== 0 && setCount !== GOOGLE_ENDPOINT_KEYS.length) {
+        context.addIssue({
+            code: 'custom',
+            path: [...GOOGLE_ENDPOINT_KEYS],
+            message: `Set all of ${GOOGLE_ENDPOINT_KEYS.join(', ')}, or none`,
+        });
+    }
+});
+
 export type Env = z.infer<typeof envSchema>;
 
 export function validateEnv(raw: Record<string, unknown>): Env {
-    const parsed = envSchema.safeParse(raw);
+    const parsed = envWithGoogleEndpointsSchema.safeParse(raw);
 
     if (!parsed.success) {
         throw new Error(

@@ -133,13 +133,23 @@ once `.env` is filled from `.env.example`. Two values need attention:
 
 - `JWT_ACCESS_SECRET` — any 32 characters or more, different per environment.
   `openssl rand -base64 48` produces one.
-- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — until these hold real
-  credentials from an OAuth 2.0 client in the Google Cloud console, everything
-  except "Continue with Google" works. Register `GOOGLE_CALLBACK_URL` there as
-  an authorised redirect URI.
+- `GOOGLE_*` — locally, "Continue with Google" goes to a mock OAuth server
+  that Docker Compose runs (see below), so no Google credentials are needed.
+  In production, remove the three `GOOGLE_*_URL` variables and fill
+  `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from an OAuth 2.0 client in the
+  Google Cloud console, with `GOOGLE_CALLBACK_URL` registered there as an
+  authorised redirect URI.
 
 Every email goes to Mailpit, whose inbox is at `http://localhost:8025` (or
 `MAILPIT_UI_PORT`). Nothing leaves the machine.
+
+Google sign-in goes to `mock-oauth2-server`, on `http://localhost:8090` (or
+`MOCK_GOOGLE_OAUTH_PORT`), with its login page replaced by
+[docker/mock-google-oauth/login.html](docker/mock-google-oauth/login.html).
+It asks for what Google would report: the email, whether Google verified it,
+and the Google account id. The id is made from the email when left empty, so
+the same email signs in as the same Google account; give another id to act as
+a second Google account with the same address. Nothing reaches Google.
 
 Sessions are a short-lived access token, sent as a bearer token, and an opaque
 refresh token the client keeps in `localStorage`. Refreshing revokes the token

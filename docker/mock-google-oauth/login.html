@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Google sign-in (local mock)</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                font-family: system-ui, sans-serif;
+            }
+
+            body {
+                display: grid;
+                min-height: 100vh;
+                margin: 0;
+                place-items: center;
+            }
+
+            form {
+                display: flex;
+                width: 340px;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 20px;
+            }
+
+            p {
+                margin: 0;
+                opacity: 0.7;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            label {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                font-size: 13px;
+            }
+
+            label.inline {
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+            }
+
+            input[type='email'],
+            input[type='text'] {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 9px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <!--
+            The mock server's login page contract: post `username`, which
+            becomes the `sub` claim (Google's account id), and optionally
+            `claims`, a JSON object merged into the tokens and userinfo. The
+            form has no action, so it posts back to the authorize URL.
+        -->
+        <form method="post" id="sign-in">
+            <h1>Google sign-in</h1>
+            <p>
+                Local stand-in for Google. Whatever is entered here is what
+                "Google" reports to the app; nothing reaches Google.
+            </p>
+            <label>
+                Email
+                <input
+                    type="email"
+                    id="email"
+                    required
+                    autofocus
+                    autocomplete="off"
+                />
+            </label>
+            <label>
+                Google account id
+                <input
+                    type="text"
+                    id="account-id"
+                    placeholder="Made from the email when empty"
+                    autocomplete="off"
+                />
+            </label>
+            <label class="inline">
+                <input type="checkbox" id="email-verified" checked />
+                Google has verified this email
+            </label>
+            <input type="hidden" name="username" id="username" />
+            <input type="hidden" name="claims" id="claims" />
+            <button type="submit">Sign in</button>
+        </form>
+        <script>
+            const form = document.getElementById('sign-in');
+
+            form.addEventListener('submit', () => {
+                const email = document.getElementById('email').value.trim();
+                const accountId = document
+                    .getElementById('account-id')
+                    .value.trim();
+                const verified =
+                    document.getElementById('email-verified').checked;
+
+                // The same email signs in as the same Google account unless
+                // another id is given, as a real Google account would.
+                document.getElementById('username').value =
+                    accountId === ''
+                        ? 'mock-' + email.toLowerCase()
+                        : accountId;
+                document.getElementById('claims').value = JSON.stringify({
+                    email,
+                    email_verified: verified,
+                });
+            });
+        </script>
+    </body>
+</html>
