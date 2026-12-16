@@ -13,12 +13,6 @@ services:
       timeout: 5s
       retries: 10
 
-  mailpit:
-    image: axllent/mailpit:latest
-    restart: unless-stopped
-    ports:
-      - '${MAILPIT_UI_PORT:-8025}:8025'
-
   api:
     build:
       context: .
@@ -28,16 +22,40 @@ services:
     environment:
       API_PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
-      MAIL_HOST: mailpit
-      MAIL_PORT: 1025
+      FILE_STORAGE_ROOT: /var/lib/coorpus/files
+      # Caddy is the one proxy in front of the API.
+      TRUST_PROXY_HOPS: 1
     depends_on:
       postgres:
         condition: service_healthy
-    ports:
-      - '${API_PORT_PUBLISHED:-3000}:3000'
+    # No published port: only Caddy reaches the API, over the Compose network.
     volumes:
       - file-storage:/var/lib/coorpus/files
+
+  caddy:
+    build:
+      context: .
+      dockerfile: docker/caddy/Dockerfile
+      args:
+        CLIENT_API_URL: ${CLIENT_API_URL:?}
+    restart: unless-stopped
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN:?}
+      API_DOMAIN: ${API_DOMAIN:?}
+    depends_on:
+      - api
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      # Certificates and the ACME account; losing them means asking Let's
+      # Encrypt again, which it limits.
+      - caddy-data:/data
+      - caddy-config:/config
 
 volumes:
   postgres-data:
   file-storage:
+  caddy-data:
+  caddy-config:

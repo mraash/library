@@ -22,6 +22,13 @@ export const envSchema = z.object({
     DATABASE_URL: z.string().min(1),
     /** Origin of the client; also the base of every link sent by email. */
     WEB_ORIGIN: z.url(),
+    /**
+     * Reverse proxies in front of the API whose X-Forwarded-For Express may
+     * believe. Zero trusts none, so a client cannot fake its address; behind
+     * a proxy it must match the number of proxies, or every request carries
+     * the proxy's address and the per-IP throttling counts all clients as one.
+     */
+    TRUST_PROXY_HOPS: z.coerce.number().int().nonnegative().default(0),
 
     JWT_ACCESS_SECRET: z.string().min(32),
     ACCESS_TOKEN_TTL_SECONDS: secondsSchema.default(15 * SECONDS_PER_MINUTE),

@@ -73,21 +73,65 @@ packages/
 docs/
 ```
 
-## Production stack
+## Production
 
-`compose.prod.yaml` runs PostgreSQL, Mailpit and the API as containers. The
-client is not served by it yet: `apps/web` builds to static files, and what
-serves them in production is still undecided.
+`compose.prod.yaml` runs three containers on one server:
+
+- `caddy` — the only service published to the internet, on ports 80 and 443.
+  It serves the built client on `WEB_DOMAIN`, proxies `API_DOMAIN` to the API,
+  and obtains and renews a Let's Encrypt certificate for both domains.
+  Built from [docker/caddy/Dockerfile](docker/caddy/Dockerfile) with
+  [docker/caddy/Caddyfile](docker/caddy/Caddyfile).
+- `api` — the NestJS API, reachable only from Caddy over the Compose network.
+- `postgres` — the database, reachable only from the API.
+
+Uploaded files live in the `file-storage` volume, the database in
+`postgres-data`, and Caddy's certificates in `caddy-data`.
+
+### Before the first deploy
+
+- A server with Docker and Docker Compose, ports 80 and 443 open.
+- DNS: an `A` (and, with IPv6, `AAAA`) record for both `WEB_DOMAIN` and
+  `API_DOMAIN` pointing at the server. Caddy asks for the certificates on its
+  first start, so the records have to resolve by then.
+- Resend: the sending domain verified, and an API key.
+- Google Cloud console: an OAuth 2.0 client of type "Web application" with
+  `https://<API_DOMAIN>/auth/google/callback` as an authorised redirect URI,
+  and the OAuth consent screen published, so that not only test users can
+  sign in.
+
+### Production `.env`
+
+The server keeps its own root `.env`, filled from `.env.example` with these
+changes:
+
+| Variable                                              | Value                                                     |
+| ----------------------------------------------------- | --------------------------------------------------------- |
+| `WEB_DOMAIN`, `API_DOMAIN`                            | The two domains, e.g. `example.com` and `api.example.com` |
+| `WEB_ORIGIN`                                          | `https://<WEB_DOMAIN>`                                    |
+| `CLIENT_API_URL`                                      | `https://<API_DOMAIN>`                                    |
+| `POSTGRES_PASSWORD`                                   | A new random value                                        |
+| `JWT_ACCESS_SECRET`                                   | A new value from `openssl rand -base64 48`                |
+| `MAIL_*`                                              | Resend, as the comment in `.env.example` lists            |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`            | From the OAuth client                                     |
+| `GOOGLE_CALLBACK_URL`                                 | `https://<API_DOMAIN>/auth/google/callback`               |
+| `GOOGLE_*_URL`, `MOCK_GOOGLE_OAUTH_PORT`, `MAILPIT_*` | Removed                                                   |
+
+The API container overrides `DATABASE_URL`, `FILE_STORAGE_ROOT` and
+`TRUST_PROXY_HOPS` itself. `CLIENT_API_URL` is written into the client when
+the `caddy` image is built, so changing it takes a rebuild.
+
+### Deploy
+
+The images are built on the server from the checked-out repository. The first
+deploy and every later one are the same steps:
 
 ```bash
+git pull
 docker compose -f compose.prod.yaml up -d --build
 docker compose -f compose.prod.yaml exec -w /app api \
     pnpm --filter @coorpus/api db:deploy
 ```
-
-On a server the same root `.env` carries the production values; the API
-container overrides `DATABASE_URL` so it reaches PostgreSQL over the Compose
-network instead of `localhost`.
 
 ## Cover images
 

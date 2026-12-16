@@ -35,6 +35,24 @@ describe('API environment', () => {
         expect(env.GOOGLE_TOKEN_URL).toBe(MOCK_ENDPOINTS.GOOGLE_TOKEN_URL);
     });
 
+    it('trusts no proxy unless told how many there are', () => {
+        const env = validateEnv(REQUIRED);
+
+        expect(env.TRUST_PROXY_HOPS).toBe(0);
+    });
+
+    it('reads the number of trusted proxies', () => {
+        const env = validateEnv({ ...REQUIRED, TRUST_PROXY_HOPS: '1' });
+
+        expect(env.TRUST_PROXY_HOPS).toBe(1);
+    });
+
+    it('refuses a negative number of trusted proxies', () => {
+        expect(() =>
+            validateEnv({ ...REQUIRED, TRUST_PROXY_HOPS: '-1' }),
+        ).toThrow(/TRUST_PROXY_HOPS/);
+    });
+
     it('refuses only some of the Google endpoints replaced', () => {
         expect(() =>
             validateEnv({

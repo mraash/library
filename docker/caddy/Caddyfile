@@ -1,0 +1,29 @@
+# The production entry point: the only service published to the internet.
+# WEB_DOMAIN and API_DOMAIN come from the environment Docker Compose passes.
+# Caddy obtains a certificate for each from Let's Encrypt and renews it.
+
+{$WEB_DOMAIN} {
+	encode zstd gzip
+
+	root * /srv
+
+	# Vite names every built asset after a hash of its content, so a changed
+	# asset gets a new name and an old one may be cached forever. Everything
+	# else, index.html above all, is checked again on every load, so a new
+	# deploy reaches the browser at once.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	@notAssets not path /assets/*
+	header @notAssets Cache-Control "no-cache"
+
+	# Client-side routes have no file of their own: index.html serves them
+	# and the client's router reads the path.
+	try_files {path} /index.html
+	file_server
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	reverse_proxy api:3000
+}

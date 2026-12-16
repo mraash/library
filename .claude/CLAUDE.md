@@ -51,6 +51,7 @@ Settled. Do not substitute a library without asking.
 | Lint and format | ESLint, Prettier                         |
 | Tests           | Vitest; Supertest                        |
 | Local services  | Docker Compose: PostgreSQL, Mailpit, API |
+| Production      | Docker Compose: PostgreSQL, API, Caddy   |
 
 ## Structure
 
