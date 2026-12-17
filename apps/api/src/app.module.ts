@@ -14,6 +14,14 @@ import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { StorageModule } from './storage/storage.module';
 
+/**
+ * Requests one IP may make in a minute, unless the route sets its own cap.
+ * The catalog fetches every visible cover with a request of its own, up to a
+ * full page of e-books at once, so the cap stops a flood without cutting off
+ * a client that browses its library.
+ */
+const REQUESTS_PER_MINUTE = 600;
+
 @Module({
     imports: [
         ConfigModule.forRoot({
@@ -25,7 +33,7 @@ import { StorageModule } from './storage/storage.module';
         ThrottlerModule.forRootAsync({
             inject: [ConfigService],
             useFactory: (config: ConfigService<Env, true>) => ({
-                throttlers: [{ ttl: seconds(60), limit: 20 }],
+                throttlers: [{ ttl: seconds(60), limit: REQUESTS_PER_MINUTE }],
                 // Tests fire requests faster than any real client would.
                 skipIf: () =>
                     config.get('NODE_ENV', { infer: true }) === 'test',
