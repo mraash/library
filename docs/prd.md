@@ -31,26 +31,26 @@ Serves 2-5 test users.
 - **E-07. Multiple variants of a single e-book.**
 - **E-08. E-book grouping.**
 - **E-09. Interface customization.**
+- **E-10. MCP connector.**
 
 #### 4.2. Extended e-book tool
 
 The default changes: files are stored on the user's device and synchronized through the user's own cloud storage. Storage in the service remains available as a separate premium option.
 Serves 2-10 test users.
 
-- **E-10. Metadata import from external catalogs.**
-- **E-11. Word analysis.**
-- **E-12. Conversion.**
-- **E-13. E-book content editing.**
-- **E-14. Built-in e-book reader.**
-- **E-15. Local working environment.**
-- **E-16. Synchronization with the user's own cloud storage (Google Drive, Dropbox).**
-- **E-17. Regular and Premium users.**
-- **E-18. E-book change history.**
+- **E-11. Metadata import from external catalogs.**
+- **E-12. Word analysis.**
+- **E-13. Conversion.**
+- **E-14. E-book content editing.**
+- **E-15. Built-in e-book reader.**
+- **E-16. Local working environment.**
+- **E-17. Synchronization with the user's own cloud storage (Google Drive, Dropbox).**
+- **E-18. Regular and Premium users.**
+- **E-19. E-book change history.**
   - NOTE: detail this epic later.
 
 #### 4.3. Application for full-fledged work with learning resources
 
-- **E-19. MCP connector.**
 - **E-20. Other material types: YouTube, videos, articles.**
 
 
@@ -119,3 +119,11 @@ Serves 2-10 test users.
 - Choose the theme: light, dark, or system
 - Choose the interface language: English, Russian, Latvian or Latin
 - Both choices are not synchronized between devices
+
+#### E-10. MCP connector
+- A remote MCP connector: the user adds it in Claude by its URL and authorizes it with their account
+- Read: search and list e-books, and read their metadata, categories and statuses
+- Edit: change an e-book's metadata, category and status
+- Delete: delete e-books
+- Reading, editing and deleting are separate tools, marked as read-only or as changing data, so that the user can allow each one in Claude's connector settings
+- NOTE: a Markdown version of each file, so that Claude can read its content, moves to stage 4.2.
