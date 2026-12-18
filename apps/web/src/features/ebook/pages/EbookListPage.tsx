@@ -327,6 +327,9 @@ export function EbookListPage(): ReactElement {
                                     selecting={selecting}
                                     selected={selected}
                                     onSelect={selectEbook}
+                                    onSelectionMoved={() => {
+                                        changeSelecting(false);
+                                    }}
                                     selectionBar={selectionBar}
                                 />
                             ) : null}
@@ -349,6 +352,13 @@ export function EbookListPage(): ReactElement {
                 fields={fields}
                 ids={[...selected]}
                 initialField={bulkEditField}
+                onSaved={(changes) => {
+                    // Moving the selection to a category ends select mode,
+                    // as dropping it on one in the tree does.
+                    if (changes.some(({ field }) => field === 'category')) {
+                        changeSelecting(false);
+                    }
+                }}
             />
         </>
     );

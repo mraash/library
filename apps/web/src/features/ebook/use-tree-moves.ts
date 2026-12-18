@@ -29,9 +29,12 @@ export interface TreeMoves {
 /**
  * Moves e-books and categories dropped in the tree view. A move shows at
  * once and is undone when the API refuses it; either way the e-books and
- * categories are then read again.
+ * categories are then read again. `onEbooksMoved` is called with the e-books
+ * of a move the API accepted.
  */
-export function useTreeMoves(): TreeMoves {
+export function useTreeMoves(
+    onEbooksMoved: (ebooks: readonly Ebook[]) => void,
+): TreeMoves {
     const queryClient = useQueryClient();
     const [error, setError] = useState<string | null>(null);
 
@@ -46,6 +49,7 @@ export function useTreeMoves(): TreeMoves {
         try {
             if (item.kind === 'ebooks') {
                 await moveEbooks(queryClient, item.ebooks, destination);
+                onEbooksMoved(item.ebooks);
             } else {
                 await moveCategory(queryClient, item.category.id, destination);
             }

@@ -104,6 +104,8 @@ interface BulkEditDialogProps {
     readonly ids: readonly string[];
     /** The field the first change starts on; absent, any but the title. */
     readonly initialField?: BulkEditField | undefined;
+    /** Called with the changes once they are saved. */
+    readonly onSaved: (changes: readonly BulkEditChange[]) => void;
 }
 
 /** Changes metadata and organization fields on every selected book. */
@@ -113,6 +115,7 @@ export function BulkEditDialog({
     fields,
     ids,
     initialField,
+    onSaved,
 }: BulkEditDialogProps): ReactElement {
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -124,8 +127,9 @@ export function BulkEditDialog({
                         fields={fields}
                         ids={ids}
                         initialField={initialField}
-                        onDone={() => {
+                        onDone={(changes) => {
                             onOpenChange(false);
+                            onSaved(changes);
                         }}
                     />
                 </Dialog.Content>
@@ -138,7 +142,7 @@ interface BulkEditFormProps {
     readonly fields: readonly CatalogField[];
     readonly ids: readonly string[];
     readonly initialField: BulkEditField | undefined;
-    readonly onDone: () => void;
+    readonly onDone: (changes: readonly BulkEditChange[]) => void;
 }
 
 function BulkEditForm({
@@ -211,7 +215,7 @@ function BulkEditForm({
                     queryKey: METADATA_FIELDS_QUERY_KEY,
                 }),
             ]);
-            onDone();
+            onDone(request);
         } catch (caught: unknown) {
             setError(toFormError(caught).message);
         } finally {

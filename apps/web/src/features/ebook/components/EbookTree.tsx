@@ -79,6 +79,8 @@ interface EbookTreeProps {
     readonly selected: ReadonlySet<string>;
     /** Also called outside select mode, for a click with Ctrl or Shift. */
     readonly onSelect: SelectEbook;
+    /** Called once the selected e-books are in another category. */
+    readonly onSelectionMoved: () => void;
     /** Shown in the row of actions above the tree; null for none. */
     readonly selectionBar: ReactNode;
 }
@@ -99,12 +101,18 @@ export function EbookTree({
     selecting,
     selected,
     onSelect,
+    onSelectionMoved,
     selectionBar,
 }: EbookTreeProps): ReactElement {
     const { t } = useLingui();
     const categories = useCategories().data ?? [];
     const statusNames = useOrganizationLabels().status;
-    const moves = useTreeMoves();
+    const moves = useTreeMoves((moved) => {
+        // An e-book that is not selected moves alone: the selection stays.
+        if (moved.some((ebook) => selected.has(ebook.id))) {
+            onSelectionMoved();
+        }
+    });
     const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
     const [dragged, setDragged] = useState<TreeDragItem | null>(null);
     const expandTimer = useRef<number | null>(null);
