@@ -23,13 +23,6 @@
     max-width: 100%;
 }
 
-.note {
-    margin: 0;
-    padding-bottom: 20px;
-    color: var(--color-muted);
-    font-size: 12px;
-}
-
 @media (width < 1024px) {
     .content {
         max-width: none;

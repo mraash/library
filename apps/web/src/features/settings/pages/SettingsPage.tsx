@@ -90,11 +90,6 @@ export function SettingsPage(): ReactElement {
                         ))}
                     </Select>
                 </Section>
-                <p className={styles.note}>
-                    <Trans id="settings.deviceNote">
-                        Both choices apply only on this device.
-                    </Trans>
-                </p>
                 <Section
                     title={t({
                         id: 'settings.storage.title',

@@ -312,11 +312,6 @@ msgid "common.ebooks"
 msgstr "Libri"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:94
-msgid "settings.deviceNote"
-msgstr "Utraque electio in hoc tantum instrumento valet."
-
-#. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkEditDialog.tsx:369
@@ -1345,7 +1340,7 @@ msgstr "Status"
 
 #. js-lingui-explicit-id
 #: src/features/settings/components/StorageUsage.tsx:48
-#: src/features/settings/pages/SettingsPage.tsx:99
+#: src/features/settings/pages/SettingsPage.tsx:94
 msgid "settings.storage.title"
 msgstr "Repositorium"
 
