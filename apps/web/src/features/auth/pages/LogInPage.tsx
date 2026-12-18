@@ -16,6 +16,7 @@ import { PasswordField } from '../../../ui/PasswordField';
 import { TextField } from '../../../ui/TextField';
 import linkStyles from '../../../ui/TextLink.module.css';
 import { logIn } from '../auth.api';
+import { AuthPreferences } from '../components/AuthPreferences';
 import { AuthFormError, AuthPanel, AuthScreen } from '../components/AuthScreen';
 import styles from '../components/AuthScreen.module.css';
 import { AuthTabs } from '../components/AuthTabs';
@@ -68,7 +69,7 @@ export function LogInPage(): ReactElement {
     const formError = errors.root?.message ?? redirectError;
 
     return (
-        <AuthScreen>
+        <AuthScreen corner={<AuthPreferences />}>
             <AuthPanel
                 onSubmit={(event) => {
                     void handleSubmit(submit)(event);

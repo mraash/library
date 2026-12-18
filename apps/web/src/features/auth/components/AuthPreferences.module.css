@@ -1,0 +1,18 @@
+.preferences {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* As quiet as the ghost button next to it. */
+.language select {
+    height: 34px;
+    border-color: transparent;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.language select:hover {
+    background: var(--color-sunk);
+}

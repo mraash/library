@@ -2,26 +2,12 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
-import {
-    LOCALE_NAMES,
-    LOCALES,
-    localeSchema,
-    SOURCE_LOCALE,
-} from '../../../lib/locale';
-import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
-import { Select } from '../../../ui/Select';
+import { Segmented } from '../../../ui/Segmented';
+import { LanguageSelect } from '../components/LanguageSelect';
 import { StorageUsage } from '../components/StorageUsage';
 import { useSettings } from '../settings.context';
-import type { Theme } from '../theme';
+import { useThemeOptions } from '../use-theme-options';
 import styles from './SettingsPage.module.css';
-
-/**
- * The languages alphabetically by their own names: Latin script first, then
- * Cyrillic. The order is the same whichever language is active.
- */
-const SORTED_LOCALES = [...LOCALES].sort((left, right) =>
-    LOCALE_NAMES[left].localeCompare(LOCALE_NAMES[right], SOURCE_LOCALE),
-);
 
 /**
  * E-09: the theme and the interface language, both kept on this device, and
@@ -29,22 +15,8 @@ const SORTED_LOCALES = [...LOCALES].sort((left, right) =>
  */
 export function SettingsPage(): ReactElement {
     const { t } = useLingui();
-    const { theme, locale, setTheme, setLocale } = useSettings();
-
-    const themeOptions: readonly SegmentedOption<Theme>[] = [
-        {
-            value: 'light',
-            label: t({ id: 'settings.themeOption.light', message: 'Light' }),
-        },
-        {
-            value: 'dark',
-            label: t({ id: 'settings.themeOption.dark', message: 'Dark' }),
-        },
-        {
-            value: 'system',
-            label: t({ id: 'settings.themeOption.system', message: 'System' }),
-        },
-    ];
+    const { theme, setTheme } = useSettings();
+    const themeOptions = useThemeOptions();
 
     return (
         <>
@@ -70,25 +42,7 @@ export function SettingsPage(): ReactElement {
                 <Section
                     title={t({ id: 'common.language', message: 'Language' })}
                 >
-                    <Select
-                        aria-label={t({
-                            id: 'common.language',
-                            message: 'Language',
-                        })}
-                        className={styles.languageSelect}
-                        value={locale}
-                        onChange={(event) => {
-                            const next = localeSchema.parse(event.target.value);
-
-                            void setLocale(next);
-                        }}
-                    >
-                        {SORTED_LOCALES.map((value) => (
-                            <option key={value} value={value} lang={value}>
-                                {LOCALE_NAMES[value]}
-                            </option>
-                        ))}
-                    </Select>
+                    <LanguageSelect className={styles.languageSelect} />
                 </Section>
                 <Section
                     title={t({

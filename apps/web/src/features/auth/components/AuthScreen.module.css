@@ -1,10 +1,21 @@
-/* Frame of every a-01…a-09 screen: one centred 380px column. */
+/*
+ * Frame of every a-01…a-09 screen: one centred 380px column. Its top is fixed
+ * so that screens of different heights do not move the wordmark and the tabs;
+ * the log-in form, 404px tall, stands about 50px above the middle.
+ */
 .screen {
+    position: relative;
     display: flex;
     min-height: 100vh;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 24px;
+    padding: max(24px, 50vh - 252px) 24px 24px;
+}
+
+.corner {
+    position: absolute;
+    top: 16px;
+    right: 16px;
 }
 
 .column {

@@ -449,7 +449,7 @@ msgid "account.password.currentIncorrect"
 msgstr "Current password is incorrect"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:41
+#: src/features/settings/use-theme-options.ts:21
 msgid "settings.themeOption.dark"
 msgstr "Dark"
 
@@ -600,9 +600,9 @@ msgid "statuses.edit"
 msgstr "Edit status"
 
 #. js-lingui-explicit-id
-#: src/features/auth/pages/LogInPage.tsx:79
+#: src/features/auth/pages/LogInPage.tsx:80
 #: src/features/auth/pages/ResetPasswordPage.tsx:75
-#: src/features/auth/pages/SignUpPage.tsx:65
+#: src/features/auth/pages/SignUpPage.tsx:66
 msgid "auth.email"
 msgstr "Email"
 
@@ -707,7 +707,7 @@ msgid "auth.google.passwordRemoved"
 msgstr "For security reasons your password was removed because your email address was not verified."
 
 #. js-lingui-explicit-id
-#: src/features/auth/pages/LogInPage.tsx:94
+#: src/features/auth/pages/LogInPage.tsx:95
 msgid "auth.forgotPassword"
 msgstr "Forgot password?"
 
@@ -810,8 +810,8 @@ msgstr "ISBN"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/pages/SettingsPage.tsx:71
-#: src/features/settings/pages/SettingsPage.tsx:74
+#: src/features/settings/components/LanguageSelect.tsx:39
+#: src/features/settings/pages/SettingsPage.tsx:43
 msgid "common.language"
 msgstr "Language"
 
@@ -822,7 +822,7 @@ msgid "selection.leave"
 msgstr "Leave select mode"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:37
+#: src/features/settings/use-theme-options.ts:17
 msgid "settings.themeOption.light"
 msgstr "Light"
 
@@ -855,7 +855,7 @@ msgstr "Loading…"
 
 #. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:22
-#: src/features/auth/pages/LogInPage.tsx:101
+#: src/features/auth/pages/LogInPage.tsx:102
 msgid "auth.logIn"
 msgstr "Log in"
 
@@ -1039,8 +1039,8 @@ msgid "validation.contract.uniqueOptions"
 msgstr "Options must be unique"
 
 #. js-lingui-explicit-id
-#: src/features/auth/pages/LogInPage.tsx:103
-#: src/features/auth/pages/SignUpPage.tsx:93
+#: src/features/auth/pages/LogInPage.tsx:104
+#: src/features/auth/pages/SignUpPage.tsx:94
 msgid "common.or"
 msgstr "or"
 
@@ -1056,8 +1056,8 @@ msgstr "Parent"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:102
-#: src/features/auth/pages/LogInPage.tsx:87
-#: src/features/auth/pages/SignUpPage.tsx:73
+#: src/features/auth/pages/LogInPage.tsx:88
+#: src/features/auth/pages/SignUpPage.tsx:74
 msgid "common.password"
 msgstr "Password"
 
@@ -1117,7 +1117,7 @@ msgstr "Repeat new password"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/NewPasswordPage.tsx:143
-#: src/features/auth/pages/SignUpPage.tsx:79
+#: src/features/auth/pages/SignUpPage.tsx:80
 msgid "auth.repeatPassword"
 msgstr "Repeat password"
 
@@ -1282,7 +1282,7 @@ msgid "bulkEdit.operation.set"
 msgstr "Set to"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:53
+#: src/features/settings/pages/SettingsPage.tsx:25
 #: src/layout/Sidebar.tsx:110
 msgid "nav.settings"
 msgstr "Settings"
@@ -1294,7 +1294,7 @@ msgstr "Show password"
 
 #. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:31
-#: src/features/auth/pages/SignUpPage.tsx:91
+#: src/features/auth/pages/SignUpPage.tsx:92
 msgid "auth.signUp"
 msgstr "Sign up"
 
@@ -1340,12 +1340,12 @@ msgstr "Status"
 
 #. js-lingui-explicit-id
 #: src/features/settings/components/StorageUsage.tsx:48
-#: src/features/settings/pages/SettingsPage.tsx:94
+#: src/features/settings/pages/SettingsPage.tsx:48
 msgid "settings.storage.title"
 msgstr "Storage"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:45
+#: src/features/settings/use-theme-options.ts:25
 msgid "settings.themeOption.system"
 msgstr "System"
 
@@ -1390,8 +1390,9 @@ msgid "field.create.typeHint"
 msgstr "The type cannot be changed later."
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:58
-#: src/features/settings/pages/SettingsPage.tsx:61
+#: src/features/settings/components/ThemeMenu.tsx:27
+#: src/features/settings/pages/SettingsPage.tsx:30
+#: src/features/settings/pages/SettingsPage.tsx:33
 msgid "settings.themeLabel"
 msgstr "Theme"
 

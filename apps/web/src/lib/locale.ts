@@ -19,3 +19,11 @@ export const LOCALE_NAMES: Readonly<Record<Locale, string>> = {
     lv: 'Latviešu',
     la: 'Latina',
 };
+
+/** The same languages where only a short label fits. */
+export const LOCALE_ABBREVIATIONS: Readonly<Record<Locale, string>> = {
+    en: 'ENG',
+    ru: 'RU',
+    lv: 'LV',
+    la: 'LA',
+};

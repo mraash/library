@@ -4,13 +4,21 @@ import { classNames } from '../../../lib/class-names';
 import styles from './AuthScreen.module.css';
 
 interface AuthScreenProps {
+    /** Controls in the top right corner, apart from the column. */
+    readonly corner?: ReactNode;
     readonly children: ReactNode;
 }
 
 /** Screen frame: one centred column under the wordmark. */
-export function AuthScreen({ children }: AuthScreenProps): ReactElement {
+export function AuthScreen({
+    corner,
+    children,
+}: AuthScreenProps): ReactElement {
     return (
         <main className={styles.screen}>
+            {corner === undefined ? null : (
+                <div className={styles.corner}>{corner}</div>
+            )}
             <div className={styles.column}>
                 <div className={styles.wordmark}>Library</div>
                 {children}

@@ -10,6 +10,7 @@ import { Divider } from '../../../ui/Divider';
 import { PasswordField } from '../../../ui/PasswordField';
 import { TextField } from '../../../ui/TextField';
 import { signUp } from '../auth.api';
+import { AuthPreferences } from '../components/AuthPreferences';
 import { AuthFormError, AuthPanel, AuthScreen } from '../components/AuthScreen';
 import { AuthTabs } from '../components/AuthTabs';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
@@ -54,7 +55,7 @@ export function SignUpPage(): ReactElement {
     };
 
     return (
-        <AuthScreen>
+        <AuthScreen corner={<AuthPreferences />}>
             <AuthPanel
                 onSubmit={(event) => {
                     void handleSubmit(submit)(event);
