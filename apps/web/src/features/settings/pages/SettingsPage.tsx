@@ -10,6 +10,7 @@ import {
 } from '../../../lib/locale';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
 import { Select } from '../../../ui/Select';
+import { StorageUsage } from '../components/StorageUsage';
 import { useSettings } from '../settings.context';
 import type { Theme } from '../theme';
 import styles from './SettingsPage.module.css';
@@ -22,7 +23,10 @@ const SORTED_LOCALES = [...LOCALES].sort((left, right) =>
     LOCALE_NAMES[left].localeCompare(LOCALE_NAMES[right], SOURCE_LOCALE),
 );
 
-/** E-09: the theme and the interface language, both kept on this device. */
+/**
+ * E-09: the theme and the interface language, both kept on this device, and
+ * the storage the user's files take up.
+ */
 export function SettingsPage(): ReactElement {
     const { t } = useLingui();
     const { theme, locale, setTheme, setLocale } = useSettings();
@@ -91,6 +95,14 @@ export function SettingsPage(): ReactElement {
                         Both choices apply only on this device.
                     </Trans>
                 </p>
+                <Section
+                    title={t({
+                        id: 'settings.storage.title',
+                        message: 'Storage',
+                    })}
+                >
+                    <StorageUsage />
+                </Section>
             </main>
         </>
     );

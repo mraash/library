@@ -51,22 +51,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: valorem inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:79
+#: src/lib/validation.ts:82
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {Non plus quam # littera} other {Non plus quam # litterae}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:89
+#: src/lib/validation.ts:92
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {Non plus quam # res} other {Non plus quam # res}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:50
+#: src/lib/validation.ts:53
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {Saltem # littera} other {Saltem # litterae}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:60
+#: src/lib/validation.ts:63
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {Saltem # res} other {Saltem # res}}"
 
@@ -76,14 +76,24 @@ msgid "auth.password.hint"
 msgstr "{PASSWORD_MIN_LENGTH, plural, one {Saltem # littera} other {Saltem # litterae}}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:15
+#: src/features/ebook/file-size.ts:35
+msgid "file.size.gigabytes"
+msgstr "{size} GB"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/file-size.ts:17
 msgid "file.size.kilobytes"
 msgstr "{size} KB"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:23
+#: src/features/ebook/file-size.ts:28
 msgid "file.size.megabytes"
 msgstr "{size} MB"
+
+#. js-lingui-explicit-id
+#: src/features/settings/components/StorageUsage.tsx:37
+msgid "settings.storage.usage"
+msgstr "{used} ex {limit}"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:159
@@ -91,7 +101,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} a.C.n."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:111
+#: src/lib/validation.ts:114
 msgid "validation.contract.defaultFieldName"
 msgstr "Campus praefinitus iam hoc nomen habet"
 
@@ -101,12 +111,12 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "Campus quidam iam non exstat"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:174
+#: src/lib/validation.ts:177
 msgid "validation.contract.filenameCharacters"
 msgstr "Nomen fasciculi lineas obliquas aut signa moderantia continere non potest"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:118
+#: src/lib/validation.ts:121
 msgid "validation.contract.selectNeedsOption"
 msgstr "Campus electionis saltem unam optionem requirit"
 
@@ -248,12 +258,12 @@ msgid "sort.ascending"
 msgstr "Ascendens"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:71
+#: src/lib/validation.ts:74
 msgid "validation.number.tooSmall"
 msgstr "Saltem {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:100
+#: src/lib/validation.ts:103
 msgid "validation.number.tooBig"
 msgstr "Non plus quam {limit}"
 
@@ -302,7 +312,7 @@ msgid "common.ebooks"
 msgstr "Libri"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:90
+#: src/features/settings/pages/SettingsPage.tsx:94
 msgid "settings.deviceNote"
 msgstr "Utraque electio in hoc tantum instrumento valet."
 
@@ -444,7 +454,7 @@ msgid "account.password.currentIncorrect"
 msgstr "Tessera praesens non recta est"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:37
+#: src/features/settings/pages/SettingsPage.tsx:41
 msgid "settings.themeOption.dark"
 msgstr "Obscurum"
 
@@ -542,12 +552,12 @@ msgid "bulkEdit.description"
 msgstr "Quaeque mutatio ad omnes libros delectos pertinet."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:160
+#: src/lib/validation.ts:163
 msgid "validation.contract.customFieldOnce"
 msgstr "Quisque campus proprius semel tantum mutari potest"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:167
+#: src/lib/validation.ts:170
 msgid "validation.contract.fieldOnce"
 msgstr "Quisque campus semel tantum mutari potest"
 
@@ -627,22 +637,22 @@ msgid "validation.notANumber"
 msgstr "Numerum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:21
+#: src/lib/validation.ts:24
 msgid "validation.email"
 msgstr "Inscriptionem electronicam validam inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:139
+#: src/lib/validation.ts:142
 msgid "validation.contract.year"
 msgstr "Annum ut numerum integrum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:146
+#: src/lib/validation.ts:149
 msgid "validation.contract.isbn"
 msgstr "ISBN decem vel tredecim notarum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:132
+#: src/lib/validation.ts:135
 msgid "validation.contract.languageCode"
 msgstr "Notam linguae ISO 639 inscribe"
 
@@ -748,13 +758,13 @@ msgid "statuses.inUse"
 msgstr "In usu"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:25
+#: src/lib/validation.ts:28
 msgid "validation.format"
 msgstr "Forma invalida"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:32
-#: src/lib/validation.ts:37
+#: src/lib/validation.ts:35
+#: src/lib/validation.ts:40
 msgid "validation.value"
 msgstr "Valor invalidus"
 
@@ -805,8 +815,8 @@ msgstr "ISBN"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/pages/SettingsPage.tsx:67
-#: src/features/settings/pages/SettingsPage.tsx:70
+#: src/features/settings/pages/SettingsPage.tsx:71
+#: src/features/settings/pages/SettingsPage.tsx:74
 msgid "common.language"
 msgstr "Lingua"
 
@@ -817,7 +827,7 @@ msgid "selection.leave"
 msgstr "Modum delectus relinquere"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:33
+#: src/features/settings/pages/SettingsPage.tsx:37
 msgid "settings.themeOption.light"
 msgstr "Clarum"
 
@@ -844,6 +854,7 @@ msgstr "Index"
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:88
+#: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
 msgstr "Oneratur…"
 
@@ -957,6 +968,11 @@ msgid "common.notAvailable"
 msgstr "Nondum praesto est"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:184
+msgid "validation.contract.storageFull"
+msgstr "Spatium repositorii non sufficit"
+
+#. js-lingui-explicit-id
 #: src/features/auth/session.store.ts:86
 msgid "auth.notSignedIn"
 msgstr "Non intrasti"
@@ -1002,7 +1018,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "Cum servatur, imago ante primam paginam PDF additur. Postea tegumentum tantum substitui potest."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:125
+#: src/lib/validation.ts:128
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Solus campus electionis optiones habet"
 
@@ -1023,7 +1039,7 @@ msgid "field.options"
 msgstr "Optiones"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:153
+#: src/lib/validation.ts:156
 msgid "validation.contract.uniqueOptions"
 msgstr "Optiones singulares esse debent"
 
@@ -1132,8 +1148,8 @@ msgid "api.requestFailed"
 msgstr "Petitio defecit statu {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:31
-#: src/lib/validation.ts:49
+#: src/lib/validation.ts:34
+#: src/lib/validation.ts:52
 msgid "validation.required"
 msgstr "Necessarium"
 
@@ -1271,7 +1287,7 @@ msgid "bulkEdit.operation.set"
 msgstr "Statuere"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:49
+#: src/features/settings/pages/SettingsPage.tsx:53
 #: src/layout/Sidebar.tsx:110
 msgid "nav.settings"
 msgstr "Optiones"
@@ -1328,7 +1344,13 @@ msgid "field.status"
 msgstr "Status"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:41
+#: src/features/settings/components/StorageUsage.tsx:48
+#: src/features/settings/pages/SettingsPage.tsx:99
+msgid "settings.storage.title"
+msgstr "Repositorium"
+
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:45
 msgid "settings.themeOption.system"
 msgstr "Systematis"
 
@@ -1373,8 +1395,8 @@ msgid "field.create.typeHint"
 msgstr "Genus postea mutari non potest."
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:54
-#: src/features/settings/pages/SettingsPage.tsx:57
+#: src/features/settings/pages/SettingsPage.tsx:58
+#: src/features/settings/pages/SettingsPage.tsx:61
 msgid "settings.themeLabel"
 msgstr "Thema"
 

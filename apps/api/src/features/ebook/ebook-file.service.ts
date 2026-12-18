@@ -25,6 +25,7 @@ import type {
 } from '../metadata/file-metadata/file-metadata';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
+import { StorageUsageService } from '../storage-usage/storage-usage.service';
 import { EbookCoverService } from './ebook-cover.service';
 import { detectFormat } from './ebook-format';
 import { uniqueSlug } from './ebook-slug';
@@ -47,6 +48,7 @@ export class EbookFileService {
         private readonly metadataFields: MetadataFieldService,
         private readonly fileMetadata: FileMetadataService,
         private readonly covers: EbookCoverService,
+        private readonly storageUsage: StorageUsageService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
@@ -91,7 +93,8 @@ export class EbookFileService {
      * Stores the file as the e-book's file and applies the choices. The
      * kept cover is read from the stored file, as on upload, so a saved
      * cover that is kept is written into the file first. Organization data
-     * is never touched: it is not in the file.
+     * is never touched: it is not in the file. A file the user has no
+     * storage left for is refused.
      */
     public async attach(
         userId: string,
@@ -111,6 +114,9 @@ export class EbookFileService {
             file.buffer,
             choices,
         );
+
+        await this.storageUsage.ensureFits(userId, stored.data.length);
+
         const customWrites = await this.metadataFields.fieldsForImport(
             userId,
             chosenCustomFields(metadata.custom, choices.customFields),

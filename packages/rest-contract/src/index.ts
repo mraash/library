@@ -20,3 +20,4 @@ export * from './organization/organization-field.schema.js';
 export * from './organization/status.request.schema.js';
 export * from './organization/status.response.schema.js';
 export * from './organization/status.schema.js';
+export * from './storage/storage-usage.response.schema.js';

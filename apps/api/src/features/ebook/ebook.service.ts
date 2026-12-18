@@ -28,6 +28,7 @@ import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
 import { StatusService } from '../organization/status.service';
+import { StorageUsageService } from '../storage-usage/storage-usage.service';
 import { EbookCoverService } from './ebook-cover.service';
 import { toFileMetadata } from './ebook-file-metadata';
 import { detectFormat, formatInfoForStored } from './ebook-format';
@@ -48,6 +49,7 @@ export class EbookService {
         private readonly categories: CategoryService,
         private readonly statuses: StatusService,
         private readonly covers: EbookCoverService,
+        private readonly storageUsage: StorageUsageService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
@@ -55,7 +57,8 @@ export class EbookService {
      * Creates an e-book from an uploaded file, taking its metadata from the
      * file. Custom fields the file holds go to the user's fields of the same
      * name, which are created when missing, and so does the cover image.
-     * The e-book gets the user's default status.
+     * The e-book gets the user's default status. A file the user has no
+     * storage left for is refused.
      */
     public async create(
         userId: string,
@@ -63,6 +66,9 @@ export class EbookService {
         titleOverride: string | undefined,
     ): Promise<EbookResponse> {
         const format = detectFormat(file.originalname, file.mimetype);
+
+        await this.storageUsage.ensureFits(userId, file.size);
+
         const id = randomUUID();
         const storageKey = `${userId}/${id}${format.extension}`;
 

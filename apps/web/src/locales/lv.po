@@ -51,22 +51,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: ievadiet vērtību"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:79
+#: src/lib/validation.ts:82
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, zero {Ne vairāk kā # rakstzīmes} one {Ne vairāk kā # rakstzīme} other {Ne vairāk kā # rakstzīmes}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:89
+#: src/lib/validation.ts:92
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, zero {Ne vairāk kā # vienības} one {Ne vairāk kā # vienība} other {Ne vairāk kā # vienības}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:50
+#: src/lib/validation.ts:53
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, zero {Vismaz # rakstzīmes} one {Vismaz # rakstzīme} other {Vismaz # rakstzīmes}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:60
+#: src/lib/validation.ts:63
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, zero {Vismaz # vienības} one {Vismaz # vienība} other {Vismaz # vienības}}"
 
@@ -76,14 +76,24 @@ msgid "auth.password.hint"
 msgstr "{PASSWORD_MIN_LENGTH, plural, zero {Vismaz # rakstzīmes} one {Vismaz # rakstzīme} other {Vismaz # rakstzīmes}}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:15
+#: src/features/ebook/file-size.ts:35
+msgid "file.size.gigabytes"
+msgstr "{size} GB"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/file-size.ts:17
 msgid "file.size.kilobytes"
 msgstr "{size} KB"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:23
+#: src/features/ebook/file-size.ts:28
 msgid "file.size.megabytes"
 msgstr "{size} MB"
+
+#. js-lingui-explicit-id
+#: src/features/settings/components/StorageUsage.tsx:37
+msgid "settings.storage.usage"
+msgstr "{used} no {limit}"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:159
@@ -91,7 +101,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} p. m. ē."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:111
+#: src/lib/validation.ts:114
 msgid "validation.contract.defaultFieldName"
 msgstr "Šāds nosaukums jau ir noklusējuma laukam"
 
@@ -101,12 +111,12 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "Kāds lauks vairs nepastāv"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:174
+#: src/lib/validation.ts:177
 msgid "validation.contract.filenameCharacters"
 msgstr "Faila nosaukumā nedrīkst būt slīpsvītras vai vadības rakstzīmes"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:118
+#: src/lib/validation.ts:121
 msgid "validation.contract.selectNeedsOption"
 msgstr "Izvēles laukam vajag vismaz vienu iespēju"
 
@@ -248,12 +258,12 @@ msgid "sort.ascending"
 msgstr "Augoši"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:71
+#: src/lib/validation.ts:74
 msgid "validation.number.tooSmall"
 msgstr "Vismaz {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:100
+#: src/lib/validation.ts:103
 msgid "validation.number.tooBig"
 msgstr "Ne vairāk kā {limit}"
 
@@ -302,7 +312,7 @@ msgid "common.ebooks"
 msgstr "Grāmatas"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:90
+#: src/features/settings/pages/SettingsPage.tsx:94
 msgid "settings.deviceNote"
 msgstr "Abas izvēles darbojas tikai šajā ierīcē."
 
@@ -444,7 +454,7 @@ msgid "account.password.currentIncorrect"
 msgstr "Pašreizējā parole nav pareiza"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:37
+#: src/features/settings/pages/SettingsPage.tsx:41
 msgid "settings.themeOption.dark"
 msgstr "Tumšā"
 
@@ -542,12 +552,12 @@ msgid "bulkEdit.description"
 msgstr "Katra izmaiņa attiecas uz visām atlasītajām grāmatām."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:160
+#: src/lib/validation.ts:163
 msgid "validation.contract.customFieldOnce"
 msgstr "Katru pielāgoto lauku var mainīt tikai vienreiz"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:167
+#: src/lib/validation.ts:170
 msgid "validation.contract.fieldOnce"
 msgstr "Katru lauku var mainīt tikai vienreiz"
 
@@ -627,22 +637,22 @@ msgid "validation.notANumber"
 msgstr "Ievadiet skaitli"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:21
+#: src/lib/validation.ts:24
 msgid "validation.email"
 msgstr "Ievadiet derīgu e-pasta adresi"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:139
+#: src/lib/validation.ts:142
 msgid "validation.contract.year"
 msgstr "Ievadiet gadu kā veselu skaitli"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:146
+#: src/lib/validation.ts:149
 msgid "validation.contract.isbn"
 msgstr "Ievadiet ISBN ar 10 vai 13 cipariem"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:132
+#: src/lib/validation.ts:135
 msgid "validation.contract.languageCode"
 msgstr "Ievadiet ISO 639 valodas kodu"
 
@@ -748,13 +758,13 @@ msgid "statuses.inUse"
 msgstr "Tiek lietots"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:25
+#: src/lib/validation.ts:28
 msgid "validation.format"
 msgstr "Nederīgs formāts"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:32
-#: src/lib/validation.ts:37
+#: src/lib/validation.ts:35
+#: src/lib/validation.ts:40
 msgid "validation.value"
 msgstr "Nederīga vērtība"
 
@@ -805,8 +815,8 @@ msgstr "ISBN"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/pages/SettingsPage.tsx:67
-#: src/features/settings/pages/SettingsPage.tsx:70
+#: src/features/settings/pages/SettingsPage.tsx:71
+#: src/features/settings/pages/SettingsPage.tsx:74
 msgid "common.language"
 msgstr "Valoda"
 
@@ -817,7 +827,7 @@ msgid "selection.leave"
 msgstr "Iziet no atlases režīma"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:33
+#: src/features/settings/pages/SettingsPage.tsx:37
 msgid "settings.themeOption.light"
 msgstr "Gaišā"
 
@@ -844,6 +854,7 @@ msgstr "Saraksts"
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:88
+#: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
 msgstr "Ielādē…"
 
@@ -957,6 +968,11 @@ msgid "common.notAvailable"
 msgstr "Vēl nav pieejams"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:184
+msgid "validation.contract.storageFull"
+msgstr "Nepietiek brīvas vietas krātuvē"
+
+#. js-lingui-explicit-id
 #: src/features/auth/session.store.ts:86
 msgid "auth.notSignedIn"
 msgstr "Nav pieteicies"
@@ -1002,7 +1018,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "Saglabājot attēls tiek pievienots pirms PDF pirmās lappuses. Pēc tam vāku var tikai aizstāt."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:125
+#: src/lib/validation.ts:128
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Iespējas ir tikai izvēles laukam"
 
@@ -1023,7 +1039,7 @@ msgid "field.options"
 msgstr "Iespējas"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:153
+#: src/lib/validation.ts:156
 msgid "validation.contract.uniqueOptions"
 msgstr "Iespējām jābūt unikālām"
 
@@ -1132,8 +1148,8 @@ msgid "api.requestFailed"
 msgstr "Pieprasījums neizdevās ar statusu {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:31
-#: src/lib/validation.ts:49
+#: src/lib/validation.ts:34
+#: src/lib/validation.ts:52
 msgid "validation.required"
 msgstr "Obligāts lauks"
 
@@ -1271,7 +1287,7 @@ msgid "bulkEdit.operation.set"
 msgstr "Iestatīt"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:49
+#: src/features/settings/pages/SettingsPage.tsx:53
 #: src/layout/Sidebar.tsx:110
 msgid "nav.settings"
 msgstr "Iestatījumi"
@@ -1328,7 +1344,13 @@ msgid "field.status"
 msgstr "Statuss"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:41
+#: src/features/settings/components/StorageUsage.tsx:48
+#: src/features/settings/pages/SettingsPage.tsx:99
+msgid "settings.storage.title"
+msgstr "Krātuve"
+
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:45
 msgid "settings.themeOption.system"
 msgstr "Sistēmas"
 
@@ -1373,8 +1395,8 @@ msgid "field.create.typeHint"
 msgstr "Tipu vēlāk nevarēs mainīt."
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:54
-#: src/features/settings/pages/SettingsPage.tsx:57
+#: src/features/settings/pages/SettingsPage.tsx:58
+#: src/features/settings/pages/SettingsPage.tsx:61
 msgid "settings.themeLabel"
 msgstr "Tēma"
 

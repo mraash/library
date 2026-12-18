@@ -10,6 +10,7 @@ import { validateEnv } from './config/env';
 import { AuthModule } from './features/auth/auth.module';
 import { EbookModule } from './features/ebook/ebook.module';
 import { OrganizationModule } from './features/organization/organization.module';
+import { StorageUsageModule } from './features/storage-usage/storage-usage.module';
 import { MailModule } from './mail/mail.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { StorageModule } from './storage/storage.module';
@@ -45,6 +46,7 @@ const REQUESTS_PER_MINUTE = 600;
         AuthModule,
         EbookModule,
         OrganizationModule,
+        StorageUsageModule,
     ],
     providers: [
         // Validates request bodies, queries and params against their DTOs.

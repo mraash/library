@@ -1,4 +1,7 @@
-import { FILENAME_CHARACTERS_MESSAGE } from '@coorpus/rest-contract';
+import {
+    FILENAME_CHARACTERS_MESSAGE,
+    STORAGE_FULL_MESSAGE,
+} from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg, plural, t } from '@lingui/core/macro';
 import type { FieldValues, Resolver } from 'react-hook-form';
@@ -101,9 +104,9 @@ function tooBigMessage(origin: string, maximum: number): string {
 }
 
 /**
- * The messages @coorpus/rest-contract sets on its schemas. They come in
- * English from client validation and from the API alike, so both pass
- * through localizeMessage.
+ * The messages @coorpus/rest-contract sets on its schemas or names for the
+ * API to answer with. They come in English from client validation and from
+ * the API alike, so both pass through localizeMessage.
  */
 const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
     [
@@ -174,6 +177,13 @@ const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
         msg({
             id: 'validation.contract.filenameCharacters',
             message: 'A file name cannot contain slashes or control characters',
+        }),
+    ],
+    [
+        STORAGE_FULL_MESSAGE,
+        msg({
+            id: 'validation.contract.storageFull',
+            message: 'Not enough storage space left',
         }),
     ],
 ]);

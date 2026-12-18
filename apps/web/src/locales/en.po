@@ -51,22 +51,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: enter a value"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:79
+#: src/lib/validation.ts:82
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {At most # character} other {At most # characters}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:89
+#: src/lib/validation.ts:92
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {At most # item} other {At most # items}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:50
+#: src/lib/validation.ts:53
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {At least # character} other {At least # characters}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:60
+#: src/lib/validation.ts:63
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {At least # item} other {At least # items}}"
 
@@ -76,14 +76,24 @@ msgid "auth.password.hint"
 msgstr "{PASSWORD_MIN_LENGTH, plural, one {At least # character} other {At least # characters}}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:15
+#: src/features/ebook/file-size.ts:35
+msgid "file.size.gigabytes"
+msgstr "{size} GB"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/file-size.ts:17
 msgid "file.size.kilobytes"
 msgstr "{size} KB"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/file-size.ts:23
+#: src/features/ebook/file-size.ts:28
 msgid "file.size.megabytes"
 msgstr "{size} MB"
+
+#. js-lingui-explicit-id
+#: src/features/settings/components/StorageUsage.tsx:37
+msgid "settings.storage.usage"
+msgstr "{used} of {limit}"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:159
@@ -91,7 +101,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} BCE"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:111
+#: src/lib/validation.ts:114
 msgid "validation.contract.defaultFieldName"
 msgstr "A default field already has this name"
 
@@ -101,12 +111,12 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "A field no longer exists"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:174
+#: src/lib/validation.ts:177
 msgid "validation.contract.filenameCharacters"
 msgstr "A file name cannot contain slashes or control characters"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:118
+#: src/lib/validation.ts:121
 msgid "validation.contract.selectNeedsOption"
 msgstr "A select field needs at least one option"
 
@@ -248,12 +258,12 @@ msgid "sort.ascending"
 msgstr "Ascending"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:71
+#: src/lib/validation.ts:74
 msgid "validation.number.tooSmall"
 msgstr "At least {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:100
+#: src/lib/validation.ts:103
 msgid "validation.number.tooBig"
 msgstr "At most {limit}"
 
@@ -302,7 +312,7 @@ msgid "common.ebooks"
 msgstr "Books"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:90
+#: src/features/settings/pages/SettingsPage.tsx:94
 msgid "settings.deviceNote"
 msgstr "Both choices apply only on this device."
 
@@ -444,7 +454,7 @@ msgid "account.password.currentIncorrect"
 msgstr "Current password is incorrect"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:37
+#: src/features/settings/pages/SettingsPage.tsx:41
 msgid "settings.themeOption.dark"
 msgstr "Dark"
 
@@ -542,12 +552,12 @@ msgid "bulkEdit.description"
 msgstr "Each change applies to every selected book."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:160
+#: src/lib/validation.ts:163
 msgid "validation.contract.customFieldOnce"
 msgstr "Each custom field may change only once"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:167
+#: src/lib/validation.ts:170
 msgid "validation.contract.fieldOnce"
 msgstr "Each field may change only once"
 
@@ -627,22 +637,22 @@ msgid "validation.notANumber"
 msgstr "Enter a number"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:21
+#: src/lib/validation.ts:24
 msgid "validation.email"
 msgstr "Enter a valid email address"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:139
+#: src/lib/validation.ts:142
 msgid "validation.contract.year"
 msgstr "Enter a year as a whole number"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:146
+#: src/lib/validation.ts:149
 msgid "validation.contract.isbn"
 msgstr "Enter an ISBN of 10 or 13 digits"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:132
+#: src/lib/validation.ts:135
 msgid "validation.contract.languageCode"
 msgstr "Enter an ISO 639 language code"
 
@@ -748,13 +758,13 @@ msgid "statuses.inUse"
 msgstr "In use"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:25
+#: src/lib/validation.ts:28
 msgid "validation.format"
 msgstr "Invalid format"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:32
-#: src/lib/validation.ts:37
+#: src/lib/validation.ts:35
+#: src/lib/validation.ts:40
 msgid "validation.value"
 msgstr "Invalid value"
 
@@ -805,8 +815,8 @@ msgstr "ISBN"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/pages/SettingsPage.tsx:67
-#: src/features/settings/pages/SettingsPage.tsx:70
+#: src/features/settings/pages/SettingsPage.tsx:71
+#: src/features/settings/pages/SettingsPage.tsx:74
 msgid "common.language"
 msgstr "Language"
 
@@ -817,7 +827,7 @@ msgid "selection.leave"
 msgstr "Leave select mode"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:33
+#: src/features/settings/pages/SettingsPage.tsx:37
 msgid "settings.themeOption.light"
 msgstr "Light"
 
@@ -844,6 +854,7 @@ msgstr "List"
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:88
+#: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
 msgstr "Loading…"
 
@@ -957,6 +968,11 @@ msgid "common.notAvailable"
 msgstr "Not available yet"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:184
+msgid "validation.contract.storageFull"
+msgstr "Not enough storage space left"
+
+#. js-lingui-explicit-id
 #: src/features/auth/session.store.ts:86
 msgid "auth.notSignedIn"
 msgstr "Not signed in"
@@ -1002,7 +1018,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "On save, the image is added before the first page of the PDF. From then on, the cover can only be replaced."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:125
+#: src/lib/validation.ts:128
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Only a select field has options"
 
@@ -1023,7 +1039,7 @@ msgid "field.options"
 msgstr "Options"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:153
+#: src/lib/validation.ts:156
 msgid "validation.contract.uniqueOptions"
 msgstr "Options must be unique"
 
@@ -1132,8 +1148,8 @@ msgid "api.requestFailed"
 msgstr "Request failed with status {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:31
-#: src/lib/validation.ts:49
+#: src/lib/validation.ts:34
+#: src/lib/validation.ts:52
 msgid "validation.required"
 msgstr "Required"
 
@@ -1271,7 +1287,7 @@ msgid "bulkEdit.operation.set"
 msgstr "Set to"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:49
+#: src/features/settings/pages/SettingsPage.tsx:53
 #: src/layout/Sidebar.tsx:110
 msgid "nav.settings"
 msgstr "Settings"
@@ -1328,7 +1344,13 @@ msgid "field.status"
 msgstr "Status"
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:41
+#: src/features/settings/components/StorageUsage.tsx:48
+#: src/features/settings/pages/SettingsPage.tsx:99
+msgid "settings.storage.title"
+msgstr "Storage"
+
+#. js-lingui-explicit-id
+#: src/features/settings/pages/SettingsPage.tsx:45
 msgid "settings.themeOption.system"
 msgstr "System"
 
@@ -1373,8 +1395,8 @@ msgid "field.create.typeHint"
 msgstr "The type cannot be changed later."
 
 #. js-lingui-explicit-id
-#: src/features/settings/pages/SettingsPage.tsx:54
-#: src/features/settings/pages/SettingsPage.tsx:57
+#: src/features/settings/pages/SettingsPage.tsx:58
+#: src/features/settings/pages/SettingsPage.tsx:61
 msgid "settings.themeLabel"
 msgstr "Theme"
 
