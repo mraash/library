@@ -13,6 +13,12 @@ msgid "category.dialog.topLevel"
 msgstr "— Top level —"
 
 #. js-lingui-explicit-id
+#. placeholder {0}: ebooks.length
+#: src/features/ebook/components/EbookTree.tsx:575
+msgid "catalog.tree.draggedBooks"
+msgstr "{0, plural, one {# book} other {# books}}"
+
+#. js-lingui-explicit-id
 #. placeholder {0}: ids.length
 #: src/features/ebook/components/BulkEditDialog.tsx:226
 msgid "bulkEdit.title"
@@ -387,7 +393,7 @@ msgid "common.close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:240
+#: src/features/ebook/components/EbookTree.tsx:245
 msgid "catalog.tree.collapseAll"
 msgstr "Collapse all"
 
@@ -646,7 +652,7 @@ msgid "auth.resetPassword.text"
 msgstr "Enter the email you use for Library. We will send a link to set a new password."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:244
+#: src/features/ebook/components/EbookTree.tsx:249
 msgid "catalog.tree.expandAll"
 msgstr "Expand all"
 
@@ -870,7 +876,7 @@ msgid "common.moreActions"
 msgstr "More actions"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:224
+#: src/features/ebook/components/EbookTree.tsx:229
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Move to top level"
 
@@ -1205,7 +1211,7 @@ msgstr "Select"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/EbookGrid.tsx:71
 #: src/features/ebook/components/EbookTable.tsx:146
-#: src/features/ebook/components/EbookTree.tsx:467
+#: src/features/ebook/components/EbookTree.tsx:480
 msgid "selection.selectEbook"
 msgstr "Select {title}"
 
@@ -1422,8 +1428,8 @@ msgid "common.type"
 msgstr "Type"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:260
-#: src/features/ebook/components/EbookTree.tsx:411
+#: src/features/ebook/components/EbookTree.tsx:265
+#: src/features/ebook/components/EbookTree.tsx:418
 msgid "catalog.tree.uncategorized"
 msgstr "Uncategorized"
 

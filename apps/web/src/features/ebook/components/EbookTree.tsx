@@ -14,12 +14,13 @@ import {
     useSensor,
     useSensors,
 } from '@dnd-kit/core';
-import { useLingui } from '@lingui/react/macro';
+import { Plural, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import {
     type CSSProperties,
     type DragEvent,
     type ReactElement,
+    type ReactNode,
     useRef,
     useState,
 } from 'react';
@@ -33,10 +34,11 @@ import { useOrganizationLabels } from '../../organization/organization-fields';
 import { buildEbookTree, type EbookTreeGroup, groupKeys } from '../ebook-tree';
 import {
     canDrop,
-    dragItemId,
+    categoryDragId,
     dragItemOf,
     dropTargetId,
     dropTargetOf,
+    ebookDragId,
     type TreeDragItem,
     type TreeDropTarget,
 } from '../ebook-tree-drop';
@@ -77,11 +79,12 @@ interface EbookTreeProps {
  * The tree view: the category tree, each category followed by the e-books
  * in it, then the e-books in no category. Every group starts open.
  *
- * Outside select mode an e-book can be dragged onto a category or onto the
- * e-books in no category, and a category onto another category or onto
- * the top level. Targets a drop would not change, or that the API would
- * refuse, fade and ignore a drop. They stay registered as targets, so a
- * target is in place the moment a drag starts.
+ * An e-book can be dragged onto a category or onto the e-books in no
+ * category; in select mode a selected one takes the rest of the selection
+ * with it. Outside select mode a category can be dragged onto another
+ * category or onto the top level. Targets a drop would not change, or that
+ * the API would refuse, fade and ignore a drop. They stay registered as
+ * targets, so a target is in place the moment a drag starts.
  */
 export function EbookTree({
     ebooks,
@@ -111,6 +114,11 @@ export function EbookTree({
     const keys = groupKeys(groups);
     const anyOpen = keys.some((key) => !collapsed.has(key));
     const hasUncategorized = groups.some((group) => group.category === null);
+    const draggedEbookIds = new Set(
+        dragged?.kind === 'ebooks'
+            ? dragged.ebooks.map((ebook) => ebook.id)
+            : [],
+    );
 
     const toggle = (key: string): void => {
         setCollapsed((current) => {
@@ -147,13 +155,7 @@ export function EbookTree({
     };
 
     const startDrag = ({ active }: DragStartEvent): void => {
-        setDragged(
-            dragItemOf(
-                String(active.id),
-                new Map(ebooks.map((ebook) => [ebook.id, ebook])),
-                new Map(categories.map((category) => [category.id, category])),
-            ),
-        );
+        setDragged(dragItemOf(String(active.id), ebooks, selected, categories));
         // A long press would otherwise open the context menu mid-drag.
         window.addEventListener('contextmenu', preventDefault);
     };
@@ -200,6 +202,7 @@ export function EbookTree({
         selecting,
         selected,
         dragging: dragged !== null,
+        draggedEbookIds,
         acceptsDrop,
         onToggleGroup: toggle,
         onToggleSelected,
@@ -253,7 +256,7 @@ export function EbookTree({
                     </p>
                 )}
                 <GroupList groups={groups} {...rows} />
-                {dragged?.kind === 'ebook' && !hasUncategorized ? (
+                {dragged?.kind === 'ebooks' && !hasUncategorized ? (
                     <DropZone
                         target={UNCATEGORIZED}
                         icon="folder"
@@ -279,6 +282,8 @@ interface RowsProps {
     readonly selected: ReadonlySet<string>;
     /** Whether something is being dragged. */
     readonly dragging: boolean;
+    /** The e-books being dragged; empty while a category is. */
+    readonly draggedEbookIds: ReadonlySet<string>;
     /** Whether the target takes what is being dragged. */
     readonly acceptsDrop: (target: TreeDropTarget) => boolean;
     readonly onToggleGroup: (key: string) => void;
@@ -372,7 +377,7 @@ function GroupHeader({
         id:
             category === null
                 ? dropTargetId(target)
-                : dragItemId({ kind: 'category', category }),
+                : categoryDragId(category.id),
         disabled: selecting || category === null,
     });
 
@@ -423,16 +428,17 @@ function EbookRow({
     statusNames,
     selecting,
     selected,
+    draggedEbookIds,
     onToggleSelected,
 }: RowsProps & {
     readonly ebook: Ebook;
     readonly depthStyle: CSSProperties;
 }): ReactElement {
     const { t } = useLingui();
-    const { setNodeRef, isDragging, listeners } = useDraggable({
-        id: dragItemId({ kind: 'ebook', ebook }),
-        disabled: selecting,
+    const { setNodeRef, listeners } = useDraggable({
+        id: ebookDragId(ebook.id),
     });
+    const isDragged = draggedEbookIds.has(ebook.id);
     const title = ebook.title;
     const status =
         ebook.statusId === null ? undefined : statusNames.get(ebook.statusId);
@@ -456,11 +462,16 @@ function EbookRow({
 
         return (
             <label
+                ref={setNodeRef}
                 className={classNames(
                     styles.ebook,
                     isSelected && styles.selected,
+                    isDragged && styles.dragged,
                 )}
                 style={depthStyle}
+                // The browser's own drag of the cover would take over.
+                onDragStart={preventNativeDrag}
+                {...listeners}
             >
                 <input
                     type="checkbox"
@@ -484,7 +495,7 @@ function EbookRow({
             ref={setNodeRef}
             to="/book/$slug"
             params={{ slug: ebook.slug }}
-            className={classNames(styles.ebook, isDragging && styles.dragged)}
+            className={classNames(styles.ebook, isDragged && styles.dragged)}
             style={depthStyle}
             draggable={false}
             // The browser's own drag of a link or its cover would take over.
@@ -534,13 +545,37 @@ function DragPreview({ item }: { readonly item: TreeDragItem }): ReactElement {
     return (
         <div className={styles.dragPreview}>
             <Icon
-                name={item.kind === 'ebook' ? 'auto_stories' : 'folder'}
+                name={item.kind === 'ebooks' ? 'auto_stories' : 'folder'}
                 size={CHEVRON_SIZE}
             />
             <span className={styles.dragPreviewName}>
-                {item.kind === 'ebook' ? item.ebook.title : item.category.name}
+                {item.kind === 'ebooks' ? (
+                    <DraggedEbooksName ebooks={item.ebooks} />
+                ) : (
+                    item.category.name
+                )}
             </span>
         </div>
+    );
+}
+
+/** The title of a single e-book, or how many there are. */
+function DraggedEbooksName({
+    ebooks,
+}: {
+    readonly ebooks: readonly Ebook[];
+}): ReactNode {
+    const [first] = ebooks;
+
+    return ebooks.length === 1 && first !== undefined ? (
+        first.title
+    ) : (
+        <Plural
+            id="catalog.tree.draggedBooks"
+            value={ebooks.length}
+            one="# book"
+            other="# books"
+        />
     );
 }
 
@@ -548,7 +583,7 @@ function preventDefault(event: Event): void {
     event.preventDefault();
 }
 
-function preventNativeDrag(event: DragEvent<HTMLAnchorElement>): void {
+function preventNativeDrag(event: DragEvent<HTMLElement>): void {
     event.preventDefault();
 }
 

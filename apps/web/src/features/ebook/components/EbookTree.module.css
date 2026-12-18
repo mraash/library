@@ -33,7 +33,7 @@
 /* Rows are dragged: no text selection, no long-press callout, and a press
    held still on a touch screen starts a drag while a swipe still scrolls. */
 .group,
-a.ebook {
+.ebook {
     -webkit-touch-callout: none;
     touch-action: manipulation;
     user-select: none;

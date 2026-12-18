@@ -2,7 +2,8 @@ import type { Category, Ebook } from '@coorpus/rest-contract';
 
 /** What can be dragged in the tree view. */
 export type TreeDragItem =
-    | { readonly kind: 'ebook'; readonly ebook: Ebook }
+    /** One e-book, or every selected one; never empty. */
+    | { readonly kind: 'ebooks'; readonly ebooks: readonly Ebook[] }
     | { readonly kind: 'category'; readonly category: Category };
 
 /** Where it can be dropped. */
@@ -18,11 +19,14 @@ const CATEGORY_ID_PREFIX = 'category:';
 const UNCATEGORIZED_TARGET_ID = 'uncategorized';
 const TOP_LEVEL_TARGET_ID = 'top-level';
 
-/** The id an item is dragged under. */
-export function dragItemId(item: TreeDragItem): string {
-    return item.kind === 'ebook'
-        ? `${EBOOK_ID_PREFIX}${item.ebook.id}`
-        : `${CATEGORY_ID_PREFIX}${item.category.id}`;
+/** The id an e-book's row is dragged under. */
+export function ebookDragId(ebookId: string): string {
+    return `${EBOOK_ID_PREFIX}${ebookId}`;
+}
+
+/** The id a category's header is dragged under. */
+export function categoryDragId(categoryId: string): string {
+    return `${CATEGORY_ID_PREFIX}${categoryId}`;
 }
 
 /** The id a target is dropped on under. */
@@ -37,20 +41,38 @@ export function dropTargetId(target: TreeDropTarget): string {
     }
 }
 
-/** The item dragged under the id; null when it is no longer there. */
+/**
+ * The item dragged under the id; null when it is no longer there. A
+ * selected e-book takes every other selected one in the tree with it; an
+ * e-book that is not selected goes alone.
+ */
 export function dragItemOf(
     id: string,
-    ebooks: ReadonlyMap<string, Ebook>,
-    categories: ReadonlyMap<string, Category>,
+    ebooks: readonly Ebook[],
+    selected: ReadonlySet<string>,
+    categories: readonly Category[],
 ): TreeDragItem | null {
     if (id.startsWith(EBOOK_ID_PREFIX)) {
-        const ebook = ebooks.get(id.slice(EBOOK_ID_PREFIX.length));
+        const ebookId = id.slice(EBOOK_ID_PREFIX.length);
+        const ebook = ebooks.find((candidate) => candidate.id === ebookId);
 
-        return ebook === undefined ? null : { kind: 'ebook', ebook };
+        if (ebook === undefined) {
+            return null;
+        }
+
+        return {
+            kind: 'ebooks',
+            ebooks: selected.has(ebookId)
+                ? ebooks.filter((candidate) => selected.has(candidate.id))
+                : [ebook],
+        };
     }
 
     if (id.startsWith(CATEGORY_ID_PREFIX)) {
-        const category = categories.get(id.slice(CATEGORY_ID_PREFIX.length));
+        const categoryId = id.slice(CATEGORY_ID_PREFIX.length);
+        const category = categories.find(
+            (candidate) => candidate.id === categoryId,
+        );
 
         return category === undefined ? null : { kind: 'category', category };
     }
@@ -88,22 +110,25 @@ export function destinationOf(target: TreeDropTarget): string | null {
 
 /**
  * Whether dropping the item on the target changes something the API
- * accepts. An e-book goes to another category or to none; a category goes
- * under another category or to the top level, never under itself or one
- * of its sub-categories, nor beside a sibling of the same name.
+ * accepts. E-books go to another category or to none, as long as one of
+ * them is not there yet; a category goes under another category or to the
+ * top level, never under itself or one of its sub-categories, nor beside
+ * a sibling of the same name.
  */
 export function canDrop(
     item: TreeDragItem,
     target: TreeDropTarget,
     categories: readonly Category[],
 ): boolean {
-    if (item.kind === 'ebook') {
+    if (item.kind === 'ebooks') {
         if (target.kind === 'topLevel') {
             return false;
         }
 
-        return (
-            destinationOf(target) !== currentCategoryOf(item.ebook, categories)
+        const destination = destinationOf(target);
+
+        return item.ebooks.some(
+            (ebook) => currentCategoryOf(ebook, categories) !== destination,
         );
     }
 

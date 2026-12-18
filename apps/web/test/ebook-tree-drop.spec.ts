@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
     canDrop,
-    dragItemId,
+    categoryDragId,
     dragItemOf,
     dropTargetId,
     dropTargetOf,
+    ebookDragId,
     type TreeDragItem,
     type TreeDropTarget,
 } from '../src/features/ebook/ebook-tree-drop';
@@ -61,17 +62,18 @@ function into(categoryId: string): TreeDropTarget {
     return { kind: 'category', categoryId };
 }
 
+function movingEbooks(...ebooks: readonly Ebook[]): TreeDragItem {
+    return { kind: 'ebooks', ebooks };
+}
+
 function moving(moved: Category): TreeDragItem {
     return { kind: 'category', category: moved };
 }
 
 describe('tree drops', () => {
     describe('of an e-book', () => {
-        const inPhysics: TreeDragItem = {
-            kind: 'ebook',
-            ebook: ebook('a', 'physics'),
-        };
-        const inNone: TreeDragItem = { kind: 'ebook', ebook: ebook('b', null) };
+        const inPhysics = movingEbooks(ebook('a', 'physics'));
+        const inNone = movingEbooks(ebook('b', null));
 
         it('go to another category or to none', () => {
             expect(canDrop(inPhysics, into('history'), CATEGORIES)).toBe(true);
@@ -85,16 +87,36 @@ describe('tree drops', () => {
         });
 
         it('count a deleted category as none', () => {
-            const orphan: TreeDragItem = {
-                kind: 'ebook',
-                ebook: ebook('c', 'deleted'),
-            };
+            const orphan = movingEbooks(ebook('c', 'deleted'));
 
             expect(canDrop(orphan, UNCATEGORIZED, CATEGORIES)).toBe(false);
         });
 
         it('never go to the top level', () => {
             expect(canDrop(inPhysics, TOP_LEVEL, CATEGORIES)).toBe(false);
+        });
+    });
+
+    describe('of several e-books', () => {
+        it('go where at least one of them is not yet', () => {
+            const mixed = movingEbooks(
+                ebook('a', 'physics'),
+                ebook('b', 'history'),
+            );
+
+            expect(canDrop(mixed, into('physics'), CATEGORIES)).toBe(true);
+            expect(canDrop(mixed, into('history'), CATEGORIES)).toBe(true);
+            expect(canDrop(mixed, UNCATEGORIZED, CATEGORIES)).toBe(true);
+            expect(canDrop(mixed, TOP_LEVEL, CATEGORIES)).toBe(false);
+        });
+
+        it('change nothing on the group all of them are in', () => {
+            const together = movingEbooks(
+                ebook('a', 'physics'),
+                ebook('b', 'physics'),
+            );
+
+            expect(canDrop(together, into('physics'), CATEGORIES)).toBe(false);
         });
     });
 
@@ -135,17 +157,53 @@ describe('tree drops', () => {
         });
     });
 
-    it('find items and targets again by their ids', () => {
-        const item: TreeDragItem = { kind: 'ebook', ebook: ebook('a', null) };
-        const ebooks = new Map([['a', item.ebook]]);
-        const categories = new Map([['physics', PHYSICS]]);
+    describe('find the dragged item by its id', () => {
+        const a = ebook('a', null);
+        const b = ebook('b', 'physics');
+        const c = ebook('c', 'history');
+        const ebooks = [a, b, c];
 
-        expect(dragItemOf(dragItemId(item), ebooks, categories)).toEqual(item);
-        expect(
-            dragItemOf(dragItemId(moving(PHYSICS)), ebooks, categories),
-        ).toEqual(moving(PHYSICS));
-        expect(dragItemOf('ebook:gone', ebooks, categories)).toBeNull();
+        it('as a single e-book when none is selected', () => {
+            expect(
+                dragItemOf(ebookDragId('a'), ebooks, new Set(), CATEGORIES),
+            ).toEqual(movingEbooks(a));
+        });
 
+        it('as every selected e-book in the tree when it is selected', () => {
+            const selected = new Set(['c', 'a', 'filtered-out']);
+
+            expect(
+                dragItemOf(ebookDragId('c'), ebooks, selected, CATEGORIES),
+            ).toEqual(movingEbooks(a, c));
+        });
+
+        it('as itself alone when only others are selected', () => {
+            const selected = new Set(['a', 'c']);
+
+            expect(
+                dragItemOf(ebookDragId('b'), ebooks, selected, CATEGORIES),
+            ).toEqual(movingEbooks(b));
+        });
+
+        it('as a category', () => {
+            expect(
+                dragItemOf(
+                    categoryDragId('physics'),
+                    ebooks,
+                    new Set(),
+                    CATEGORIES,
+                ),
+            ).toEqual(moving(PHYSICS));
+        });
+
+        it('as nothing when it is gone', () => {
+            expect(
+                dragItemOf(ebookDragId('gone'), ebooks, new Set(), CATEGORIES),
+            ).toBeNull();
+        });
+    });
+
+    it('find targets again by their ids', () => {
         for (const target of [into('physics'), UNCATEGORIZED, TOP_LEVEL]) {
             expect(dropTargetOf(dropTargetId(target))).toEqual(target);
         }

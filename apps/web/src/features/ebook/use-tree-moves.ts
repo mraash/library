@@ -1,4 +1,4 @@
-import type { Category, Ebook } from '@coorpus/rest-contract';
+import type { BulkEditChange, Category, Ebook } from '@coorpus/rest-contract';
 import { type QueryClient, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -9,7 +9,7 @@ import {
     CATEGORIES_QUERY_KEY,
     invalidateOrganization,
 } from '../organization/organization.queries';
-import { updateEbook } from './ebook.api';
+import { bulkEditEbooks } from './ebook.api';
 import { ALL_EBOOKS_QUERY_KEY } from './ebook.queries';
 import {
     destinationOf,
@@ -44,8 +44,8 @@ export function useTreeMoves(): TreeMoves {
         setError(null);
 
         try {
-            if (item.kind === 'ebook') {
-                await moveEbook(queryClient, item.ebook.id, destination);
+            if (item.kind === 'ebooks') {
+                await moveEbooks(queryClient, item.ebooks, destination);
             } else {
                 await moveCategory(queryClient, item.category.id, destination);
             }
@@ -60,21 +60,35 @@ export function useTreeMoves(): TreeMoves {
     return { error, move };
 }
 
-async function moveEbook(
+/** All of them move or none does. Those already there are left alone. */
+async function moveEbooks(
     queryClient: QueryClient,
-    id: string,
+    moved: readonly Ebook[],
     categoryId: string | null,
 ): Promise<void> {
+    const ids = new Set(
+        moved
+            .filter((ebook) => ebook.categoryId !== categoryId)
+            .map((ebook) => ebook.id),
+    );
+    const change: BulkEditChange =
+        categoryId === null
+            ? { field: 'category', operation: 'clear' }
+            : { field: 'category', operation: 'set', value: categoryId };
+
     await optimistically(
         queryClient,
         ALL_EBOOKS_QUERY_KEY,
         (ebooks: readonly Ebook[]) =>
             ebooks.map((ebook) =>
-                ebook.id === id ? { ...ebook, categoryId } : ebook,
+                ids.has(ebook.id) ? { ...ebook, categoryId } : ebook,
             ),
         () =>
             sessionStore.authorizedRequest((accessToken) =>
-                updateEbook(id, { categoryId }, accessToken),
+                bulkEditEbooks(
+                    { ids: [...ids], changes: [change] },
+                    accessToken,
+                ),
             ),
     );
 }
