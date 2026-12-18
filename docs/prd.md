@@ -28,7 +28,7 @@ Serves 2-5 test users.
 - **E-04. Support for multiple file formats.**
 - **E-05. Metadata CRUD.**
 - **E-06. Empty e-book.**
-- **E-07. Multiple variants of a single e-book.**
+- **E-07. Additional files, variants and links.**
 - **E-08. E-book grouping.**
 - **E-09. Interface customization.**
 - **E-10. MCP connector.**
@@ -106,11 +106,19 @@ Serves 2-10 test users.
 - When both the e-book and the file have a cover, choose which one to keep; when only one has a cover, that one is kept
   - a saved cover that is kept is written into the attached file, as when changing the cover (E-05); for a pdf, a choice between Replace and Add
 
-#### E-07. Multiple variants of a single e-book
-- Add one or several sub-books under base e-book (e.g. in different languages, translations or file formats)
-- Choose which metadata is inherited from the base e-book
-- Edit the sub-book metadata that is not inherited
-- NOTE: complete this section after 4.1.
+#### E-07. Additional files, variants and links
+- Additional files: several files of one e-book, e.g. in pdf and fb2
+  - An e-book has one primary file; every other file of the e-book is an additional file
+  - Add an additional file to an e-book
+  - Make an additional file the primary one; the current primary file becomes an additional file
+  - A metadata change is written into every file of the e-book
+- Variants: one or several sub-books under a base e-book (e.g. in different languages or translations)
+  - Choose which metadata is inherited from the base e-book
+  - Edit the sub-book metadata that is not inherited
+  - Variants do not appear in the catalog
+- Links: links from an e-book to other e-books, for when each of them, e.g. each translation of one book, should appear in the catalog
+  - Links are shown on the e-book's page, next to its variants
+  - Links have no other function
 
 #### E-08. E-book grouping
 - NOTE: complete this section after 4.1.
