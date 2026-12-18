@@ -69,6 +69,9 @@ Serves 2-10 test users.
 - Single: view; edit; delete
 - List: browse the catalog; filter and sort by metadata; search by title
 - Download one or several e-books
+- See in Settings how much storage the user's e-book files take up, out of the limit
+- A user's e-book files may take up at most 15 GB together; a file that does not fit is refused. Cover images are not counted.
+- NOTE: the 15 GB limit is provisional.
 
 #### E-03. E-book organization
 - Build a category tree
@@ -126,6 +129,7 @@ Serves 2-10 test users.
 #### E-09. Interface customization
 - Choose the theme: light, dark, or system
 - Choose the interface language: English, Russian, Latvian or Latin
+- Both can be chosen in Settings and, before logging in, on the log-in and sign-up pages
 - Both choices are not synchronized between devices
 
 #### E-10. MCP connector
