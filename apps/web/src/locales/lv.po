@@ -14,7 +14,7 @@ msgstr "— Augšējais līmenis —"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ebooks.length
-#: src/features/ebook/components/EbookTree.tsx:575
+#: src/features/ebook/components/EbookTree.tsx:556
 msgid "catalog.tree.draggedBooks"
 msgstr "{0, plural, zero {# grāmatu} one {# grāmata} other {# grāmatas}}"
 
@@ -135,7 +135,7 @@ msgstr "Pievienot apakškategoriju kategorijai “{name}”"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:128
 #: src/features/ebook/components/CatalogEmptyState.tsx:39
-#: src/features/ebook/pages/EbookListPage.tsx:228
+#: src/features/ebook/pages/EbookListPage.tsx:255
 msgid "catalog.addEbooks"
 msgstr "Pievienot grāmatas"
 
@@ -329,7 +329,7 @@ msgstr "Atcelt"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BackToCatalog.tsx:38
 #: src/features/ebook/pages/EbookCreatePage.tsx:93
-#: src/features/ebook/pages/EbookListPage.tsx:177
+#: src/features/ebook/pages/EbookListPage.tsx:204
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
 msgstr "Katalogs"
@@ -393,7 +393,7 @@ msgid "common.close"
 msgstr "Aizvērt"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:245
+#: src/features/ebook/components/EbookTree.tsx:257
 msgid "catalog.tree.collapseAll"
 msgstr "Sakļaut visu"
 
@@ -652,7 +652,7 @@ msgid "auth.resetPassword.text"
 msgstr "Ievadiet e-pastu, ko izmantojat Library. Mēs nosūtīsim saiti jaunas paroles iestatīšanai."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:249
+#: src/features/ebook/components/EbookTree.tsx:261
 msgid "catalog.tree.expandAll"
 msgstr "Izvērst visu"
 
@@ -707,7 +707,7 @@ msgid "auth.forgotPassword"
 msgstr "Aizmirsāt paroli?"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTable.tsx:95
+#: src/features/ebook/components/EbookTable.tsx:105
 #: src/features/ebook/components/FilterConditions.tsx:154
 msgid "common.format"
 msgstr "Formāts"
@@ -839,7 +839,7 @@ msgstr "Saraksts"
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
-#: src/features/ebook/pages/EbookListPage.tsx:284
+#: src/features/ebook/pages/EbookListPage.tsx:291
 #: src/features/metadata/pages/FieldListPage.tsx:92
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
@@ -876,7 +876,7 @@ msgid "common.moreActions"
 msgstr "Citas darbības"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:229
+#: src/features/ebook/components/EbookTree.tsx:241
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Pārvietot uz augšējo līmeni"
 
@@ -937,7 +937,7 @@ msgid "field.delete.noValues"
 msgstr "Nevienai grāmatai šajā laukā nav vērtības. To nevar atsaukt."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:296
+#: src/features/ebook/pages/EbookListPage.tsx:303
 msgid "catalog.noMatches"
 msgstr "Meklēšanai vai filtram neatbilst neviena grāmata."
 
@@ -1188,7 +1188,7 @@ msgid "ebook.attach.savedCover"
 msgstr "Saglabātais vāks"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:211
+#: src/features/ebook/pages/EbookListPage.tsx:238
 msgid "common.search"
 msgstr "Meklēt"
 
@@ -1209,14 +1209,12 @@ msgid "catalog.select"
 msgstr "Atlasīt"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookGrid.tsx:71
-#: src/features/ebook/components/EbookTable.tsx:146
-#: src/features/ebook/components/EbookTree.tsx:480
+#: src/features/ebook/components/SelectableEbookLink.tsx:47
 msgid "selection.selectEbook"
 msgstr "Atlasīt “{title}”"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTable.tsx:60
+#: src/features/ebook/components/EbookTable.tsx:69
 msgid "selection.selectAll"
 msgstr "Atlasīt visas"
 
@@ -1428,8 +1426,8 @@ msgid "common.type"
 msgstr "Tips"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:265
-#: src/features/ebook/components/EbookTree.tsx:418
+#: src/features/ebook/components/EbookTree.tsx:277
+#: src/features/ebook/components/EbookTree.tsx:430
 msgid "catalog.tree.uncategorized"
 msgstr "Bez kategorijas"
 

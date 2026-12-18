@@ -46,6 +46,13 @@ import {
     triggerDownload,
 } from '../ebook.api';
 import { ALL_EBOOKS_QUERY_KEY } from '../ebook.queries';
+import {
+    applyGesture,
+    type EbookSelection,
+    EMPTY_SELECTION,
+    type SelectEbook,
+} from '../ebook-selection';
+import { useClearSelection } from '../use-clear-selection';
 import styles from './EbookListPage.module.css';
 
 export function EbookListPage(): ReactElement {
@@ -55,7 +62,8 @@ export function EbookListPage(): ReactElement {
     const [chosenFilter, setChosenFilter] =
         useState<CatalogFilter>(readStoredFilter);
     const [selecting, setSelecting] = useState(false);
-    const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+    const [selection, setSelection] = useState<EbookSelection>(EMPTY_SELECTION);
+    const selected = selection.ids;
     const [adding, setAdding] = useState(false);
     const [bulkEditing, setBulkEditing] = useState(false);
     const [bulkEditField, setBulkEditField] = useState<
@@ -123,29 +131,25 @@ export function EbookListPage(): ReactElement {
 
     const changeSelecting = (next: boolean): void => {
         setSelecting(next);
-        setSelected(new Set());
+        setSelection(EMPTY_SELECTION);
     };
 
-    const toggleSelected = (id: string): void => {
-        setSelected((current) => {
-            const next = new Set(current);
+    useClearSelection(selecting, () => {
+        changeSelecting(false);
+    });
 
-            if (next.has(id)) {
-                next.delete(id);
-            } else {
-                next.add(id);
-            }
-
-            return next;
-        });
+    const selectEbook: SelectEbook = (id, gesture, order) => {
+        // A click with Ctrl or Shift selects outside select mode too.
+        setSelecting(true);
+        setSelection((current) => applyGesture(current, id, gesture, order));
     };
 
     const toggleAll = (): void => {
         const ids = items?.map((ebook) => ebook.id) ?? [];
 
-        setSelected((current) => {
-            const allSelected = ids.every((id) => current.has(id));
-            const next = new Set(current);
+        setSelection((current) => {
+            const allSelected = ids.every((id) => current.ids.has(id));
+            const next = new Set(current.ids);
 
             for (const id of ids) {
                 if (allSelected) {
@@ -155,7 +159,7 @@ export function EbookListPage(): ReactElement {
                 }
             }
 
-            return next;
+            return { ...current, ids: next };
         });
     };
 
@@ -166,6 +170,29 @@ export function EbookListPage(): ReactElement {
             ),
         );
     };
+
+    const showsTree =
+        view === 'tree' && items !== undefined && items.length > 0;
+    const selectionBar = selecting ? (
+        <SelectionBar
+            count={selected.size}
+            onEdit={() => {
+                startBulkEdit(undefined);
+            }}
+            onSetStatus={() => {
+                startBulkEdit('status');
+            }}
+            onSetCategory={() => {
+                startBulkEdit('category');
+            }}
+            onDownload={() => {
+                void downloadSelected();
+            }}
+            onClose={() => {
+                changeSelecting(false);
+            }}
+        />
+    ) : null;
 
     const catalogIsEmpty =
         items?.length === 0 && search === '' && conditions.length === 0;
@@ -253,32 +280,12 @@ export function EbookListPage(): ReactElement {
                     }}
                 />
             ) : (
-                <main
-                    className={classNames(
-                        styles.content,
-                        (view === 'list' || selecting) && styles.listContent,
+                <main className={styles.content}>
+                    {showsTree ? null : (
+                        <div className={styles.selectionRow}>
+                            {selectionBar}
+                        </div>
                     )}
-                >
-                    {selecting ? (
-                        <SelectionBar
-                            count={selected.size}
-                            onEdit={() => {
-                                startBulkEdit(undefined);
-                            }}
-                            onSetStatus={() => {
-                                startBulkEdit('status');
-                            }}
-                            onSetCategory={() => {
-                                startBulkEdit('category');
-                            }}
-                            onDownload={() => {
-                                void downloadSelected();
-                            }}
-                            onClose={() => {
-                                changeSelecting(false);
-                            }}
-                        />
-                    ) : null}
                     {isPending ? (
                         <p className={styles.notice}>
                             <Trans id="common.loading">Loading…</Trans>
@@ -304,16 +311,17 @@ export function EbookListPage(): ReactElement {
                                     sort={sort}
                                     selecting={selecting}
                                     selected={selected}
-                                    onToggleSelected={toggleSelected}
+                                    onSelect={selectEbook}
                                     onToggleAll={toggleAll}
                                 />
                             ) : null}
-                            {items.length > 0 && view === 'tree' ? (
+                            {showsTree ? (
                                 <EbookTree
                                     ebooks={items}
                                     selecting={selecting}
                                     selected={selected}
-                                    onToggleSelected={toggleSelected}
+                                    onSelect={selectEbook}
+                                    selectionBar={selectionBar}
                                 />
                             ) : null}
                             {items.length > 0 && view === 'grid' ? (
@@ -321,7 +329,7 @@ export function EbookListPage(): ReactElement {
                                     ebooks={items}
                                     selecting={selecting}
                                     selected={selected}
-                                    onToggleSelected={toggleSelected}
+                                    onSelect={selectEbook}
                                 />
                             ) : null}
                         </>

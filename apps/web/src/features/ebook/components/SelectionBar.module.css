@@ -1,13 +1,15 @@
 .bar {
     display: flex;
-    height: 44px;
+    height: 32px;
+    min-width: 0;
+    flex: 1;
     align-items: center;
     gap: 4px;
-    margin-bottom: 8px;
-    padding: 0 6px 0 14px;
-    border-radius: var(--radius-panel);
-    background: var(--color-ink);
-    color: var(--color-bg);
+    padding: 0 3px 0 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-control);
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
     font-size: 13px;
 }
 
@@ -19,7 +21,7 @@
 
 .action {
     display: inline-flex;
-    height: 30px;
+    height: 26px;
     flex: none;
     align-items: center;
     gap: 6px;
@@ -34,7 +36,7 @@
 }
 
 .action:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--color-bg) 14%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
 }
 
 .action:disabled {
@@ -47,12 +49,12 @@
 }
 
 .action:focus-visible {
-    outline: 2px solid var(--color-bg);
+    outline: 2px solid var(--color-accent);
     outline-offset: -2px;
 }
 
 .iconOnly {
-    width: 30px;
+    width: 26px;
     justify-content: center;
     padding: 0;
 }
@@ -61,7 +63,7 @@
     width: 1px;
     height: 20px;
     margin: 0 4px;
-    background: color-mix(in srgb, var(--color-bg) 30%, transparent);
+    background: var(--color-strong);
 }
 
 @media (width < 1024px) {

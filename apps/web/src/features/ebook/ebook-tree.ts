@@ -83,6 +83,19 @@ export function buildEbookTree(
           ];
 }
 
+/** The ids of the e-books in open groups, from top to bottom. */
+export function shownEbookIds(
+    groups: readonly EbookTreeGroup[],
+    collapsed: ReadonlySet<string>,
+): string[] {
+    return groups
+        .filter((group) => !collapsed.has(group.key))
+        .flatMap((group) => [
+            ...shownEbookIds(group.children, collapsed),
+            ...group.ebooks.map((ebook) => ebook.id),
+        ]);
+}
+
 /** The keys of every group in the tree, nested ones included. */
 export function groupKeys(groups: readonly EbookTreeGroup[]): string[] {
     return groups.flatMap((group) => [group.key, ...groupKeys(group.children)]);

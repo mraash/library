@@ -1,96 +1,64 @@
 import type { Ebook } from '@coorpus/rest-contract';
-import { useLingui } from '@lingui/react/macro';
-import { Link } from '@tanstack/react-router';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
-import choiceStyles from '../../../ui/Choice.module.css';
+import type { SelectEbook, SelectGesture } from '../ebook-selection';
 import { EbookCover } from './EbookCover';
 import styles from './EbookGrid.module.css';
+import { SelectableEbookLink } from './SelectableEbookLink';
 
 interface EbookGridProps {
     readonly ebooks: readonly Ebook[];
     /** In select mode a card toggles its selection instead of opening. */
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
-    readonly onToggleSelected: (id: string) => void;
+    /** Also called outside select mode, for a click with Ctrl or Shift. */
+    readonly onSelect: SelectEbook;
 }
 
 export function EbookGrid({
     ebooks,
     selecting,
     selected,
-    onToggleSelected,
+    onSelect,
 }: EbookGridProps): ReactElement {
+    const select = (id: string, gesture: SelectGesture): void => {
+        onSelect(
+            id,
+            gesture,
+            ebooks.map((ebook) => ebook.id),
+        );
+    };
+
     return (
         <ul className={styles.grid}>
             {ebooks.map((ebook) => (
                 <li key={ebook.id}>
-                    {selecting ? (
-                        <SelectableCard
-                            ebook={ebook}
-                            selected={selected.has(ebook.id)}
-                            onToggle={() => {
-                                onToggleSelected(ebook.id);
-                            }}
-                        />
-                    ) : (
-                        <Link
-                            to="/book/$slug"
-                            params={{ slug: ebook.slug }}
-                            className={styles.card}
-                        >
-                            <CardBody ebook={ebook} />
-                        </Link>
-                    )}
+                    <SelectableEbookLink
+                        ebook={ebook}
+                        selecting={selecting}
+                        selected={selected.has(ebook.id)}
+                        onSelect={(gesture) => {
+                            select(ebook.id, gesture);
+                        }}
+                        className={classNames(
+                            styles.card,
+                            selected.has(ebook.id) && styles.selected,
+                        )}
+                    >
+                        <CardBody ebook={ebook} />
+                    </SelectableEbookLink>
                 </li>
             ))}
         </ul>
     );
 }
 
-interface SelectableCardProps {
-    readonly ebook: Ebook;
-    readonly selected: boolean;
-    readonly onToggle: () => void;
-}
-
-function SelectableCard({
-    ebook,
-    selected,
-    onToggle,
-}: SelectableCardProps): ReactElement {
-    const { t } = useLingui();
-    const title = ebook.title;
-
-    return (
-        <label className={classNames(styles.card, selected && styles.selected)}>
-            <CardBody ebook={ebook}>
-                <input
-                    type="checkbox"
-                    aria-label={t({
-                        id: 'selection.selectEbook',
-                        message: `Select ${title}`,
-                    })}
-                    className={classNames(
-                        choiceStyles.checkbox,
-                        styles.checkbox,
-                    )}
-                    checked={selected}
-                    onChange={onToggle}
-                />
-            </CardBody>
-        </label>
-    );
-}
-
 interface CardBodyProps {
     readonly ebook: Ebook;
-    /** Drawn over the cover, such as the select-mode checkbox. */
-    readonly children?: ReactNode;
 }
 
-function CardBody({ ebook, children }: CardBodyProps): ReactElement {
+function CardBody({ ebook }: CardBodyProps): ReactElement {
     return (
         <>
             <span className={styles.coverFrame}>
@@ -99,7 +67,6 @@ function CardBody({ ebook, children }: CardBodyProps): ReactElement {
                     size="card"
                     className={styles.cover}
                 />
-                {children}
             </span>
             <span className={styles.title}>{ebook.title}</span>
         </>

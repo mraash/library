@@ -4,7 +4,6 @@ import {
     NO_STATUS_LABEL,
 } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Link } from '@tanstack/react-router';
 import type { ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
@@ -20,9 +19,11 @@ import {
     useOrganizationLabels,
 } from '../../organization/organization-fields';
 import type { CatalogSort } from '../catalog';
+import type { SelectEbook, SelectGesture } from '../ebook-selection';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTable.module.css';
 import { FormatBadge } from './FormatBadge';
+import { SelectableEbookLink } from './SelectableEbookLink';
 
 const SORT_ARROW_SIZE = 14;
 
@@ -32,7 +33,8 @@ interface EbookTableProps {
     /** In select mode a row toggles its selection instead of opening. */
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
-    readonly onToggleSelected: (id: string) => void;
+    /** Also called outside select mode, for a click with Ctrl or Shift. */
+    readonly onSelect: SelectEbook;
     readonly onToggleAll: () => void;
 }
 
@@ -42,7 +44,7 @@ export function EbookTable({
     sort,
     selecting,
     selected,
-    onToggleSelected,
+    onSelect,
     onToggleAll,
 }: EbookTableProps): ReactElement {
     const { t } = useLingui();
@@ -50,10 +52,17 @@ export function EbookTable({
     const selectedCount = ebooks.filter((ebook) =>
         selected.has(ebook.id),
     ).length;
+    const select = (id: string, gesture: SelectGesture): void => {
+        onSelect(
+            id,
+            gesture,
+            ebooks.map((ebook) => ebook.id),
+        );
+    };
 
     return (
-        <div className={classNames(selecting && styles.selecting)}>
-            <div className={styles.row}>
+        <div>
+            <div className={classNames(styles.row, styles.headings)}>
                 {selecting ? (
                     <input
                         type="checkbox"
@@ -74,8 +83,9 @@ export function EbookTable({
                         }}
                         onChange={onToggleAll}
                     />
-                ) : null}
-                <span />
+                ) : (
+                    <span />
+                )}
                 <Heading field="title" sort={sort}>
                     {defaultFieldName('title')}
                 </Heading>
@@ -98,61 +108,24 @@ export function EbookTable({
             <ul className={styles.table}>
                 {ebooks.map((ebook) => (
                     <li key={ebook.id}>
-                        {selecting ? (
-                            <SelectableRow
-                                ebook={ebook}
-                                labels={labels}
-                                selected={selected.has(ebook.id)}
-                                onToggle={() => {
-                                    onToggleSelected(ebook.id);
-                                }}
-                            />
-                        ) : (
-                            <Link
-                                to="/book/$slug"
-                                params={{ slug: ebook.slug }}
-                                className={styles.row}
-                            >
-                                <RowCells ebook={ebook} labels={labels} />
-                            </Link>
-                        )}
+                        <SelectableEbookLink
+                            ebook={ebook}
+                            selecting={selecting}
+                            selected={selected.has(ebook.id)}
+                            onSelect={(gesture) => {
+                                select(ebook.id, gesture);
+                            }}
+                            className={classNames(
+                                styles.row,
+                                selected.has(ebook.id) && styles.selected,
+                            )}
+                        >
+                            <RowCells ebook={ebook} labels={labels} />
+                        </SelectableEbookLink>
                     </li>
                 ))}
             </ul>
         </div>
-    );
-}
-
-interface SelectableRowProps {
-    readonly ebook: Ebook;
-    readonly labels: OrganizationLabels;
-    readonly selected: boolean;
-    readonly onToggle: () => void;
-}
-
-function SelectableRow({
-    ebook,
-    labels,
-    selected,
-    onToggle,
-}: SelectableRowProps): ReactElement {
-    const { t } = useLingui();
-    const title = ebook.title;
-
-    return (
-        <label className={classNames(styles.row, selected && styles.selected)}>
-            <input
-                type="checkbox"
-                aria-label={t({
-                    id: 'selection.selectEbook',
-                    message: `Select ${title}`,
-                })}
-                className={choiceStyles.checkbox}
-                checked={selected}
-                onChange={onToggle}
-            />
-            <RowCells ebook={ebook} labels={labels} />
-        </label>
     );
 }
 

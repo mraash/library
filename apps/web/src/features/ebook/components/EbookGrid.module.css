@@ -16,6 +16,8 @@
     color: inherit;
     text-decoration: none;
     cursor: pointer;
+    /* A click with Shift selects cards, not the text between two clicks. */
+    user-select: none;
 }
 
 .card:focus-visible {
@@ -32,16 +34,20 @@
     max-width: 136px;
 }
 
-.selected .cover {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+/* Coloured past its edges by a shadow, so that the cards stay in place. */
+.selected {
+    border-radius: 1px;
+    background: var(--color-accent-soft);
+    box-shadow: 0 0 0 6px var(--color-accent-soft);
 }
 
-/* Bottom left, where the design's covers carry the author line. */
-.checkbox {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
+.selected .cover {
+    outline: 2px solid var(--color-accent);
+}
+
+/* The usual focus ring has the colour of the selection. */
+.selected:focus-visible .cover {
+    box-shadow: 0 0 0 5px var(--color-accent);
 }
 
 .title {

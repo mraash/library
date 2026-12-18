@@ -19,11 +19,14 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 24px;
+    padding: 12px 24px 24px;
 }
 
-.listContent {
-    padding-top: 12px;
+/* Keeps its height while empty, so that select mode moves nothing. */
+.selectionRow {
+    display: flex;
+    min-height: 32px;
+    margin-bottom: 8px;
 }
 
 .notice {
@@ -39,6 +42,11 @@
 @media (width < 1024px) {
     .content {
         padding: 16px 12px;
+    }
+
+    /* The phone layout has no button that turns select mode on. */
+    .selectionRow:empty {
+        display: none;
     }
 }
 

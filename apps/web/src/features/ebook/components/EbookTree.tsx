@@ -15,7 +15,6 @@ import {
     useSensors,
 } from '@dnd-kit/core';
 import { Plural, useLingui } from '@lingui/react/macro';
-import { Link } from '@tanstack/react-router';
 import {
     type CSSProperties,
     type DragEvent,
@@ -27,11 +26,16 @@ import {
 
 import { classNames } from '../../../lib/class-names';
 import { Button } from '../../../ui/Button';
-import choiceStyles from '../../../ui/Choice.module.css';
 import { Icon, type IconName } from '../../../ui/Icon';
 import { useCategories } from '../../organization/organization.queries';
 import { useOrganizationLabels } from '../../organization/organization-fields';
-import { buildEbookTree, type EbookTreeGroup, groupKeys } from '../ebook-tree';
+import type { SelectEbook, SelectGesture } from '../ebook-selection';
+import {
+    buildEbookTree,
+    type EbookTreeGroup,
+    groupKeys,
+    shownEbookIds,
+} from '../ebook-tree';
 import {
     canDrop,
     categoryDragId,
@@ -45,6 +49,7 @@ import {
 import { useTreeMoves } from '../use-tree-moves';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTree.module.css';
+import { SelectableEbookLink } from './SelectableEbookLink';
 
 const CHEVRON_SIZE = 18;
 
@@ -72,7 +77,10 @@ interface EbookTreeProps {
     /** In select mode an e-book toggles its selection instead of opening. */
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
-    readonly onToggleSelected: (id: string) => void;
+    /** Also called outside select mode, for a click with Ctrl or Shift. */
+    readonly onSelect: SelectEbook;
+    /** Shown in the row of actions above the tree; null for none. */
+    readonly selectionBar: ReactNode;
 }
 
 /**
@@ -90,7 +98,8 @@ export function EbookTree({
     ebooks,
     selecting,
     selected,
-    onToggleSelected,
+    onSelect,
+    selectionBar,
 }: EbookTreeProps): ReactElement {
     const { t } = useLingui();
     const categories = useCategories().data ?? [];
@@ -158,6 +167,7 @@ export function EbookTree({
         setDragged(dragItemOf(String(active.id), ebooks, selected, categories));
         // A long press would otherwise open the context menu mid-drag.
         window.addEventListener('contextmenu', preventDefault);
+        window.addEventListener('keydown', claimEscape, { capture: true });
     };
 
     const dragOver = ({ over }: DragOverEvent): void => {
@@ -178,6 +188,7 @@ export function EbookTree({
         stopAutoExpand();
         setDragged(null);
         window.removeEventListener('contextmenu', preventDefault);
+        window.removeEventListener('keydown', claimEscape, { capture: true });
         suppressClickAfterDrag();
     };
 
@@ -205,7 +216,9 @@ export function EbookTree({
         draggedEbookIds,
         acceptsDrop,
         onToggleGroup: toggle,
-        onToggleSelected,
+        onSelect: (id, gesture) => {
+            onSelect(id, gesture, shownEbookIds(groups, collapsed));
+        },
     };
 
     return (
@@ -220,6 +233,7 @@ export function EbookTree({
         >
             <div className={styles.tree}>
                 <div className={styles.summary}>
+                    {selectionBar}
                     {dragged?.kind === 'category' ? (
                         <DropZone
                             target={TOP_LEVEL}
@@ -287,7 +301,7 @@ interface RowsProps {
     /** Whether the target takes what is being dragged. */
     readonly acceptsDrop: (target: TreeDropTarget) => boolean;
     readonly onToggleGroup: (key: string) => void;
-    readonly onToggleSelected: (id: string) => void;
+    readonly onSelect: (id: string, gesture: SelectGesture) => void;
 }
 
 function GroupList({
@@ -429,21 +443,39 @@ function EbookRow({
     selecting,
     selected,
     draggedEbookIds,
-    onToggleSelected,
+    onSelect,
 }: RowsProps & {
     readonly ebook: Ebook;
     readonly depthStyle: CSSProperties;
 }): ReactElement {
-    const { t } = useLingui();
     const { setNodeRef, listeners } = useDraggable({
         id: ebookDragId(ebook.id),
     });
     const isDragged = draggedEbookIds.has(ebook.id);
-    const title = ebook.title;
+    const isSelected = selected.has(ebook.id);
     const status =
         ebook.statusId === null ? undefined : statusNames.get(ebook.statusId);
-    const cells = (
-        <>
+
+    return (
+        <SelectableEbookLink
+            ref={setNodeRef}
+            ebook={ebook}
+            selecting={selecting}
+            selected={isSelected}
+            onSelect={(gesture) => {
+                onSelect(ebook.id, gesture);
+            }}
+            className={classNames(
+                styles.ebook,
+                isSelected && styles.selected,
+                isDragged && styles.dragged,
+            )}
+            style={depthStyle}
+            draggable={false}
+            // The browser's own drag of a link or its cover would take over.
+            onDragStart={preventNativeDrag}
+            {...listeners}
+        >
             <EbookCover ebook={ebook} size="mini" />
             <span className={styles.title}>{ebook.title}</span>
             <span className={styles.authors}>
@@ -454,56 +486,7 @@ function EbookRow({
             {status === undefined ? null : (
                 <span className={styles.status}>{status}</span>
             )}
-        </>
-    );
-
-    if (selecting) {
-        const isSelected = selected.has(ebook.id);
-
-        return (
-            <label
-                ref={setNodeRef}
-                className={classNames(
-                    styles.ebook,
-                    isSelected && styles.selected,
-                    isDragged && styles.dragged,
-                )}
-                style={depthStyle}
-                // The browser's own drag of the cover would take over.
-                onDragStart={preventNativeDrag}
-                {...listeners}
-            >
-                <input
-                    type="checkbox"
-                    aria-label={t({
-                        id: 'selection.selectEbook',
-                        message: `Select ${title}`,
-                    })}
-                    className={choiceStyles.checkbox}
-                    checked={isSelected}
-                    onChange={() => {
-                        onToggleSelected(ebook.id);
-                    }}
-                />
-                {cells}
-            </label>
-        );
-    }
-
-    return (
-        <Link
-            ref={setNodeRef}
-            to="/book/$slug"
-            params={{ slug: ebook.slug }}
-            className={classNames(styles.ebook, isDragged && styles.dragged)}
-            style={depthStyle}
-            draggable={false}
-            // The browser's own drag of a link or its cover would take over.
-            onDragStart={preventNativeDrag}
-            {...listeners}
-        >
-            {cells}
-        </Link>
+        </SelectableEbookLink>
     );
 }
 
@@ -581,6 +564,13 @@ function DraggedEbooksName({
 
 function preventDefault(event: Event): void {
     event.preventDefault();
+}
+
+/** Escape cancels the drag and nothing else, such as the selection. */
+function claimEscape(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+        event.preventDefault();
+    }
 }
 
 function preventNativeDrag(event: DragEvent<HTMLElement>): void {

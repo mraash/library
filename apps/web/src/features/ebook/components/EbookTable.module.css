@@ -19,14 +19,17 @@
     text-decoration: none;
 }
 
-.selecting .row {
-    grid-template-columns:
-        16px 32px minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1.1fr)
-        104px 56px 64px;
+/* As high with the checkbox that selects every row as without it. */
+.headings {
+    min-height: 33px;
 }
 
-a.row:hover,
-label.row:hover {
+/* A click with Shift selects rows, not the text between two clicks. */
+a.row {
+    user-select: none;
+}
+
+a.row:hover {
     background: var(--color-sunk);
     cursor: pointer;
 }
@@ -39,6 +42,11 @@ a.row:focus-visible {
 .row.selected,
 .row.selected:hover {
     background: var(--color-accent-soft);
+}
+
+/* The usual focus ring has the colour of the selection. */
+a.row.selected:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 .heading {
@@ -66,10 +74,6 @@ a.row:focus-visible {
 @media (width < 1024px) {
     .row {
         grid-template-columns: 32px minmax(0, 1fr) auto;
-    }
-
-    .selecting .row {
-        grid-template-columns: 16px 32px minmax(0, 1fr) auto;
     }
 
     .wideOnly {
