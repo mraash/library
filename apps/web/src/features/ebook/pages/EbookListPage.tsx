@@ -135,7 +135,13 @@ export function EbookListPage(): ReactElement {
     };
 
     useClearSelection(selecting, () => {
-        changeSelecting(false);
+        // Select mode outlasts the selection, so that a plain click goes on
+        // selecting; with nothing selected, the same gesture ends it.
+        if (selected.size > 0) {
+            setSelection(EMPTY_SELECTION);
+        } else {
+            setSelecting(false);
+        }
     });
 
     const selectEbook: SelectEbook = (id, gesture, order) => {

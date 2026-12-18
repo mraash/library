@@ -10,7 +10,7 @@ const OVERLAY =
 const TEXT_FIELD = 'input:not([type="checkbox"]), select, textarea';
 
 /**
- * Clears the selection, while there is one to clear, on a click anywhere on
+ * While active, calls back to clear the selection on a click anywhere on
  * the page that hits nothing clickable, and on Escape.
  */
 export function useClearSelection(active: boolean, clear: () => void): void {

@@ -135,7 +135,7 @@ msgstr "Add a sub-category to {name}"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:128
 #: src/features/ebook/components/CatalogEmptyState.tsx:39
-#: src/features/ebook/pages/EbookListPage.tsx:255
+#: src/features/ebook/pages/EbookListPage.tsx:261
 msgid "catalog.addEbooks"
 msgstr "Add books"
 
@@ -329,7 +329,7 @@ msgstr "Cancel"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BackToCatalog.tsx:38
 #: src/features/ebook/pages/EbookCreatePage.tsx:93
-#: src/features/ebook/pages/EbookListPage.tsx:204
+#: src/features/ebook/pages/EbookListPage.tsx:210
 #: src/layout/Sidebar.tsx:42
 msgid "nav.catalog"
 msgstr "Catalog"
@@ -839,7 +839,7 @@ msgstr "List"
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
-#: src/features/ebook/pages/EbookListPage.tsx:291
+#: src/features/ebook/pages/EbookListPage.tsx:297
 #: src/features/metadata/pages/FieldListPage.tsx:92
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
@@ -937,7 +937,7 @@ msgid "field.delete.noValues"
 msgstr "No book has a value in this field. This cannot be undone."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:303
+#: src/features/ebook/pages/EbookListPage.tsx:309
 msgid "catalog.noMatches"
 msgstr "No books match the search or filter."
 
@@ -1188,7 +1188,7 @@ msgid "ebook.attach.savedCover"
 msgstr "Saved cover"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/pages/EbookListPage.tsx:238
+#: src/features/ebook/pages/EbookListPage.tsx:244
 msgid "common.search"
 msgstr "Search"
 
