@@ -207,7 +207,7 @@ export function EbookListPage(): ReactElement {
         <>
             <PageHeader withMenu>
                 <PageTitle className={styles.title}>
-                    <Trans id="nav.catalog">Catalog</Trans>
+                    <Trans id="nav.catalog">Library</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
                 <div

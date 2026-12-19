@@ -26,6 +26,7 @@
     --color-ok: #4f6b3e;
     --color-on-fill: #fbf8f3;
     --color-on-cover: #fbf8f3;
+    --color-logo-second: #b08566;
     --color-scrim: rgb(36 31 26 / 32%);
 
     --shadow-overlay:
@@ -67,6 +68,7 @@
     --color-danger-soft: #3b231d;
     --color-ok: #9db787;
     --color-on-fill: #1a1512;
+    --color-logo-second: #8f6a4e;
     --color-scrim: rgb(0 0 0 / 55%);
 
     --shadow-overlay: 0 1px 2px rgb(0 0 0 / 35%), 0 10px 28px rgb(0 0 0 / 40%);
@@ -96,6 +98,7 @@
         --color-danger-soft: #3b231d;
         --color-ok: #9db787;
         --color-on-fill: #1a1512;
+        --color-logo-second: #8f6a4e;
         --color-scrim: rgb(0 0 0 / 55%);
 
         --shadow-overlay:

@@ -1,0 +1,18 @@
+/* The gap and the mark's size match the sidebar's items under it. */
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.mark {
+    flex: none;
+    fill: var(--color-accent-text);
+}
+
+.second {
+    fill: var(--color-logo-second);
+}

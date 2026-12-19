@@ -67,7 +67,7 @@ export function ResetPasswordPage(): ReactElement {
                 </AuthHeading>
                 <AuthText muted>
                     <Trans id="auth.resetPassword.text">
-                        Enter the email you use for Library. We will send a link
+                        Enter the email you use for Coorpus. We will send a link
                         to set a new password.
                     </Trans>
                 </AuthText>

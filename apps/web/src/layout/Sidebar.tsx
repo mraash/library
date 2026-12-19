@@ -3,7 +3,9 @@ import { Link, useRouterState } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../lib/class-names';
+import { BookcaseIcon } from '../ui/BookcaseIcon';
 import { Icon, type IconName } from '../ui/Icon';
+import { Wordmark } from '../ui/Wordmark';
 import styles from './Sidebar.module.css';
 
 const ICON_SIZE = 18;
@@ -31,15 +33,17 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
             className={styles.sidebar}
             aria-label={t({ id: 'nav.label', message: 'Main' })}
         >
-            <div className={styles.wordmark}>Library</div>
+            <div className={styles.wordmark}>
+                <Wordmark />
+            </div>
             <Link
                 to="/"
                 className={classNames(styles.item, inCatalog && styles.current)}
                 aria-current={inCatalog ? 'page' : undefined}
                 onClick={onNavigate}
             >
-                <ItemIcon name="auto_stories" />
-                <Trans id="nav.catalog">Catalog</Trans>
+                <BookcaseIcon size={ICON_SIZE} className={styles.itemIcon} />
+                <Trans id="nav.catalog">Library</Trans>
             </Link>
             <Link
                 to="/fields"

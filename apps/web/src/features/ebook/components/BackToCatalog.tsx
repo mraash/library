@@ -35,7 +35,7 @@ export function BackToCatalog(): ReactElement {
                 )}
             >
                 <ButtonContent leadingIcon="arrow_back">
-                    <Trans id="nav.catalog">Catalog</Trans>
+                    <Trans id="nav.catalog">Library</Trans>
                 </ButtonContent>
             </Link>
             <Link
@@ -44,11 +44,11 @@ export function BackToCatalog(): ReactElement {
                 onClick={backLinkClick}
                 aria-label={t({
                     id: 'ebook.backToCatalog',
-                    message: 'Back to catalog',
+                    message: 'Back to library',
                 })}
                 title={t({
                     id: 'ebook.backToCatalog',
-                    message: 'Back to catalog',
+                    message: 'Back to library',
                 })}
                 className={classNames(
                     buttonClassName({

@@ -17,7 +17,7 @@ export class AuthMailerService {
 
         return this.mail.send({
             to: email,
-            subject: 'Confirm your Library email address',
+            subject: 'Confirm your Coorpus email address',
             text: `Confirm your email address:\n${link}\n`,
         });
     }
@@ -27,7 +27,7 @@ export class AuthMailerService {
 
         return this.mail.send({
             to: email,
-            subject: 'Reset your Library password',
+            subject: 'Reset your Coorpus password',
             text: `Set a new password:\n${link}\n`,
         });
     }

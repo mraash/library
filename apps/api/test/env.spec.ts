@@ -8,7 +8,7 @@ const REQUIRED = {
     JWT_ACCESS_SECRET: 'a-secret-that-is-at-least-32-characters-long',
     MAIL_HOST: 'localhost',
     MAIL_PORT: '1025',
-    MAIL_FROM: 'Library <no-reply@localhost>',
+    MAIL_FROM: 'Coorpus <no-reply@localhost>',
     GOOGLE_CLIENT_ID: 'client',
     GOOGLE_CLIENT_SECRET: 'secret',
     GOOGLE_CALLBACK_URL: 'http://localhost:3000/auth/google/callback',

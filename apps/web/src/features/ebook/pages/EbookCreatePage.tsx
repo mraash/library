@@ -90,7 +90,7 @@ export function EbookCreatePage(): ReactElement {
                             void cancel();
                         }}
                     >
-                        <Trans id="nav.catalog">Catalog</Trans>
+                        <Trans id="nav.catalog">Library</Trans>
                     </Button>
                 </span>
                 <span className={responsiveStyles.mobileOnly}>

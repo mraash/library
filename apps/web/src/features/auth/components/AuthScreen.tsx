@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
+import { Wordmark } from '../../../ui/Wordmark';
 import styles from './AuthScreen.module.css';
 
 interface AuthScreenProps {
@@ -20,7 +21,9 @@ export function AuthScreen({
                 <div className={styles.corner}>{corner}</div>
             )}
             <div className={styles.column}>
-                <div className={styles.wordmark}>Library</div>
+                <div className={styles.wordmark}>
+                    <Wordmark />
+                </div>
                 {children}
             </div>
         </main>

@@ -14,19 +14,19 @@ msgstr "— Gradus summus —"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ebooks.length
-#: src/features/ebook/components/EbookTree.tsx:556
+#: src/features/ebook/components/EbookTree.tsx:564
 msgid "catalog.tree.draggedBooks"
 msgstr "{0, plural, one {# liber} other {# libri}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkEditDialog.tsx:226
+#: src/features/ebook/components/BulkEditDialog.tsx:230
 msgid "bulkEdit.title"
 msgstr "{0, plural, one {Recensere # librum} other {Recensere # libros}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/ebook/components/BulkEditDialog.tsx:328
+#: src/features/ebook/components/BulkEditDialog.tsx:332
 msgid "bulkEdit.valueLabel"
 msgstr "{0}: valor"
 
@@ -106,7 +106,7 @@ msgid "validation.contract.defaultFieldName"
 msgstr "Campus praefinitus iam hoc nomen habet"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:183
+#: src/features/ebook/components/BulkEditDialog.tsx:187
 msgid "bulkEdit.error.fieldGone"
 msgstr "Campus quidam iam non exstat"
 
@@ -163,7 +163,7 @@ msgid "categories.add"
 msgstr "Categoriam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:358
+#: src/features/ebook/components/BulkEditDialog.tsx:362
 msgid "bulkEdit.addChange"
 msgstr "Mutationem addere"
 
@@ -246,7 +246,7 @@ msgid "field.edit.optionsHint"
 msgstr "Optio adhuc in libro electa removeri non potest."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:378
+#: src/features/ebook/components/BulkEditDialog.tsx:382
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:110
 #: src/features/ebook/components/CatalogToolbar.tsx:256
 msgid "common.apply"
@@ -281,21 +281,21 @@ msgstr "Fasciculum adiungere"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:18
-#: src/layout/Sidebar.tsx:88
+#: src/layout/Sidebar.tsx:95
 msgid "field.authors"
 msgstr "Auctores"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BackToCatalog.tsx:45
-#: src/features/ebook/components/BackToCatalog.tsx:49
-msgid "ebook.backToCatalog"
-msgstr "Ad catalogum redire"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldValuesPage.tsx:41
 #: src/features/metadata/pages/FieldValuesPage.tsx:45
 msgid "fields.back"
 msgstr "Ad campos redire"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/BackToCatalog.tsx:45
+#: src/features/ebook/components/BackToCatalog.tsx:49
+msgid "ebook.backToCatalog"
+msgstr "Ad bibliothecam redire"
 
 #. js-lingui-explicit-id
 #: src/features/auth/components/CheckEmailScreen.tsx:36
@@ -314,7 +314,7 @@ msgstr "Libri"
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:370
-#: src/features/ebook/components/BulkEditDialog.tsx:369
+#: src/features/ebook/components/BulkEditDialog.tsx:373
 #: src/features/ebook/components/CatalogToolbar.tsx:248
 #: src/features/ebook/components/ChangeCoverButton.tsx:182
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
@@ -332,16 +332,8 @@ msgid "common.cancel"
 msgstr "Abrogare"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BackToCatalog.tsx:38
-#: src/features/ebook/pages/EbookCreatePage.tsx:93
-#: src/features/ebook/pages/EbookListPage.tsx:210
-#: src/layout/Sidebar.tsx:42
-msgid "nav.catalog"
-msgstr "Catalogus"
-
-#. js-lingui-explicit-id
 #: src/features/organization/pages/CategoriesPage.tsx:62
-#: src/layout/Sidebar.tsx:63
+#: src/layout/Sidebar.tsx:70
 msgid "nav.categories"
 msgstr "Categoriae"
 
@@ -351,7 +343,7 @@ msgid "field.category"
 msgstr "Categoria"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:287
+#: src/features/ebook/components/BulkEditDialog.tsx:291
 msgid "bulkEdit.operationLabel"
 msgstr "Mutatio"
 
@@ -391,14 +383,14 @@ msgstr "Omnia vacuefacere"
 #: src/features/ebook/components/AddEbooksDialog.tsx:136
 #: src/features/ebook/components/AttachFileDialog.tsx:94
 #: src/features/ebook/components/AttachFileDialog.tsx:152
-#: src/features/ebook/components/BulkEditDialog.tsx:239
+#: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/notifications/NotificationHost.tsx:121
 msgid "common.close"
 msgstr "Claudere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:257
+#: src/features/ebook/components/EbookTree.tsx:265
 msgid "catalog.tree.collapseAll"
 msgstr "Omnia contrahere"
 
@@ -410,7 +402,7 @@ msgstr "continet"
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:92
 msgid "auth.confirmEmail.toCatalog"
-msgstr "Ad catalogum pergere"
+msgstr "Ad bibliothecam pergere"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:96
@@ -542,7 +534,7 @@ msgid "upload.dropFiles"
 msgstr "Fasciculos huc demitte"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:244
+#: src/features/ebook/components/BulkEditDialog.tsx:248
 msgid "bulkEdit.description"
 msgstr "Quaeque mutatio ad omnes libros delectos pertinet."
 
@@ -654,15 +646,15 @@ msgstr "Notam linguae ISO 639 inscribe"
 #. js-lingui-explicit-id
 #: src/features/auth/pages/ResetPasswordPage.tsx:69
 msgid "auth.resetPassword.text"
-msgstr "Inscriptionem electronicam inscribe qua in Library uteris. Nexum mittemus quo novam tesseram constituas."
+msgstr "Inscriptionem electronicam inscribe qua in Coorpus uteris. Nexum mittemus quo novam tesseram constituas."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:261
+#: src/features/ebook/components/EbookTree.tsx:269
 msgid "catalog.tree.expandAll"
 msgstr "Omnia explicare"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:255
+#: src/features/ebook/components/BulkEditDialog.tsx:259
 #: src/features/ebook/components/FilterConditions.tsx:131
 #: src/features/metadata/pages/FieldValuesPage.tsx:55
 msgid "common.field"
@@ -675,7 +667,7 @@ msgstr "Campus"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/pages/FieldListPage.tsx:65
-#: src/layout/Sidebar.tsx:51
+#: src/layout/Sidebar.tsx:58
 msgid "nav.fields"
 msgstr "Campi"
 
@@ -822,6 +814,14 @@ msgid "selection.leave"
 msgstr "Modum delectus relinquere"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/BackToCatalog.tsx:38
+#: src/features/ebook/pages/EbookCreatePage.tsx:93
+#: src/features/ebook/pages/EbookListPage.tsx:210
+#: src/layout/Sidebar.tsx:49
+msgid "nav.catalog"
+msgstr "Bibliotheca"
+
+#. js-lingui-explicit-id
 #: src/features/settings/use-theme-options.ts:17
 msgid "settings.themeOption.light"
 msgstr "Clarum"
@@ -870,7 +870,7 @@ msgid "fieldType.longText"
 msgstr "Textus longus"
 
 #. js-lingui-explicit-id
-#: src/layout/Sidebar.tsx:32
+#: src/layout/Sidebar.tsx:34
 msgid "nav.label"
 msgstr "Navigatio principalis"
 
@@ -882,7 +882,7 @@ msgid "common.moreActions"
 msgstr "Plures actiones"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:241
+#: src/features/ebook/components/EbookTree.tsx:249
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Ad summum gradum movere"
 
@@ -1098,8 +1098,8 @@ msgid "chips.remove"
 msgstr "Removere “{item}”"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:311
 #: src/features/ebook/components/BulkEditDialog.tsx:315
+#: src/features/ebook/components/BulkEditDialog.tsx:319
 msgid "bulkEdit.removeChange"
 msgstr "Mutationem removere"
 
@@ -1283,7 +1283,7 @@ msgstr "Statuere"
 
 #. js-lingui-explicit-id
 #: src/features/settings/pages/SettingsPage.tsx:25
-#: src/layout/Sidebar.tsx:110
+#: src/layout/Sidebar.tsx:117
 msgid "nav.settings"
 msgstr "Optiones"
 
@@ -1334,7 +1334,7 @@ msgstr "Directio ordinis"
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:33
 #: src/features/organization/pages/StatusesPage.tsx:68
-#: src/layout/Sidebar.tsx:75
+#: src/layout/Sidebar.tsx:82
 msgid "field.status"
 msgstr "Status"
 
@@ -1444,8 +1444,8 @@ msgid "common.type"
 msgstr "Genus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookTree.tsx:277
-#: src/features/ebook/components/EbookTree.tsx:430
+#: src/features/ebook/components/EbookTree.tsx:285
+#: src/features/ebook/components/EbookTree.tsx:438
 msgid "catalog.tree.uncategorized"
 msgstr "Sine categoria"
 
@@ -1461,7 +1461,7 @@ msgstr "{filename} imponitur"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:42
-#: src/layout/Sidebar.tsx:98
+#: src/layout/Sidebar.tsx:105
 msgid "nav.user"
 msgstr "Usor"
 
@@ -1516,4 +1516,4 @@ msgstr "Ratio tua parata est."
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogEmptyState.tsx:28
 msgid "catalog.empty.title"
-msgstr "Catalogus tuus vacuus est"
+msgstr "Bibliotheca tua vacua est"

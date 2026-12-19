@@ -26,7 +26,7 @@ export function CatalogEmptyState({
                 </span>
                 <h2 className={styles.heading}>
                     <Trans id="catalog.empty.title">
-                        Your catalog is empty
+                        Your library is empty
                     </Trans>
                 </h2>
                 <p className={styles.text}>

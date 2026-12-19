@@ -90,7 +90,7 @@ export function ConfirmEmailPage(): ReactElement {
                 >
                     {confirmed ? (
                         <Trans id="auth.confirmEmail.toCatalog">
-                            Continue to catalog
+                            Continue to library
                         </Trans>
                     ) : (
                         <Trans id="auth.confirmEmail.toLogIn">
