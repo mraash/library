@@ -50,7 +50,7 @@ export function DeleteEbookDialog({
                             </Button>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
-                            <Button onClick={onConfirm}>
+                            <Button variant="danger" onClick={onConfirm}>
                                 <Trans id="common.delete">Delete</Trans>
                             </Button>
                         </AlertDialog.Action>

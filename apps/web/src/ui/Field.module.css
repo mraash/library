@@ -29,6 +29,10 @@
     color: var(--color-faint);
 }
 
+.control:hover {
+    border-color: var(--color-strong-hover);
+}
+
 .control:focus,
 .control:focus-within {
     border-color: var(--color-accent);
@@ -36,9 +40,16 @@
     outline: none;
 }
 
-/* Fields whose feature does not exist yet keep the designed look. */
 .control:disabled {
     cursor: default;
+}
+
+/* Fields whose feature does not exist yet keep the designed look. */
+.control:disabled:not(.unavailable),
+.control:has(.bareInput:disabled) {
+    border-color: var(--color-line);
+    background: var(--color-sunk);
+    color: var(--color-faint);
 }
 
 .textarea {
@@ -49,6 +60,7 @@
 }
 
 .controlInvalid,
+.controlInvalid:hover,
 .controlInvalid:focus,
 .controlInvalid:focus-within {
     border-color: var(--color-danger);

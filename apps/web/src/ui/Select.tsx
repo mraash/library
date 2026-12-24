@@ -25,7 +25,11 @@ export function Select({
     return (
         <span className={classNames(styles.wrapper, className)}>
             <select
-                className={classNames(fieldStyles.control, styles.select)}
+                className={classNames(
+                    fieldStyles.control,
+                    unavailable && fieldStyles.unavailable,
+                    styles.select,
+                )}
                 disabled={unavailable || disabled}
                 title={unavailable ? t(UNAVAILABLE_TITLE) : title}
                 {...rest}

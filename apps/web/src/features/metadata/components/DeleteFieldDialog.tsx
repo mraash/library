@@ -69,6 +69,7 @@ export function DeleteFieldDialog({
                         </AlertDialog.Cancel>
                         <AlertDialog.Action asChild>
                             <Button
+                                variant="danger"
                                 onClick={() => {
                                     if (field !== null) {
                                         onConfirm(field);

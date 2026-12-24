@@ -16,11 +16,16 @@
 
 .small {
     height: 28px;
+    padding: 0 10px;
     font-size: 12px;
 }
 
 .withLeadingIcon {
     padding-left: 12px;
+}
+
+.small.withLeadingIcon {
+    padding-left: 8px;
 }
 
 .withTrailingIcon {
@@ -35,6 +40,7 @@
 
 .small.iconOnly {
     width: 28px;
+    padding: 0;
 }
 
 .fullWidth {
@@ -52,6 +58,11 @@
     background: var(--color-accent-hover);
 }
 
+.primary:active:not(:disabled) {
+    border-color: var(--color-accent-active);
+    background: var(--color-accent-active);
+}
+
 .secondary {
     border-color: var(--color-strong);
     background: var(--color-surface);
@@ -59,7 +70,28 @@
 }
 
 .secondary:hover:not(:disabled) {
-    border-color: var(--color-strong-hover);
+    background: var(--color-sunk);
+}
+
+.secondary:active:not(:disabled) {
+    background: var(--color-sunk-active);
+}
+
+/* The button that deletes. The one that only opens a dialog is not it. */
+.danger {
+    border-color: var(--color-danger);
+    background: var(--color-danger);
+    color: var(--color-on-fill);
+}
+
+.danger:hover:not(:disabled) {
+    border-color: var(--color-danger-hover);
+    background: var(--color-danger-hover);
+}
+
+.danger:active:not(:disabled) {
+    border-color: var(--color-danger-active);
+    background: var(--color-danger-active);
 }
 
 .ghost {
@@ -71,21 +103,29 @@
     background: var(--color-sunk);
 }
 
+.ghost:active:not(:disabled) {
+    background: var(--color-sunk-active);
+}
+
 /* A toggle that is on: Select mode, an open Sort or an applied Filter. */
-.active,
-.active:hover:not(:disabled) {
+.active {
     border-color: var(--color-accent);
     background: var(--color-accent-soft);
     color: var(--color-accent-text);
 }
 
-.icon {
-    color: var(--color-muted);
+.active:hover:not(:disabled) {
+    background: var(--color-accent-soft-hover);
 }
 
-.primary .icon,
-.active .icon {
-    color: inherit;
+.active:active:not(:disabled) {
+    background: var(--color-accent-soft-active);
+}
+
+/* Any other icon has the colour of the label. */
+.secondary:not(.active, :disabled) .trailingIcon,
+.ghost:not(.active, :disabled) .trailingIcon {
+    color: var(--color-muted);
 }
 
 .button:disabled:not(.unavailable) {
@@ -95,14 +135,19 @@
     cursor: default;
 }
 
+.ghost:disabled:not(.unavailable) {
+    border-color: transparent;
+    background: transparent;
+}
+
 /* The feature behind it does not exist yet: drawn as designed, inert. */
 .unavailable {
     cursor: default;
 }
 
 .button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 /* Countdowns must not make the button jump about while they tick. */

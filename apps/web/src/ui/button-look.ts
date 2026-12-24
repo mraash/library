@@ -4,7 +4,7 @@ import { classNames } from '../lib/class-names';
 import styles from './Button.module.css';
 import type { IconName } from './Icon';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
 
 export type ButtonSize = 'regular' | 'small';
 

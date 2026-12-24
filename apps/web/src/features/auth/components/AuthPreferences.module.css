@@ -16,3 +16,7 @@
 .language select:hover {
     background: var(--color-sunk);
 }
+
+.language select:hover:not(:focus) {
+    border-color: transparent;
+}

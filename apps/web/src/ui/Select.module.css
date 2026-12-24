@@ -16,7 +16,7 @@
     color: var(--color-faint);
 }
 
-/* Browsers fade disabled selects; unavailable ones keep the designed look. */
+/* Browsers fade disabled selects; the design has its own look for them. */
 .select:disabled {
     cursor: default;
     opacity: 1;
@@ -29,4 +29,8 @@
     color: var(--color-muted);
     pointer-events: none;
     transform: translateY(-50%);
+}
+
+.select:disabled + .chevron {
+    color: var(--color-faint);
 }

@@ -27,18 +27,14 @@ export function ButtonContent({
     return (
         <>
             {leadingIcon === undefined ? null : (
-                <Icon
-                    name={leadingIcon}
-                    size={ICON_SIZE}
-                    className={styles.icon}
-                />
+                <Icon name={leadingIcon} size={ICON_SIZE} />
             )}
             {children}
             {trailingIcon === undefined ? null : (
                 <Icon
                     name={trailingIcon}
                     size={ICON_SIZE}
-                    className={styles.icon}
+                    className={styles.trailingIcon}
                 />
             )}
         </>
