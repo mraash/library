@@ -35,6 +35,7 @@ import { Button } from '../../../ui/Button';
 import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
 import fieldStyles from '../../../ui/Field.module.css';
+import { TextArea } from '../../../ui/TextArea';
 import { TextField } from '../../../ui/TextField';
 import { CreateFieldDialog } from '../../metadata/components/CreateFieldDialog';
 import { FieldValueInput } from '../../metadata/components/FieldValueInput';
@@ -515,14 +516,9 @@ function LoadedEbookEditForm({
                             error={errors.description?.message}
                         >
                             {(id) => (
-                                <textarea
+                                <TextArea
                                     id={id}
-                                    className={classNames(
-                                        fieldStyles.control,
-                                        fieldStyles.textarea,
-                                        errors.description !== undefined &&
-                                            fieldStyles.controlInvalid,
-                                    )}
+                                    invalid={errors.description !== undefined}
                                     placeholder={t({
                                         id: 'ebook.edit.descriptionPlaceholder',
                                         message: 'Add description',

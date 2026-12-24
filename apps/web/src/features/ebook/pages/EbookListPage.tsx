@@ -34,7 +34,7 @@ import { AddEbooksDialog } from '../components/AddEbooksDialog';
 import { BulkEditDialog } from '../components/BulkEditDialog';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { CatalogOptionsSheet } from '../components/CatalogOptionsSheet';
-import { CatalogToolbar, SearchField } from '../components/CatalogToolbar';
+import { CatalogSearch, CatalogToolbar } from '../components/CatalogToolbar';
 import { EbookGrid } from '../components/EbookGrid';
 import { EbookTable } from '../components/EbookTable';
 import { EbookTree } from '../components/EbookTree';
@@ -276,7 +276,7 @@ export function EbookListPage(): ReactElement {
                         responsiveStyles.mobileOnly,
                     )}
                 >
-                    <SearchField value={search} onChange={changeSearch} />
+                    <CatalogSearch value={search} onChange={changeSearch} />
                 </div>
             ) : null}
             {catalogIsEmpty ? (

@@ -7,7 +7,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
-import choiceStyles from '../../../ui/Choice.module.css';
+import { Checkbox } from '../../../ui/Checkbox';
 import { Icon } from '../../../ui/Icon';
 import {
     defaultFieldName,
@@ -64,23 +64,17 @@ export function EbookTable({
         <div>
             <div className={classNames(styles.row, styles.headings)}>
                 {selecting ? (
-                    <input
-                        type="checkbox"
+                    <Checkbox
                         aria-label={t({
                             id: 'selection.selectAll',
                             message: 'Select all',
                         })}
-                        className={choiceStyles.checkbox}
                         checked={
                             ebooks.length > 0 && selectedCount === ebooks.length
                         }
-                        ref={(element) => {
-                            if (element !== null) {
-                                element.indeterminate =
-                                    selectedCount > 0 &&
-                                    selectedCount < ebooks.length;
-                            }
-                        }}
+                        indeterminate={
+                            selectedCount > 0 && selectedCount < ebooks.length
+                        }
                         onChange={onToggleAll}
                     />
                 ) : (

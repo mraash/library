@@ -6,8 +6,8 @@ import { type ReactElement, useState } from 'react';
 import { classNames } from '../../../lib/class-names';
 import { Button, ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
-import { Icon } from '../../../ui/Icon';
 import overlayStyles from '../../../ui/Overlay.module.css';
+import { SearchField } from '../../../ui/SearchField';
 import { Segmented } from '../../../ui/Segmented';
 import linkStyles from '../../../ui/TextLink.module.css';
 import {
@@ -59,7 +59,7 @@ export function CatalogToolbar({
 
     return (
         <>
-            <SearchField value={search} onChange={onSearchChange} />
+            <CatalogSearch value={search} onChange={onSearchChange} />
             <Segmented
                 label={t({ id: 'catalog.viewLabel', message: 'View' })}
                 options={viewOptions()}
@@ -90,37 +90,27 @@ export function CatalogToolbar({
     );
 }
 
-interface SearchFieldProps {
+interface CatalogSearchProps {
     readonly value: string;
     readonly onChange: (value: string) => void;
 }
 
-export function SearchField({
+export function CatalogSearch({
     value,
     onChange,
-}: SearchFieldProps): ReactElement {
+}: CatalogSearchProps): ReactElement {
     const { t } = useLingui();
 
     return (
-        <label className={styles.search}>
-            <Icon name="search" />
-            <input
-                type="search"
-                aria-label={t({
-                    id: 'catalog.searchByTitle',
-                    message: 'Search by title',
-                })}
-                placeholder={t({
-                    id: 'catalog.searchByTitle',
-                    message: 'Search by title',
-                })}
-                className={styles.searchInput}
-                value={value}
-                onChange={(event) => {
-                    onChange(event.target.value);
-                }}
-            />
-        </label>
+        <SearchField
+            label={t({
+                id: 'catalog.searchByTitle',
+                message: 'Search by title',
+            })}
+            value={value}
+            className={styles.search}
+            onChange={onChange}
+        />
     );
 }
 

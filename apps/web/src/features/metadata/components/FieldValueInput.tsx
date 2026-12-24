@@ -1,10 +1,10 @@
 import { useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
-import { classNames } from '../../../lib/class-names';
 import { ChipInput } from '../../../ui/ChipInput';
-import fieldStyles from '../../../ui/Field.module.css';
 import { Select } from '../../../ui/Select';
+import { TextArea } from '../../../ui/TextArea';
+import { TextInput } from '../../../ui/TextInput';
 import type { DraftValue, FieldShape } from '../field-values';
 import { languageOptions } from '../language';
 
@@ -29,10 +29,6 @@ export function FieldValueInput({
     'aria-label': ariaLabel,
 }: FieldValueInputProps): ReactElement {
     const { t } = useLingui();
-    const controlClassName = classNames(
-        fieldStyles.control,
-        invalid && fieldStyles.controlInvalid,
-    );
     const text = typeof value === 'string' ? value : '';
     const common = {
         id,
@@ -77,12 +73,9 @@ export function FieldValueInput({
     switch (field.type) {
         case 'longText':
             return (
-                <textarea
+                <TextArea
                     {...common}
-                    className={classNames(
-                        controlClassName,
-                        fieldStyles.textarea,
-                    )}
+                    invalid={invalid}
                     placeholder={placeholder}
                     value={text}
                     onChange={(event) => {
@@ -129,8 +122,9 @@ export function FieldValueInput({
         case 'number':
         case 'date':
             return (
-                <input
+                <TextInput
                     {...common}
+                    invalid={invalid}
                     type={
                         field.type === 'number'
                             ? 'number'
@@ -139,7 +133,6 @@ export function FieldValueInput({
                               : 'text'
                     }
                     step={field.type === 'number' ? 'any' : undefined}
-                    className={controlClassName}
                     placeholder={placeholder}
                     value={text}
                     onChange={(event) => {

@@ -1,40 +1,8 @@
 /* Gives way first when longer labels (Russian) crowd the header. */
 .search {
-    display: flex;
     width: 240px;
     min-width: 80px;
-    height: 36px;
     flex: 0 1 auto;
-    align-items: center;
-    gap: 8px;
-    padding: 0 14px 0 12px;
-    border: 1px solid var(--color-strong);
-    border-radius: 18px;
-    background: var(--color-surface);
-    color: var(--color-muted);
-}
-
-.search:focus-within {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
-}
-
-.searchInput {
-    min-width: 0;
-    flex: 1;
-    border: 0;
-    background: none;
-    color: var(--color-ink);
-    font: 400 14px/1.45 var(--font-family-base);
-    outline: none;
-}
-
-.searchInput::placeholder {
-    color: var(--color-faint);
-}
-
-.searchInput::-webkit-search-cancel-button {
-    display: none;
 }
 
 .sortPanel {

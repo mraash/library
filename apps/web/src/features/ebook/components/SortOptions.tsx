@@ -3,8 +3,8 @@ import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
 import { type ReactElement, useId } from 'react';
 
-import choiceStyles from '../../../ui/Choice.module.css';
 import overlayStyles from '../../../ui/Overlay.module.css';
+import { Radio } from '../../../ui/Radio';
 import { Segmented, type SegmentedOption } from '../../../ui/Segmented';
 import type { CatalogField, CatalogSort } from '../catalog';
 import styles from './SortOptions.module.css';
@@ -79,10 +79,8 @@ export function SortOptions({
             >
                 {sortChoices(fields).map((choice) => (
                     <label key={choice.field} className={overlayStyles.option}>
-                        <input
-                            type="radio"
+                        <Radio
                             name={name}
-                            className={choiceStyles.radio}
                             checked={choice.field === value.field}
                             onChange={() => {
                                 onChange({ ...value, field: choice.field });

@@ -1,8 +1,7 @@
 import { type ComponentPropsWithRef, type ReactElement, useId } from 'react';
 
-import { classNames } from '../lib/class-names';
 import { Field } from './Field';
-import styles from './Field.module.css';
+import { TextInput } from './TextInput';
 
 interface TextFieldProps extends ComponentPropsWithRef<'input'> {
     readonly label: string;
@@ -14,7 +13,6 @@ export function TextField({
     label,
     hint,
     error,
-    className,
     id,
     ...rest
 }: TextFieldProps): ReactElement {
@@ -23,16 +21,7 @@ export function TextField({
 
     return (
         <Field id={inputId} label={label} hint={hint} error={error}>
-            <input
-                id={inputId}
-                aria-invalid={error !== undefined}
-                className={classNames(
-                    styles.control,
-                    error !== undefined && styles.controlInvalid,
-                    className,
-                )}
-                {...rest}
-            />
+            <TextInput id={inputId} invalid={error !== undefined} {...rest} />
         </Field>
     );
 }

@@ -12,9 +12,9 @@ import { type ReactElement, type ReactNode, useId, useState } from 'react';
 import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
-import choiceStyles from '../../../ui/Choice.module.css';
 import { Icon } from '../../../ui/Icon';
 import overlayStyles from '../../../ui/Overlay.module.css';
+import { Radio } from '../../../ui/Radio';
 import { sessionStore } from '../../auth/session.store';
 import { useMetadataFields } from '../../metadata/metadata.queries';
 import {
@@ -399,13 +399,7 @@ function SourceHeader({
 }: SourceHeaderProps): ReactElement {
     return (
         <label className={styles.choice}>
-            <input
-                type="radio"
-                name={name}
-                className={choiceStyles.radio}
-                checked={checked}
-                onChange={onSelect}
-            />
+            <Radio name={name} checked={checked} onChange={onSelect} />
             {children}
         </label>
     );
@@ -432,10 +426,8 @@ function ChoiceRow({
         <div role="radiogroup" aria-label={label} className={styles.row}>
             <span className={styles.fieldName}>{label}</span>
             <label className={styles.choice}>
-                <input
-                    type="radio"
+                <Radio
                     name={name}
-                    className={choiceStyles.radio}
                     checked={value === 'saved'}
                     onChange={() => {
                         onChange('saved');
@@ -444,10 +436,8 @@ function ChoiceRow({
                 {saved}
             </label>
             <label className={styles.choice}>
-                <input
-                    type="radio"
+                <Radio
                     name={name}
-                    className={choiceStyles.radio}
                     checked={value === 'file'}
                     onChange={() => {
                         onChange('file');
@@ -502,10 +492,8 @@ function PlacementChoice({
                 </Trans>
             </legend>
             <label className={styles.placementOption}>
-                <input
-                    type="radio"
+                <Radio
                     name={name}
-                    className={choiceStyles.radio}
                     checked={value === 'add'}
                     onChange={() => {
                         onChange('add');
@@ -514,10 +502,8 @@ function PlacementChoice({
                 <Trans id="ebook.edit.addCoverPage">Add cover page</Trans>
             </label>
             <label className={styles.placementOption}>
-                <input
-                    type="radio"
+                <Radio
                     name={name}
-                    className={choiceStyles.radio}
                     checked={value === 'replace'}
                     onChange={() => {
                         onChange('replace');

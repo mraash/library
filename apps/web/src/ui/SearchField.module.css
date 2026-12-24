@@ -1,0 +1,17 @@
+.control {
+    padding: 0 14px 0 12px;
+    border-radius: 18px;
+    color: var(--color-muted);
+}
+
+.input {
+    color: var(--color-ink);
+}
+
+.input::placeholder {
+    color: var(--color-faint);
+}
+
+.input::-webkit-search-cancel-button {
+    display: none;
+}
