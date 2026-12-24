@@ -153,6 +153,21 @@ describe('statuses (e2e)', () => {
         ).expect(409);
     });
 
+    it('counts the e-books without a status', async () => {
+        const before = (await list(owner)).noStatusEbookCount;
+
+        await prisma.ebook.create({
+            data: {
+                userId: owner.userId,
+                title: 'No status yet',
+                slug: 'no-status-yet',
+            },
+        });
+
+        expect((await list(owner)).noStatusEbookCount).toBe(before + 1);
+        expect((await list(other)).noStatusEbookCount).toBe(0);
+    });
+
     it("keeps one user's statuses from another", async () => {
         const finished = (await list(owner)).items.find(
             (item) => item.name === 'Finished',

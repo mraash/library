@@ -27,7 +27,7 @@ export class StatusService {
     public constructor(private readonly prisma: PrismaService) {}
 
     public async findAll(userId: string): Promise<StatusListResponse> {
-        const [statuses, user] = await Promise.all([
+        const [statuses, user, noStatusEbookCount] = await Promise.all([
             this.prisma.status.findMany({
                 where: { userId },
                 include: STATUS_INCLUDE,
@@ -37,11 +37,13 @@ export class StatusService {
                 where: { id: userId },
                 select: { defaultStatusId: true },
             }),
+            this.prisma.ebook.count({ where: { userId, statusId: null } }),
         ]);
 
         return {
             items: statuses.map(toResponse),
             defaultStatusId: user.defaultStatusId,
+            noStatusEbookCount,
         };
     }
 

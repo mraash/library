@@ -12,8 +12,9 @@ import {
 import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
-import choiceStyles from '../../../ui/Choice.module.css';
+import { Field } from '../../../ui/Field';
 import responsiveStyles from '../../../ui/Responsive.module.css';
+import { Select } from '../../../ui/Select';
 import { sessionStore } from '../../auth/session.store';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
 import {
@@ -25,13 +26,13 @@ import { STATUSES_QUERY_KEY, useStatuses } from '../organization.queries';
 import styles from './OrganizationPages.module.css';
 
 /**
- * The status values, which one a new e-book gets, and how many e-books
- * have each. No status ("-") is always there and cannot be changed; a
- * status still in use cannot be deleted.
+ * The status values with how many e-books have each and, below them, which
+ * one a new e-book gets. No status ("-") is always there and cannot be
+ * changed; a status still in use cannot be deleted.
  */
 export function StatusesPage(): ReactElement {
     const queryClient = useQueryClient();
-    const radioName = useId();
+    const defaultSelectId = useId();
     const { t } = useLingui();
     const { data, error, isPending } = useStatuses();
     const [dialog, setDialog] = useState<StatusDialogTarget | null>(null);
@@ -99,88 +100,31 @@ export function StatusesPage(): ReactElement {
                     </p>
                 )}
                 {data === undefined ? null : (
-                    <div
-                        role="radiogroup"
-                        aria-label={t({
-                            id: 'statuses.default',
-                            message: 'Default status',
-                        })}
-                    >
-                        <div className={styles.statusRow}>
-                            <span
-                                className={classNames(
-                                    styles.heading,
-                                    styles.center,
-                                )}
-                            >
-                                <Trans id="common.default">Default</Trans>
-                            </span>
-                            <span className={styles.heading}>
-                                <Trans id="common.name">Name</Trans>
-                            </span>
-                            <span
-                                className={classNames(
-                                    styles.heading,
-                                    styles.number,
-                                )}
-                            >
-                                <Trans id="common.ebooks">Books</Trans>
-                            </span>
-                            <span />
-                        </div>
-                        <ul className={styles.list}>
-                            <li className={styles.statusRow}>
-                                <span className={styles.center}>
-                                    <input
-                                        type="radio"
-                                        name={radioName}
-                                        aria-label={t({
-                                            id: 'statuses.defaultNone',
-                                            message: 'New books get no status',
-                                        })}
-                                        className={choiceStyles.radio}
-                                        checked={data.defaultStatusId === null}
-                                        onChange={() => {
-                                            chooseDefault(null);
-                                        }}
-                                    />
+                    <>
+                        <div>
+                            <div className={styles.statusRow}>
+                                <span className={styles.heading}>
+                                    <Trans id="common.name">Name</Trans>
                                 </span>
                                 <span
                                     className={classNames(
-                                        styles.name,
-                                        styles.muted,
+                                        styles.heading,
+                                        styles.number,
                                     )}
                                 >
-                                    {NO_STATUS_LABEL}
+                                    <Trans id="common.ebooks">Books</Trans>
                                 </span>
                                 <span />
-                                <span />
-                            </li>
-                            {data.items.map((status) => (
-                                <li
-                                    key={status.id}
-                                    className={styles.statusRow}
-                                >
-                                    <span className={styles.center}>
-                                        <input
-                                            type="radio"
-                                            name={radioName}
-                                            aria-label={t({
-                                                id: 'statuses.defaultFor',
-                                                message: `New books get ${status.name}`,
-                                            })}
-                                            className={choiceStyles.radio}
-                                            checked={
-                                                data.defaultStatusId ===
-                                                status.id
-                                            }
-                                            onChange={() => {
-                                                chooseDefault(status.id);
-                                            }}
-                                        />
-                                    </span>
-                                    <span className={styles.name}>
-                                        {status.name}
+                            </div>
+                            <ul className={styles.list}>
+                                <li className={styles.statusRow}>
+                                    <span
+                                        className={classNames(
+                                            styles.name,
+                                            styles.muted,
+                                        )}
+                                    >
+                                        {NO_STATUS_LABEL}
                                     </span>
                                     <span
                                         className={classNames(
@@ -188,59 +132,109 @@ export function StatusesPage(): ReactElement {
                                             styles.number,
                                         )}
                                     >
-                                        {status.ebookCount}
+                                        {data.noStatusEbookCount}
                                     </span>
-                                    <span className={styles.actions}>
-                                        <Button
-                                            variant="ghost"
-                                            size="small"
-                                            iconOnly
-                                            leadingIcon="edit"
-                                            aria-label={t({
-                                                id: 'common.editNamed',
-                                                message: `Edit ${status.name}`,
-                                            })}
-                                            title={t({
-                                                id: 'common.edit',
-                                                message: 'Edit',
-                                            })}
-                                            onClick={() => {
-                                                setDialog({
-                                                    kind: 'edit',
-                                                    status,
-                                                });
-                                            }}
-                                        />
-                                        <Button
-                                            variant="ghost"
-                                            size="small"
-                                            iconOnly
-                                            leadingIcon="delete"
-                                            aria-label={t({
-                                                id: 'common.deleteNamed',
-                                                message: `Delete ${status.name}`,
-                                            })}
-                                            title={
-                                                status.ebookCount > 0
-                                                    ? t({
-                                                          id: 'statuses.inUse',
-                                                          message: 'In use',
-                                                      })
-                                                    : t({
-                                                          id: 'common.delete',
-                                                          message: 'Delete',
-                                                      })
-                                            }
-                                            disabled={status.ebookCount > 0}
-                                            onClick={() => {
-                                                setDeleting(status);
-                                            }}
-                                        />
-                                    </span>
+                                    <span />
                                 </li>
-                            ))}
-                        </ul>
-                    </div>
+                                {data.items.map((status) => (
+                                    <li
+                                        key={status.id}
+                                        className={styles.statusRow}
+                                    >
+                                        <span className={styles.name}>
+                                            {status.name}
+                                        </span>
+                                        <span
+                                            className={classNames(
+                                                styles.muted,
+                                                styles.number,
+                                            )}
+                                        >
+                                            {status.ebookCount}
+                                        </span>
+                                        <span className={styles.actions}>
+                                            <Button
+                                                variant="ghost"
+                                                size="small"
+                                                iconOnly
+                                                leadingIcon="edit"
+                                                aria-label={t({
+                                                    id: 'common.editNamed',
+                                                    message: `Edit ${status.name}`,
+                                                })}
+                                                title={t({
+                                                    id: 'common.edit',
+                                                    message: 'Edit',
+                                                })}
+                                                onClick={() => {
+                                                    setDialog({
+                                                        kind: 'edit',
+                                                        status,
+                                                    });
+                                                }}
+                                            />
+                                            <Button
+                                                variant="ghost"
+                                                size="small"
+                                                iconOnly
+                                                leadingIcon="delete"
+                                                aria-label={t({
+                                                    id: 'common.deleteNamed',
+                                                    message: `Delete ${status.name}`,
+                                                })}
+                                                title={
+                                                    status.ebookCount > 0
+                                                        ? t({
+                                                              id: 'statuses.inUse',
+                                                              message: 'In use',
+                                                          })
+                                                        : t({
+                                                              id: 'common.delete',
+                                                              message: 'Delete',
+                                                          })
+                                                }
+                                                disabled={status.ebookCount > 0}
+                                                onClick={() => {
+                                                    setDeleting(status);
+                                                }}
+                                            />
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className={styles.defaultStatus}>
+                            <Field
+                                id={defaultSelectId}
+                                label={t({
+                                    id: 'statuses.default',
+                                    message: 'Default status',
+                                })}
+                            >
+                                <Select
+                                    id={defaultSelectId}
+                                    value={data.defaultStatusId ?? ''}
+                                    onChange={(event) => {
+                                        chooseDefault(
+                                            event.target.value === ''
+                                                ? null
+                                                : event.target.value,
+                                        );
+                                    }}
+                                >
+                                    <option value="">{NO_STATUS_LABEL}</option>
+                                    {data.items.map((status) => (
+                                        <option
+                                            key={status.id}
+                                            value={status.id}
+                                        >
+                                            {status.name}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </Field>
+                        </div>
+                    </>
                 )}
             </main>
             <StatusDialog

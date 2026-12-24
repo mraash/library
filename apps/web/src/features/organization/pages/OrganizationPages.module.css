@@ -42,7 +42,7 @@
 }
 
 .statusRow {
-    grid-template-columns: 64px minmax(0, 1fr) 72px 72px;
+    grid-template-columns: minmax(0, 1fr) 72px 72px;
 }
 
 .heading {
@@ -72,15 +72,16 @@
     font-variant-numeric: tabular-nums;
 }
 
-.center {
-    display: flex;
-    justify-content: center;
-}
-
 .actions {
     display: flex;
     justify-content: flex-end;
     gap: 2px;
+}
+
+.defaultStatus {
+    width: 240px;
+    max-width: 100%;
+    margin-top: 12px;
 }
 
 @media (width < 1024px) {
