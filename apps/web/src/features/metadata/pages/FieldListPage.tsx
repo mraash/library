@@ -224,25 +224,25 @@ function FieldRow({
                 {field.ebookCount}
             </span>
             <span className={styles.actions}>
+                <Button
+                    variant="ghost"
+                    size="small"
+                    iconOnly
+                    leadingIcon="library_books"
+                    aria-label={t({
+                        id: 'fields.showEbooksNamed',
+                        message: `Show books with ${field.name}`,
+                    })}
+                    title={t({
+                        id: 'fields.showEbooks',
+                        message: 'Show books',
+                    })}
+                    onClick={() => {
+                        onReview(field);
+                    }}
+                />
                 {field.isCustom ? (
                     <>
-                        <Button
-                            variant="ghost"
-                            size="small"
-                            iconOnly
-                            leadingIcon="visibility"
-                            aria-label={t({
-                                id: 'fields.showEbooksNamed',
-                                message: `Show books with ${field.name}`,
-                            })}
-                            title={t({
-                                id: 'fields.showEbooks',
-                                message: 'Show books',
-                            })}
-                            onClick={() => {
-                                onReview(field);
-                            }}
-                        />
                         <Button
                             variant="ghost"
                             size="small"

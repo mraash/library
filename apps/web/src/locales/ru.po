@@ -1316,13 +1316,13 @@ msgid "nav.settings"
 msgstr "Настройки"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:238
+#: src/features/metadata/pages/FieldListPage.tsx:236
 msgid "fields.showEbooks"
 msgstr "Показать книги"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/metadata/pages/FieldListPage.tsx:234
+#: src/features/metadata/pages/FieldListPage.tsx:232
 msgid "fields.showEbooksNamed"
 msgstr "Показать книги с полем «{0}»"
 

@@ -100,7 +100,7 @@ Serves 2-10 test users.
   - Default fields are always global; a new custom field is local, whether added by the user or read from a file
   - A custom field is moved between global and local when editing the field
   - When editing an e-book, any local field can be added to it
-- See which e-books have a value in a custom field, with a link to each
+- See which e-books have a value in a field, default or custom, with a link to each
 - Show the cover image read from the file (epub, fb2; for pdf, the first page)
 - An e-book without a cover image shows a generated cover
 - Change the cover with a jpeg or png image; the change is applied on save and written into the stored file

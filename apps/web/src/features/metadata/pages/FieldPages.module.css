@@ -100,9 +100,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Three places in every row, so that the same button is in one column. */
 .actions {
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: repeat(3, 28px);
+    justify-content: end;
     gap: 2px;
 }
 

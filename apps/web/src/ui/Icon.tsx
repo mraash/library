@@ -36,6 +36,7 @@ export type IconName =
     | 'key'
     | 'label'
     | 'library_add'
+    | 'library_books'
     | 'light_mode'
     | 'logout'
     | 'mail'
