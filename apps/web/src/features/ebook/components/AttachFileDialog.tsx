@@ -30,6 +30,7 @@ import {
     type ValueSource,
 } from '../attach-file';
 import { attachEbookFile, previewEbookFile } from '../ebook.api';
+import { isProtectedFileError, notifyFileRefused } from '../protected-file';
 import styles from './AttachFileDialog.module.css';
 import { EbookCover } from './EbookCover';
 import { FormatBadge } from './FormatBadge';
@@ -103,6 +104,7 @@ export function AttachFileDialog({
                             key={picked.key}
                             ebook={ebook}
                             picked={picked}
+                            onRefused={onClose}
                             onAttached={onAttached}
                         />
                     )}
@@ -115,6 +117,8 @@ export function AttachFileDialog({
 interface PickedFileContentProps {
     readonly ebook: Ebook;
     readonly picked: PickedFile;
+    /** The file is encrypted or signed; the user has been told. */
+    readonly onRefused: () => void;
     readonly onAttached: (ebook: Ebook) => Promise<void>;
 }
 
@@ -122,15 +126,29 @@ interface PickedFileContentProps {
 function PickedFileContent({
     ebook,
     picked,
+    onRefused,
     onAttached,
 }: PickedFileContentProps): ReactElement {
     const fields = useMetadataFields();
+
+    const readFile = async (): Promise<FileMetadataPreview> => {
+        try {
+            return await sessionStore.authorizedRequest((accessToken) =>
+                previewEbookFile(ebook.id, picked.file, accessToken),
+            );
+        } catch (caught: unknown) {
+            if (isProtectedFileError(caught)) {
+                notifyFileRefused(picked.file.name, caught);
+                onRefused();
+            }
+
+            throw caught;
+        }
+    };
+
     const preview = useQuery({
         queryKey: ['ebook-file-preview', ebook.id, picked.key],
-        queryFn: () =>
-            sessionStore.authorizedRequest((accessToken) =>
-                previewEbookFile(ebook.id, picked.file, accessToken),
-            ),
+        queryFn: readFile,
         // The file is read once per pick, and forgotten with the dialog.
         staleTime: Infinity,
         gcTime: 0,

@@ -15,6 +15,13 @@ const FILENAME_FORBIDDEN_CHARACTERS = /[/\\\p{Cc}]/u;
 export const FILENAME_CHARACTERS_MESSAGE =
     'A file name cannot contain slashes or control characters';
 
+/** What the API answers when an uploaded PDF is encrypted. */
+export const ENCRYPTED_PDF_MESSAGE = 'Encrypted PDF files are not supported';
+
+/** What the API answers when an uploaded PDF carries a digital signature. */
+export const SIGNED_PDF_MESSAGE =
+    'Digitally signed PDF files are not supported';
+
 function hasNoForbiddenCharacters(name: string): boolean {
     return !FILENAME_FORBIDDEN_CHARACTERS.test(name);
 }

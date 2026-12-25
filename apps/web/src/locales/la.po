@@ -57,22 +57,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: valorem inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:82
+#: src/lib/validation.ts:84
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {Non plus quam # littera} other {Non plus quam # litterae}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:92
+#: src/lib/validation.ts:94
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {Non plus quam # res} other {Non plus quam # res}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:53
+#: src/lib/validation.ts:55
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {Saltem # littera} other {Saltem # litterae}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:63
+#: src/lib/validation.ts:65
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {Saltem # res} other {Saltem # res}}"
 
@@ -107,7 +107,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} a.C.n."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:114
+#: src/lib/validation.ts:116
 msgid "validation.contract.defaultFieldName"
 msgstr "Campus praefinitus iam hoc nomen habet"
 
@@ -117,7 +117,7 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "Campus quidam iam non exstat"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:177
+#: src/lib/validation.ts:179
 msgid "validation.contract.filenameCharacters"
 msgstr "Nomen fasciculi lineas obliquas aut signa moderantia continere non potest"
 
@@ -127,7 +127,7 @@ msgid "field.visibility.hint"
 msgstr "Campus globalis in omnibus libris ostenditur, localis tantum in libris qui valorem in eo habent."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:121
+#: src/lib/validation.ts:123
 msgid "validation.contract.selectNeedsOption"
 msgstr "Campus electionis saltem unam optionem requirit"
 
@@ -154,7 +154,7 @@ msgid "categories.addSubcategoryTo"
 msgstr "Subcategoriam categoriae “{name}” addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:128
+#: src/features/ebook/components/AddEbooksDialog.tsx:133
 #: src/features/ebook/components/CatalogEmptyState.tsx:39
 #: src/features/ebook/pages/EbookListPage.tsx:266
 msgid "catalog.addEbooks"
@@ -184,7 +184,7 @@ msgid "filter.addCondition"
 msgstr "Condicionem addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:502
+#: src/features/ebook/components/AttachFileDialog.tsx:520
 #: src/features/ebook/components/ChangeCoverButton.tsx:96
 msgid "ebook.edit.addCoverPage"
 msgstr "Paginam tegumenti addere"
@@ -269,12 +269,12 @@ msgid "sort.ascending"
 msgstr "Ascendens"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:74
+#: src/lib/validation.ts:76
 msgid "validation.number.tooSmall"
 msgstr "Saltem {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:103
+#: src/lib/validation.ts:105
 msgid "validation.number.tooBig"
 msgstr "Non plus quam {limit}"
 
@@ -284,7 +284,7 @@ msgid "selection.downloadLimit"
 msgstr "Non plus quam {limit} libri simul depromi possunt"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:379
+#: src/features/ebook/components/AttachFileDialog.tsx:397
 #: src/features/ebook/pages/EbookDetailPage.tsx:130
 #: src/features/ebook/pages/EbookDetailPage.tsx:189
 msgid "ebook.attachFile"
@@ -329,7 +329,7 @@ msgstr "Libri cum “{fieldName}”"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
-#: src/features/ebook/components/AttachFileDialog.tsx:370
+#: src/features/ebook/components/AttachFileDialog.tsx:388
 #: src/features/ebook/components/BulkDeleteDialog.tsx:117
 #: src/features/ebook/components/BulkEditDialog.tsx:363
 #: src/features/ebook/components/CatalogToolbar.tsx:238
@@ -397,9 +397,9 @@ msgstr "Omnia vacuefacere"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:88
-#: src/features/ebook/components/AddEbooksDialog.tsx:136
-#: src/features/ebook/components/AttachFileDialog.tsx:94
-#: src/features/ebook/components/AttachFileDialog.tsx:152
+#: src/features/ebook/components/AddEbooksDialog.tsx:141
+#: src/features/ebook/components/AttachFileDialog.tsx:95
+#: src/features/ebook/components/AttachFileDialog.tsx:170
 #: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/metadata/components/FieldEbooksDialog.tsx:55
@@ -433,17 +433,17 @@ msgid "auth.continueWithGoogle"
 msgstr "Per Google pergere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:312
+#: src/features/ebook/components/AttachFileDialog.tsx:330
 msgid "ebook.attach.cover"
 msgstr "Tegumentum"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:334
+#: src/features/ebook/components/AttachFileDialog.tsx:352
 msgid "ebook.attach.fileCover"
 msgstr "Tegumentum e fasciculo"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:218
+#: src/features/ebook/components/AddEbooksDialog.tsx:223
 #: src/features/ebook/components/CatalogEmptyState.tsx:46
 msgid "catalog.createEmptyEbook"
 msgstr "Librum vacuum creare"
@@ -535,7 +535,12 @@ msgid "field.description"
 msgstr "Descriptio"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:225
+#: src/lib/validation.ts:200
+msgid "validation.contract.signedPdf"
+msgstr "Fasciculi PDF digitaliter subsignati non sustentantur"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:230
 msgid "common.done"
 msgstr "Factum"
 
@@ -547,7 +552,7 @@ msgid "common.download"
 msgstr "Depromere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:167
+#: src/features/ebook/components/AddEbooksDialog.tsx:172
 msgid "upload.dropFiles"
 msgstr "Fasciculos huc demitte"
 
@@ -557,12 +562,12 @@ msgid "bulkEdit.description"
 msgstr "Quaeque mutatio ad omnes libros delectos pertinet."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:163
+#: src/lib/validation.ts:165
 msgid "validation.contract.customFieldOnce"
 msgstr "Quisque campus proprius semel tantum mutari potest"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:170
+#: src/lib/validation.ts:172
 msgid "validation.contract.fieldOnce"
 msgstr "Quisque campus semel tantum mutari potest"
 
@@ -632,6 +637,11 @@ msgid "account.emails"
 msgstr "Inscriptiones electronicae"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:193
+msgid "validation.contract.encryptedPdf"
+msgstr "Fasciculi PDF cifrati non sustentantur"
+
+#. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:97
 msgid "validation.notADate"
 msgstr "Diem inscribe"
@@ -642,22 +652,22 @@ msgid "validation.notANumber"
 msgstr "Numerum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:24
+#: src/lib/validation.ts:26
 msgid "validation.email"
 msgstr "Inscriptionem electronicam validam inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:142
+#: src/lib/validation.ts:144
 msgid "validation.contract.year"
 msgstr "Annum ut numerum integrum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:149
+#: src/lib/validation.ts:151
 msgid "validation.contract.isbn"
 msgstr "ISBN decem vel tredecim notarum inscribe"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:135
+#: src/lib/validation.ts:137
 msgid "validation.contract.languageCode"
 msgstr "Notam linguae ISO 639 inscribe"
 
@@ -679,7 +689,7 @@ msgid "common.field"
 msgstr "Campus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:261
+#: src/features/ebook/components/AttachFileDialog.tsx:279
 msgid "ebook.attach.field"
 msgstr "Campus"
 
@@ -728,7 +738,7 @@ msgid "common.format"
 msgstr "Forma"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:293
+#: src/features/ebook/components/AttachFileDialog.tsx:311
 msgid "ebook.attach.fromFile"
 msgstr "E fasciculo"
 
@@ -773,13 +783,13 @@ msgid "statuses.inUse"
 msgstr "In usu"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:28
+#: src/lib/validation.ts:30
 msgid "validation.format"
 msgstr "Forma invalida"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:35
-#: src/lib/validation.ts:40
+#: src/lib/validation.ts:37
+#: src/lib/validation.ts:42
 msgid "validation.value"
 msgstr "Valor invalidus"
 
@@ -1002,7 +1012,7 @@ msgid "common.notAvailable"
 msgstr "Nondum praesto est"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:184
+#: src/lib/validation.ts:186
 msgid "validation.contract.storageFull"
 msgstr "Spatium repositorii non sufficit"
 
@@ -1052,7 +1062,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "Cum servatur, imago ante primam paginam PDF additur. Postea tegumentum tantum substitui potest."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:128
+#: src/lib/validation.ts:130
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Solus campus electionis optiones habet"
 
@@ -1073,7 +1083,7 @@ msgid "field.options"
 msgstr "Optiones"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:156
+#: src/lib/validation.ts:158
 msgid "validation.contract.uniqueOptions"
 msgstr "Optiones singulares esse debent"
 
@@ -1084,7 +1094,7 @@ msgid "common.or"
 msgstr "vel"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:170
+#: src/features/ebook/components/AddEbooksDialog.tsx:175
 msgid "upload.browse"
 msgstr "vel <0>elige</0>"
 
@@ -1121,7 +1131,7 @@ msgid "field.publisher"
 msgstr "Editor"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:161
+#: src/features/ebook/components/AttachFileDialog.tsx:179
 msgid "ebook.attach.reading"
 msgstr "Fasciculus legitur…"
 
@@ -1166,7 +1176,7 @@ msgid "ebook.edit.replaceFile"
 msgstr "Fasciculum substituere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:512
+#: src/features/ebook/components/AttachFileDialog.tsx:530
 #: src/features/ebook/components/ChangeCoverButton.tsx:85
 msgid "ebook.edit.replaceFirstPage"
 msgstr "Primam paginam substituere"
@@ -1182,8 +1192,8 @@ msgid "api.requestFailed"
 msgstr "Petitio defecit statu {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:34
-#: src/lib/validation.ts:52
+#: src/lib/validation.ts:36
+#: src/lib/validation.ts:54
 msgid "validation.required"
 msgstr "Necessarium"
 
@@ -1228,12 +1238,12 @@ msgid "account.password.save"
 msgstr "Tesseram servare"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:277
+#: src/features/ebook/components/AttachFileDialog.tsx:295
 msgid "ebook.attach.saved"
 msgstr "Servatum"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:321
+#: src/features/ebook/components/AttachFileDialog.tsx:339
 msgid "ebook.attach.savedCover"
 msgstr "Tegumentum servatum"
 
@@ -1414,22 +1424,22 @@ msgid "ebook.edit.coverType"
 msgstr "Tegumentum imago JPEG aut PNG esse debet"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:252
+#: src/features/ebook/components/AttachFileDialog.tsx:270
 msgid "ebook.attach.nothingDiffers"
 msgstr "Fasciculus nihil continet quod a metadatis servatis differat."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:518
+#: src/features/ebook/components/AttachFileDialog.tsx:536
 msgid "ebook.attach.addCoverPage.description"
 msgstr "Imago ante primam paginam PDF additur. Postea tegumentum tantum substitui potest."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:523
+#: src/features/ebook/components/AttachFileDialog.tsx:541
 msgid "ebook.attach.replaceFirstPage.description"
 msgstr "Imago in locum primae paginae PDF succedit."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:490
+#: src/features/ebook/components/AttachFileDialog.tsx:508
 msgid "ebook.attach.placement"
 msgstr "Tegumentum servatum in PDF inseritur ut"
 
@@ -1504,12 +1514,12 @@ msgid "catalog.tree.uncategorized"
 msgstr "Sine categoria"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:82
+#: src/features/ebook/components/AddEbooksDialog.tsx:83
 msgid "upload.unsupportedFormat"
 msgstr "Forma non sustentata"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:268
+#: src/features/ebook/components/AddEbooksDialog.tsx:273
 msgid "upload.uploading"
 msgstr "{filename} imponitur"
 
@@ -1547,7 +1557,7 @@ msgid "auth.signUpCheckEmail.text"
 msgstr "Nexum confirmationis misimus ad<0/><1>{email}</1>"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:84
+#: src/features/ebook/components/AttachFileDialog.tsx:85
 msgid "ebook.attach.title"
 msgstr "Quae metadata servanda sunt?"
 

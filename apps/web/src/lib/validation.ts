@@ -1,5 +1,7 @@
 import {
+    ENCRYPTED_PDF_MESSAGE,
     FILENAME_CHARACTERS_MESSAGE,
+    SIGNED_PDF_MESSAGE,
     STORAGE_FULL_MESSAGE,
 } from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
@@ -184,6 +186,20 @@ const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
         msg({
             id: 'validation.contract.storageFull',
             message: 'Not enough storage space left',
+        }),
+    ],
+    [
+        ENCRYPTED_PDF_MESSAGE,
+        msg({
+            id: 'validation.contract.encryptedPdf',
+            message: 'Encrypted PDF files are not supported',
+        }),
+    ],
+    [
+        SIGNED_PDF_MESSAGE,
+        msg({
+            id: 'validation.contract.signedPdf',
+            message: 'Digitally signed PDF files are not supported',
         }),
     ],
 ]);

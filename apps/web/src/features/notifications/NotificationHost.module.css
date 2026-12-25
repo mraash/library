@@ -27,6 +27,8 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-overlay);
     color: var(--color-ink);
+    /* An open dialog turns the pointer off for everything outside it. */
+    pointer-events: auto;
 }
 
 .notification[data-state='open'] {

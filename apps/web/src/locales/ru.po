@@ -57,22 +57,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: введите значение"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:82
+#: src/lib/validation.ts:84
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {Не более # символа} few {Не более # символов} many {Не более # символов} other {Не более # символа}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:92
+#: src/lib/validation.ts:94
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {Не более # элемента} few {Не более # элементов} many {Не более # элементов} other {Не более # элемента}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:53
+#: src/lib/validation.ts:55
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {Не менее # символа} few {Не менее # символов} many {Не менее # символов} other {Не менее # символа}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:63
+#: src/lib/validation.ts:65
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {Не менее # элемента} few {Не менее # элементов} many {Не менее # элементов} other {Не менее # элемента}}"
 
@@ -107,7 +107,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} до н. э."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:114
+#: src/lib/validation.ts:116
 msgid "validation.contract.defaultFieldName"
 msgstr "Это имя уже занято стандартным полем"
 
@@ -117,7 +117,7 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "Одно из полей больше не существует"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:177
+#: src/lib/validation.ts:179
 msgid "validation.contract.filenameCharacters"
 msgstr "Имя файла не может содержать косые черты или управляющие символы"
 
@@ -127,7 +127,7 @@ msgid "field.visibility.hint"
 msgstr "Глобальное поле видно у всех книг, локальное — только у тех, где у него есть значение."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:121
+#: src/lib/validation.ts:123
 msgid "validation.contract.selectNeedsOption"
 msgstr "Полю выбора нужен хотя бы один вариант"
 
@@ -154,7 +154,7 @@ msgid "categories.addSubcategoryTo"
 msgstr "Добавить подкатегорию в «{name}»"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:128
+#: src/features/ebook/components/AddEbooksDialog.tsx:133
 #: src/features/ebook/components/CatalogEmptyState.tsx:39
 #: src/features/ebook/pages/EbookListPage.tsx:266
 msgid "catalog.addEbooks"
@@ -184,7 +184,7 @@ msgid "filter.addCondition"
 msgstr "Добавить условие"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:502
+#: src/features/ebook/components/AttachFileDialog.tsx:520
 #: src/features/ebook/components/ChangeCoverButton.tsx:96
 msgid "ebook.edit.addCoverPage"
 msgstr "Добавить страницу обложки"
@@ -269,12 +269,12 @@ msgid "sort.ascending"
 msgstr "По возрастанию"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:74
+#: src/lib/validation.ts:76
 msgid "validation.number.tooSmall"
 msgstr "Не менее {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:103
+#: src/lib/validation.ts:105
 msgid "validation.number.tooBig"
 msgstr "Не более {limit}"
 
@@ -284,7 +284,7 @@ msgid "selection.downloadLimit"
 msgstr "За один раз можно скачать не более {limit} книг"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:379
+#: src/features/ebook/components/AttachFileDialog.tsx:397
 #: src/features/ebook/pages/EbookDetailPage.tsx:130
 #: src/features/ebook/pages/EbookDetailPage.tsx:189
 msgid "ebook.attachFile"
@@ -329,7 +329,7 @@ msgstr "Книги с полем «{fieldName}»"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
-#: src/features/ebook/components/AttachFileDialog.tsx:370
+#: src/features/ebook/components/AttachFileDialog.tsx:388
 #: src/features/ebook/components/BulkDeleteDialog.tsx:117
 #: src/features/ebook/components/BulkEditDialog.tsx:363
 #: src/features/ebook/components/CatalogToolbar.tsx:238
@@ -397,9 +397,9 @@ msgstr "Очистить всё"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:88
-#: src/features/ebook/components/AddEbooksDialog.tsx:136
-#: src/features/ebook/components/AttachFileDialog.tsx:94
-#: src/features/ebook/components/AttachFileDialog.tsx:152
+#: src/features/ebook/components/AddEbooksDialog.tsx:141
+#: src/features/ebook/components/AttachFileDialog.tsx:95
+#: src/features/ebook/components/AttachFileDialog.tsx:170
 #: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/metadata/components/FieldEbooksDialog.tsx:55
@@ -433,17 +433,17 @@ msgid "auth.continueWithGoogle"
 msgstr "Продолжить с Google"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:312
+#: src/features/ebook/components/AttachFileDialog.tsx:330
 msgid "ebook.attach.cover"
 msgstr "Обложка"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:334
+#: src/features/ebook/components/AttachFileDialog.tsx:352
 msgid "ebook.attach.fileCover"
 msgstr "Обложка из файла"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:218
+#: src/features/ebook/components/AddEbooksDialog.tsx:223
 #: src/features/ebook/components/CatalogEmptyState.tsx:46
 msgid "catalog.createEmptyEbook"
 msgstr "Создать пустую книгу"
@@ -535,7 +535,12 @@ msgid "field.description"
 msgstr "Описание"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:225
+#: src/lib/validation.ts:200
+msgid "validation.contract.signedPdf"
+msgstr "Файлы PDF с цифровой подписью не поддерживаются"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:230
 msgid "common.done"
 msgstr "Готово"
 
@@ -547,7 +552,7 @@ msgid "common.download"
 msgstr "Скачать"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:167
+#: src/features/ebook/components/AddEbooksDialog.tsx:172
 msgid "upload.dropFiles"
 msgstr "Перетащите файлы сюда"
 
@@ -557,12 +562,12 @@ msgid "bulkEdit.description"
 msgstr "Каждое изменение применяется ко всем выбранным книгам."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:163
+#: src/lib/validation.ts:165
 msgid "validation.contract.customFieldOnce"
 msgstr "Каждое пользовательское поле можно изменить только один раз"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:170
+#: src/lib/validation.ts:172
 msgid "validation.contract.fieldOnce"
 msgstr "Каждое поле можно изменить только один раз"
 
@@ -632,6 +637,11 @@ msgid "account.emails"
 msgstr "Адреса email"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:193
+msgid "validation.contract.encryptedPdf"
+msgstr "Зашифрованные файлы PDF не поддерживаются"
+
+#. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:97
 msgid "validation.notADate"
 msgstr "Введите дату"
@@ -642,22 +652,22 @@ msgid "validation.notANumber"
 msgstr "Введите число"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:24
+#: src/lib/validation.ts:26
 msgid "validation.email"
 msgstr "Введите корректный адрес email"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:142
+#: src/lib/validation.ts:144
 msgid "validation.contract.year"
 msgstr "Введите год целым числом"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:149
+#: src/lib/validation.ts:151
 msgid "validation.contract.isbn"
 msgstr "Введите ISBN из 10 или 13 цифр"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:135
+#: src/lib/validation.ts:137
 msgid "validation.contract.languageCode"
 msgstr "Введите код языка ISO 639"
 
@@ -679,7 +689,7 @@ msgid "common.field"
 msgstr "Поле"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:261
+#: src/features/ebook/components/AttachFileDialog.tsx:279
 msgid "ebook.attach.field"
 msgstr "Поле"
 
@@ -728,7 +738,7 @@ msgid "common.format"
 msgstr "Формат"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:293
+#: src/features/ebook/components/AttachFileDialog.tsx:311
 msgid "ebook.attach.fromFile"
 msgstr "Из файла"
 
@@ -773,13 +783,13 @@ msgid "statuses.inUse"
 msgstr "Используется"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:28
+#: src/lib/validation.ts:30
 msgid "validation.format"
 msgstr "Неверный формат"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:35
-#: src/lib/validation.ts:40
+#: src/lib/validation.ts:37
+#: src/lib/validation.ts:42
 msgid "validation.value"
 msgstr "Недопустимое значение"
 
@@ -1002,7 +1012,7 @@ msgid "common.notAvailable"
 msgstr "Пока недоступно"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:184
+#: src/lib/validation.ts:186
 msgid "validation.contract.storageFull"
 msgstr "Недостаточно места в хранилище"
 
@@ -1052,7 +1062,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "При сохранении изображение добавляется перед первой страницей PDF. После этого обложку можно только заменить."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:128
+#: src/lib/validation.ts:130
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Варианты есть только у поля выбора"
 
@@ -1073,7 +1083,7 @@ msgid "field.options"
 msgstr "Варианты"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:156
+#: src/lib/validation.ts:158
 msgid "validation.contract.uniqueOptions"
 msgstr "Варианты должны быть уникальными"
 
@@ -1084,7 +1094,7 @@ msgid "common.or"
 msgstr "или"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:170
+#: src/features/ebook/components/AddEbooksDialog.tsx:175
 msgid "upload.browse"
 msgstr "или <0>выберите</0>"
 
@@ -1121,7 +1131,7 @@ msgid "field.publisher"
 msgstr "Издатель"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:161
+#: src/features/ebook/components/AttachFileDialog.tsx:179
 msgid "ebook.attach.reading"
 msgstr "Чтение файла…"
 
@@ -1166,7 +1176,7 @@ msgid "ebook.edit.replaceFile"
 msgstr "Заменить файл"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:512
+#: src/features/ebook/components/AttachFileDialog.tsx:530
 #: src/features/ebook/components/ChangeCoverButton.tsx:85
 msgid "ebook.edit.replaceFirstPage"
 msgstr "Заменить первую страницу"
@@ -1182,8 +1192,8 @@ msgid "api.requestFailed"
 msgstr "Запрос завершился ошибкой со статусом {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:34
-#: src/lib/validation.ts:52
+#: src/lib/validation.ts:36
+#: src/lib/validation.ts:54
 msgid "validation.required"
 msgstr "Обязательное поле"
 
@@ -1228,12 +1238,12 @@ msgid "account.password.save"
 msgstr "Сохранить пароль"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:277
+#: src/features/ebook/components/AttachFileDialog.tsx:295
 msgid "ebook.attach.saved"
 msgstr "Сохранённое"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:321
+#: src/features/ebook/components/AttachFileDialog.tsx:339
 msgid "ebook.attach.savedCover"
 msgstr "Сохранённая обложка"
 
@@ -1414,22 +1424,22 @@ msgid "ebook.edit.coverType"
 msgstr "Обложка должна быть изображением JPEG или PNG"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:252
+#: src/features/ebook/components/AttachFileDialog.tsx:270
 msgid "ebook.attach.nothingDiffers"
 msgstr "В файле нет ничего, что отличалось бы от сохранённых метаданных."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:518
+#: src/features/ebook/components/AttachFileDialog.tsx:536
 msgid "ebook.attach.addCoverPage.description"
 msgstr "Изображение добавляется перед первой страницей PDF. После этого обложку можно только заменить."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:523
+#: src/features/ebook/components/AttachFileDialog.tsx:541
 msgid "ebook.attach.replaceFirstPage.description"
 msgstr "Изображение заменяет первую страницу PDF."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:490
+#: src/features/ebook/components/AttachFileDialog.tsx:508
 msgid "ebook.attach.placement"
 msgstr "Сохранённая обложка попадёт в PDF как"
 
@@ -1504,12 +1514,12 @@ msgid "catalog.tree.uncategorized"
 msgstr "Без категории"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:82
+#: src/features/ebook/components/AddEbooksDialog.tsx:83
 msgid "upload.unsupportedFormat"
 msgstr "Неподдерживаемый формат"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:268
+#: src/features/ebook/components/AddEbooksDialog.tsx:273
 msgid "upload.uploading"
 msgstr "Загрузка {filename}"
 
@@ -1547,7 +1557,7 @@ msgid "auth.signUpCheckEmail.text"
 msgstr "Мы отправили ссылку подтверждения на<0/><1>{email}</1>"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:84
+#: src/features/ebook/components/AttachFileDialog.tsx:85
 msgid "ebook.attach.title"
 msgstr "Какие метаданные оставить?"
 

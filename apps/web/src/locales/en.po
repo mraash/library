@@ -57,22 +57,22 @@ msgid "bulkEdit.error.missingValue"
 msgstr "{fieldName}: enter a value"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:82
+#: src/lib/validation.ts:84
 msgid "validation.string.tooLong"
 msgstr "{maximum, plural, one {At most # character} other {At most # characters}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:92
+#: src/lib/validation.ts:94
 msgid "validation.list.tooLong"
 msgstr "{maximum, plural, one {At most # item} other {At most # items}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:53
+#: src/lib/validation.ts:55
 msgid "validation.string.tooShort"
 msgstr "{minimum, plural, one {At least # character} other {At least # characters}}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:63
+#: src/lib/validation.ts:65
 msgid "validation.list.tooShort"
 msgstr "{minimum, plural, one {At least # item} other {At least # items}}"
 
@@ -107,7 +107,7 @@ msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} BCE"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:114
+#: src/lib/validation.ts:116
 msgid "validation.contract.defaultFieldName"
 msgstr "A default field already has this name"
 
@@ -117,7 +117,7 @@ msgid "bulkEdit.error.fieldGone"
 msgstr "A field no longer exists"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:177
+#: src/lib/validation.ts:179
 msgid "validation.contract.filenameCharacters"
 msgstr "A file name cannot contain slashes or control characters"
 
@@ -127,7 +127,7 @@ msgid "field.visibility.hint"
 msgstr "A global field is shown on every book, a local one only on the books with a value in it."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:121
+#: src/lib/validation.ts:123
 msgid "validation.contract.selectNeedsOption"
 msgstr "A select field needs at least one option"
 
@@ -154,7 +154,7 @@ msgid "categories.addSubcategoryTo"
 msgstr "Add a sub-category to {name}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:128
+#: src/features/ebook/components/AddEbooksDialog.tsx:133
 #: src/features/ebook/components/CatalogEmptyState.tsx:39
 #: src/features/ebook/pages/EbookListPage.tsx:266
 msgid "catalog.addEbooks"
@@ -184,7 +184,7 @@ msgid "filter.addCondition"
 msgstr "Add condition"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:502
+#: src/features/ebook/components/AttachFileDialog.tsx:520
 #: src/features/ebook/components/ChangeCoverButton.tsx:96
 msgid "ebook.edit.addCoverPage"
 msgstr "Add cover page"
@@ -269,12 +269,12 @@ msgid "sort.ascending"
 msgstr "Ascending"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:74
+#: src/lib/validation.ts:76
 msgid "validation.number.tooSmall"
 msgstr "At least {limit}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:103
+#: src/lib/validation.ts:105
 msgid "validation.number.tooBig"
 msgstr "At most {limit}"
 
@@ -284,7 +284,7 @@ msgid "selection.downloadLimit"
 msgstr "At most {limit} books can be downloaded at once"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:379
+#: src/features/ebook/components/AttachFileDialog.tsx:397
 #: src/features/ebook/pages/EbookDetailPage.tsx:130
 #: src/features/ebook/pages/EbookDetailPage.tsx:189
 msgid "ebook.attachFile"
@@ -329,7 +329,7 @@ msgstr "Books with “{fieldName}”"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
-#: src/features/ebook/components/AttachFileDialog.tsx:370
+#: src/features/ebook/components/AttachFileDialog.tsx:388
 #: src/features/ebook/components/BulkDeleteDialog.tsx:117
 #: src/features/ebook/components/BulkEditDialog.tsx:363
 #: src/features/ebook/components/CatalogToolbar.tsx:238
@@ -397,9 +397,9 @@ msgstr "Clear all"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:88
-#: src/features/ebook/components/AddEbooksDialog.tsx:136
-#: src/features/ebook/components/AttachFileDialog.tsx:94
-#: src/features/ebook/components/AttachFileDialog.tsx:152
+#: src/features/ebook/components/AddEbooksDialog.tsx:141
+#: src/features/ebook/components/AttachFileDialog.tsx:95
+#: src/features/ebook/components/AttachFileDialog.tsx:170
 #: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/metadata/components/FieldEbooksDialog.tsx:55
@@ -433,17 +433,17 @@ msgid "auth.continueWithGoogle"
 msgstr "Continue with Google"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:312
+#: src/features/ebook/components/AttachFileDialog.tsx:330
 msgid "ebook.attach.cover"
 msgstr "Cover"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:334
+#: src/features/ebook/components/AttachFileDialog.tsx:352
 msgid "ebook.attach.fileCover"
 msgstr "Cover from file"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:218
+#: src/features/ebook/components/AddEbooksDialog.tsx:223
 #: src/features/ebook/components/CatalogEmptyState.tsx:46
 msgid "catalog.createEmptyEbook"
 msgstr "Create empty book"
@@ -535,7 +535,12 @@ msgid "field.description"
 msgstr "Description"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:225
+#: src/lib/validation.ts:200
+msgid "validation.contract.signedPdf"
+msgstr "Digitally signed PDF files are not supported"
+
+#. js-lingui-explicit-id
+#: src/features/ebook/components/AddEbooksDialog.tsx:230
 msgid "common.done"
 msgstr "Done"
 
@@ -547,7 +552,7 @@ msgid "common.download"
 msgstr "Download"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:167
+#: src/features/ebook/components/AddEbooksDialog.tsx:172
 msgid "upload.dropFiles"
 msgstr "Drop files here"
 
@@ -557,12 +562,12 @@ msgid "bulkEdit.description"
 msgstr "Each change applies to every selected book."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:163
+#: src/lib/validation.ts:165
 msgid "validation.contract.customFieldOnce"
 msgstr "Each custom field may change only once"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:170
+#: src/lib/validation.ts:172
 msgid "validation.contract.fieldOnce"
 msgstr "Each field may change only once"
 
@@ -632,6 +637,11 @@ msgid "account.emails"
 msgstr "Emails"
 
 #. js-lingui-explicit-id
+#: src/lib/validation.ts:193
+msgid "validation.contract.encryptedPdf"
+msgstr "Encrypted PDF files are not supported"
+
+#. js-lingui-explicit-id
 #: src/features/metadata/field-values.ts:97
 msgid "validation.notADate"
 msgstr "Enter a date"
@@ -642,22 +652,22 @@ msgid "validation.notANumber"
 msgstr "Enter a number"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:24
+#: src/lib/validation.ts:26
 msgid "validation.email"
 msgstr "Enter a valid email address"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:142
+#: src/lib/validation.ts:144
 msgid "validation.contract.year"
 msgstr "Enter a year as a whole number"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:149
+#: src/lib/validation.ts:151
 msgid "validation.contract.isbn"
 msgstr "Enter an ISBN of 10 or 13 digits"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:135
+#: src/lib/validation.ts:137
 msgid "validation.contract.languageCode"
 msgstr "Enter an ISO 639 language code"
 
@@ -679,7 +689,7 @@ msgid "common.field"
 msgstr "Field"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:261
+#: src/features/ebook/components/AttachFileDialog.tsx:279
 msgid "ebook.attach.field"
 msgstr "Field"
 
@@ -728,7 +738,7 @@ msgid "common.format"
 msgstr "Format"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:293
+#: src/features/ebook/components/AttachFileDialog.tsx:311
 msgid "ebook.attach.fromFile"
 msgstr "From file"
 
@@ -773,13 +783,13 @@ msgid "statuses.inUse"
 msgstr "In use"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:28
+#: src/lib/validation.ts:30
 msgid "validation.format"
 msgstr "Invalid format"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:35
-#: src/lib/validation.ts:40
+#: src/lib/validation.ts:37
+#: src/lib/validation.ts:42
 msgid "validation.value"
 msgstr "Invalid value"
 
@@ -1002,7 +1012,7 @@ msgid "common.notAvailable"
 msgstr "Not available yet"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:184
+#: src/lib/validation.ts:186
 msgid "validation.contract.storageFull"
 msgstr "Not enough storage space left"
 
@@ -1052,7 +1062,7 @@ msgid "ebook.edit.addCoverPage.description"
 msgstr "On save, the image is added before the first page of the PDF. From then on, the cover can only be replaced."
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:128
+#: src/lib/validation.ts:130
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Only a select field has options"
 
@@ -1073,7 +1083,7 @@ msgid "field.options"
 msgstr "Options"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:156
+#: src/lib/validation.ts:158
 msgid "validation.contract.uniqueOptions"
 msgstr "Options must be unique"
 
@@ -1084,7 +1094,7 @@ msgid "common.or"
 msgstr "or"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:170
+#: src/features/ebook/components/AddEbooksDialog.tsx:175
 msgid "upload.browse"
 msgstr "or <0>browse</0>"
 
@@ -1121,7 +1131,7 @@ msgid "field.publisher"
 msgstr "Publisher"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:161
+#: src/features/ebook/components/AttachFileDialog.tsx:179
 msgid "ebook.attach.reading"
 msgstr "Reading the file…"
 
@@ -1166,7 +1176,7 @@ msgid "ebook.edit.replaceFile"
 msgstr "Replace file"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:512
+#: src/features/ebook/components/AttachFileDialog.tsx:530
 #: src/features/ebook/components/ChangeCoverButton.tsx:85
 msgid "ebook.edit.replaceFirstPage"
 msgstr "Replace first page"
@@ -1182,8 +1192,8 @@ msgid "api.requestFailed"
 msgstr "Request failed with status {status}"
 
 #. js-lingui-explicit-id
-#: src/lib/validation.ts:34
-#: src/lib/validation.ts:52
+#: src/lib/validation.ts:36
+#: src/lib/validation.ts:54
 msgid "validation.required"
 msgstr "Required"
 
@@ -1228,12 +1238,12 @@ msgid "account.password.save"
 msgstr "Save password"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:277
+#: src/features/ebook/components/AttachFileDialog.tsx:295
 msgid "ebook.attach.saved"
 msgstr "Saved"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:321
+#: src/features/ebook/components/AttachFileDialog.tsx:339
 msgid "ebook.attach.savedCover"
 msgstr "Saved cover"
 
@@ -1414,22 +1424,22 @@ msgid "ebook.edit.coverType"
 msgstr "The cover must be a JPEG or PNG image"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:252
+#: src/features/ebook/components/AttachFileDialog.tsx:270
 msgid "ebook.attach.nothingDiffers"
 msgstr "The file holds nothing that differs from the saved metadata."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:518
+#: src/features/ebook/components/AttachFileDialog.tsx:536
 msgid "ebook.attach.addCoverPage.description"
 msgstr "The image is added before the first page of the PDF. From then on, the cover can only be replaced."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:523
+#: src/features/ebook/components/AttachFileDialog.tsx:541
 msgid "ebook.attach.replaceFirstPage.description"
 msgstr "The image takes the place of the first page of the PDF."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:490
+#: src/features/ebook/components/AttachFileDialog.tsx:508
 msgid "ebook.attach.placement"
 msgstr "The saved cover goes into the PDF as"
 
@@ -1504,12 +1514,12 @@ msgid "catalog.tree.uncategorized"
 msgstr "Uncategorized"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:82
+#: src/features/ebook/components/AddEbooksDialog.tsx:83
 msgid "upload.unsupportedFormat"
 msgstr "Unsupported format"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AddEbooksDialog.tsx:268
+#: src/features/ebook/components/AddEbooksDialog.tsx:273
 msgid "upload.uploading"
 msgstr "Uploading {filename}"
 
@@ -1547,7 +1557,7 @@ msgid "auth.signUpCheckEmail.text"
 msgstr "We sent a confirmation link to<0/><1>{email}</1>"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:84
+#: src/features/ebook/components/AttachFileDialog.tsx:85
 msgid "ebook.attach.title"
 msgstr "Which metadata to keep?"
 

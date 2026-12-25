@@ -66,6 +66,7 @@ Serves 2-10 test users.
 
 #### E-02. E-book CRUD
 - Create an e-book by uploading a file in a supported format
+- An encrypted or digitally signed pdf is refused with a notification, on upload and when attaching a file
 - Single: view; edit; delete
 - List: browse the catalog; filter and sort by metadata; search by title
 - Download one or several e-books

@@ -45,6 +45,7 @@ import {
     toEbookResponse,
 } from './ebook-response';
 import { uniqueSlug } from './ebook-slug';
+import { ensureNotProtected } from './protected-file';
 
 @Injectable()
 export class EbookService {
@@ -66,7 +67,7 @@ export class EbookService {
      * file. Custom fields the file holds go to the user's fields of the same
      * name, which are created when missing, and so does the cover image.
      * The e-book gets the user's default status. A file the user has no
-     * storage left for is refused.
+     * storage left for is refused, and so is an encrypted or signed PDF.
      */
     public async create(
         userId: string,
@@ -76,6 +77,7 @@ export class EbookService {
         const format = detectFormat(file.originalname, file.mimetype);
 
         await this.storageUsage.ensureFits(userId, file.size);
+        await ensureNotProtected(format.stored, file.buffer);
 
         const id = randomUUID();
         const storageKey = `${userId}/${id}${format.extension}`;

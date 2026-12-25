@@ -30,6 +30,7 @@ import { StorageUsageService } from '../storage-usage/storage-usage.service';
 import { EbookCoverService } from './ebook-cover.service';
 import { detectFormat } from './ebook-format';
 import { uniqueSlug } from './ebook-slug';
+import { ensureNotProtected } from './protected-file';
 
 /** The file as it is stored, and what writing the kept cover into it did. */
 interface FileWithCover {
@@ -54,7 +55,10 @@ export class EbookFileService {
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
-    /** What the file holds, read without storing anything. */
+    /**
+     * What the file holds, read without storing anything. An encrypted or
+     * signed PDF is refused already here.
+     */
     public async preview(
         userId: string,
         ebookId: string,
@@ -63,6 +67,9 @@ export class EbookFileService {
         await this.findEmpty(userId, ebookId);
 
         const format = detectFormat(file.originalname, file.mimetype);
+
+        await ensureNotProtected(format.stored, file.buffer);
+
         const [metadata, cover] = await Promise.all([
             this.fileMetadata.read(format.stored, file.buffer),
             this.fileMetadata.readCover(format.stored, file.buffer),
@@ -97,7 +104,7 @@ export class EbookFileService {
      * cover that is kept is written into the file first; the metadata that
      * results from the choices is written into it last. Organization data
      * is never touched: it is not in the file. A file the user has no
-     * storage left for is refused.
+     * storage left for is refused, and so is an encrypted or signed PDF.
      */
     public async attach(
         userId: string,
@@ -107,6 +114,9 @@ export class EbookFileService {
     ): Promise<void> {
         const ebook = await this.findEmpty(userId, ebookId);
         const format = detectFormat(file.originalname, file.mimetype);
+
+        await ensureNotProtected(format.stored, file.buffer);
+
         const metadata = await this.fileMetadata.read(
             format.stored,
             file.buffer,

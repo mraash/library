@@ -16,6 +16,7 @@ import { invalidateOrganization } from '../../organization/organization.queries'
 import { EBOOK_FILE_ACCEPT, EBOOK_FORMATS } from '../catalog';
 import { createEbook, type EbookFormat } from '../ebook.api';
 import { formatFileSize } from '../file-size';
+import { isProtectedFileError, notifyFileRefused } from '../protected-file';
 import styles from './AddEbooksDialog.module.css';
 import { FormatBadge } from './FormatBadge';
 
@@ -102,6 +103,10 @@ export function AddEbooksDialog({
                 });
             } catch (caught: unknown) {
                 setStatus(upload.key, 'failed', toFormError(caught).message);
+
+                if (isProtectedFileError(caught)) {
+                    notifyFileRefused(upload.file.name, caught);
+                }
             }
         }
     };

@@ -2,7 +2,7 @@ import { dirname, join } from 'node:path';
 
 import { createCanvas } from '@napi-rs/canvas';
 
-type PdfJs = typeof import('pdfjs-dist/legacy/build/pdf.mjs');
+import { loadPdfJs } from './pdf-js';
 
 /** The box the first page is drawn into, its proportions kept. */
 const COVER_MAX_WIDTH = 1000;
@@ -11,15 +11,6 @@ const COVER_MAX_HEIGHT = 1500;
 const COVER_JPEG_QUALITY = 85;
 
 const PDFJS_DIRECTORY = dirname(require.resolve('pdfjs-dist/package.json'));
-
-/** pdf.js is an ES module, so it is imported once, on first use. */
-let pdfJs: Promise<PdfJs> | null = null;
-
-function loadPdfJs(): Promise<PdfJs> {
-    pdfJs ??= import('pdfjs-dist/legacy/build/pdf.mjs');
-
-    return pdfJs;
-}
 
 /**
  * The document's first page drawn as a JPEG image, or null when the

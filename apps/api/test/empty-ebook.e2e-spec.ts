@@ -6,9 +6,11 @@ import {
     type AttachFileChoices,
     customFieldIdOf,
     type Ebook,
+    ENCRYPTED_PDF_MESSAGE,
     type FileMetadataPreview,
     type MetadataField,
     type MetadataFieldListResponse,
+    SIGNED_PDF_MESSAGE,
 } from '@coorpus/rest-contract';
 import { createCanvas } from '@napi-rs/canvas';
 import type { INestApplication } from '@nestjs/common';
@@ -21,6 +23,7 @@ import { AppModule } from '../src/app.module';
 import { writeZip } from '../src/features/metadata/file-metadata/zip';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { createConfirmedUser, type LoggedIn, type Server } from './e2e-helpers';
+import { encryptedPdf, pdfWithSignatureField } from './pdf-samples';
 
 /** A PNG signature followed by bytes no reader looks at. */
 const FILE_COVER = Buffer.concat([
@@ -476,6 +479,38 @@ describe('empty e-books (e2e)', () => {
 
         expect((response.body as Ebook).hasCover).toBe(true);
         expect(await coverOf(ebook.id)).toEqual(FILE_COVER);
+    });
+
+    it('refuses an encrypted or signed PDF, which leaves the e-book empty', async () => {
+        const ebook = await createEmpty({ title: 'Protected' });
+
+        for (const [file, message] of [
+            [await encryptedPdf(), ENCRYPTED_PDF_MESSAGE],
+            [await pdfWithSignatureField(true), SIGNED_PDF_MESSAGE],
+        ] as const) {
+            const previewed = await preview(ebook.id, file, 'p.pdf').expect(
+                422,
+            );
+            const attached = await attach(
+                ebook.id,
+                file,
+                'p.pdf',
+                KEEP_ALL_SAVED,
+            ).expect(422);
+
+            expect((previewed.body as { message: string }).message).toBe(
+                message,
+            );
+            expect((attached.body as { message: string }).message).toBe(
+                message,
+            );
+        }
+
+        const stored = await prisma.ebook.findUniqueOrThrow({
+            where: { id: ebook.id },
+        });
+
+        expect(stored.storageKey).toBeNull();
     });
 
     it('adds the saved cover to a PDF as a page or replaces the first', async () => {

@@ -2,6 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import {
+    ENCRYPTED_PDF_MESSAGE,
+    SIGNED_PDF_MESSAGE,
+} from '@coorpus/rest-contract';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -10,6 +14,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { createConfirmedUser, type LoggedIn, type Server } from './e2e-helpers';
+import { encryptedPdf, pdfWithSignatureField } from './pdf-samples';
 
 const FIXTURE_PATH = join(__dirname, 'fixtures', 'sample.epub');
 
@@ -66,6 +71,31 @@ describe('e-book CRUD (e2e)', () => {
         });
 
         ebookId = (response.body as { id: string }).id;
+    });
+
+    it('refuses an encrypted or signed PDF and stores nothing', async () => {
+        const before = await prisma.ebook.count({
+            where: { userId: owner.userId },
+        });
+
+        for (const [file, message] of [
+            [await encryptedPdf(), ENCRYPTED_PDF_MESSAGE],
+            [await pdfWithSignatureField(true), SIGNED_PDF_MESSAGE],
+        ] as const) {
+            const response = await request(server)
+                .post('/ebooks')
+                .set('Authorization', `Bearer ${owner.accessToken}`)
+                .attach('file', file, 'protected.pdf')
+                .expect(422);
+
+            expect((response.body as { message: string }).message).toBe(
+                message,
+            );
+        }
+
+        expect(
+            await prisma.ebook.count({ where: { userId: owner.userId } }),
+        ).toBe(before);
     });
 
     it('finds the e-book by title search', async () => {
