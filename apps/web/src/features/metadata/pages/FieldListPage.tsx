@@ -13,6 +13,7 @@ import {
 import { classNames } from '../../../lib/class-names';
 import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
+import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { CreateFieldDialog } from '../components/CreateFieldDialog';
@@ -31,7 +32,8 @@ import styles from './FieldPages.module.css';
  * Every metadata field, default and custom, with how many e-books have a
  * value in it: the global fields first, then the local ones. With no local
  * fields the table is not divided. A field's name opens its values; custom
- * fields are managed here.
+ * fields are managed here. Editing and hiding a default field are drawn, but
+ * inert for now.
  */
 export function FieldListPage(): ReactElement {
     const queryClient = useQueryClient();
@@ -213,11 +215,6 @@ function FieldRow({
                         {field.name}
                     </Link>
                 )}
-                {field.isCustom ? null : (
-                    <span className={styles.badge}>
-                        <Trans id="common.default">Default</Trans>
-                    </span>
-                )}
             </span>
             <span className={styles.muted}>{fieldTypeName(field.type)}</span>
             <span className={classNames(styles.muted, styles.number)}>
@@ -278,7 +275,34 @@ function FieldRow({
                             }}
                         />
                     </>
-                ) : null}
+                ) : (
+                    <>
+                        <Button
+                            variant="ghost"
+                            size="small"
+                            iconOnly
+                            leadingIcon="edit"
+                            aria-label={t({
+                                id: 'common.editNamed',
+                                message: `Edit ${field.name}`,
+                            })}
+                            title={t(UNAVAILABLE_TITLE)}
+                            disabled
+                        />
+                        <Button
+                            variant="ghost"
+                            size="small"
+                            iconOnly
+                            leadingIcon="visibility_off"
+                            aria-label={t({
+                                id: 'fields.hideNamed',
+                                message: `Hide ${field.name}`,
+                            })}
+                            title={t(UNAVAILABLE_TITLE)}
+                            disabled
+                        />
+                    </>
+                )}
             </span>
         </li>
     );
