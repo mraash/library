@@ -102,10 +102,8 @@ function OrganizationChoice({
                 id={id}
                 field={field}
                 value={value ?? ''}
-                onChange={(event) => {
-                    onChange(
-                        event.target.value === '' ? null : event.target.value,
-                    );
+                onChange={(next) => {
+                    onChange(next === '' ? null : next);
                 }}
             />
         </div>

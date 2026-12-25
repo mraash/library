@@ -8,7 +8,7 @@ msgstr ""
 "Language: en\n"
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/CategoryDialog.tsx:169
+#: src/features/organization/components/CategoryDialog.tsx:177
 msgid "category.dialog.topLevel"
 msgstr "— Top level —"
 
@@ -32,7 +32,7 @@ msgstr "{0, plural, one {Edit # book} other {Edit # books}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/ebook/components/BulkEditDialog.tsx:332
+#: src/features/ebook/components/BulkEditDialog.tsx:322
 msgid "bulkEdit.valueLabel"
 msgstr "{0} value"
 
@@ -133,8 +133,8 @@ msgstr "A select field needs at least one option"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
-#: src/features/ebook/components/EbookEditForm.tsx:667
-#: src/features/metadata/components/FieldValueInput.tsx:46
+#: src/features/ebook/components/EbookEditForm.tsx:675
+#: src/features/metadata/components/FieldValueInput.tsx:48
 msgid "common.add"
 msgstr "Add"
 
@@ -166,20 +166,20 @@ msgid "catalog.empty.text"
 msgstr "Add books by uploading files."
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/CategoryDialog.tsx:68
-#: src/features/organization/components/CategoryDialog.tsx:193
+#: src/features/organization/components/CategoryDialog.tsx:67
+#: src/features/organization/components/CategoryDialog.tsx:209
 #: src/features/organization/pages/CategoriesPage.tsx:67
 #: src/features/organization/pages/CategoriesPage.tsx:73
 msgid "categories.add"
 msgstr "Add category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:362
+#: src/features/ebook/components/BulkEditDialog.tsx:352
 msgid "bulkEdit.addChange"
 msgstr "Add change"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/FilterConditions.tsx:100
+#: src/features/ebook/components/FilterConditions.tsx:104
 msgid "filter.addCondition"
 msgstr "Add condition"
 
@@ -190,7 +190,7 @@ msgid "ebook.edit.addCoverPage"
 msgstr "Add cover page"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:530
+#: src/features/ebook/components/EbookEditForm.tsx:538
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Add description"
 
@@ -202,29 +202,29 @@ msgstr "Add email"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
-#: src/features/metadata/components/CreateFieldDialog.tsx:185
+#: src/features/metadata/components/CreateFieldDialog.tsx:193
 #: src/features/metadata/pages/FieldListPage.tsx:90
 #: src/features/metadata/pages/FieldListPage.tsx:96
 msgid "fields.add"
 msgstr "Add field"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:486
+#: src/features/ebook/components/EbookEditForm.tsx:494
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "Add ISBN"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:507
+#: src/features/ebook/components/EbookEditForm.tsx:515
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Add number"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:467
+#: src/features/ebook/components/EbookEditForm.tsx:475
 msgid "ebook.edit.publisherPlaceholder"
 msgstr "Add publisher"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:495
+#: src/features/ebook/components/EbookEditForm.tsx:503
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Add series"
 
@@ -242,22 +242,22 @@ msgid "categories.addSubcategory"
 msgstr "Add sub-category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:614
+#: src/features/ebook/components/EbookEditForm.tsx:622
 msgid "ebook.edit.addVariant"
 msgstr "Add variant"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:476
+#: src/features/ebook/components/EbookEditForm.tsx:484
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Add year"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:184
+#: src/features/metadata/components/EditFieldDialog.tsx:197
 msgid "field.edit.optionsHint"
 msgstr "An option still chosen on a book cannot be removed."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:382
+#: src/features/ebook/components/BulkEditDialog.tsx:372
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:110
 #: src/features/ebook/components/CatalogToolbar.tsx:246
 msgid "common.apply"
@@ -331,7 +331,7 @@ msgstr "Books with “{fieldName}”"
 #: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:370
 #: src/features/ebook/components/BulkDeleteDialog.tsx:117
-#: src/features/ebook/components/BulkEditDialog.tsx:373
+#: src/features/ebook/components/BulkEditDialog.tsx:363
 #: src/features/ebook/components/CatalogToolbar.tsx:238
 #: src/features/ebook/components/ChangeCoverButton.tsx:182
 #: src/features/ebook/components/DeleteEbookDialog.tsx:49
@@ -339,10 +339,10 @@ msgstr "Books with “{fieldName}”"
 #: src/features/ebook/pages/EbookCreatePage.tsx:120
 #: src/features/ebook/pages/EbookEditPage.tsx:130
 #: src/features/ebook/pages/EbookEditPage.tsx:151
-#: src/features/metadata/components/CreateFieldDialog.tsx:177
+#: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
-#: src/features/metadata/components/EditFieldDialog.tsx:214
-#: src/features/organization/components/CategoryDialog.tsx:186
+#: src/features/metadata/components/EditFieldDialog.tsx:227
+#: src/features/organization/components/CategoryDialog.tsx:202
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:54
 #: src/features/organization/components/StatusDialog.tsx:131
 msgid "common.cancel"
@@ -360,7 +360,7 @@ msgid "field.category"
 msgstr "Category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:291
+#: src/features/ebook/components/BulkEditDialog.tsx:283
 msgid "bulkEdit.operationLabel"
 msgstr "Change"
 
@@ -595,7 +595,7 @@ msgid "ebook.edit.title"
 msgstr "Edit book"
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/CategoryDialog.tsx:66
+#: src/features/organization/components/CategoryDialog.tsx:65
 msgid "categories.edit"
 msgstr "Edit category"
 
@@ -673,7 +673,7 @@ msgstr "Expand all"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:259
-#: src/features/ebook/components/FilterConditions.tsx:131
+#: src/features/ebook/components/FilterConditions.tsx:135
 #: src/features/metadata/pages/FieldValuesPage.tsx:55
 msgid "common.field"
 msgstr "Field"
@@ -695,7 +695,7 @@ msgid "ebook.file"
 msgstr "File"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:702
+#: src/features/ebook/components/EbookEditForm.tsx:710
 msgid "ebook.edit.fileName"
 msgstr "File name"
 
@@ -723,7 +723,7 @@ msgstr "Forgot password?"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/EbookTable.tsx:99
-#: src/features/ebook/components/FilterConditions.tsx:154
+#: src/features/ebook/components/FilterConditions.tsx:143
 msgid "common.format"
 msgstr "Format"
 
@@ -733,7 +733,7 @@ msgid "ebook.attach.fromFile"
 msgstr "From file"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:167
+#: src/features/metadata/components/EditFieldDialog.tsx:175
 msgid "field.visibility.global"
 msgstr "Global"
 
@@ -830,7 +830,7 @@ msgstr "ISBN"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:19
-#: src/features/settings/components/LanguageSelect.tsx:39
+#: src/features/settings/components/LanguageSelect.tsx:38
 #: src/features/settings/pages/SettingsPage.tsx:43
 msgid "common.language"
 msgstr "Language"
@@ -883,7 +883,7 @@ msgid "common.loading"
 msgstr "Loading…"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:173
+#: src/features/metadata/components/EditFieldDialog.tsx:182
 msgid "field.visibility.local"
 msgstr "Local"
 
@@ -960,7 +960,7 @@ msgid "auth.newPassword.title"
 msgstr "New password"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:100
+#: src/features/metadata/components/FieldValueInput.tsx:101
 #: src/features/metadata/field-values.ts:154
 msgid "common.no"
 msgstr "No"
@@ -1037,7 +1037,7 @@ msgid "fieldType.number"
 msgstr "Number"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:503
+#: src/features/ebook/components/EbookEditForm.tsx:511
 msgid "ebook.edit.seriesNumber"
 msgstr "Number in series"
 
@@ -1062,13 +1062,13 @@ msgid "nav.open"
 msgstr "Open navigation"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/FilterConditions.tsx:165
+#: src/features/ebook/components/FilterConditions.tsx:162
 msgid "filter.operatorLabel"
 msgstr "Operator"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:142
-#: src/features/metadata/components/EditFieldDialog.tsx:183
+#: src/features/metadata/components/CreateFieldDialog.tsx:150
+#: src/features/metadata/components/EditFieldDialog.tsx:196
 msgid "field.options"
 msgstr "Options"
 
@@ -1106,7 +1106,7 @@ msgid "auth.password.mismatch"
 msgstr "Passwords do not match"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:146
+#: src/features/metadata/components/CreateFieldDialog.tsx:154
 msgid "field.create.optionsHint"
 msgstr "Press Enter after each option."
 
@@ -1137,14 +1137,14 @@ msgid "chips.remove"
 msgstr "Remove {item}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:315
-#: src/features/ebook/components/BulkEditDialog.tsx:319
+#: src/features/ebook/components/BulkEditDialog.tsx:305
+#: src/features/ebook/components/BulkEditDialog.tsx:309
 msgid "bulkEdit.removeChange"
 msgstr "Remove change"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/FilterConditions.tsx:203
-#: src/features/ebook/components/FilterConditions.tsx:207
+#: src/features/ebook/components/FilterConditions.tsx:195
+#: src/features/ebook/components/FilterConditions.tsx:199
 msgid "filter.removeCondition"
 msgstr "Remove condition"
 
@@ -1211,8 +1211,8 @@ msgstr "Reset password"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:218
-#: src/features/organization/components/CategoryDialog.tsx:191
+#: src/features/metadata/components/EditFieldDialog.tsx:231
+#: src/features/organization/components/CategoryDialog.tsx:207
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
 msgstr "Save"
@@ -1520,12 +1520,12 @@ msgid "nav.user"
 msgstr "User"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/FilterConditions.tsx:187
+#: src/features/ebook/components/FilterConditions.tsx:179
 msgid "common.value"
 msgstr "Value"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:606
+#: src/features/ebook/components/EbookEditForm.tsx:614
 msgid "ebook.edit.variants"
 msgstr "Variants"
 

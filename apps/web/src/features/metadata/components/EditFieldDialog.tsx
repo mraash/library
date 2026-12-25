@@ -162,20 +162,33 @@ function EditFieldForm({
                             'A global field is shown on every book, a local one only on the books with a value in it.',
                     })}
                 >
-                    <Select id={visibilityId} {...register('visibility')}>
-                        <option value="global">
-                            {t({
-                                id: 'field.visibility.global',
-                                message: 'Global',
-                            })}
-                        </option>
-                        <option value="local">
-                            {t({
-                                id: 'field.visibility.local',
-                                message: 'Local',
-                            })}
-                        </option>
-                    </Select>
+                    <Controller
+                        control={control}
+                        name="visibility"
+                        render={({ field: visibility }) => (
+                            <Select
+                                id={visibilityId}
+                                value={visibility.value}
+                                options={[
+                                    {
+                                        value: 'global',
+                                        label: t({
+                                            id: 'field.visibility.global',
+                                            message: 'Global',
+                                        }),
+                                    },
+                                    {
+                                        value: 'local',
+                                        label: t({
+                                            id: 'field.visibility.local',
+                                            message: 'Local',
+                                        }),
+                                    },
+                                ]}
+                                onChange={visibility.onChange}
+                            />
+                        )}
+                    />
                 </Field>
                 {field.type === 'select' ? (
                     <Field

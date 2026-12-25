@@ -4,7 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 import { toFormError } from '../../../lib/forms';
@@ -18,7 +18,6 @@ import { sessionStore } from '../../auth/session.store';
 import { flattenTree, subtreeIds } from '../category-tree';
 import { createCategory, updateCategory } from '../organization.api';
 import { invalidateOrganization } from '../organization.queries';
-import { CategoryOptions } from './CategoryOptions';
 import styles from './OrganizationDialog.module.css';
 
 /** What the dialog opens for: a new category under a parent, or an edit. */
@@ -98,6 +97,7 @@ function CategoryFormBody({
     const { t } = useLingui();
     const {
         register,
+        control,
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
@@ -164,15 +164,31 @@ function CategoryFormBody({
                     id={parentFieldId}
                     label={t({ id: 'categories.parent', message: 'Parent' })}
                 >
-                    <Select id={parentFieldId} {...register('parentId')}>
-                        <option value="">
-                            {t({
-                                id: 'category.dialog.topLevel',
-                                message: '— Top level —',
-                            })}
-                        </option>
-                        <CategoryOptions nodes={parents} />
-                    </Select>
+                    <Controller
+                        control={control}
+                        name="parentId"
+                        render={({ field }) => (
+                            <Select
+                                id={parentFieldId}
+                                value={field.value}
+                                options={[
+                                    {
+                                        value: '',
+                                        label: t({
+                                            id: 'category.dialog.topLevel',
+                                            message: '— Top level —',
+                                        }),
+                                    },
+                                    ...parents.map((node) => ({
+                                        value: node.category.id,
+                                        label: node.category.name,
+                                        depth: node.depth,
+                                    })),
+                                ]}
+                                onChange={field.onChange}
+                            />
+                        )}
+                    />
                 </Field>
                 {errors.root?.message === undefined ? null : (
                     <p role="alert" className={styles.error}>

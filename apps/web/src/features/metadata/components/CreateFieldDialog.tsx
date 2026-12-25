@@ -126,15 +126,23 @@ export function CreateFieldDialog({
                                 message: 'The type cannot be changed later.',
                             })}
                         >
-                            <Select id={`${formId}-type`} {...register('type')}>
-                                {metadataFieldTypeSchema.options.map(
-                                    (option) => (
-                                        <option key={option} value={option}>
-                                            {fieldTypeName(option)}
-                                        </option>
-                                    ),
+                            <Controller
+                                control={control}
+                                name="type"
+                                render={({ field }) => (
+                                    <Select
+                                        id={`${formId}-type`}
+                                        value={field.value}
+                                        options={metadataFieldTypeSchema.options.map(
+                                            (option) => ({
+                                                value: option,
+                                                label: fieldTypeName(option),
+                                            }),
+                                        )}
+                                        onChange={field.onChange}
+                                    />
                                 )}
-                            </Select>
+                            />
                         </Field>
                         {type === 'select' ? (
                             <Field

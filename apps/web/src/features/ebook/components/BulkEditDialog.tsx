@@ -261,52 +261,42 @@ function BulkEditForm({
                                     message: 'Field',
                                 })}
                                 value={change.field}
-                                onChange={(event) => {
-                                    const next = fieldOf(
-                                        event.target.value as BulkEditField,
-                                    );
+                                options={fields.map((option) => ({
+                                    value: option.key,
+                                    label: option.name,
+                                    disabled:
+                                        option.key !== change.field &&
+                                        changes.some(
+                                            (other) =>
+                                                other.field === option.key,
+                                        ),
+                                }))}
+                                onChange={(key) => {
+                                    const next = fieldOf(key);
 
                                     if (next !== undefined) {
                                         replace(index, newChange(next));
                                     }
                                 }}
-                            >
-                                {fields.map((option) => (
-                                    <option
-                                        key={option.key}
-                                        value={option.key}
-                                        disabled={
-                                            option.key !== change.field &&
-                                            changes.some(
-                                                (other) =>
-                                                    other.field === option.key,
-                                            )
-                                        }
-                                    >
-                                        {option.name}
-                                    </option>
-                                ))}
-                            </Select>
+                            />
                             <Select
                                 aria-label={t({
                                     id: 'bulkEdit.operationLabel',
                                     message: 'Change',
                                 })}
                                 value={change.operation}
-                                onChange={(event) => {
-                                    replace(index, {
-                                        ...change,
-                                        operation: event.target
-                                            .value as BulkEditOperation,
-                                    });
+                                options={operationsFor(field).map(
+                                    (operation) => ({
+                                        value: operation,
+                                        label: i18n._(
+                                            OPERATION_LABELS[operation],
+                                        ),
+                                    }),
+                                )}
+                                onChange={(operation) => {
+                                    replace(index, { ...change, operation });
                                 }}
-                            >
-                                {operationsFor(field).map((operation) => (
-                                    <option key={operation} value={operation}>
-                                        {i18n._(OPERATION_LABELS[operation])}
-                                    </option>
-                                ))}
-                            </Select>
+                            />
                             <Button
                                 variant="ghost"
                                 size="small"

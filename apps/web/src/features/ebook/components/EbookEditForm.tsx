@@ -423,20 +423,28 @@ function LoadedEbookEditForm({
                         label={defaultFieldName('authors')}
                         error={errors.authors?.message}
                     />
-                    {organizationFields.map((field) => (
-                        <DraftField key={field.key} label={field.name}>
-                            {(id) => (
-                                <OrganizationSelect
-                                    id={id}
-                                    field={field}
-                                    {...register(
-                                        field.key === 'category'
-                                            ? 'categoryId'
-                                            : 'statusId',
+                    {organizationFields.map((organizationField) => (
+                        <Controller
+                            key={organizationField.key}
+                            control={control}
+                            name={
+                                organizationField.key === 'category'
+                                    ? 'categoryId'
+                                    : 'statusId'
+                            }
+                            render={({ field }) => (
+                                <DraftField label={organizationField.name}>
+                                    {(id) => (
+                                        <OrganizationSelect
+                                            id={id}
+                                            field={organizationField}
+                                            value={field.value}
+                                            onChange={field.onChange}
+                                        />
                                     )}
-                                />
+                                </DraftField>
                             )}
-                        </DraftField>
+                        />
                     ))}
                     <Controller
                         control={control}

@@ -214,24 +214,19 @@ export function StatusesPage(): ReactElement {
                                 <Select
                                     id={defaultSelectId}
                                     value={data.defaultStatusId ?? ''}
-                                    onChange={(event) => {
+                                    options={[
+                                        { value: '', label: NO_STATUS_LABEL },
+                                        ...data.items.map((status) => ({
+                                            value: status.id,
+                                            label: status.name,
+                                        })),
+                                    ]}
+                                    onChange={(statusId) => {
                                         chooseDefault(
-                                            event.target.value === ''
-                                                ? null
-                                                : event.target.value,
+                                            statusId === '' ? null : statusId,
                                         );
                                     }}
-                                >
-                                    <option value="">{NO_STATUS_LABEL}</option>
-                                    {data.items.map((status) => (
-                                        <option
-                                            key={status.id}
-                                            value={status.id}
-                                        >
-                                            {status.name}
-                                        </option>
-                                    ))}
-                                </Select>
+                                />
                             </Field>
                         </div>
                     </>

@@ -5,7 +5,6 @@ import {
     LOCALE_ABBREVIATIONS,
     LOCALE_NAMES,
     LOCALES,
-    localeSchema,
     SOURCE_LOCALE,
 } from '../../../lib/locale';
 import { Select } from '../../../ui/Select';
@@ -39,15 +38,14 @@ export function LanguageSelect({
             aria-label={t({ id: 'common.language', message: 'Language' })}
             className={className}
             value={locale}
-            onChange={(event) => {
-                void setLocale(localeSchema.parse(event.target.value));
+            options={SORTED_LOCALES.map((value) => ({
+                value,
+                label: labels[value],
+                lang: value,
+            }))}
+            onChange={(next) => {
+                void setLocale(next);
             }}
-        >
-            {SORTED_LOCALES.map((value) => (
-                <option key={value} value={value} lang={value}>
-                    {labels[value]}
-                </option>
-            ))}
-        </Select>
+        />
     );
 }

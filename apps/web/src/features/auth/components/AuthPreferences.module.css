@@ -5,7 +5,7 @@
 }
 
 /* As quiet as the ghost button next to it. */
-.language select {
+.language button {
     height: 34px;
     border-color: transparent;
     background: transparent;
@@ -13,10 +13,10 @@
     font-weight: 500;
 }
 
-.language select:hover {
+.language button:hover {
     background: var(--color-sunk);
 }
 
-.language select:hover:not(:focus) {
+.language button:hover:not(:focus, [data-state='open']) {
     border-color: transparent;
 }

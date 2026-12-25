@@ -2,11 +2,13 @@ import { useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { ChipInput } from '../../../ui/ChipInput';
-import { Select } from '../../../ui/Select';
+import { Select, type SelectOption } from '../../../ui/Select';
 import { TextArea } from '../../../ui/TextArea';
 import { TextInput } from '../../../ui/TextInput';
 import type { DraftValue, FieldShape } from '../field-values';
 import { languageOptions } from '../language';
+
+const NO_VALUE_OPTION: SelectOption = { value: '', label: '—' };
 
 interface FieldValueInputProps {
     readonly id?: string | undefined;
@@ -56,17 +58,17 @@ export function FieldValueInput({
             <Select
                 {...common}
                 value={text}
-                onChange={(event) => {
-                    onChange(event.target.value);
-                }}
-            >
-                <option value="">—</option>
-                {languageOptions(text === '' ? null : text).map((option) => (
-                    <option key={option.code} value={option.code}>
-                        {option.name}
-                    </option>
-                ))}
-            </Select>
+                options={[
+                    NO_VALUE_OPTION,
+                    ...languageOptions(text === '' ? null : text).map(
+                        (option) => ({
+                            value: option.code,
+                            label: option.name,
+                        }),
+                    ),
+                ]}
+                onChange={onChange}
+            />
         );
     }
 
@@ -88,35 +90,34 @@ export function FieldValueInput({
                 <Select
                     {...common}
                     value={text}
-                    onChange={(event) => {
-                        onChange(event.target.value);
-                    }}
-                >
-                    <option value="">—</option>
-                    <option value="true">
-                        {t({ id: 'common.yes', message: 'Yes' })}
-                    </option>
-                    <option value="false">
-                        {t({ id: 'common.no', message: 'No' })}
-                    </option>
-                </Select>
+                    options={[
+                        NO_VALUE_OPTION,
+                        {
+                            value: 'true',
+                            label: t({ id: 'common.yes', message: 'Yes' }),
+                        },
+                        {
+                            value: 'false',
+                            label: t({ id: 'common.no', message: 'No' }),
+                        },
+                    ]}
+                    onChange={onChange}
+                />
             );
         case 'select':
             return (
                 <Select
                     {...common}
                     value={text}
-                    onChange={(event) => {
-                        onChange(event.target.value);
-                    }}
-                >
-                    <option value="">—</option>
-                    {field.options.map((option) => (
-                        <option key={option} value={option}>
-                            {field.optionLabels?.get(option) ?? option}
-                        </option>
-                    ))}
-                </Select>
+                    options={[
+                        NO_VALUE_OPTION,
+                        ...field.options.map((option) => ({
+                            value: option,
+                            label: field.optionLabels?.get(option) ?? option,
+                        })),
+                    ]}
+                    onChange={onChange}
+                />
             );
         case 'text':
         case 'number':

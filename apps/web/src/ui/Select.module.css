@@ -4,33 +4,68 @@
     min-width: 0;
 }
 
-.select {
+.trigger {
     width: 100%;
-    padding-right: 30px;
-    appearance: none;
+    padding-right: 8px;
     cursor: pointer;
 }
 
-/* The empty first option stands in for a placeholder. */
-.select:has(option[value='']:checked) {
+.trigger[data-state='open'] {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* The empty option stands in for a placeholder. */
+.empty {
     color: var(--color-faint);
 }
 
-/* Browsers fade disabled selects; the design has its own look for them. */
-.select:disabled {
-    cursor: default;
-    opacity: 1;
+.label {
+    overflow: hidden;
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .chevron {
-    position: absolute;
-    top: 50%;
-    right: 8px;
     color: var(--color-muted);
-    pointer-events: none;
-    transform: translateY(-50%);
 }
 
-.select:disabled + .chevron {
+.trigger:disabled {
+    cursor: default;
+}
+
+.trigger:disabled .chevron {
     color: var(--color-faint);
+}
+
+/* As wide as the control or wider, but never past the window. */
+.list {
+    min-width: var(--radix-select-trigger-width);
+    max-width: var(--radix-select-content-available-width);
+    max-height: min(360px, var(--radix-select-content-available-height));
+}
+
+/* Radix hides the scrollbar; the attribute outweighs its style. */
+.viewport[data-radix-select-viewport] {
+    scrollbar-color: var(--color-strong) transparent;
+    scrollbar-width: thin;
+}
+
+.option {
+    flex: none;
+    padding-left: calc(8px + var(--depth) * 16px);
+    user-select: none;
+}
+
+.option[data-disabled] {
+    color: var(--color-faint);
+}
+
+.check {
+    display: flex;
+    flex: none;
+    color: var(--color-accent-text);
 }

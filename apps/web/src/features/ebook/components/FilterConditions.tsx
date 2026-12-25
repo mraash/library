@@ -9,7 +9,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { Button } from '../../../ui/Button';
-import { Select } from '../../../ui/Select';
+import { Select, type SelectOption } from '../../../ui/Select';
 import { FieldValueInput } from '../../metadata/components/FieldValueInput';
 import type { FieldShape } from '../../metadata/field-values';
 import {
@@ -54,6 +54,10 @@ function operatorLabel(operator: FilterOperator, shape: FieldShape): string {
                 message: 'is not empty',
             });
     }
+}
+
+function toFieldOption(field: CatalogField): SelectOption<EbookFilterField> {
+    return { value: field.key, label: field.name };
 }
 
 interface FilterConditionsProps {
@@ -130,8 +134,19 @@ function ConditionRow({
             <Select
                 aria-label={t({ id: 'common.field', message: 'Field' })}
                 value={condition.field}
-                onChange={(event) => {
-                    const field = event.target.value as EbookFilterField;
+                options={[
+                    ...fields
+                        .filter((field) => !isOrganizationFieldKey(field.key))
+                        .map(toFieldOption),
+                    {
+                        value: 'format',
+                        label: t({ id: 'common.format', message: 'Format' }),
+                    },
+                    ...fields
+                        .filter((field) => isOrganizationFieldKey(field.key))
+                        .map(toFieldOption),
+                ]}
+                onChange={(field) => {
                     const next = filterFieldShape(field, fields);
 
                     if (next !== null) {
@@ -142,44 +157,21 @@ function ConditionRow({
                         });
                     }
                 }}
-            >
-                {fields
-                    .filter((field) => !isOrganizationFieldKey(field.key))
-                    .map((field) => (
-                        <option key={field.key} value={field.key}>
-                            {field.name}
-                        </option>
-                    ))}
-                <option value="format">
-                    {t({ id: 'common.format', message: 'Format' })}
-                </option>
-                {fields
-                    .filter((field) => isOrganizationFieldKey(field.key))
-                    .map((field) => (
-                        <option key={field.key} value={field.key}>
-                            {field.name}
-                        </option>
-                    ))}
-            </Select>
+            />
             <Select
                 aria-label={t({
                     id: 'filter.operatorLabel',
                     message: 'Operator',
                 })}
                 value={condition.operator}
-                onChange={(event) => {
-                    onChange({
-                        ...condition,
-                        operator: event.target.value as FilterOperator,
-                    });
+                options={operators.map((operator) => ({
+                    value: operator,
+                    label: operatorLabel(operator, shape),
+                }))}
+                onChange={(operator) => {
+                    onChange({ ...condition, operator });
                 }}
-            >
-                {operators.map((operator) => (
-                    <option key={operator} value={operator}>
-                        {operatorLabel(operator, shape)}
-                    </option>
-                ))}
-            </Select>
+            />
             {VALUELESS_FILTER_OPERATORS.includes(condition.operator) ? (
                 <span />
             ) : (
