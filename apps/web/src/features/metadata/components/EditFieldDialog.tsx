@@ -159,7 +159,7 @@ function EditFieldForm({
                     hint={t({
                         id: 'field.visibility.hint',
                         message:
-                            'A global field is shown on every book, a local one only on the books with a value in it.',
+                            'A field can be shown in all books, or only in those where it has a value.',
                     })}
                 >
                     <Controller
@@ -174,14 +174,14 @@ function EditFieldForm({
                                         value: 'global',
                                         label: t({
                                             id: 'field.visibility.global',
-                                            message: 'Global',
+                                            message: 'In all books',
                                         }),
                                     },
                                     {
                                         value: 'local',
                                         label: t({
                                             id: 'field.visibility.local',
-                                            message: 'Local',
+                                            message: 'Only where filled in',
                                         }),
                                     },
                                 ]}

@@ -29,8 +29,9 @@ import styles from './FieldPages.module.css';
 
 /**
  * Every metadata field, default and custom, with how many e-books have a
- * value in it: the global fields first, then the local ones. A field's name opens its values; custom fields are managed
- * here.
+ * value in it: the global fields first, then the local ones. With no local
+ * fields the table is not divided. A field's name opens its values; custom
+ * fields are managed here.
  */
 export function FieldListPage(): ReactElement {
     const queryClient = useQueryClient();
@@ -59,6 +60,8 @@ export function FieldListPage(): ReactElement {
             setActionError(toFormError(caught).message);
         }
     };
+
+    const hasLocalFields = (data ?? []).some((field) => !field.isGlobal);
 
     const rowsOf = (isGlobal: boolean): readonly ReactElement[] =>
         (data ?? [])
@@ -136,22 +139,22 @@ export function FieldListPage(): ReactElement {
                             </span>
                             <span />
                         </div>
-                        <h2 className={styles.groupHeading}>
-                            <Trans id="fields.global">Global fields</Trans>
-                        </h2>
+                        {hasLocalFields ? (
+                            <h2 className={styles.groupHeading}>
+                                <Trans id="fields.global">In all books</Trans>
+                            </h2>
+                        ) : null}
                         <ul className={styles.list}>{rowsOf(true)}</ul>
-                        <h2 className={styles.groupHeading}>
-                            <Trans id="fields.local">Local fields</Trans>
-                        </h2>
-                        {data.some((field) => !field.isGlobal) ? (
-                            <ul className={styles.list}>{rowsOf(false)}</ul>
-                        ) : (
-                            <p className={styles.emptyGroup}>
-                                <Trans id="fields.local.empty">
-                                    No local fields.
-                                </Trans>
-                            </p>
-                        )}
+                        {hasLocalFields ? (
+                            <>
+                                <h2 className={styles.groupHeading}>
+                                    <Trans id="fields.local">
+                                        Only where filled in
+                                    </Trans>
+                                </h2>
+                                <ul className={styles.list}>{rowsOf(false)}</ul>
+                            </>
+                        ) : null}
                     </div>
                 )}
             </main>
