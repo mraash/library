@@ -671,6 +671,7 @@ function isManaged(
 
         return (
             metaName !== null &&
+            !isReservedMeta(metaName) &&
             metadata.custom.some((field) => field.name === metaName)
         );
     }

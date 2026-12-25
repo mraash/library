@@ -261,6 +261,20 @@ ${metadata}
         ).toEqual(NEW_COVER.data);
     });
 
+    it('keeps the cover when a custom field is named like its meta', async () => {
+        const file = await epub(
+            '    <meta name="cover" content="cover.png"/>',
+            '<item id="img" href="cover.png" media-type="image/png"/>',
+            [{ name: 'OEBPS/cover.png', data: PNG }],
+        );
+        const written = await handler.write(file, {
+            ...EDITED,
+            custom: [{ name: 'cover', value: null }],
+        });
+
+        expect(await handler.readCover(written)).toEqual(PNG);
+    });
+
     it('adds no cover page to an EPUB', async () => {
         await expect(
             handler.writeCover(await epub(SOURCE), NEW_COVER, 'add'),

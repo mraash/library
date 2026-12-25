@@ -35,6 +35,7 @@ import {
 } from './field-ref';
 import { fieldValueSql } from './field-sql';
 import type { FileCustomField } from './file-metadata/file-metadata';
+import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
 
 /** Browsing stops here; a catalog of hundreds of e-books stays well under. */
 const MAX_BROWSED_VALUES = 1000;
@@ -46,7 +47,10 @@ interface ValueRow {
 
 @Injectable()
 export class MetadataFieldService {
-    public constructor(private readonly prisma: PrismaService) {}
+    public constructor(
+        private readonly prisma: PrismaService,
+        private readonly storedFiles: StoredFileMetadataService,
+    ) {}
 
     /** The user's custom fields, by id, to resolve field keys against. */
     public async findCustomFields(userId: string): Promise<CustomFieldMap> {
@@ -170,6 +174,7 @@ export class MetadataFieldService {
         return toResponse(customFieldRef(created), 0);
     }
 
+    /** A new name also replaces the old one in the files that hold it. */
     public async update(
         userId: string,
         key: MetadataFieldKey,
@@ -195,6 +200,13 @@ export class MetadataFieldService {
             },
         });
 
+        if (updated.name !== field.name) {
+            await this.storedFiles.write(
+                await this.ebookIdsWithValue(field.id),
+                field.name,
+            );
+        }
+
         return toResponse(
             customFieldRef(updated),
             await this.prisma.ebookFieldValue.count({
@@ -203,11 +215,26 @@ export class MetadataFieldService {
         );
     }
 
-    /** Deleting a field deletes its values on every e-book with it. */
+    /**
+     * Deleting a field deletes its values on every e-book with it, and from
+     * the files of those e-books.
+     */
     public async remove(userId: string, key: MetadataFieldKey): Promise<void> {
         const field = await this.findOwnedCustom(userId, key);
 
+        const ebookIds = await this.ebookIdsWithValue(field.id);
+
         await this.prisma.metadataField.delete({ where: { id: field.id } });
+        await this.storedFiles.write(ebookIds, field.name);
+    }
+
+    private async ebookIdsWithValue(fieldId: string): Promise<string[]> {
+        const rows = await this.prisma.ebookFieldValue.findMany({
+            where: { fieldId },
+            select: { ebookId: true },
+        });
+
+        return rows.map((row) => row.ebookId);
     }
 
     /** The distinct values a field holds across the user's e-books. */

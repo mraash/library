@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { EbookCoverService } from '../src/features/ebook/ebook-cover.service';
 import type { CoverReading } from '../src/features/metadata/file-metadata/cover-image';
+import { EbookFileLock } from '../src/features/metadata/file-metadata/ebook-file-lock';
 import type { FileMetadataService } from '../src/features/metadata/file-metadata/file-metadata.service';
 import type { PrismaService } from '../src/prisma/prisma.service';
 import type { FileStorage } from '../src/storage/file-storage';
@@ -101,6 +102,7 @@ function serviceFor(
         service: new EbookCoverService(
             prisma as unknown as PrismaService,
             fileMetadata as unknown as FileMetadataService,
+            new EbookFileLock(),
             storage,
         ),
         storage,

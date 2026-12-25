@@ -18,6 +18,7 @@ import {
     detectCoverImageType,
     WRITABLE_COVER_TYPES,
 } from '../metadata/file-metadata/cover-image';
+import { EbookFileLock } from '../metadata/file-metadata/ebook-file-lock';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 
 export interface CoverExtractionResult {
@@ -44,6 +45,7 @@ export class EbookCoverService {
     public constructor(
         private readonly prisma: PrismaService,
         private readonly fileMetadata: FileMetadataService,
+        private readonly fileLock: EbookFileLock,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
     ) {}
 
@@ -70,7 +72,18 @@ export class EbookCoverService {
      * changed file, so what is shown is what the file holds. An empty e-book
      * keeps the image as it is, until a file is attached.
      */
-    public async change(
+    public change(
+        userId: string,
+        ebookId: string,
+        image: Buffer,
+        placement: CoverPlacement,
+    ): Promise<void> {
+        return this.fileLock.run(ebookId, () =>
+            this.changeLocked(userId, ebookId, image, placement),
+        );
+    }
+
+    private async changeLocked(
         userId: string,
         ebookId: string,
         image: Buffer,

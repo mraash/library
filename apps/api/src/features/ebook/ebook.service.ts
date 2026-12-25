@@ -23,7 +23,9 @@ import {
     resolveCustomFieldChange,
     writeCustomField,
 } from '../metadata/custom-field-writes';
+import { EbookFileLock } from '../metadata/file-metadata/ebook-file-lock';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
+import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
 import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
@@ -46,6 +48,8 @@ export class EbookService {
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
         private readonly fileMetadata: FileMetadataService,
+        private readonly storedFiles: StoredFileMetadataService,
+        private readonly fileLock: EbookFileLock,
         private readonly categories: CategoryService,
         private readonly statuses: StatusService,
         private readonly covers: EbookCoverService,
@@ -282,6 +286,7 @@ export class EbookService {
         return ebooks.length;
     }
 
+    /** Changed metadata is written into the e-book's stored file too. */
     public async update(
         userId: string,
         id: string,
@@ -318,10 +323,18 @@ export class EbookService {
             }
         });
 
+        if (changesMetadata(request)) {
+            await this.storedFiles.write([id]);
+        }
+
         return this.findOne(userId, id);
     }
 
-    public async remove(userId: string, id: string): Promise<void> {
+    public remove(userId: string, id: string): Promise<void> {
+        return this.fileLock.run(id, () => this.removeLocked(userId, id));
+    }
+
+    private async removeLocked(userId: string, id: string): Promise<void> {
         const ebook = await this.findOwned(userId, id);
 
         if (ebook.storageKey !== null) {
@@ -346,8 +359,10 @@ export class EbookService {
     }
 
     /**
-     * The stored file with the metadata written in. Metadata edits are not
-     * written into the stored file, so they are written in on the way out.
+     * The stored file with the metadata written in. A metadata change is
+     * written into the stored file as it is made; writing it in here as well
+     * covers the files that were changed before that was so, or that could
+     * not be written at the time.
      */
     public async fileWithMetadata(
         userId: string,
@@ -440,6 +455,17 @@ export class EbookService {
 
         return ebook;
     }
+}
+
+/**
+ * Whether the request sets anything a file holds: organization data and the
+ * file's name are not in it.
+ */
+function changesMetadata(request: UpdateEbookRequest): boolean {
+    return (
+        Object.keys(defaultFieldData(request)).length > 0 ||
+        (request.customFields ?? []).length > 0
+    );
 }
 
 /**

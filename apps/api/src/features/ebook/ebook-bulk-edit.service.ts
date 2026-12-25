@@ -34,6 +34,7 @@ import {
     type FieldRef,
     resolveFieldRef,
 } from '../metadata/field-ref';
+import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
 import { addItems, removeItems, uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
@@ -57,11 +58,15 @@ export class EbookBulkEditService {
     public constructor(
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
+        private readonly storedFiles: StoredFileMetadataService,
         private readonly categories: CategoryService,
         private readonly statuses: StatusService,
     ) {}
 
-    /** Applies every change to every e-book, or none at all. */
+    /**
+     * Applies every change to every e-book, or none at all, and then writes
+     * the changed metadata into the stored files.
+     */
     public async bulkEdit(
         userId: string,
         request: BulkEditRequest,
@@ -107,6 +112,11 @@ export class EbookBulkEditService {
             },
             { timeout: TRANSACTION_TIMEOUT_MS },
         );
+
+        // Organization data is never written into a file.
+        if (changes.length > 0) {
+            await this.storedFiles.write(ebooks.map((ebook) => ebook.id));
+        }
 
         return { updatedCount: ebooks.length };
     }

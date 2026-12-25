@@ -24,6 +24,7 @@ import type {
     FileMetadata,
 } from '../metadata/file-metadata/file-metadata';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
+import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { StorageUsageService } from '../storage-usage/storage-usage.service';
 import { EbookCoverService } from './ebook-cover.service';
@@ -47,6 +48,7 @@ export class EbookFileService {
         private readonly prisma: PrismaService,
         private readonly metadataFields: MetadataFieldService,
         private readonly fileMetadata: FileMetadataService,
+        private readonly storedFiles: StoredFileMetadataService,
         private readonly covers: EbookCoverService,
         private readonly storageUsage: StorageUsageService,
         @Inject(FILE_STORAGE) private readonly files: FileStorage,
@@ -92,7 +94,8 @@ export class EbookFileService {
     /**
      * Stores the file as the e-book's file and applies the choices. The
      * kept cover is read from the stored file, as on upload, so a saved
-     * cover that is kept is written into the file first. Organization data
+     * cover that is kept is written into the file first; the metadata that
+     * results from the choices is written into it last. Organization data
      * is never touched: it is not in the file. A file the user has no
      * storage left for is refused.
      */
@@ -164,6 +167,8 @@ export class EbookFileService {
         ) {
             await this.files.delete(ebook.coverStorageKey);
         }
+
+        await this.storedFiles.write([ebookId]);
     }
 
     /**
