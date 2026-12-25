@@ -30,6 +30,7 @@ const TITLE_FIELD: MetadataField = {
     type: 'text',
     options: [],
     isCustom: false,
+    isGlobal: true,
     ebookCount: 0,
 };
 
@@ -39,6 +40,7 @@ const CUSTOM_FIELD: MetadataField = {
     type: 'number',
     options: [],
     isCustom: true,
+    isGlobal: false,
     ebookCount: 0,
 };
 

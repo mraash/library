@@ -17,6 +17,7 @@ import { Button } from '../../../ui/Button';
 import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
 import overlayStyles from '../../../ui/Overlay.module.css';
+import { Select } from '../../../ui/Select';
 import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
 import { fieldTypeName } from '../field-values';
@@ -24,8 +25,11 @@ import { updateMetadataField } from '../metadata.api';
 import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
 import styles from './FieldDialog.module.css';
 
+const visibilitySchema = z.enum(['global', 'local']);
+
 const editFieldFormSchema = z.object({
     name: metadataFieldNameSchema,
+    visibility: visibilitySchema,
     options: selectOptionsSchema,
 });
 
@@ -36,7 +40,10 @@ interface EditFieldDialogProps {
     readonly onClose: () => void;
 }
 
-/** Renames a custom field and, for a select field, changes its options. */
+/**
+ * Renames a custom field, makes it global or local and, for a select field,
+ * changes its options.
+ */
 export function EditFieldDialog({
     field,
     onClose,
@@ -78,6 +85,7 @@ function EditFieldForm({
     const queryClient = useQueryClient();
     const formId = useId();
     const optionsId = useId();
+    const visibilityId = useId();
     const { t } = useLingui();
     const {
         register,
@@ -87,7 +95,11 @@ function EditFieldForm({
         formState: { errors, isSubmitting },
     } = useForm<EditFieldForm>({
         resolver: localizedResolver(zodResolver(editFieldFormSchema)),
-        defaultValues: { name: field.name, options: field.options },
+        defaultValues: {
+            name: field.name,
+            visibility: field.isGlobal ? 'global' : 'local',
+            options: field.options,
+        },
     });
 
     const submit = async (form: EditFieldForm): Promise<void> => {
@@ -95,9 +107,13 @@ function EditFieldForm({
             await sessionStore.authorizedRequest((accessToken) =>
                 updateMetadataField(
                     field.key,
-                    field.type === 'select'
-                        ? { name: form.name, options: form.options }
-                        : { name: form.name },
+                    {
+                        name: form.name,
+                        isGlobal: form.visibility === 'global',
+                        ...(field.type === 'select'
+                            ? { options: form.options }
+                            : {}),
+                    },
                     accessToken,
                 ),
             );
@@ -134,6 +150,33 @@ function EditFieldForm({
                     disabled
                     readOnly
                 />
+                <Field
+                    id={visibilityId}
+                    label={t({
+                        id: 'field.visibility',
+                        message: 'Visibility',
+                    })}
+                    hint={t({
+                        id: 'field.visibility.hint',
+                        message:
+                            'A global field is shown on every book, a local one only on the books with a value in it.',
+                    })}
+                >
+                    <Select id={visibilityId} {...register('visibility')}>
+                        <option value="global">
+                            {t({
+                                id: 'field.visibility.global',
+                                message: 'Global',
+                            })}
+                        </option>
+                        <option value="local">
+                            {t({
+                                id: 'field.visibility.local',
+                                message: 'Local',
+                            })}
+                        </option>
+                    </Select>
+                </Field>
                 {field.type === 'select' ? (
                     <Field
                         id={optionsId}

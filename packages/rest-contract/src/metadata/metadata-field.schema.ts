@@ -15,6 +15,11 @@ export const metadataFieldSchema = z.object({
     /** The allowed values of a select field; empty for every other type. */
     options: selectOptionsSchema,
     isCustom: z.boolean(),
+    /**
+     * A global field is shown on every e-book, a local one only on those
+     * with a value in it. Default fields are always global.
+     */
+    isGlobal: z.boolean(),
     /** How many of the user's e-books have a value in this field. */
     ebookCount: z.int().nonnegative(),
 });

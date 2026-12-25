@@ -53,6 +53,8 @@ export const updateMetadataFieldRequestSchema = z.object({
     name: customFieldNameSchema.optional(),
     /** Replaces the options of a select field; refused for any other type. */
     options: selectOptionsSchema.min(1).optional(),
+    /** Makes the field global or local; a new field is local. */
+    isGlobal: z.boolean().optional(),
 });
 
 export type UpdateMetadataFieldRequest = z.infer<

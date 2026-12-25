@@ -102,7 +102,7 @@ msgid "settings.storage.usage"
 msgstr "{used} of {limit}"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:159
+#: src/features/metadata/field-values.ts:173
 msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} BCE"
 
@@ -120,6 +120,11 @@ msgstr "A field no longer exists"
 #: src/lib/validation.ts:177
 msgid "validation.contract.filenameCharacters"
 msgstr "A file name cannot contain slashes or control characters"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:159
+msgid "field.visibility.hint"
+msgstr "A global field is shown on every book, a local one only on the books with a value in it."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:121
@@ -185,7 +190,7 @@ msgid "ebook.edit.addCoverPage"
 msgstr "Add cover page"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:522
+#: src/features/ebook/components/EbookEditForm.tsx:530
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Add description"
 
@@ -195,31 +200,31 @@ msgid "account.addEmail"
 msgstr "Add email"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:590
+#: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:185
-#: src/features/metadata/pages/FieldListPage.tsx:75
-#: src/features/metadata/pages/FieldListPage.tsx:81
+#: src/features/metadata/pages/FieldListPage.tsx:90
+#: src/features/metadata/pages/FieldListPage.tsx:96
 msgid "fields.add"
 msgstr "Add field"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:478
+#: src/features/ebook/components/EbookEditForm.tsx:486
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "Add ISBN"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:499
+#: src/features/ebook/components/EbookEditForm.tsx:507
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Add number"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:459
+#: src/features/ebook/components/EbookEditForm.tsx:467
 msgid "ebook.edit.publisherPlaceholder"
 msgstr "Add publisher"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:487
+#: src/features/ebook/components/EbookEditForm.tsx:495
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Add series"
 
@@ -237,17 +242,17 @@ msgid "categories.addSubcategory"
 msgstr "Add sub-category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:610
+#: src/features/ebook/components/EbookEditForm.tsx:614
 msgid "ebook.edit.addVariant"
 msgstr "Add variant"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:468
+#: src/features/ebook/components/EbookEditForm.tsx:476
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Add year"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:141
+#: src/features/metadata/components/EditFieldDialog.tsx:184
 msgid "field.edit.optionsHint"
 msgstr "An option still chosen on a book cannot be removed."
 
@@ -312,10 +317,15 @@ msgid "auth.backToLogIn"
 msgstr "Back to log in"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/metadata/pages/FieldListPage.tsx:135
 #: src/features/organization/pages/StatusesPage.tsx:115
 msgid "common.ebooks"
 msgstr "Books"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/FieldEbooksDialog.tsx:45
+msgid "field.ebooks.title"
+msgstr "Books with “{fieldName}”"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
@@ -331,7 +341,7 @@ msgstr "Books"
 #: src/features/ebook/pages/EbookEditPage.tsx:151
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
-#: src/features/metadata/components/EditFieldDialog.tsx:171
+#: src/features/metadata/components/EditFieldDialog.tsx:214
 #: src/features/organization/components/CategoryDialog.tsx:186
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:54
 #: src/features/organization/components/StatusDialog.tsx:131
@@ -392,6 +402,7 @@ msgstr "Clear all"
 #: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
+#: src/features/metadata/components/FieldEbooksDialog.tsx:55
 #: src/features/notifications/NotificationHost.tsx:121
 msgid "common.close"
 msgstr "Close"
@@ -453,7 +464,7 @@ msgid "settings.themeOption.dark"
 msgstr "Dark"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:168
+#: src/features/metadata/field-values.ts:182
 msgid "fieldType.date"
 msgstr "Date"
 
@@ -463,7 +474,7 @@ msgid "sort.dateAdded"
 msgstr "Date added"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:141
+#: src/features/metadata/pages/FieldListPage.tsx:215
 msgid "common.default"
 msgstr "Default"
 
@@ -478,7 +489,7 @@ msgstr "Default status"
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
 #: src/features/metadata/components/DeleteFieldDialog.tsx:79
-#: src/features/metadata/pages/FieldListPage.tsx:187
+#: src/features/metadata/pages/FieldListPage.tsx:269
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
@@ -503,7 +514,7 @@ msgstr "Delete “{title}”?"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:183
+#: src/features/metadata/pages/FieldListPage.tsx:265
 #: src/features/organization/pages/StatusesPage.tsx:181
 msgid "common.deleteNamed"
 msgstr "Delete {0}"
@@ -559,7 +570,7 @@ msgstr "Each field may change only once"
 #: src/features/ebook/components/SelectionBar.tsx:54
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
-#: src/features/metadata/pages/FieldListPage.tsx:170
+#: src/features/metadata/pages/FieldListPage.tsx:252
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:165
 msgid "common.edit"
@@ -568,7 +579,7 @@ msgstr "Edit"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:166
+#: src/features/metadata/pages/FieldListPage.tsx:248
 #: src/features/organization/pages/StatusesPage.tsx:161
 msgid "common.editNamed"
 msgstr "Edit {0}"
@@ -589,7 +600,7 @@ msgid "categories.edit"
 msgstr "Edit category"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:60
+#: src/features/metadata/components/EditFieldDialog.tsx:67
 msgid "fields.edit"
 msgstr "Edit field"
 
@@ -673,13 +684,13 @@ msgid "ebook.attach.field"
 msgstr "Field"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:65
+#: src/features/metadata/pages/FieldListPage.tsx:80
 #: src/layout/Sidebar.tsx:55
 msgid "nav.fields"
 msgstr "Fields"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookDetails.tsx:86
+#: src/features/ebook/components/EbookDetails.tsx:92
 msgid "ebook.file"
 msgstr "File"
 
@@ -720,6 +731,16 @@ msgstr "Format"
 #: src/features/ebook/components/AttachFileDialog.tsx:293
 msgid "ebook.attach.fromFile"
 msgstr "From file"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:167
+msgid "field.visibility.global"
+msgstr "Global"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:140
+msgid "fields.global"
+msgstr "Global fields"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:67
@@ -839,7 +860,7 @@ msgid "auth.newPassword.expired"
 msgstr "Link has expired"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:171
+#: src/features/metadata/field-values.ts:185
 msgid "fieldType.list"
 msgstr "List"
 
@@ -852,13 +873,24 @@ msgstr "List"
 #: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:302
-#: src/features/metadata/pages/FieldListPage.tsx:92
+#: src/features/metadata/components/FieldEbooksDialog.tsx:93
+#: src/features/metadata/pages/FieldListPage.tsx:107
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:89
 #: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
 msgstr "Loading…"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:173
+msgid "field.visibility.local"
+msgstr "Local"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:144
+msgid "fields.local"
+msgstr "Local fields"
 
 #. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:22
@@ -872,7 +904,7 @@ msgid "account.logOut"
 msgstr "Log out"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:166
+#: src/features/metadata/field-values.ts:180
 msgid "fieldType.longText"
 msgstr "Long text"
 
@@ -895,8 +927,8 @@ msgstr "Move to top level"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
-#: src/features/metadata/components/EditFieldDialog.tsx:127
-#: src/features/metadata/pages/FieldListPage.tsx:109
+#: src/features/metadata/components/EditFieldDialog.tsx:143
+#: src/features/metadata/pages/FieldListPage.tsx:124
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
 #: src/features/organization/pages/CategoriesPage.tsx:106
@@ -915,6 +947,11 @@ msgid "ebook.create.title"
 msgstr "New book"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AddFieldMenu.tsx:73
+msgid "ebook.edit.newField"
+msgstr "New field"
+
+#. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:191
 #: src/features/account/PasswordDialog.tsx:275
 #: src/features/auth/pages/NewPasswordPage.tsx:127
@@ -924,11 +961,12 @@ msgstr "New password"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldValueInput.tsx:100
-#: src/features/metadata/field-values.ts:140
+#: src/features/metadata/field-values.ts:154
 msgid "common.no"
 msgstr "No"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/components/FieldEbooksDialog.tsx:109
 #: src/features/metadata/pages/FieldValuesPage.tsx:73
 msgid "field.values.empty"
 msgstr "No book has a value in this field."
@@ -952,6 +990,11 @@ msgstr "No categories yet."
 #: src/features/ebook/components/EbookCover.tsx:74
 msgid "ebook.noFile"
 msgstr "No file"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:150
+msgid "fields.local.empty"
+msgstr "No local fields."
 
 #. js-lingui-explicit-id
 #: src/ui/button-look.ts:26
@@ -989,12 +1032,12 @@ msgid "notifications.viewportLabel"
 msgstr "Notifications"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:167
+#: src/features/metadata/field-values.ts:181
 msgid "fieldType.number"
 msgstr "Number"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:495
+#: src/features/ebook/components/EbookEditForm.tsx:503
 msgid "ebook.edit.seriesNumber"
 msgstr "Number in series"
 
@@ -1025,7 +1068,7 @@ msgstr "Operator"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:142
-#: src/features/metadata/components/EditFieldDialog.tsx:140
+#: src/features/metadata/components/EditFieldDialog.tsx:183
 msgid "field.options"
 msgstr "Options"
 
@@ -1118,7 +1161,7 @@ msgid "auth.repeatPassword"
 msgstr "Repeat password"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:385
+#: src/features/ebook/components/EbookEditForm.tsx:393
 msgid "ebook.edit.replaceFile"
 msgstr "Replace file"
 
@@ -1168,7 +1211,7 @@ msgstr "Reset password"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:175
+#: src/features/metadata/components/EditFieldDialog.tsx:218
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1205,7 +1248,7 @@ msgid "catalog.searchByTitle"
 msgstr "Search by title"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:170
+#: src/features/metadata/field-values.ts:184
 msgid "fieldType.select"
 msgstr "Select"
 
@@ -1283,6 +1326,17 @@ msgid "nav.settings"
 msgstr "Settings"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:235
+msgid "fields.showEbooks"
+msgstr "Show books"
+
+#. js-lingui-explicit-id
+#. placeholder {0}: field.name
+#: src/features/metadata/pages/FieldListPage.tsx:231
+msgid "fields.showEbooksNamed"
+msgstr "Show books with {0}"
+
+#. js-lingui-explicit-id
 #: src/ui/PasswordField.tsx:60
 msgid "password.show"
 msgstr "Show password"
@@ -1350,7 +1404,7 @@ msgid "field.tags"
 msgstr "Tags"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:165
+#: src/features/metadata/field-values.ts:179
 msgid "fieldType.text"
 msgstr "Text"
 
@@ -1438,8 +1492,8 @@ msgstr "Tree"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
-#: src/features/metadata/components/EditFieldDialog.tsx:132
-#: src/features/metadata/pages/FieldListPage.tsx:112
+#: src/features/metadata/components/EditFieldDialog.tsx:148
+#: src/features/metadata/pages/FieldListPage.tsx:127
 msgid "common.type"
 msgstr "Type"
 
@@ -1471,7 +1525,7 @@ msgid "common.value"
 msgstr "Value"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:602
+#: src/features/ebook/components/EbookEditForm.tsx:606
 msgid "ebook.edit.variants"
 msgstr "Variants"
 
@@ -1481,6 +1535,11 @@ msgstr "Variants"
 #: src/features/ebook/components/CatalogToolbar.tsx:64
 msgid "catalog.viewLabel"
 msgstr "View"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:155
+msgid "field.visibility"
+msgstr "Visibility"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
@@ -1499,12 +1558,12 @@ msgstr "Year"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldValueInput.tsx:97
-#: src/features/metadata/field-values.ts:139
+#: src/features/metadata/field-values.ts:153
 msgid "common.yes"
 msgstr "Yes"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:169
+#: src/features/metadata/field-values.ts:183
 msgid "fieldType.boolean"
 msgstr "Yes/no"
 

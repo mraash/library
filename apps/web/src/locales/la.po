@@ -102,7 +102,7 @@ msgid "settings.storage.usage"
 msgstr "{used} ex {limit}"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:159
+#: src/features/metadata/field-values.ts:173
 msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} a.C.n."
 
@@ -120,6 +120,11 @@ msgstr "Campus quidam iam non exstat"
 #: src/lib/validation.ts:177
 msgid "validation.contract.filenameCharacters"
 msgstr "Nomen fasciculi lineas obliquas aut signa moderantia continere non potest"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:159
+msgid "field.visibility.hint"
+msgstr "Campus globalis in omnibus libris ostenditur, localis tantum in libris qui valorem in eo habent."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:121
@@ -185,7 +190,7 @@ msgid "ebook.edit.addCoverPage"
 msgstr "Paginam tegumenti addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:522
+#: src/features/ebook/components/EbookEditForm.tsx:530
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Descriptionem adde"
 
@@ -195,31 +200,31 @@ msgid "account.addEmail"
 msgstr "Inscriptionem electronicam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:590
+#: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:185
-#: src/features/metadata/pages/FieldListPage.tsx:75
-#: src/features/metadata/pages/FieldListPage.tsx:81
+#: src/features/metadata/pages/FieldListPage.tsx:90
+#: src/features/metadata/pages/FieldListPage.tsx:96
 msgid "fields.add"
 msgstr "Campum addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:478
+#: src/features/ebook/components/EbookEditForm.tsx:486
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "ISBN adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:499
+#: src/features/ebook/components/EbookEditForm.tsx:507
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Numerum adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:459
+#: src/features/ebook/components/EbookEditForm.tsx:467
 msgid "ebook.edit.publisherPlaceholder"
 msgstr "Editorem adde"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:487
+#: src/features/ebook/components/EbookEditForm.tsx:495
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Seriem adde"
 
@@ -237,17 +242,17 @@ msgid "categories.addSubcategory"
 msgstr "Subcategoriam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:610
+#: src/features/ebook/components/EbookEditForm.tsx:614
 msgid "ebook.edit.addVariant"
 msgstr "Formam addere"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:468
+#: src/features/ebook/components/EbookEditForm.tsx:476
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Annum adde"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:141
+#: src/features/metadata/components/EditFieldDialog.tsx:184
 msgid "field.edit.optionsHint"
 msgstr "Optio adhuc in libro electa removeri non potest."
 
@@ -312,10 +317,15 @@ msgid "auth.backToLogIn"
 msgstr "Ad introitum redire"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:120
+#: src/features/metadata/pages/FieldListPage.tsx:135
 #: src/features/organization/pages/StatusesPage.tsx:115
 msgid "common.ebooks"
 msgstr "Libri"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/FieldEbooksDialog.tsx:45
+msgid "field.ebooks.title"
+msgstr "Libri cum “{fieldName}”"
 
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
@@ -331,7 +341,7 @@ msgstr "Libri"
 #: src/features/ebook/pages/EbookEditPage.tsx:151
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/DeleteFieldDialog.tsx:67
-#: src/features/metadata/components/EditFieldDialog.tsx:171
+#: src/features/metadata/components/EditFieldDialog.tsx:214
 #: src/features/organization/components/CategoryDialog.tsx:186
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:54
 #: src/features/organization/components/StatusDialog.tsx:131
@@ -392,6 +402,7 @@ msgstr "Omnia vacuefacere"
 #: src/features/ebook/components/AttachFileDialog.tsx:152
 #: src/features/ebook/components/BulkEditDialog.tsx:243
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
+#: src/features/metadata/components/FieldEbooksDialog.tsx:55
 #: src/features/notifications/NotificationHost.tsx:121
 msgid "common.close"
 msgstr "Claudere"
@@ -453,7 +464,7 @@ msgid "settings.themeOption.dark"
 msgstr "Obscurum"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:168
+#: src/features/metadata/field-values.ts:182
 msgid "fieldType.date"
 msgstr "Dies"
 
@@ -463,7 +474,7 @@ msgid "sort.dateAdded"
 msgstr "Dies additionis"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:141
+#: src/features/metadata/pages/FieldListPage.tsx:215
 msgid "common.default"
 msgstr "Praefinitum"
 
@@ -478,7 +489,7 @@ msgstr "Status praefinitus"
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
 #: src/features/metadata/components/DeleteFieldDialog.tsx:79
-#: src/features/metadata/pages/FieldListPage.tsx:187
+#: src/features/metadata/pages/FieldListPage.tsx:269
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
@@ -503,7 +514,7 @@ msgstr "Delerene “{title}”?"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:183
+#: src/features/metadata/pages/FieldListPage.tsx:265
 #: src/features/organization/pages/StatusesPage.tsx:181
 msgid "common.deleteNamed"
 msgstr "Delere “{0}”"
@@ -559,7 +570,7 @@ msgstr "Quisque campus semel tantum mutari potest"
 #: src/features/ebook/components/SelectionBar.tsx:54
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
-#: src/features/metadata/pages/FieldListPage.tsx:170
+#: src/features/metadata/pages/FieldListPage.tsx:252
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:165
 msgid "common.edit"
@@ -568,7 +579,7 @@ msgstr "Recensere"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:166
+#: src/features/metadata/pages/FieldListPage.tsx:248
 #: src/features/organization/pages/StatusesPage.tsx:161
 msgid "common.editNamed"
 msgstr "Recensere “{0}”"
@@ -589,7 +600,7 @@ msgid "categories.edit"
 msgstr "Categoriam recensere"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:60
+#: src/features/metadata/components/EditFieldDialog.tsx:67
 msgid "fields.edit"
 msgstr "Campum recensere"
 
@@ -673,13 +684,13 @@ msgid "ebook.attach.field"
 msgstr "Campus"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:65
+#: src/features/metadata/pages/FieldListPage.tsx:80
 #: src/layout/Sidebar.tsx:55
 msgid "nav.fields"
 msgstr "Campi"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookDetails.tsx:86
+#: src/features/ebook/components/EbookDetails.tsx:92
 msgid "ebook.file"
 msgstr "Fasciculus"
 
@@ -720,6 +731,16 @@ msgstr "Forma"
 #: src/features/ebook/components/AttachFileDialog.tsx:293
 msgid "ebook.attach.fromFile"
 msgstr "E fasciculo"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:167
+msgid "field.visibility.global"
+msgstr "Globalis"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:140
+msgid "fields.global"
+msgstr "Campi globales"
 
 #. js-lingui-explicit-id
 #: src/features/account/AccountPage.tsx:67
@@ -839,7 +860,7 @@ msgid "auth.newPassword.expired"
 msgstr "Nexus exspiravit"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:171
+#: src/features/metadata/field-values.ts:185
 msgid "fieldType.list"
 msgstr "Index"
 
@@ -852,13 +873,24 @@ msgstr "Index"
 #: src/features/account/AccountPage.tsx:49
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:302
-#: src/features/metadata/pages/FieldListPage.tsx:92
+#: src/features/metadata/components/FieldEbooksDialog.tsx:93
+#: src/features/metadata/pages/FieldListPage.tsx:107
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:89
 #: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
 msgstr "Oneratur…"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:173
+msgid "field.visibility.local"
+msgstr "Localis"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:144
+msgid "fields.local"
+msgstr "Campi locales"
 
 #. js-lingui-explicit-id
 #: src/features/auth/components/AuthTabs.tsx:22
@@ -872,7 +904,7 @@ msgid "account.logOut"
 msgstr "Exire"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:166
+#: src/features/metadata/field-values.ts:180
 msgid "fieldType.longText"
 msgstr "Textus longus"
 
@@ -895,8 +927,8 @@ msgstr "Ad summum gradum movere"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
-#: src/features/metadata/components/EditFieldDialog.tsx:127
-#: src/features/metadata/pages/FieldListPage.tsx:109
+#: src/features/metadata/components/EditFieldDialog.tsx:143
+#: src/features/metadata/pages/FieldListPage.tsx:124
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
 #: src/features/organization/pages/CategoriesPage.tsx:106
@@ -915,6 +947,11 @@ msgid "ebook.create.title"
 msgstr "Liber novus"
 
 #. js-lingui-explicit-id
+#: src/features/ebook/components/AddFieldMenu.tsx:73
+msgid "ebook.edit.newField"
+msgstr "Campus novus"
+
+#. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:191
 #: src/features/account/PasswordDialog.tsx:275
 #: src/features/auth/pages/NewPasswordPage.tsx:127
@@ -924,11 +961,12 @@ msgstr "Tessera nova"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldValueInput.tsx:100
-#: src/features/metadata/field-values.ts:140
+#: src/features/metadata/field-values.ts:154
 msgid "common.no"
 msgstr "Non"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/components/FieldEbooksDialog.tsx:109
 #: src/features/metadata/pages/FieldValuesPage.tsx:73
 msgid "field.values.empty"
 msgstr "Nullus liber valorem in hoc campo habet."
@@ -952,6 +990,11 @@ msgstr "Nullae categoriae adhuc."
 #: src/features/ebook/components/EbookCover.tsx:74
 msgid "ebook.noFile"
 msgstr "Nullus fasciculus"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:150
+msgid "fields.local.empty"
+msgstr "Nulli campi locales."
 
 #. js-lingui-explicit-id
 #: src/ui/button-look.ts:26
@@ -989,12 +1032,12 @@ msgid "notifications.viewportLabel"
 msgstr "Nuntii"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:167
+#: src/features/metadata/field-values.ts:181
 msgid "fieldType.number"
 msgstr "Numerus"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:495
+#: src/features/ebook/components/EbookEditForm.tsx:503
 msgid "ebook.edit.seriesNumber"
 msgstr "Numerus in serie"
 
@@ -1025,7 +1068,7 @@ msgstr "Operator"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:142
-#: src/features/metadata/components/EditFieldDialog.tsx:140
+#: src/features/metadata/components/EditFieldDialog.tsx:183
 msgid "field.options"
 msgstr "Optiones"
 
@@ -1118,7 +1161,7 @@ msgid "auth.repeatPassword"
 msgstr "Tesseram itera"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:385
+#: src/features/ebook/components/EbookEditForm.tsx:393
 msgid "ebook.edit.replaceFile"
 msgstr "Fasciculum substituere"
 
@@ -1168,7 +1211,7 @@ msgstr "Tesseram restituere"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:175
+#: src/features/metadata/components/EditFieldDialog.tsx:218
 #: src/features/organization/components/CategoryDialog.tsx:191
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1205,7 +1248,7 @@ msgid "catalog.searchByTitle"
 msgstr "Per titulum quaerere"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:170
+#: src/features/metadata/field-values.ts:184
 msgid "fieldType.select"
 msgstr "Electio"
 
@@ -1283,6 +1326,17 @@ msgid "nav.settings"
 msgstr "Optiones"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/pages/FieldListPage.tsx:235
+msgid "fields.showEbooks"
+msgstr "Libros ostendere"
+
+#. js-lingui-explicit-id
+#. placeholder {0}: field.name
+#: src/features/metadata/pages/FieldListPage.tsx:231
+msgid "fields.showEbooksNamed"
+msgstr "Libros cum “{0}” ostendere"
+
+#. js-lingui-explicit-id
 #: src/ui/PasswordField.tsx:60
 msgid "password.show"
 msgstr "Tesseram ostendere"
@@ -1350,7 +1404,7 @@ msgid "field.tags"
 msgstr "Notae"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:165
+#: src/features/metadata/field-values.ts:179
 msgid "fieldType.text"
 msgstr "Textus"
 
@@ -1438,8 +1492,8 @@ msgstr "Arbor"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
-#: src/features/metadata/components/EditFieldDialog.tsx:132
-#: src/features/metadata/pages/FieldListPage.tsx:112
+#: src/features/metadata/components/EditFieldDialog.tsx:148
+#: src/features/metadata/pages/FieldListPage.tsx:127
 msgid "common.type"
 msgstr "Genus"
 
@@ -1471,7 +1525,7 @@ msgid "common.value"
 msgstr "Valor"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:602
+#: src/features/ebook/components/EbookEditForm.tsx:606
 msgid "ebook.edit.variants"
 msgstr "Formae"
 
@@ -1481,6 +1535,11 @@ msgstr "Formae"
 #: src/features/ebook/components/CatalogToolbar.tsx:64
 msgid "catalog.viewLabel"
 msgstr "Aspectus"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditFieldDialog.tsx:155
+msgid "field.visibility"
+msgstr "Visibilitas"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/SignUpCheckEmailPage.tsx:18
@@ -1499,12 +1558,12 @@ msgstr "Annus"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldValueInput.tsx:97
-#: src/features/metadata/field-values.ts:139
+#: src/features/metadata/field-values.ts:153
 msgid "common.yes"
 msgstr "Ita"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:169
+#: src/features/metadata/field-values.ts:183
 msgid "fieldType.boolean"
 msgstr "Ita/non"
 

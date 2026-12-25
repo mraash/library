@@ -117,20 +117,20 @@ model Ebook {
   description  String?
   tags         String[] @default([])
 
-  format           EbookFormat?
+  format          EbookFormat?
   /// The name the file downloads under; the user may rename it, but its
   /// extension always matches the format.
-  filename         String?
+  filename        String?
   /// Key into FileStorage; never exposed to the client.
-  storageKey       String?      @unique @map("storage_key")
-  fileSizeBytes    Int?         @map("file_size_bytes")
+  storageKey      String?      @unique @map("storage_key")
+  fileSizeBytes   Int?         @map("file_size_bytes")
   /// Key into FileStorage of the cover image read from the file, or for an
   /// empty e-book the image the user gave it; null when there is none.
   /// Never exposed to the client.
-  coverStorageKey  String?      @unique @map("cover_storage_key")
+  coverStorageKey String?      @unique @map("cover_storage_key")
   /// Whether a cover page was added before a PDF's first page; from then
   /// on the cover can only be replaced.
-  coverPageAdded   Boolean      @default(false) @map("cover_page_added")
+  coverPageAdded  Boolean      @default(false) @map("cover_page_added")
 
   /// Organization data: never written into the file.
   categoryId String? @map("category_id") @db.Uuid
@@ -148,8 +148,8 @@ model Ebook {
   status      Status?           @relation(fields: [statusId], references: [id], onDelete: NoAction)
   fieldValues EbookFieldValue[]
 
-  @@index([userId])
   @@unique([userId, slug])
+  @@index([userId])
   @@index([userId, title])
   @@index([categoryId])
   @@index([statusId])
@@ -172,12 +172,14 @@ enum MetadataFieldType {
 model MetadataField {
   id String @id @default(uuid()) @db.Uuid
 
-  userId  String            @map("user_id") @db.Uuid
-  name    String
+  userId   String            @map("user_id") @db.Uuid
+  name     String
   /// Fixed once the field exists: stored values are typed by it.
-  type    MetadataFieldType
+  type     MetadataFieldType
   /// The allowed values of a SELECT field; empty for every other type.
-  options String[]          @default([])
+  options  String[]          @default([])
+  /// Shown on every e-book; otherwise only on those with a value in it.
+  isGlobal Boolean           @default(false) @map("is_global")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

@@ -26,6 +26,7 @@ const COURSE_FIELD: MetadataField = {
     type: 'text',
     options: [],
     isCustom: true,
+    isGlobal: false,
     ebookCount: 1,
 };
 
@@ -35,6 +36,7 @@ const EDITION_FIELD: MetadataField = {
     type: 'number',
     options: [],
     isCustom: true,
+    isGlobal: false,
     ebookCount: 1,
 };
 

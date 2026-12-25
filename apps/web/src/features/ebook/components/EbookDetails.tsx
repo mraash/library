@@ -3,7 +3,11 @@ import { useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { defaultFieldName } from '../../metadata/field-names';
-import { ebookFieldValue, formatFieldValue } from '../../metadata/field-values';
+import {
+    ebookFieldValue,
+    formatFieldValue,
+    isFieldShownOn,
+} from '../../metadata/field-values';
 import { useMetadataFields } from '../../metadata/metadata.queries';
 import { formatFileSize } from '../file-size';
 import { EbookCover } from './EbookCover';
@@ -35,7 +39,9 @@ export function EbookDetails({
         LEADING_PROPERTIES.includes(field.key),
     );
     const trailing = fields.filter(
-        (field) => field.isCustom || TRAILING_PROPERTIES.includes(field.key),
+        (field) =>
+            (field.isCustom && isFieldShownOn(field, ebook)) ||
+            TRAILING_PROPERTIES.includes(field.key),
     );
 
     return (

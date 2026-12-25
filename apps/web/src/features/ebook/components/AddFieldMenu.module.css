@@ -1,0 +1,19 @@
+.button {
+    margin-left: -12px;
+}
+
+.menu {
+    width: 260px;
+    max-height: min(360px, var(--radix-dropdown-menu-content-available-height));
+}
+
+/* Only the fields scroll, so that creating a new one stays in reach. */
+.fields {
+    overflow-y: auto;
+}
+
+.name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

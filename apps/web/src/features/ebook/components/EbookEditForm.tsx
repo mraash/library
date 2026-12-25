@@ -37,13 +37,13 @@ import { Field } from '../../../ui/Field';
 import fieldStyles from '../../../ui/Field.module.css';
 import { TextArea } from '../../../ui/TextArea';
 import { TextField } from '../../../ui/TextField';
-import { CreateFieldDialog } from '../../metadata/components/CreateFieldDialog';
 import { FieldValueInput } from '../../metadata/components/FieldValueInput';
 import { defaultFieldName } from '../../metadata/field-names';
 import {
     type DraftValue,
     ebookFieldValue,
     emptyDraft,
+    isFieldShownOn,
     parseDraft,
     toDraft,
 } from '../../metadata/field-values';
@@ -55,6 +55,7 @@ import {
 } from '../../organization/organization.queries';
 import { useOrganizationFields } from '../../organization/organization-fields';
 import { formatFileSize } from '../file-size';
+import { AddFieldMenu } from './AddFieldMenu';
 import { ChangeCoverButton, type CoverChange } from './ChangeCoverButton';
 import { EbookCover } from './EbookCover';
 import styles from './EbookEditForm.module.css';
@@ -233,7 +234,8 @@ interface EbookEditFormProps {
 
 /**
  * Edits an e-book's metadata and organization, or describes a new e-book:
- * the default fields, category and status, then the user's custom fields.
+ * the default fields, category and status, then the user's global fields and
+ * the local ones the e-book has a value in or that are added to the form.
  * Variants are drawn as designed, but inert.
  */
 export function EbookEditForm({
@@ -271,10 +273,16 @@ function LoadedEbookEditForm({
     readonly defaultStatusId: string | null;
 }): ReactElement {
     const { t } = useLingui();
-    const [addingField, setAddingField] = useState(false);
+    /** The keys of the local fields added since the form was opened. */
+    const [addedKeys, setAddedKeys] = useState<readonly string[]>([]);
     const [cover, setCover] = useState<CoverChange | null>(null);
     const organizationFields = useOrganizationFields();
-    const customFields = fields.filter((field) => field.isCustom);
+    const isShown = (field: MetadataField): boolean =>
+        isFieldShownOn(field, ebook) || addedKeys.includes(field.key);
+    const customFields = fields.filter(
+        (field) => field.isCustom && isShown(field),
+    );
+    const hiddenFields = fields.filter((field) => !isShown(field));
     const file = ebook === null ? null : fileNameParts(ebook);
     const {
         register,
@@ -579,16 +587,12 @@ function LoadedEbookEditForm({
                         );
                     })}
                     <div className={styles.addField}>
-                        <Button
-                            variant="ghost"
-                            leadingIcon="add"
-                            className={styles.addFieldButton}
-                            onClick={() => {
-                                setAddingField(true);
+                        <AddFieldMenu
+                            fields={hiddenFields}
+                            onAdd={(field) => {
+                                setAddedKeys((keys) => [...keys, field.key]);
                             }}
-                        >
-                            <Trans id="fields.add">Add field</Trans>
-                        </Button>
+                        />
                     </div>
                 </div>
                 {errors.root?.message === undefined ? null : (
@@ -614,10 +618,6 @@ function LoadedEbookEditForm({
                     </div>
                 )}
             </div>
-            <CreateFieldDialog
-                open={addingField}
-                onOpenChange={setAddingField}
-            />
         </form>
     );
 }

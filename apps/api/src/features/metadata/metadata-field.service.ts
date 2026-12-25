@@ -197,6 +197,9 @@ export class MetadataFieldService {
                 ...(request.options !== undefined
                     ? { options: request.options }
                     : {}),
+                ...(request.isGlobal !== undefined
+                    ? { isGlobal: request.isGlobal }
+                    : {}),
             },
         });
 
@@ -381,6 +384,7 @@ function toResponse(ref: FieldRef, ebookCount: number): MetadataField {
               type: ref.type,
               options: [],
               isCustom: false,
+              isGlobal: true,
               ebookCount,
           }
         : {
@@ -389,6 +393,7 @@ function toResponse(ref: FieldRef, ebookCount: number): MetadataField {
               type: ref.type,
               options: ref.field.options,
               isCustom: true,
+              isGlobal: ref.field.isGlobal,
               ebookCount,
           };
 }

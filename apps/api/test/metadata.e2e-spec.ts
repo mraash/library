@@ -376,6 +376,7 @@ describe('e-book metadata (e2e)', () => {
 
         expect(fields.find((field) => field.key === 'title')).toMatchObject({
             isCustom: false,
+            isGlobal: true,
             ebookCount: 3,
         });
         expect(fields.find((field) => field.key === 'year')).toMatchObject({
@@ -384,8 +385,29 @@ describe('e-book metadata (e2e)', () => {
         expect(fields.find((field) => field.key === courseKey)).toMatchObject({
             name: 'Course',
             isCustom: true,
+            isGlobal: false,
             ebookCount: 3,
         });
+    });
+
+    it('makes a custom field global and local again', async () => {
+        for (const isGlobal of [true, false]) {
+            const response = await asOwner(
+                request(server)
+                    .patch(`/metadata-fields/${courseKey}`)
+                    .send({ isGlobal }),
+            ).expect(200);
+
+            expect(response.body).toMatchObject({ name: 'Course', isGlobal });
+        }
+    });
+
+    it('refuses to make a default field local', async () => {
+        await asOwner(
+            request(server)
+                .patch('/metadata-fields/title')
+                .send({ isGlobal: false }),
+        ).expect(400);
     });
 
     it('browses the values of a field', async () => {

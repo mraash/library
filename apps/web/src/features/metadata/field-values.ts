@@ -125,6 +125,20 @@ export function ebookFieldValue(
     return typeof value === 'object' && value?.length === 0 ? null : value;
 }
 
+/**
+ * Whether the e-book's page and form show the field: a global one always, a
+ * local one only when the e-book has a value in it. Null is a new e-book.
+ */
+export function isFieldShownOn(
+    field: MetadataField,
+    ebook: Ebook | null,
+): boolean {
+    return (
+        field.isGlobal ||
+        (ebook !== null && ebookFieldValue(ebook, field.key) !== null)
+    );
+}
+
 /** A value as text for reading. */
 export function formatFieldValue(
     field: Pick<MetadataField, 'key' | 'type'>,

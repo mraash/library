@@ -18,6 +18,7 @@ import { sessionStore } from '../../auth/session.store';
 import { CreateFieldDialog } from '../components/CreateFieldDialog';
 import { DeleteFieldDialog } from '../components/DeleteFieldDialog';
 import { EditFieldDialog } from '../components/EditFieldDialog';
+import { FieldEbooksDialog } from '../components/FieldEbooksDialog';
 import { fieldTypeName } from '../field-values';
 import { deleteMetadataField } from '../metadata.api';
 import {
@@ -28,7 +29,7 @@ import styles from './FieldPages.module.css';
 
 /**
  * Every metadata field, default and custom, with how many e-books have a
- * value in it. A field's name opens its values; custom fields are managed
+ * value in it: the global fields first, then the local ones. A field's name opens its values; custom fields are managed
  * here.
  */
 export function FieldListPage(): ReactElement {
@@ -36,6 +37,7 @@ export function FieldListPage(): ReactElement {
     const { t } = useLingui();
     const { data, error, isPending } = useMetadataFields();
     const [creating, setCreating] = useState(false);
+    const [reviewing, setReviewing] = useState<MetadataField | null>(null);
     const [editing, setEditing] = useState<MetadataField | null>(null);
     const [deleting, setDeleting] = useState<MetadataField | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
@@ -57,6 +59,19 @@ export function FieldListPage(): ReactElement {
             setActionError(toFormError(caught).message);
         }
     };
+
+    const rowsOf = (isGlobal: boolean): readonly ReactElement[] =>
+        (data ?? [])
+            .filter((field) => field.isGlobal === isGlobal)
+            .map((field) => (
+                <FieldRow
+                    key={field.key}
+                    field={field}
+                    onReview={setReviewing}
+                    onEdit={setEditing}
+                    onDelete={setDeleting}
+                />
+            ));
 
     return (
         <>
@@ -121,87 +136,32 @@ export function FieldListPage(): ReactElement {
                             </span>
                             <span />
                         </div>
-                        <ul className={styles.list}>
-                            {data.map((field) => (
-                                <li key={field.key} className={styles.fieldRow}>
-                                    <span className={styles.name}>
-                                        {field.type === 'longText' ? (
-                                            field.name
-                                        ) : (
-                                            <Link
-                                                to="/fields/$fieldKey"
-                                                params={{ fieldKey: field.key }}
-                                                className={styles.link}
-                                            >
-                                                {field.name}
-                                            </Link>
-                                        )}
-                                        {field.isCustom ? null : (
-                                            <span className={styles.badge}>
-                                                <Trans id="common.default">
-                                                    Default
-                                                </Trans>
-                                            </span>
-                                        )}
-                                    </span>
-                                    <span className={styles.muted}>
-                                        {fieldTypeName(field.type)}
-                                    </span>
-                                    <span
-                                        className={classNames(
-                                            styles.muted,
-                                            styles.number,
-                                        )}
-                                    >
-                                        {field.ebookCount}
-                                    </span>
-                                    <span className={styles.actions}>
-                                        {field.isCustom ? (
-                                            <>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="small"
-                                                    iconOnly
-                                                    leadingIcon="edit"
-                                                    aria-label={t({
-                                                        id: 'common.editNamed',
-                                                        message: `Edit ${field.name}`,
-                                                    })}
-                                                    title={t({
-                                                        id: 'common.edit',
-                                                        message: 'Edit',
-                                                    })}
-                                                    onClick={() => {
-                                                        setEditing(field);
-                                                    }}
-                                                />
-                                                <Button
-                                                    variant="ghost"
-                                                    size="small"
-                                                    iconOnly
-                                                    leadingIcon="delete"
-                                                    aria-label={t({
-                                                        id: 'common.deleteNamed',
-                                                        message: `Delete ${field.name}`,
-                                                    })}
-                                                    title={t({
-                                                        id: 'common.delete',
-                                                        message: 'Delete',
-                                                    })}
-                                                    onClick={() => {
-                                                        setDeleting(field);
-                                                    }}
-                                                />
-                                            </>
-                                        ) : null}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
+                        <h2 className={styles.groupHeading}>
+                            <Trans id="fields.global">Global fields</Trans>
+                        </h2>
+                        <ul className={styles.list}>{rowsOf(true)}</ul>
+                        <h2 className={styles.groupHeading}>
+                            <Trans id="fields.local">Local fields</Trans>
+                        </h2>
+                        {data.some((field) => !field.isGlobal) ? (
+                            <ul className={styles.list}>{rowsOf(false)}</ul>
+                        ) : (
+                            <p className={styles.emptyGroup}>
+                                <Trans id="fields.local.empty">
+                                    No local fields.
+                                </Trans>
+                            </p>
+                        )}
                     </div>
                 )}
             </main>
             <CreateFieldDialog open={creating} onOpenChange={setCreating} />
+            <FieldEbooksDialog
+                field={reviewing}
+                onClose={() => {
+                    setReviewing(null);
+                }}
+            />
             <EditFieldDialog
                 field={editing}
                 onClose={() => {
@@ -218,5 +178,105 @@ export function FieldListPage(): ReactElement {
                 }}
             />
         </>
+    );
+}
+
+interface FieldRowProps {
+    readonly field: MetadataField;
+    readonly onReview: (field: MetadataField) => void;
+    readonly onEdit: (field: MetadataField) => void;
+    readonly onDelete: (field: MetadataField) => void;
+}
+
+function FieldRow({
+    field,
+    onReview,
+    onEdit,
+    onDelete,
+}: FieldRowProps): ReactElement {
+    const { t } = useLingui();
+
+    return (
+        <li className={styles.fieldRow}>
+            <span className={styles.name}>
+                {field.type === 'longText' ? (
+                    field.name
+                ) : (
+                    <Link
+                        to="/fields/$fieldKey"
+                        params={{ fieldKey: field.key }}
+                        className={styles.link}
+                    >
+                        {field.name}
+                    </Link>
+                )}
+                {field.isCustom ? null : (
+                    <span className={styles.badge}>
+                        <Trans id="common.default">Default</Trans>
+                    </span>
+                )}
+            </span>
+            <span className={styles.muted}>{fieldTypeName(field.type)}</span>
+            <span className={classNames(styles.muted, styles.number)}>
+                {field.ebookCount}
+            </span>
+            <span className={styles.actions}>
+                {field.isCustom ? (
+                    <>
+                        <Button
+                            variant="ghost"
+                            size="small"
+                            iconOnly
+                            leadingIcon="visibility"
+                            aria-label={t({
+                                id: 'fields.showEbooksNamed',
+                                message: `Show books with ${field.name}`,
+                            })}
+                            title={t({
+                                id: 'fields.showEbooks',
+                                message: 'Show books',
+                            })}
+                            onClick={() => {
+                                onReview(field);
+                            }}
+                        />
+                        <Button
+                            variant="ghost"
+                            size="small"
+                            iconOnly
+                            leadingIcon="edit"
+                            aria-label={t({
+                                id: 'common.editNamed',
+                                message: `Edit ${field.name}`,
+                            })}
+                            title={t({
+                                id: 'common.edit',
+                                message: 'Edit',
+                            })}
+                            onClick={() => {
+                                onEdit(field);
+                            }}
+                        />
+                        <Button
+                            variant="ghost"
+                            size="small"
+                            iconOnly
+                            leadingIcon="delete"
+                            aria-label={t({
+                                id: 'common.deleteNamed',
+                                message: `Delete ${field.name}`,
+                            })}
+                            title={t({
+                                id: 'common.delete',
+                                message: 'Delete',
+                            })}
+                            onClick={() => {
+                                onDelete(field);
+                            }}
+                        />
+                    </>
+                ) : null}
+            </span>
+        </li>
     );
 }
