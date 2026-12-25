@@ -12,10 +12,7 @@ import { ACCOUNT_QUERY_KEY } from './account.queries';
 import styles from './AccountPage.module.css';
 import { PasswordDialog } from './PasswordDialog';
 
-/**
- * The signed-in user. Adding emails and the email actions are drawn as
- * designed, but inert until stage 4.2.
- */
+/** The signed-in user. */
 export function AccountPage(): ReactElement {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
@@ -57,9 +54,6 @@ export function AccountPage(): ReactElement {
                     {data === undefined ? null : (
                         <div className={styles.card}>
                             <span className={styles.email}>{data.email}</span>
-                            <span className={styles.primary}>
-                                <Trans id="account.primaryEmail">Primary</Trans>
-                            </span>
                             <span className={styles.spacer} />
                             {data.googleLinked ? (
                                 <span className={styles.google}>
@@ -76,27 +70,8 @@ export function AccountPage(): ReactElement {
                                     </Trans>
                                 </span>
                             )}
-                            <Button
-                                variant="ghost"
-                                size="small"
-                                iconOnly
-                                leadingIcon="more_horiz"
-                                aria-label={t({
-                                    id: 'account.emailActions',
-                                    message: 'Email actions',
-                                })}
-                                unavailable
-                            />
                         </div>
                     )}
-                    <Button
-                        variant="ghost"
-                        leadingIcon="add"
-                        className={styles.ghostStart}
-                        unavailable
-                    >
-                        <Trans id="account.addEmail">Add email</Trans>
-                    </Button>
                 </Section>
                 <Section
                     title={t({ id: 'common.password', message: 'Password' })}

@@ -195,11 +195,6 @@ msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Pievienojiet aprakstu"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:98
-msgid "account.addEmail"
-msgstr "Pievienot e-pastu"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:193
@@ -370,7 +365,7 @@ msgid "ebook.edit.changeCover"
 msgstr "Mainīt vāku"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:114
+#: src/features/account/AccountPage.tsx:89
 #: src/features/account/PasswordDialog.tsx:73
 msgid "account.changePassword"
 msgstr "Mainīt paroli"
@@ -622,17 +617,12 @@ msgid "auth.email"
 msgstr "E-pasts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:84
-msgid "account.emailActions"
-msgstr "E-pasta darbības"
-
-#. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:72
 msgid "auth.confirmEmail.title"
 msgstr "E-pasts apstiprināts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:46
+#: src/features/account/AccountPage.tsx:43
 msgid "account.emails"
 msgstr "E-pasti"
 
@@ -753,7 +743,7 @@ msgid "fields.global"
 msgstr "Globālie lauki"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:67
+#: src/features/account/AccountPage.tsx:61
 msgid "account.googleLinked"
 msgstr "Google"
 
@@ -880,7 +870,7 @@ msgid "catalog.viewOption.list"
 msgstr "Saraksts"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:49
+#: src/features/account/AccountPage.tsx:46
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:302
 #: src/features/metadata/components/FieldEbooksDialog.tsx:93
@@ -909,7 +899,7 @@ msgid "auth.logIn"
 msgstr "Pieteikties"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:143
+#: src/features/account/AccountPage.tsx:118
 msgid "account.logOut"
 msgstr "Atteikties"
 
@@ -1022,7 +1012,7 @@ msgid "auth.notSignedIn"
 msgstr "Nav pieteicies"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:74
+#: src/features/account/AccountPage.tsx:68
 msgid "account.emailNotVerified"
 msgstr "Nav apstiprināts"
 
@@ -1104,7 +1094,7 @@ msgid "categories.parent"
 msgstr "Virskategorija"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:102
+#: src/features/account/AccountPage.tsx:77
 #: src/features/auth/pages/LogInPage.tsx:88
 #: src/features/auth/pages/SignUpPage.tsx:74
 msgid "common.password"
@@ -1119,11 +1109,6 @@ msgstr "Paroles nesakrīt"
 #: src/features/metadata/components/CreateFieldDialog.tsx:154
 msgid "field.create.optionsHint"
 msgstr "Pēc katras iespējas nospiediet Enter."
-
-#. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:61
-msgid "account.primaryEmail"
-msgstr "Galvenais"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:20
@@ -1304,7 +1289,7 @@ msgid "field.seriesNumber"
 msgstr "Numurs sērijā"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:134
+#: src/features/account/AccountPage.tsx:109
 msgid "account.session"
 msgstr "Sesija"
 
@@ -1314,7 +1299,7 @@ msgid "selection.setCategory"
 msgstr "Iestatīt kategoriju"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:118
+#: src/features/account/AccountPage.tsx:93
 #: src/features/account/PasswordDialog.tsx:77
 msgid "account.setPassword"
 msgstr "Iestatīt paroli"
@@ -1524,7 +1509,7 @@ msgid "upload.uploading"
 msgstr "Augšupielādē {filename}"
 
 #. js-lingui-explicit-id
-#: src/features/account/AccountPage.tsx:42
+#: src/features/account/AccountPage.tsx:39
 #: src/layout/Sidebar.tsx:102
 msgid "nav.user"
 msgstr "Lietotājs"
