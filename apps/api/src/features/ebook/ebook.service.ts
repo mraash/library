@@ -1,7 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { buffer as readStream } from 'node:stream/consumers';
 
-import type { EbookFormat, Prisma } from '@coorpus/prisma-client';
+import type {
+    Ebook as StoredEbook,
+    EbookFormat,
+    Prisma,
+} from '@coorpus/prisma-client';
 import type {
     CreateEmptyEbookRequest,
     Ebook as EbookResponse,
@@ -331,12 +335,34 @@ export class EbookService {
     }
 
     public remove(userId: string, id: string): Promise<void> {
-        return this.fileLock.run(id, () => this.removeLocked(userId, id));
+        return this.fileLock.run(id, async () => {
+            await this.removeWithFiles(await this.findOwned(userId, id));
+        });
     }
 
-    private async removeLocked(userId: string, id: string): Promise<void> {
-        const ebook = await this.findOwned(userId, id);
+    /**
+     * Deletes the e-books one after another. An id the user has no e-book
+     * with is skipped, so repeating a request that failed midway finishes it.
+     */
+    public async removeMany(
+        userId: string,
+        ids: readonly string[],
+    ): Promise<void> {
+        for (const id of ids) {
+            await this.fileLock.run(id, async () => {
+                const ebook = await this.prisma.ebook.findFirst({
+                    where: { id, userId },
+                });
 
+                if (ebook !== null) {
+                    await this.removeWithFiles(ebook);
+                }
+            });
+        }
+    }
+
+    /** Called with the e-book's file lock held. */
+    private async removeWithFiles(ebook: StoredEbook): Promise<void> {
         if (ebook.storageKey !== null) {
             await this.files.delete(ebook.storageKey);
         }
@@ -345,7 +371,7 @@ export class EbookService {
             await this.files.delete(ebook.coverStorageKey);
         }
 
-        await this.prisma.ebook.delete({ where: { id } });
+        await this.prisma.ebook.delete({ where: { id: ebook.id } });
     }
 
     /** The e-book's file, with the e-book's current metadata written in. */

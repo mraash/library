@@ -5,6 +5,7 @@ import {
     changeCoverRequestSchema,
     createEbookRequestSchema,
     createEmptyEbookRequestSchema,
+    deleteManyRequestSchema,
     downloadManyRequestSchema,
     ebookListQuerySchema,
     ebookListResponseSchema,
@@ -33,6 +34,8 @@ export class ChangeCoverDto extends createZodDto(changeCoverRequestSchema) {}
 export class EbookListQueryDto extends createZodDto(ebookListQuerySchema) {}
 
 export class DownloadManyDto extends createZodDto(downloadManyRequestSchema) {}
+
+export class DeleteManyDto extends createZodDto(deleteManyRequestSchema) {}
 
 export class EbookResponseDto extends createZodDto(ebookSchema) {}
 

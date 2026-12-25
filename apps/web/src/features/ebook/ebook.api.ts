@@ -5,6 +5,7 @@ import {
     bulkEditResponseSchema,
     type CoverPlacement,
     type CreateEmptyEbookRequest,
+    type DeleteManyRequest,
     type DownloadManyRequest,
     type Ebook,
     EBOOK_LIST_MAX_PAGE_SIZE,
@@ -224,6 +225,19 @@ export function deleteEbook(id: string, accessToken: string): Promise<void> {
     return apiRequest({
         path: `/ebooks/${id}`,
         method: 'DELETE',
+        schema: z.void(),
+        accessToken,
+    });
+}
+
+export function deleteEbooks(
+    request: DeleteManyRequest,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: '/ebooks/delete',
+        method: 'POST',
+        body: request,
         schema: z.void(),
         accessToken,
     });

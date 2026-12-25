@@ -43,6 +43,7 @@ import {
     ChangeCoverDto,
     CreateEbookDto,
     CreateEmptyEbookDto,
+    DeleteManyDto,
     DownloadManyDto,
     EbookListQueryDto,
     EbookListResponseDto,
@@ -183,6 +184,16 @@ export class EbookController {
         @CurrentUser() user: User,
     ): Promise<void> {
         return this.ebooks.remove(user.id, id);
+    }
+
+    /** A POST, as not everything on the way passes on the body of a DELETE. */
+    @Post('delete')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    public removeMany(
+        @Body() body: DeleteManyDto,
+        @CurrentUser() user: User,
+    ): Promise<void> {
+        return this.ebooks.removeMany(user.id, body.ids);
     }
 
     @Get(':id/download')

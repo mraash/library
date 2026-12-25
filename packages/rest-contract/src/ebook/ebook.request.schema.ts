@@ -34,6 +34,8 @@ const MAX_DOWNLOAD_MANY_IDS = 50;
 const MAX_FILTER_CONDITIONS = 20;
 const MAX_CUSTOM_FIELD_CHANGES = 200;
 const MAX_BULK_EDIT_IDS = 500;
+
+const MAX_DELETE_MANY_IDS = 500;
 const MAX_BULK_EDIT_CHANGES = 20;
 const MAX_FILE_CUSTOM_FIELDS = 200;
 
@@ -210,6 +212,12 @@ export const downloadManyRequestSchema = z.object({
 });
 
 export type DownloadManyRequest = z.infer<typeof downloadManyRequestSchema>;
+
+export const deleteManyRequestSchema = z.object({
+    ids: z.array(z.uuid()).min(1).max(MAX_DELETE_MANY_IDS),
+});
+
+export type DeleteManyRequest = z.infer<typeof deleteManyRequestSchema>;
 
 export const bulkEditOperationSchema = z.enum([
     'set',

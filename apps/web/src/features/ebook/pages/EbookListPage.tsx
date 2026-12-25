@@ -31,6 +31,7 @@ import {
     storeCatalogView,
 } from '../catalog-view.storage';
 import { AddEbooksDialog } from '../components/AddEbooksDialog';
+import { BulkDeleteDialog } from '../components/BulkDeleteDialog';
 import { BulkEditDialog } from '../components/BulkEditDialog';
 import { CatalogEmptyState } from '../components/CatalogEmptyState';
 import { CatalogOptionsSheet } from '../components/CatalogOptionsSheet';
@@ -69,6 +70,7 @@ export function EbookListPage(): ReactElement {
     const [bulkEditField, setBulkEditField] = useState<
         BulkEditField | undefined
     >(undefined);
+    const [bulkDeleting, setBulkDeleting] = useState(false);
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
     const fields = useCatalogFields();
@@ -193,6 +195,9 @@ export function EbookListPage(): ReactElement {
             }}
             onDownload={() => {
                 void downloadSelected();
+            }}
+            onDelete={() => {
+                setBulkDeleting(true);
             }}
             onClose={() => {
                 changeSelecting(false);
@@ -346,6 +351,14 @@ export function EbookListPage(): ReactElement {
                 </main>
             )}
             <AddEbooksDialog open={adding} onOpenChange={setAdding} />
+            <BulkDeleteDialog
+                open={bulkDeleting}
+                onOpenChange={setBulkDeleting}
+                ids={[...selected]}
+                onDeleted={() => {
+                    changeSelecting(false);
+                }}
+            />
             <BulkEditDialog
                 open={bulkEditing}
                 onOpenChange={setBulkEditing}

@@ -2,7 +2,6 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
-import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import { Icon, type IconName } from '../../../ui/Icon';
 import { MAX_DOWNLOAD_MANY } from '../catalog';
 import styles from './SelectionBar.module.css';
@@ -13,6 +12,7 @@ interface SelectionBarProps {
     readonly onSetStatus: () => void;
     readonly onSetCategory: () => void;
     readonly onDownload: () => void;
+    readonly onDelete: () => void;
     readonly onClose: () => void;
 }
 
@@ -23,6 +23,7 @@ export function SelectionBar({
     onSetStatus,
     onSetCategory,
     onDownload,
+    onDelete,
     onClose,
 }: SelectionBarProps): ReactElement {
     const { t } = useLingui();
@@ -78,7 +79,8 @@ export function SelectionBar({
             <Action
                 icon="delete"
                 label={t({ id: 'common.delete', message: 'Delete' })}
-                unavailable
+                blockedReason={emptyReason}
+                onClick={onDelete}
             />
             <span className={styles.divider} />
             <button
@@ -103,31 +105,25 @@ export function SelectionBar({
 interface ActionProps {
     readonly icon: IconName;
     readonly label: string;
-    /** The feature behind it does not exist yet: drawn as designed, inert. */
-    readonly unavailable?: boolean;
-    /** Set when the action exists but cannot run on the current selection. */
+    /** Set when the action cannot run on the current selection. */
     readonly blockedReason?: string | undefined;
-    readonly onClick?: () => void;
+    readonly onClick: () => void;
 }
 
 function Action({
     icon,
     label,
-    unavailable = false,
     blockedReason,
     onClick,
 }: ActionProps): ReactElement {
-    const { t } = useLingui();
     const blocked = blockedReason !== undefined;
 
     return (
         <button
             type="button"
             aria-label={label}
-            title={
-                unavailable ? t(UNAVAILABLE_TITLE) : (blockedReason ?? label)
-            }
-            disabled={unavailable || blocked}
+            title={blockedReason ?? label}
+            disabled={blocked}
             className={classNames(styles.action, blocked && styles.blocked)}
             onClick={onClick}
         >
