@@ -1,15 +1,17 @@
+import type { MetadataField, MetadataFieldValue } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
-import { classNames } from '../../../lib/class-names';
 import { useBackLinkClick } from '../../../lib/use-history-back';
 import { ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
+import { Table, type TableColumn } from '../../../ui/Table';
 import { sessionStore } from '../../auth/session.store';
-import { formatFieldValue } from '../field-values';
+import { EbookCount } from '../../ebook/components/EbookCount';
+import { formatFieldValue, hasFieldValue } from '../field-values';
 import { listMetadataFieldValues } from '../metadata.api';
 import { useMetadataFields } from '../metadata.queries';
 import styles from './FieldPages.module.css';
@@ -75,33 +77,63 @@ export function FieldValuesPage(): ReactElement {
                                 </Trans>
                             </p>
                         ) : (
-                            <ul className={styles.list}>
-                                {data.items.map((item) => (
-                                    <li
-                                        key={String(item.value)}
-                                        className={styles.valueRow}
-                                    >
-                                        <span className={styles.name}>
-                                            {formatFieldValue(
-                                                field,
-                                                item.value,
-                                            )}
-                                        </span>
-                                        <span
-                                            className={classNames(
-                                                styles.muted,
-                                                styles.number,
-                                            )}
-                                        >
-                                            {item.ebookCount}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
+                            <FieldValueTable
+                                field={field}
+                                values={data.items}
+                            />
                         )}
                     </>
                 )}
             </main>
         </>
+    );
+}
+
+interface FieldValueTableProps {
+    readonly field: MetadataField;
+    readonly values: readonly MetadataFieldValue[];
+}
+
+function FieldValueTable({
+    field,
+    values,
+}: FieldValueTableProps): ReactElement {
+    const columns: readonly TableColumn<MetadataFieldValue>[] = [
+        {
+            kind: 'content',
+            key: 'value',
+            heading: <Trans id="common.value">Value</Trans>,
+            fill: true,
+            tone: 'strong',
+            cell: (item) => formatFieldValue(field, item.value),
+        },
+        {
+            kind: 'content',
+            key: 'ebooks',
+            heading: <Trans id="common.ebooks">Books</Trans>,
+            numeric: true,
+            cell: (item) => (
+                <EbookCount
+                    count={item.ebookCount}
+                    name={formatFieldValue(field, item.value)}
+                    condition={{
+                        field: field.key,
+                        operator: field.type === 'list' ? 'contains' : 'is',
+                        value: item.value,
+                    }}
+                    isCounted={(ebook) =>
+                        hasFieldValue(ebook, field.key, item.value)
+                    }
+                />
+            ),
+        },
+    ];
+
+    return (
+        <Table
+            columns={columns}
+            groups={[{ key: 'values', heading: null, items: values }]}
+            itemKey={(item) => String(item.value)}
+        />
     );
 }

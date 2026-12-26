@@ -4,12 +4,16 @@ import type {
 } from '@coorpus/rest-contract';
 
 /**
- * A field as the field list shows it: a metadata field, or the category or
- * status, which are listed beside the metadata but are not part of it.
+ * The category or status, listed beside the metadata fields although it is
+ * not part of the metadata.
  */
-export interface ListedField extends Pick<
+export interface ListedOrganizationField extends Pick<
     MetadataField,
     'name' | 'type' | 'ebookCount'
 > {
-    readonly key: MetadataField['key'] | OrganizationFieldKey;
+    readonly key: OrganizationFieldKey;
+    readonly isCustom: false;
 }
+
+/** A field as the field list shows it. */
+export type ListedField = MetadataField | ListedOrganizationField;

@@ -1,0 +1,84 @@
+.table {
+    display: grid;
+    grid-template-columns: var(--tracks);
+    column-gap: 12px;
+}
+
+/* Groups and rows pass the table's columns on, so all rows line up. */
+.group,
+.row,
+.groupRow {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+}
+
+.row {
+    min-height: 44px;
+    align-items: center;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.heading {
+    color: var(--color-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.groupHeading {
+    grid-column: 1 / -1;
+    padding: 24px 8px 8px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.cell {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.strong {
+    font-weight: 500;
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+.actions {
+    display: grid;
+    grid-auto-columns: 28px;
+    grid-auto-flow: column;
+    gap: 2px;
+    padding-left: 24px;
+}
+
+/* As tall as a small icon button, so an empty slot is a slot all the same. */
+.slot {
+    display: flex;
+    height: 28px;
+}
+
+@media (width < 1024px) {
+    .table {
+        grid-template-columns: var(--narrow-tracks);
+    }
+
+    .wideOnly {
+        display: none;
+    }
+
+    .actions {
+        padding-left: 12px;
+    }
+}

@@ -1,7 +1,10 @@
 import type { Ebook, MetadataField } from '@coorpus/rest-contract';
 import { describe, expect, it } from 'vitest';
 
-import { isFieldShownOn } from '../src/features/metadata/field-values';
+import {
+    hasFieldValue,
+    isFieldShownOn,
+} from '../src/features/metadata/field-values';
 
 const FIELD_ID = '6f1d2c3b-4a5e-4f60-8a7b-9c0d1e2f3a4b';
 
@@ -40,5 +43,35 @@ describe('isFieldShownOn', () => {
     it('shows only global fields on a book not created yet', () => {
         expect(isFieldShownOn(GLOBAL_FIELD, null)).toBe(true);
         expect(isFieldShownOn(LOCAL_FIELD, null)).toBe(false);
+    });
+});
+
+describe('hasFieldValue', () => {
+    const LISTING_EBOOK = ebookWith([
+        { fieldId: FIELD_ID, type: 'list', value: ['Algebra', 'Logic'] },
+    ]);
+
+    it('finds the value itself, telling upper and lower case apart', () => {
+        expect(hasFieldValue(FILLED_EBOOK, LOCAL_FIELD.key, 'Algebra')).toBe(
+            true,
+        );
+        expect(hasFieldValue(FILLED_EBOOK, LOCAL_FIELD.key, 'algebra')).toBe(
+            false,
+        );
+    });
+
+    it('finds an item of a list', () => {
+        expect(hasFieldValue(LISTING_EBOOK, LOCAL_FIELD.key, 'Logic')).toBe(
+            true,
+        );
+        expect(hasFieldValue(LISTING_EBOOK, LOCAL_FIELD.key, 'logic')).toBe(
+            false,
+        );
+    });
+
+    it('finds nothing on a book without a value', () => {
+        expect(hasFieldValue(EMPTY_EBOOK, LOCAL_FIELD.key, 'Algebra')).toBe(
+            false,
+        );
     });
 });

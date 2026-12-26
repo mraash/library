@@ -20,9 +20,9 @@ import { createCategory, updateCategory } from '../organization.api';
 import { invalidateOrganization } from '../organization.queries';
 import styles from './OrganizationDialog.module.css';
 
-/** What the dialog opens for: a new category under a parent, or an edit. */
+/** What the dialog opens for: a new category, or an edit. */
 export type CategoryDialogTarget =
-    | { readonly kind: 'create'; readonly parentId: string | null }
+    | { readonly kind: 'create' }
     | { readonly kind: 'edit'; readonly category: Category };
 
 const categoryFormSchema = z.object({
@@ -109,7 +109,7 @@ function CategoryFormBody({
                       name: target.category.name,
                       parentId: target.category.parentId ?? '',
                   }
-                : { name: '', parentId: target.parentId ?? '' },
+                : { name: '', parentId: '' },
     });
 
     // A category cannot move under itself or its sub-categories.

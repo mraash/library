@@ -126,6 +126,23 @@ export function ebookFieldValue(
 }
 
 /**
+ * Whether the e-book has exactly this value in the field, or in its list.
+ * Unlike the API's filters, it tells upper and lower case apart, as the list
+ * of a field's values does.
+ */
+export function hasFieldValue(
+    ebook: Ebook,
+    key: MetadataFieldKey,
+    value: string | number | boolean,
+): boolean {
+    const held = ebookFieldValue(ebook, key);
+
+    return typeof held === 'object' && held !== null
+        ? held.some((item) => item === value)
+        : held === value;
+}
+
+/**
  * Whether the e-book's page and form show the field: a global one always, a
  * local one only when the e-book has a value in it. Null is a new e-book.
  */

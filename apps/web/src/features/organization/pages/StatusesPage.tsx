@@ -16,6 +16,7 @@ import { Field } from '../../../ui/Field';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { Select } from '../../../ui/Select';
 import { sessionStore } from '../../auth/session.store';
+import { EbookCount } from '../../ebook/components/EbookCount';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
 import {
     StatusDialog,
@@ -126,13 +127,15 @@ export function StatusesPage(): ReactElement {
                                     >
                                         {NO_STATUS_LABEL}
                                     </span>
-                                    <span
-                                        className={classNames(
-                                            styles.muted,
-                                            styles.number,
-                                        )}
-                                    >
-                                        {data.noStatusEbookCount}
+                                    <span className={styles.number}>
+                                        <EbookCount
+                                            count={data.noStatusEbookCount}
+                                            name={NO_STATUS_LABEL}
+                                            condition={{
+                                                field: 'status',
+                                                operator: 'isEmpty',
+                                            }}
+                                        />
                                     </span>
                                     <span />
                                 </li>
@@ -144,13 +147,16 @@ export function StatusesPage(): ReactElement {
                                         <span className={styles.name}>
                                             {status.name}
                                         </span>
-                                        <span
-                                            className={classNames(
-                                                styles.muted,
-                                                styles.number,
-                                            )}
-                                        >
-                                            {status.ebookCount}
+                                        <span className={styles.number}>
+                                            <EbookCount
+                                                count={status.ebookCount}
+                                                name={status.name}
+                                                condition={{
+                                                    field: 'status',
+                                                    operator: 'is',
+                                                    value: status.id,
+                                                }}
+                                            />
                                         </span>
                                         <span className={styles.actions}>
                                             <Button

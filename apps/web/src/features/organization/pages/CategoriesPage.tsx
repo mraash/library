@@ -51,8 +51,8 @@ export function CategoriesPage(): ReactElement {
         }
     };
 
-    const addTopLevel = (): void => {
-        setDialog({ kind: 'create', parentId: null });
+    const add = (): void => {
+        setDialog({ kind: 'create' });
     };
 
     return (
@@ -63,7 +63,7 @@ export function CategoriesPage(): ReactElement {
                 </PageTitle>
                 <PageHeaderSpacer />
                 <span className={responsiveStyles.desktopOnly}>
-                    <Button leadingIcon="add" onClick={addTopLevel}>
+                    <Button leadingIcon="add" onClick={add}>
                         <Trans id="categories.add">Add category</Trans>
                     </Button>
                 </span>
@@ -75,7 +75,7 @@ export function CategoriesPage(): ReactElement {
                             message: 'Add category',
                         })}
                         variant="primary"
-                        onClick={addTopLevel}
+                        onClick={add}
                     />
                 </span>
             </PageHeader>
@@ -130,12 +130,6 @@ export function CategoriesPage(): ReactElement {
                                                 category,
                                                 categories,
                                             )}
-                                            onAdd={() => {
-                                                setDialog({
-                                                    kind: 'create',
-                                                    parentId: category.id,
-                                                });
-                                            }}
                                             onEdit={() => {
                                                 setDialog({
                                                     kind: 'edit',
@@ -200,7 +194,6 @@ function deleteBlockedReason(
 interface CategoryActionsProps {
     readonly category: Category;
     readonly deleteBlockedReason: string | undefined;
-    readonly onAdd: () => void;
     readonly onEdit: () => void;
     readonly onDelete: () => void;
 }
@@ -208,7 +201,6 @@ interface CategoryActionsProps {
 function CategoryActions({
     category,
     deleteBlockedReason: blockedReason,
-    onAdd,
     onEdit,
     onDelete,
 }: CategoryActionsProps): ReactElement {
@@ -217,21 +209,6 @@ function CategoryActions({
 
     return (
         <span className={styles.actions}>
-            <Button
-                variant="ghost"
-                size="small"
-                iconOnly
-                leadingIcon="add"
-                aria-label={t({
-                    id: 'categories.addSubcategoryTo',
-                    message: `Add a sub-category to ${name}`,
-                })}
-                title={t({
-                    id: 'categories.addSubcategory',
-                    message: 'Add sub-category',
-                })}
-                onClick={onAdd}
-            />
             <Button
                 variant="ghost"
                 size="small"
