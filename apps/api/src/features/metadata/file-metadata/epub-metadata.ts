@@ -3,10 +3,11 @@ import { posix } from 'node:path';
 import type { CoverPlacement } from '@coorpus/rest-contract';
 
 import type { CoverImage } from './cover-image';
-import type {
-    FileCustomField,
-    FileMetadata,
-    FileMetadataHandler,
+import {
+    type FileMetadata,
+    type FileMetadataHandler,
+    SERIES_NAME,
+    SERIES_NUMBER_NAME,
 } from './file-metadata';
 import {
     htmlToText,
@@ -48,8 +49,14 @@ const COVER_IMAGE_PROPERTY = 'cover-image';
 /** The id and file name a cover added to a package without one gets. */
 const ADDED_COVER_NAME = 'cover-image';
 
-const CALIBRE_SERIES = 'calibre:series';
-const CALIBRE_SERIES_INDEX = 'calibre:series_index';
+/**
+ * Where Calibre keeps the series. Not read, but removed on write, so that
+ * the file does not hold a second series.
+ */
+const CALIBRE_SERIES_NAMES: readonly string[] = [
+    'calibre:series',
+    'calibre:series_index',
+];
 
 /**
  * Named <meta> elements that belong to reading systems and tools, not to
@@ -94,7 +101,8 @@ interface Package {
 
 /**
  * EPUB 2 and 3: the OPF package's <metadata>, Dublin Core elements plus
- * Calibre's series convention, which most readers understand.
+ * named metas. The series is a named meta too, as EPUB 2 has no place for
+ * it; the collection of an EPUB 3 is read as one, and replaced on write.
  */
 export class EpubMetadataHandler implements FileMetadataHandler {
     public async read(data: Buffer): Promise<FileMetadata> {
@@ -108,7 +116,7 @@ export class EpubMetadataHandler implements FileMetadataHandler {
             return found === undefined ? null : textOf(found);
         };
         const metas = namedMetas(metadata);
-        const collection = collectionOf(metadata);
+        const { series, seriesNumber } = seriesOf(metadata);
         // Raw text: its line breaks may be the only paragraph marks.
         const description = dc('description')[0];
 
@@ -128,9 +136,8 @@ export class EpubMetadataHandler implements FileMetadataHandler {
                         attributeOf(identifier, 'scheme') === null,
                 )
                 .map(textOf),
-            series: metas.get(CALIBRE_SERIES) ?? collection?.name ?? null,
-            seriesNumber:
-                metas.get(CALIBRE_SERIES_INDEX) ?? collection?.position ?? null,
+            series,
+            seriesNumber,
             description:
                 description === undefined
                     ? null
@@ -513,6 +520,39 @@ function isAuthor(creator: XmlNode, metadata: XmlNode): boolean {
     return role === null || role === 'aut';
 }
 
+/** The series by the application's names, or else an EPUB 3 collection. */
+function seriesOf(metadata: XmlNode): {
+    series: string | null;
+    seriesNumber: string | null;
+} {
+    const contentOf = (name: string): string | null => {
+        const meta = childElements(metadata, 'meta').find((candidate) =>
+            isMetaNamed(candidate, name),
+        );
+
+        return meta === undefined ? null : attributeOf(meta, 'content');
+    };
+    const series = contentOf(SERIES_NAME);
+    const seriesNumber = contentOf(SERIES_NUMBER_NAME);
+
+    // The number belongs to the series it is read with.
+    if (series !== null || seriesNumber !== null) {
+        return { series, seriesNumber };
+    }
+
+    const collection = collectionOf(metadata);
+
+    return {
+        series: collection?.name ?? null,
+        seriesNumber: collection?.position ?? null,
+    };
+}
+
+/** Whether the <meta> has this name, in any letter case. */
+function isMetaNamed(meta: XmlNode, name: string): boolean {
+    return attributeOf(meta, 'name')?.toLowerCase() === name.toLowerCase();
+}
+
 /** EPUB 3 series: a belongs-to-collection meta and its group position. */
 function collectionOf(
     metadata: XmlNode,
@@ -661,7 +701,11 @@ function isManaged(
     if (name === 'meta') {
         const metaName = attributeOf(child, 'name');
 
-        if (metaName === CALIBRE_SERIES || metaName === CALIBRE_SERIES_INDEX) {
+        if (
+            isMetaNamed(child, SERIES_NAME) ||
+            isMetaNamed(child, SERIES_NUMBER_NAME) ||
+            CALIBRE_SERIES_NAMES.includes(metaName ?? '')
+        ) {
             return true;
         }
 
@@ -729,43 +773,26 @@ function managedElements(
     }
 
     if (metadata.series !== null) {
-        nodes.push(
-            element(
-                'meta',
-                { name: CALIBRE_SERIES, content: metadata.series },
-                [],
-            ),
-        );
+        nodes.push(namedMeta(SERIES_NAME, metadata.series));
+    }
 
-        if (metadata.seriesNumber !== null) {
-            nodes.push(
-                element(
-                    'meta',
-                    {
-                        name: CALIBRE_SERIES_INDEX,
-                        content: String(metadata.seriesNumber),
-                    },
-                    [],
-                ),
-            );
-        }
+    if (metadata.seriesNumber !== null) {
+        nodes.push(
+            namedMeta(SERIES_NUMBER_NAME, String(metadata.seriesNumber)),
+        );
     }
 
     for (const field of metadata.custom) {
         if (field.value !== null && !isReservedMeta(field.name)) {
-            nodes.push(customMeta(field));
+            nodes.push(namedMeta(field.name, field.value));
         }
     }
 
     return nodes;
 }
 
-function customMeta(field: FileCustomField): XmlNode {
-    return element(
-        'meta',
-        { name: field.name, content: field.value ?? '' },
-        [],
-    );
+function namedMeta(name: string, content: string): XmlNode {
+    return element('meta', { name, content }, []);
 }
 
 /** The ISBN unique identifier stays in place; it identifies the package. */

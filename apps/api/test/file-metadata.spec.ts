@@ -108,13 +108,13 @@ ${metadata}
     <dc:description>&lt;p&gt;Written in prison.&lt;/p&gt;</dc:description>
     <dc:subject>Philosophy</dc:subject>
     <dc:subject>philosophy</dc:subject>
-    <meta name="calibre:series" content="Classics"/>
-    <meta name="calibre:series_index" content="3"/>
+    <meta name="Series" content="Classics"/>
+    <meta name="Series number" content="3"/>
     <meta name="cover" content="cover-image"/>
     <meta name="Shelf" content="B2"/>
     <meta property="dcterms:modified">2020-01-01T00:00:00Z</meta>`;
 
-    it('reads Dublin Core, Calibre series and named metas', async () => {
+    it('reads Dublin Core and named metas, the series among them', async () => {
         expect(await handler.read(await epub(SOURCE))).toEqual({
             title: 'De consolatione',
             authors: ['Boethius'],
@@ -139,6 +139,51 @@ ${metadata}
         );
 
         expect(read).toMatchObject({ series: 'Dune', seriesNumber: 2 });
+    });
+
+    it('replaces the series another program or an EPUB 3 names', async () => {
+        const written = await handler.write(
+            await epub(`    <dc:title>T</dc:title>
+    <meta name="calibre:series" content="Old"/>
+    <meta name="calibre:series_index" content="3"/>
+    <meta name="series" content="Older"/>
+    <meta property="belongs-to-collection" id="s">Oldest</meta>
+    <meta refines="#s" property="group-position">2</meta>`),
+            EDITED,
+        );
+        const opf =
+            (
+                await (await ZipReader.open(written)).read('OEBPS/content.opf')
+            )?.toString('utf8') ?? '';
+
+        expect(opf).toContain(
+            '<meta name="Series" content="Penguin Classics"/>',
+        );
+        expect(opf).toContain('<meta name="Series number" content="12"/>');
+        expect(opf).not.toMatch(/calibre|collection|group-position|Old/);
+    });
+
+    it('does not read the series Calibre writes', async () => {
+        const read = await handler.read(
+            await epub(`    <dc:title>T</dc:title>
+    <meta name="calibre:series" content="Classics"/>
+    <meta name="calibre:series_index" content="3"/>`),
+        );
+
+        expect(read).toEqual({ ...EMPTY_FILE_METADATA, title: 'T' });
+    });
+
+    it('keeps the number of a series without a name', async () => {
+        const metadata = {
+            ...EMPTY_FILE_METADATA,
+            title: 'T',
+            seriesNumber: 1.5,
+        };
+        const source = await epub('    <dc:title>T</dc:title>');
+
+        expect(
+            await handler.read(await handler.write(source, metadata)),
+        ).toEqual(metadata);
     });
 
     it('writes metadata back and reads the same values', async () => {
@@ -610,8 +655,8 @@ describe('PDF metadata', () => {
                 publisher: 'Aquinas Institute',
                 year: 2012,
                 isbn: '9781623400064',
-                series: 'Opera omnia',
-                seriesNumber: 13,
+                series: null,
+                seriesNumber: null,
                 description: 'Prima pars.',
                 tags: ['theology', 'latin'],
                 custom: [],
@@ -663,8 +708,8 @@ describe('PDF metadata', () => {
             publisher: 'Aquinas Institute',
             year: 2012,
             isbn: '9781623400064',
-            series: 'Opera omnia',
-            seriesNumber: 13,
+            series: null,
+            seriesNumber: null,
             description: 'Written in prison.',
             tags: ['philosophy', 'latin'],
             custom: [{ name: 'Shelf', value: 'B2' }],

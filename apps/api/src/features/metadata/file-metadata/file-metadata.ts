@@ -33,6 +33,14 @@ export interface FileCustomField {
     readonly value: string | null;
 }
 
+/**
+ * What the application calls the series in a format that has no place of its
+ * own for it. They are the names of the fields, which no custom field can
+ * have; they are read in any letter case.
+ */
+export const SERIES_NAME = 'Series';
+export const SERIES_NUMBER_NAME = 'Series number';
+
 /** Reads and writes the metadata of one file format. */
 export interface FileMetadataHandler {
     read(data: Buffer): Promise<FileMetadata>;

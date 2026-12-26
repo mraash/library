@@ -23,7 +23,7 @@ const DAY_LENGTH = 10;
 /**
  * The default fields an XMP packet holds. Properties are looked up by the
  * prefixes the XMP specification gives them, which writers keep to. XMP has
- * no property for a series, so it is read from where Calibre writes it.
+ * no property for a series.
  */
 export function readXmp(xml: string): FileMetadata {
     const descriptions = descriptionsIn(parseXml(xml));
@@ -33,9 +33,6 @@ export function readXmp(xml: string): FileMetadata {
     const first = (property: string): string | null =>
         values(property)[0] ?? null;
 
-    const series = items('calibre:series')[0];
-    const seriesIndex =
-        series === undefined ? null : firstChildElement(series, 'series_index');
     const subjects = values('dc:subject');
 
     return normalizeFileMetadata({
@@ -48,12 +45,9 @@ export function readXmp(xml: string): FileMetadata {
             publicationDate(first('dc:date'), first('xmp:CreateDate')),
         isbnCandidates: [
             ...values('prism:isbn'),
-            ...values('pdfx:isbn'),
             ...values('dc:identifier'),
             ...items('xmp:Identifier').filter(mayBeIsbn).map(valueOf),
         ],
-        series: series === undefined ? null : valueOf(series),
-        seriesNumber: seriesIndex === null ? null : textOf(seriesIndex),
         description: first('dc:description'),
         tags:
             subjects.length > 0

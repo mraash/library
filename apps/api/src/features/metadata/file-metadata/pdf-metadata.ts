@@ -18,6 +18,8 @@ import {
     EMPTY_FILE_METADATA,
     type FileMetadata,
     type FileMetadataHandler,
+    SERIES_NAME,
+    SERIES_NUMBER_NAME,
 } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import { renderFirstPage } from './pdf-cover';
@@ -36,14 +38,12 @@ const KEYWORDS = 'Keywords';
 const PUBLISHER = 'Publisher';
 const YEAR = 'Year';
 const ISBN = 'ISBN';
-const SERIES = 'Series';
-const SERIES_NUMBER = 'Series number';
 const OWN_INFO_KEYS: readonly string[] = [
     PUBLISHER,
     YEAR,
     ISBN,
-    SERIES,
-    SERIES_NUMBER,
+    SERIES_NAME,
+    SERIES_NUMBER_NAME,
 ];
 
 /** Entries of the document catalog. */
@@ -118,10 +118,10 @@ export class PdfMetadataHandler implements FileMetadataHandler {
         setOrDelete(info, PUBLISHER, metadata.publisher);
         setOrDelete(info, YEAR, metadata.year?.toString() ?? null);
         setOrDelete(info, ISBN, metadata.isbn);
-        setOrDelete(info, SERIES, metadata.series);
+        setOrDelete(info, SERIES_NAME, metadata.series);
         setOrDelete(
             info,
-            SERIES_NUMBER,
+            SERIES_NUMBER_NAME,
             metadata.seriesNumber?.toString() ?? null,
         );
 
@@ -204,8 +204,8 @@ function readInfo(document: PDFDocument): FileMetadata {
         publisher: own.get(PUBLISHER) ?? null,
         date: own.get(YEAR) ?? null,
         isbnCandidates: isbn === undefined ? [] : [isbn],
-        series: own.get(SERIES) ?? null,
-        seriesNumber: own.get(SERIES_NUMBER) ?? null,
+        series: own.get(SERIES_NAME) ?? null,
+        seriesNumber: own.get(SERIES_NUMBER_NAME) ?? null,
         description: document.getSubject() ?? null,
         tags: splitKeywords(document.getKeywords() ?? ''),
         custom,
@@ -241,12 +241,6 @@ function withMissingFrom(
     metadata: FileMetadata,
     other: FileMetadata,
 ): FileMetadata {
-    // The number belongs to the series it is read with.
-    const { series, seriesNumber } =
-        metadata.series === null && metadata.seriesNumber === null
-            ? other
-            : metadata;
-
     return {
         title: metadata.title ?? other.title,
         authors: metadata.authors.length > 0 ? metadata.authors : other.authors,
@@ -254,8 +248,8 @@ function withMissingFrom(
         publisher: metadata.publisher ?? other.publisher,
         year: metadata.year ?? other.year,
         isbn: metadata.isbn ?? other.isbn,
-        series,
-        seriesNumber,
+        series: metadata.series ?? other.series,
+        seriesNumber: metadata.seriesNumber ?? other.seriesNumber,
         description: metadata.description ?? other.description,
         tags: metadata.tags.length > 0 ? metadata.tags : other.tags,
         custom: metadata.custom,
