@@ -35,6 +35,7 @@ import {
     resolveFieldRef,
 } from '../metadata/field-ref';
 import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
+import { addLanguage } from '../metadata/language-options';
 import { addItems, removeItems, uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
@@ -65,7 +66,8 @@ export class EbookBulkEditService {
 
     /**
      * Applies every change to every e-book, or none at all, and then writes
-     * the changed metadata into the stored files.
+     * the changed metadata into the stored files. A new language joins the
+     * user's languages.
      */
     public async bulkEdit(
         userId: string,
@@ -95,22 +97,12 @@ export class EbookBulkEditService {
                     )),
                 };
             } else {
-                const resolved = resolveChange(
-                    change,
-                    resolveFieldRef(change.field, customFields),
+                changes.push(
+                    resolveChange(
+                        change,
+                        resolveFieldRef(change.field, customFields),
+                    ),
                 );
-
-                if (
-                    change.field === 'language' &&
-                    typeof resolved.value === 'string'
-                ) {
-                    await this.metadataFields.assertLanguageListed(
-                        userId,
-                        resolved.value,
-                    );
-                }
-
-                changes.push(resolved);
             }
         }
 
@@ -118,6 +110,16 @@ export class EbookBulkEditService {
             async (tx) => {
                 for (const ebook of ebooks) {
                     await applyChanges(tx, ebook, changes, organizationData);
+                }
+
+                for (const { ref, value } of changes) {
+                    if (
+                        ref.kind === 'default' &&
+                        ref.key === 'language' &&
+                        typeof value === 'string'
+                    ) {
+                        await addLanguage(tx, userId, value);
+                    }
                 }
             },
             { timeout: TRANSACTION_TIMEOUT_MS },

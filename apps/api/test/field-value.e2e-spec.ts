@@ -346,18 +346,12 @@ describe('values of a field (e2e)', () => {
     });
 
     describe('the default fields', () => {
-        it('take a language of the list only', async () => {
-            await setLanguages(['grc', 'la']);
-
-            // One that is no language, and one that is not on the list.
-            for (const language of ['qq', 'en']) {
-                await asOwner(
-                    request(server)
-                        .post('/ebooks/empty')
-                        .send({ title: 'Unknown', language }),
-                ).expect(400);
-            }
-
+        it('take any language, and list it from then on', async () => {
+            await asOwner(
+                request(server)
+                    .post('/ebooks/empty')
+                    .send({ title: 'Unknown', language: 'qq' }),
+            ).expect(400);
             await createEbook({ title: 'Iliad', language: 'grc' });
             await createEbook({ title: 'Aeneid', language: 'la' });
 
@@ -404,24 +398,31 @@ describe('values of a field (e2e)', () => {
             ]);
         });
 
-        it('change to a listed language in bulk only', async () => {
-            await setLanguages(['la']);
+        it('list a language given to an e-book later or in bulk', async () => {
             const { id } = await createEbook({ title: 'Aeneid' });
-            const setLanguage = (value: string): request.Test =>
-                asOwner(
-                    request(server)
-                        .patch('/ebooks')
-                        .send({
-                            ids: [id],
-                            changes: [
-                                { field: 'language', operation: 'set', value },
-                            ],
-                        }),
-                );
 
-            await setLanguage('en').expect(400);
-            await setLanguage('la').expect(200);
-            expect(await findEbook(id)).toMatchObject({ language: 'la' });
+            await asOwner(
+                request(server).patch(`/ebooks/${id}`).send({ language: 'la' }),
+            ).expect(200);
+            await asOwner(
+                request(server)
+                    .patch('/ebooks')
+                    .send({
+                        ids: [id],
+                        changes: [
+                            {
+                                field: 'language',
+                                operation: 'set',
+                                value: 'grc',
+                            },
+                        ],
+                    }),
+            ).expect(200);
+
+            expect(await values('language')).toEqual([
+                { value: 'grc', aliases: [], ebookCount: 1 },
+                { value: 'la', aliases: [], ebookCount: 0 },
+            ]);
         });
 
         it('keep a language some e-book has', async () => {

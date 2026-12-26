@@ -123,20 +123,6 @@ export class MetadataFieldService {
         });
     }
 
-    /** Refuses a language that is not among the user's. */
-    public async assertLanguageListed(
-        userId: string,
-        code: string,
-    ): Promise<void> {
-        const { languages } = await this.findDefaultSettings(userId);
-
-        if (!languages.includes(code)) {
-            throw new BadRequestException(
-                `"${code}" is not an option of the field "${defaultFieldRef('language').name}"`,
-            );
-        }
-    }
-
     /** Sorts out what a file's metadata brings into the user's fields. */
     public async readForImport(
         userId: string,

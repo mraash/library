@@ -64,6 +64,10 @@
     color: var(--color-faint);
 }
 
+.more {
+    color: var(--color-muted);
+}
+
 .check {
     display: flex;
     flex: none;

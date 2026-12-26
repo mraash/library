@@ -157,16 +157,14 @@ export class EbookService {
     /**
      * Creates an e-book with no file attached (E-06), with the metadata and
      * organization the request sets. Without a status in the request, the
-     * e-book gets the user's default one.
+     * e-book gets the user's default one. A new language joins the user's
+     * languages.
      */
     public async createEmpty(
         userId: string,
         request: CreateEmptyEbookRequest,
     ): Promise<EbookResponse> {
         const id = randomUUID();
-
-        await this.assertLanguageListed(userId, request);
-
         const customWrites = await this.customWrites(userId, request);
         const organizationData = await this.organizationData(userId, request);
         const { defaultStatusId } = await this.prisma.user.findUniqueOrThrow({
@@ -189,6 +187,10 @@ export class EbookService {
                 where: { id },
                 data: { ...defaultFieldData(request), ...organizationData },
             });
+
+            if (request.language) {
+                await addLanguage(tx, userId, request.language);
+            }
 
             for (const write of customWrites) {
                 await writeCustomField(tx, id, write);
@@ -311,16 +313,16 @@ export class EbookService {
         return ebooks.length;
     }
 
-    /** Changed metadata is written into the e-book's stored file too. */
+    /**
+     * Changed metadata is written into the e-book's stored file too. A new
+     * language joins the user's languages.
+     */
     public async update(
         userId: string,
         id: string,
         request: UpdateEbookRequest,
     ): Promise<EbookResponse> {
         const ebook = await this.findOwned(userId, id);
-
-        await this.assertLanguageListed(userId, request);
-
         const customWrites = await this.customWrites(userId, request);
         const organizationData = await this.organizationData(userId, request);
 
@@ -345,6 +347,10 @@ export class EbookService {
                     updatedAt: new Date(),
                 },
             });
+
+            if (request.language) {
+                await addLanguage(tx, userId, request.language);
+            }
 
             for (const write of customWrites) {
                 await writeCustomField(tx, id, write);
@@ -449,15 +455,6 @@ export class EbookService {
         }
 
         return ebooks;
-    }
-
-    private async assertLanguageListed(
-        userId: string,
-        { language }: Pick<UpdateEbookRequest, 'language'>,
-    ): Promise<void> {
-        if (language !== undefined && language !== null) {
-            await this.metadataFields.assertLanguageListed(userId, language);
-        }
     }
 
     /** The custom field changes of the request, checked against the fields. */

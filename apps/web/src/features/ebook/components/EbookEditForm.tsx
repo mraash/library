@@ -477,6 +477,7 @@ function LoadedEbookEditForm({
                                                 type: 'select',
                                                 options: languages,
                                             }}
+                                            offersAllLanguages
                                             value={field.value}
                                             invalid={
                                                 errors.language !== undefined

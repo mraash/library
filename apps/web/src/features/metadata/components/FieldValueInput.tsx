@@ -6,6 +6,7 @@ import { Select, type SelectOption } from '../../../ui/Select';
 import { TextArea } from '../../../ui/TextArea';
 import { TextInput } from '../../../ui/TextInput';
 import type { DraftValue, FieldShape } from '../field-values';
+import { languageLabel, otherLanguages } from '../language';
 
 const NO_VALUE_OPTION: SelectOption = { value: '', label: '—' };
 
@@ -16,6 +17,8 @@ interface FieldValueInputProps {
     readonly onChange: (value: DraftValue) => void;
     readonly invalid?: boolean | undefined;
     readonly placeholder?: string | undefined;
+    /** Lets the user choose a language that is not among theirs yet. */
+    readonly offersAllLanguages?: boolean;
     readonly 'aria-label'?: string | undefined;
 }
 
@@ -27,6 +30,7 @@ export function FieldValueInput({
     onChange,
     invalid = false,
     placeholder,
+    offersAllLanguages = false,
     'aria-label': ariaLabel,
 }: FieldValueInputProps): ReactElement {
     const { t } = useLingui();
@@ -48,6 +52,31 @@ export function FieldValueInput({
                 }
                 commaAdds={field.key !== 'publisher'}
                 value={typeof value === 'string' ? [] : value}
+                onChange={onChange}
+            />
+        );
+    }
+
+    if (field.key === 'language') {
+        const languages = selectableValues(field.options, text);
+
+        return (
+            <Select
+                {...common}
+                value={text}
+                options={[NO_VALUE_OPTION, ...languages.map(languageOption)]}
+                more={
+                    offersAllLanguages
+                        ? {
+                              label: t({
+                                  id: 'language.showAll',
+                                  message: 'All languages',
+                              }),
+                              options: () =>
+                                  otherLanguages(languages).map(languageOption),
+                          }
+                        : undefined
+                }
                 onChange={onChange}
             />
         );
@@ -128,7 +157,14 @@ export function FieldValueInput({
     }
 }
 
-/** The options, and the current value when it is an alias of one of them. */
+function languageOption(code: string): SelectOption {
+    return { value: code, label: languageLabel(code), selectedLabel: code };
+}
+
+/**
+ * The options, and the current value when it is not among them: an alias of
+ * one, or a language just chosen.
+ */
 function selectableValues(
     options: readonly string[],
     current: string,

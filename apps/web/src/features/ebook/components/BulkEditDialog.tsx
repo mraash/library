@@ -322,6 +322,7 @@ function BulkEditForm({
                                             message: `${field.name} value`,
                                         })}
                                         field={field}
+                                        offersAllLanguages
                                         value={change.value}
                                         onChange={(value) => {
                                             replace(index, {
