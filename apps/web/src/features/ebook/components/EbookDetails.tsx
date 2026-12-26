@@ -18,10 +18,10 @@ import layoutStyles from './EbookLayout.module.css';
 
 /**
  * The default fields listed as properties, in order, between the category
- * and status and the custom fields. The title and authors head the page, the
- * description follows the list.
+ * and status and the custom fields. The title heads the page.
  */
 const DEFAULT_PROPERTIES: readonly string[] = [
+    'authors',
     'tags',
     'language',
     'publisher',
@@ -29,7 +29,15 @@ const DEFAULT_PROPERTIES: readonly string[] = [
     'isbn',
     'series',
     'seriesNumber',
+    'description',
 ];
+
+/**
+ * The properties with a place of their own when they have a value: the authors
+ * below the title, the description after the list. Without one, they are
+ * listed with the others.
+ */
+const PLACED_PROPERTIES: readonly string[] = ['authors', 'description'];
 
 /** An e-book as read: the cover and the file's name, then its metadata. */
 export function EbookDetails({
@@ -41,7 +49,14 @@ export function EbookDetails({
     const organizationFields = useOrganizationFields();
     const properties = [
         ...DEFAULT_PROPERTIES.flatMap((key) =>
-            fields.filter((field) => field.key === key),
+            fields.filter(
+                (field) =>
+                    field.key === key &&
+                    !(
+                        PLACED_PROPERTIES.includes(key) &&
+                        ebookFieldValue(ebook, field.key) !== null
+                    ),
+            ),
         ),
         ...fields.filter(
             (field) => field.isCustom && isFieldShownOn(field, ebook),
