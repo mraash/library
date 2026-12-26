@@ -50,6 +50,7 @@ import { useTreeMoves } from '../use-tree-moves';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTree.module.css';
 import { SelectableEbookLink } from './SelectableEbookLink';
+import selectionBarStyles from './SelectionBar.module.css';
 
 const CHEVRON_SIZE = 18;
 
@@ -240,7 +241,12 @@ export function EbookTree({
             onDragCancel={finishDrag}
         >
             <div className={styles.tree}>
-                <div className={styles.summary}>
+                <div
+                    className={classNames(
+                        styles.summary,
+                        selectionBarStyles.pinnedRow,
+                    )}
+                >
                     {selectionBar}
                     {dragged?.kind === 'category' ? (
                         <DropZone

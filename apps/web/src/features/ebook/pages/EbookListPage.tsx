@@ -40,6 +40,7 @@ import { EbookGrid } from '../components/EbookGrid';
 import { EbookTable } from '../components/EbookTable';
 import { EbookTree } from '../components/EbookTree';
 import { SelectionBar } from '../components/SelectionBar';
+import selectionBarStyles from '../components/SelectionBar.module.css';
 import {
     downloadEbooks,
     type EbookMatchParams,
@@ -293,7 +294,12 @@ export function EbookListPage(): ReactElement {
             ) : (
                 <main className={styles.content}>
                     {showsTree ? null : (
-                        <div className={styles.selectionRow}>
+                        <div
+                            className={classNames(
+                                styles.selectionRow,
+                                selecting && selectionBarStyles.pinnedRow,
+                            )}
+                        >
                             {selectionBar}
                         </div>
                     )}

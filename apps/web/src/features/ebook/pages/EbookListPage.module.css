@@ -25,8 +25,8 @@
 /* Keeps its height while empty, so that select mode moves nothing. */
 .selectionRow {
     display: flex;
-    min-height: 32px;
-    margin-bottom: 8px;
+    min-height: 40px;
+    padding-bottom: 8px;
 }
 
 .notice {
@@ -35,7 +35,7 @@
 }
 
 .error {
-    margin: 0;
+    margin: 0 0 12px;
     color: var(--color-danger);
 }
 
