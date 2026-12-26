@@ -198,8 +198,8 @@ msgstr "Add description"
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:193
-#: src/features/metadata/pages/FieldListPage.tsx:95
-#: src/features/metadata/pages/FieldListPage.tsx:101
+#: src/features/metadata/pages/FieldListPage.tsx:171
+#: src/features/metadata/pages/FieldListPage.tsx:177
 msgid "fields.add"
 msgstr "Add field"
 
@@ -312,7 +312,7 @@ msgid "auth.backToLogIn"
 msgstr "Back to log in"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:140
+#: src/features/metadata/pages/FieldListPage.tsx:216
 #: src/features/organization/pages/StatusesPage.tsx:115
 msgid "common.ebooks"
 msgstr "Books"
@@ -479,7 +479,7 @@ msgstr "Default status"
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
 #: src/features/metadata/components/DeleteFieldDialog.tsx:79
-#: src/features/metadata/pages/FieldListPage.tsx:269
+#: src/features/metadata/pages/FieldListPage.tsx:381
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
@@ -504,7 +504,7 @@ msgstr "Delete “{title}”?"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:265
+#: src/features/metadata/pages/FieldListPage.tsx:377
 #: src/features/organization/pages/StatusesPage.tsx:181
 msgid "common.deleteNamed"
 msgstr "Delete {0}"
@@ -565,7 +565,7 @@ msgstr "Each field may change only once"
 #: src/features/ebook/components/SelectionBar.tsx:54
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
-#: src/features/metadata/pages/FieldListPage.tsx:252
+#: src/features/metadata/pages/FieldListPage.tsx:367
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:165
 msgid "common.edit"
@@ -574,8 +574,8 @@ msgstr "Edit"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:248
-#: src/features/metadata/pages/FieldListPage.tsx:285
+#: src/features/metadata/pages/FieldListPage.tsx:363
+#: src/features/metadata/pages/FieldListPage.tsx:405
 #: src/features/organization/pages/StatusesPage.tsx:161
 msgid "common.editNamed"
 msgstr "Edit {0}"
@@ -680,7 +680,7 @@ msgid "ebook.attach.field"
 msgstr "Field"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:85
+#: src/features/metadata/pages/FieldListPage.tsx:161
 #: src/layout/Sidebar.tsx:55
 msgid "nav.fields"
 msgstr "Fields"
@@ -750,7 +750,7 @@ msgstr "Has sub-categories"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/metadata/pages/FieldListPage.tsx:297
+#: src/features/metadata/pages/FieldListPage.tsx:417
 msgid "fields.hideNamed"
 msgstr "Hide {0}"
 
@@ -760,7 +760,7 @@ msgid "password.hide"
 msgstr "Hide password"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:146
+#: src/features/metadata/pages/FieldListPage.tsx:222
 msgid "fields.global"
 msgstr "In all books"
 
@@ -875,8 +875,8 @@ msgstr "List"
 #: src/features/account/AccountPage.tsx:46
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:302
-#: src/features/metadata/components/FieldEbooksDialog.tsx:93
-#: src/features/metadata/pages/FieldListPage.tsx:112
+#: src/features/metadata/components/FieldEbooksDialog.tsx:89
+#: src/features/metadata/pages/FieldListPage.tsx:188
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:89
@@ -920,7 +920,7 @@ msgstr "Move to top level"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
 #: src/features/metadata/components/EditFieldDialog.tsx:143
-#: src/features/metadata/pages/FieldListPage.tsx:129
+#: src/features/metadata/pages/FieldListPage.tsx:205
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
 #: src/features/organization/pages/CategoriesPage.tsx:106
@@ -958,7 +958,7 @@ msgid "common.no"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldEbooksDialog.tsx:109
+#: src/features/metadata/components/FieldEbooksDialog.tsx:105
 #: src/features/metadata/pages/FieldValuesPage.tsx:73
 msgid "field.values.empty"
 msgstr "No book has a value in this field."
@@ -1044,7 +1044,7 @@ msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Only a select field has options"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:153
+#: src/features/metadata/pages/FieldListPage.tsx:236
 msgid "fields.local"
 msgstr "Only where filled in"
 
@@ -1318,13 +1318,13 @@ msgid "nav.settings"
 msgstr "Settings"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:233
+#: src/features/metadata/pages/FieldListPage.tsx:308
 msgid "fields.showEbooks"
 msgstr "Show books"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/metadata/pages/FieldListPage.tsx:229
+#: src/features/metadata/pages/FieldListPage.tsx:304
 msgid "fields.showEbooksNamed"
 msgstr "Show books with {0}"
 
@@ -1485,7 +1485,7 @@ msgstr "Tree"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
 #: src/features/metadata/components/EditFieldDialog.tsx:148
-#: src/features/metadata/pages/FieldListPage.tsx:132
+#: src/features/metadata/pages/FieldListPage.tsx:208
 msgid "common.type"
 msgstr "Type"
 

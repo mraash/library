@@ -1,4 +1,3 @@
-import type { MetadataField } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQuery } from '@tanstack/react-query';
@@ -10,10 +9,11 @@ import overlayStyles from '../../../ui/Overlay.module.css';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCover } from '../../ebook/components/EbookCover';
 import { listAllEbooks } from '../../ebook/ebook.api';
+import type { ListedField } from '../listed-field';
 import styles from './FieldEbooksDialog.module.css';
 
 interface FieldEbooksDialogProps {
-    readonly field: MetadataField | null;
+    readonly field: ListedField | null;
     readonly onClose: () => void;
 }
 
@@ -66,11 +66,7 @@ export function FieldEbooksDialog({
     );
 }
 
-function FieldEbooks({
-    field,
-}: {
-    readonly field: MetadataField;
-}): ReactElement {
+function FieldEbooks({ field }: { readonly field: ListedField }): ReactElement {
     const { data, error, isPending } = useQuery({
         // Under ['ebooks'], so refreshing the e-books refreshes this one too.
         queryKey: ['ebooks', 'with-field', field.key],
