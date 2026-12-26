@@ -17,16 +17,18 @@ import styles from './EbookDetails.module.css';
 import layoutStyles from './EbookLayout.module.css';
 
 /**
- * The default fields listed between the category and status and the series,
- * in order. The title and authors head the page, the series reads as one
- * property, the custom fields follow it, the description follows the list.
+ * The default fields listed as properties, in order, between the category
+ * and status and the custom fields. The title and authors head the page, the
+ * description follows the list.
  */
-const LEADING_PROPERTIES: readonly string[] = [
+const DEFAULT_PROPERTIES: readonly string[] = [
     'tags',
     'language',
     'publisher',
     'year',
     'isbn',
+    'series',
+    'seriesNumber',
 ];
 
 /** An e-book as read: the cover and the file's name, then its metadata. */
@@ -37,12 +39,14 @@ export function EbookDetails({
 }): ReactElement {
     const fields = useMetadataFields().data ?? [];
     const organizationFields = useOrganizationFields();
-    const leading = LEADING_PROPERTIES.flatMap((key) =>
-        fields.filter((field) => field.key === key),
-    );
-    const custom = fields.filter(
-        (field) => field.isCustom && isFieldShownOn(field, ebook),
-    );
+    const properties = [
+        ...DEFAULT_PROPERTIES.flatMap((key) =>
+            fields.filter((field) => field.key === key),
+        ),
+        ...fields.filter(
+            (field) => field.isCustom && isFieldShownOn(field, ebook),
+        ),
+    ];
 
     return (
         <div className={layoutStyles.body}>
@@ -69,26 +73,7 @@ export function EbookDetails({
                             field={field}
                         />
                     ))}
-                    {leading.map((field) => (
-                        <FieldProperty
-                            key={field.key}
-                            ebook={ebook}
-                            field={field}
-                        />
-                    ))}
-                    <Property name={defaultFieldName('series')}>
-                        {ebook.series === null ? (
-                            <span className={styles.missing}>—</span>
-                        ) : (
-                            <span>
-                                {ebook.series}
-                                {ebook.seriesNumber === null
-                                    ? ''
-                                    : ` #${String(ebook.seriesNumber)}`}
-                            </span>
-                        )}
-                    </Property>
-                    {custom.map((field) => (
+                    {properties.map((field) => (
                         <FieldProperty
                             key={field.key}
                             ebook={ebook}
