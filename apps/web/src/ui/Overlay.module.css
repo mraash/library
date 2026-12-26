@@ -7,6 +7,11 @@
     background: var(--color-scrim);
 }
 
+/* Of a dialog opened from another: level with that one, but later in order. */
+.scrimNested {
+    z-index: 11;
+}
+
 .dialog {
     position: fixed;
     z-index: 11;

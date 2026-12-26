@@ -31,7 +31,12 @@ export function ConfirmMergeDialog({
             }}
         >
             <AlertDialog.Portal>
-                <AlertDialog.Overlay className={overlayStyles.scrim} />
+                <AlertDialog.Overlay
+                    className={classNames(
+                        overlayStyles.scrim,
+                        overlayStyles.scrimNested,
+                    )}
+                />
                 <AlertDialog.Content
                     className={classNames(
                         overlayStyles.dialog,
