@@ -11,12 +11,14 @@ import {
     DEFAULT_METADATA_FIELDS,
     type DefaultMetadataFieldKey,
     defaultMetadataFieldKeySchema,
+    languageOptionsSchema,
     LONG_TEXT_START_LENGTH,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldListResponse,
     type MetadataFieldState,
     type MetadataFieldValueListResponse,
+    SELECT_NEEDS_OPTION_MESSAGE,
     type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
 import {
@@ -51,6 +53,7 @@ import {
     withoutDefaultFields,
 } from './file-metadata/file-metadata';
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
+import { replaceLanguages } from './language-options';
 import { type ValueAlias, valueNamed } from './value-aliases';
 
 /** Browsing stops here; a catalog of hundreds of e-books stays well under. */
@@ -59,17 +62,23 @@ const MAX_BROWSED_VALUES = 1000;
 /** Hundreds of values to convert take well under this. */
 const TRANSACTION_TIMEOUT_MS = 30000;
 
+const OPTIONS_ONLY_FOR_SELECT_MESSAGE = 'Only a select field has options';
+
 /** The columns of the users table that list default fields by key. */
 type DefaultFieldListColumn =
     | 'local_default_fields'
     | 'disabled_default_fields'
     | 'blocked_default_fields';
 
-/** The keys of the default fields the user made local, disabled and blocked. */
+/**
+ * The keys of the default fields the user made local, disabled and blocked, and
+ * the options of the language.
+ */
 interface DefaultFieldSettings {
     readonly localDefaultFields: readonly string[];
     readonly disabledDefaultFields: readonly string[];
     readonly blockedDefaultFields: readonly string[];
+    readonly languages: readonly string[];
 }
 
 /** What a file's metadata brings along when the file is added. */
@@ -112,6 +121,20 @@ export class MetadataFieldService {
             where: { userId },
             orderBy: { alias: 'asc' },
         });
+    }
+
+    /** Refuses a language that is not among the user's. */
+    public async assertLanguageListed(
+        userId: string,
+        code: string,
+    ): Promise<void> {
+        const { languages } = await this.findDefaultSettings(userId);
+
+        if (!languages.includes(code)) {
+            throw new BadRequestException(
+                `"${code}" is not an option of the field "${defaultFieldRef('language').name}"`,
+            );
+        }
     }
 
     /** Sorts out what a file's metadata brings into the user's fields. */
@@ -284,23 +307,24 @@ export class MetadataFieldService {
 
     /**
      * A default field is the application's own: it only turns global or local,
-     * and changes its state. The title is what an e-book is known by, so it is
-     * always active.
+     * and changes its state, and the language its options. The title is what an
+     * e-book is known by, so it is always active.
      */
     private async updateDefault(
         userId: string,
         key: DefaultMetadataFieldKey,
         request: UpdateMetadataFieldRequest,
     ): Promise<MetadataField> {
-        if (
-            request.name !== undefined ||
-            request.type !== undefined ||
-            request.options !== undefined
-        ) {
+        if (request.name !== undefined || request.type !== undefined) {
             throw new BadRequestException(
-                'The name, type and options of a default field cannot be changed',
+                'The name and type of a default field cannot be changed',
             );
         }
+
+        const languages =
+            request.options === undefined
+                ? null
+                : parseLanguages(key, request.options);
 
         if (
             key === 'title' &&
@@ -321,6 +345,10 @@ export class MetadataFieldService {
                     key,
                     !request.isGlobal,
                 );
+            }
+
+            if (languages !== null) {
+                await replaceLanguages(tx, userId, languages);
             }
 
             if (request.state === undefined) {
@@ -382,7 +410,7 @@ export class MetadataFieldService {
         }
 
         if (request.options !== undefined && type !== 'select') {
-            throw new BadRequestException('Only a select field has options');
+            throw new BadRequestException(OPTIONS_ONLY_FOR_SELECT_MESSAGE);
         }
 
         const ebookIds = await this.ebookIdsWithValue(field.id);
@@ -398,6 +426,12 @@ export class MetadataFieldService {
                         request.options ?? [],
                     );
                 } else if (options !== undefined) {
+                    if (options.length === 0) {
+                        throw new BadRequestException(
+                            SELECT_NEEDS_OPTION_MESSAGE,
+                        );
+                    }
+
                     await removeOtherOptions(tx, field, key, options);
                 }
 
@@ -504,8 +538,8 @@ export class MetadataFieldService {
 
     /**
      * The values of a select or list field, each with its aliases. The options
-     * of a custom select and the values with aliases are there even when no
-     * e-book holds them, unless the field is not in use.
+     * of a select and the values with aliases are there even when no e-book
+     * holds them, unless the field is not in use.
      */
     private async findNamedValues(
         userId: string,
@@ -515,9 +549,10 @@ export class MetadataFieldService {
         const aliases = (await this.findAliases(userId)).filter(
             (alias) => alias.fieldKey === key,
         );
-        const listed = (await this.isActive(userId, ref))
+        const settings = await this.findDefaultSettings(userId);
+        const listed = isActive(ref, settings)
             ? [
-                  ...(ref.kind === 'custom' ? ref.field.options : []).filter(
+                  ...optionsOf(ref, settings).filter(
                       (option) => valueNamed(aliases, key, option) === option,
                   ),
                   ...aliases.map((alias) => alias.value),
@@ -557,15 +592,6 @@ export class MetadataFieldService {
         };
     }
 
-    private async isActive(userId: string, ref: FieldRef): Promise<boolean> {
-        return ref.kind === 'custom'
-            ? !ref.field.isBlocked
-            : defaultFieldState(
-                  ref.key,
-                  await this.findDefaultSettings(userId),
-              ) === 'active';
-    }
-
     private async findDefaultSettings(
         userId: string,
     ): Promise<DefaultFieldSettings> {
@@ -575,6 +601,7 @@ export class MetadataFieldService {
                 localDefaultFields: true,
                 disabledDefaultFields: true,
                 blockedDefaultFields: true,
+                languages: true,
             },
         });
     }
@@ -783,6 +810,42 @@ function browsedOrderSql(ref: FieldRef): Prisma.Sql {
         : Prisma.sql`x."value"`;
 }
 
+function isActive(ref: FieldRef, settings: DefaultFieldSettings): boolean {
+    return ref.kind === 'custom'
+        ? !ref.field.isBlocked
+        : defaultFieldState(ref.key, settings) === 'active';
+}
+
+/** The allowed values of a select field; none for any other type. */
+function optionsOf(
+    ref: FieldRef,
+    settings: DefaultFieldSettings,
+): readonly string[] {
+    if (ref.kind === 'custom') {
+        return ref.field.options;
+    }
+
+    return ref.key === 'language' ? settings.languages : [];
+}
+
+/** The options given to a default field: only the language has such. */
+function parseLanguages(
+    key: DefaultMetadataFieldKey,
+    options: readonly string[],
+): string[] {
+    if (key !== 'language') {
+        throw new BadRequestException(OPTIONS_ONLY_FOR_SELECT_MESSAGE);
+    }
+
+    const result = languageOptionsSchema.safeParse(options);
+
+    if (!result.success) {
+        throw new BadRequestException(result.error.issues[0]?.message);
+    }
+
+    return result.data;
+}
+
 function defaultFieldState(
     key: DefaultMetadataFieldKey,
     settings: DefaultFieldSettings,
@@ -805,7 +868,7 @@ function toDefaultResponse(
         key,
         name: ref.name,
         type: ref.type,
-        options: [...ref.options],
+        options: [...optionsOf(ref, settings)],
         isCustom: false,
         isGlobal: !settings.localDefaultFields.includes(key),
         state: defaultFieldState(key, settings),

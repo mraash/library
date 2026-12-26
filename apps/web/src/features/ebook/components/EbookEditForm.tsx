@@ -8,7 +8,6 @@ import {
     ebookFilenameStemSchema,
     ebookTitleSchema,
     isbnInputSchema,
-    LANGUAGE_CODES,
     languageSchema,
     LIST_ITEM_MAX_LENGTH,
     type MetadataField,
@@ -288,6 +287,8 @@ function LoadedEbookEditForm({
         addedKeys.includes(field.key);
     const isDefaultShown = (key: DefaultMetadataFieldKey): boolean =>
         fields.some((field) => field.key === key && isShown(field));
+    const languages =
+        fields.find((field) => field.key === 'language')?.options ?? [];
     const customFields = fields.filter(
         (field) => field.isCustom && isShown(field),
     );
@@ -474,7 +475,7 @@ function LoadedEbookEditForm({
                                             field={{
                                                 key: 'language',
                                                 type: 'select',
-                                                options: LANGUAGE_CODES,
+                                                options: languages,
                                             }}
                                             value={field.value}
                                             invalid={

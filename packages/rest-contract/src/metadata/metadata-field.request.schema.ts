@@ -72,7 +72,10 @@ export type CreateMetadataFieldInput = z.input<
     typeof createMetadataFieldRequestSchema
 >;
 
-/** Of a default field, only whether it is global and its state can change. */
+/**
+ * Of a default field, only whether it is global and its state can change, and
+ * the options of the language.
+ */
 export const updateMetadataFieldRequestSchema = z.object({
     name: customFieldNameSchema.optional(),
     /**
@@ -82,9 +85,10 @@ export const updateMetadataFieldRequestSchema = z.object({
     type: metadataFieldTypeSchema.optional(),
     /**
      * Replaces the options of a select field; refused for other types. A field
-     * that becomes a select has its values as options besides these.
+     * that becomes a select has its values as options besides these. Only the
+     * language may be left without any.
      */
-    options: selectOptionsSchema.min(1).optional(),
+    options: selectOptionsSchema.optional(),
     /** Makes the field global or local; a new custom field is local. */
     isGlobal: z.boolean().optional(),
     /**

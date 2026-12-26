@@ -1,4 +1,5 @@
 import {
+    canHaveAliases,
     fieldItemSchema,
     type MetadataField,
     type MetadataFieldKey,
@@ -48,7 +49,7 @@ interface EditValueDialogProps {
     readonly onClose: () => void;
 }
 
-/** Edits one value of a select or list field, and its aliases. */
+/** Edits one value of a select or list field, and its aliases, if any. */
 export function EditValueDialog({
     field,
     item,
@@ -168,31 +169,33 @@ function EditValueForm({
                     error={errors.value?.message}
                     {...register('value')}
                 />
-                <Field
-                    id={aliasesId}
-                    label={t({ id: 'field.aliases', message: 'Aliases' })}
-                    error={errors.aliases?.message}
-                >
-                    <Controller
-                        control={control}
-                        name="aliases"
-                        render={({ field: aliases }) => (
-                            <ChipInput
-                                id={aliasesId}
-                                placeholder={t({
-                                    id: 'common.add',
-                                    message: 'Add',
-                                })}
-                                maxLength={SHORT_TEXT_MAX_LENGTH}
-                                // A name may be written "Surname, N."
-                                commaAdds={false}
-                                value={aliases.value}
-                                invalid={errors.aliases !== undefined}
-                                onChange={aliases.onChange}
-                            />
-                        )}
-                    />
-                </Field>
+                {canHaveAliases(field.key, field.type) ? (
+                    <Field
+                        id={aliasesId}
+                        label={t({ id: 'field.aliases', message: 'Aliases' })}
+                        error={errors.aliases?.message}
+                    >
+                        <Controller
+                            control={control}
+                            name="aliases"
+                            render={({ field: aliases }) => (
+                                <ChipInput
+                                    id={aliasesId}
+                                    placeholder={t({
+                                        id: 'common.add',
+                                        message: 'Add',
+                                    })}
+                                    maxLength={SHORT_TEXT_MAX_LENGTH}
+                                    // A name may be written "Surname, N."
+                                    commaAdds={false}
+                                    value={aliases.value}
+                                    invalid={errors.aliases !== undefined}
+                                    onChange={aliases.onChange}
+                                />
+                            )}
+                        />
+                    </Field>
+                ) : null}
                 {errors.root?.message === undefined ? null : (
                     <p role="alert" className={styles.error}>
                         {errors.root.message}

@@ -4,6 +4,7 @@ import {
     ALIAS_IN_USE_MESSAGE,
     ALIAS_TAKEN_MESSAGE,
     canEditValues,
+    canHaveAliases,
     fieldItemSchema,
     type MetadataFieldKey,
     type ReplaceFieldValueRequest,
@@ -23,6 +24,7 @@ import {
     resolveFieldRef,
 } from './field-ref';
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
+import { renameLanguage } from './language-options';
 import { uniqueItems } from './list-items';
 import { MetadataFieldService } from './metadata-field.service';
 import { isSameName, type ValueAlias, valueNamed } from './value-aliases';
@@ -69,9 +71,15 @@ export class FieldValueService {
             await this.fields.findCustomFields(userId),
         );
 
-        if (!canEditValues(key, ref.type)) {
+        if (!canEditValues(ref.type)) {
             throw new BadRequestException(
                 `The values of the field "${ref.name}" cannot be changed`,
+            );
+        }
+
+        if (request.aliases.length > 0 && !canHaveAliases(key, ref.type)) {
+            throw new BadRequestException(
+                `The values of the field "${ref.name}" have no aliases`,
             );
         }
 
@@ -171,6 +179,10 @@ export class FieldValueService {
                     );
                 }
 
+                if (key === 'language') {
+                    await renameLanguage(tx, userId, value, target);
+                }
+
                 return changedIds;
             },
             { timeout: TRANSACTION_TIMEOUT_MS },
@@ -239,7 +251,7 @@ async function renameValue(
 ): Promise<string[]> {
     const ebookIds =
         ref.kind === 'default'
-            ? await renameDefaultItem(tx, userId, ref, renaming)
+            ? await renameDefaultValue(tx, userId, ref, renaming)
             : await renameCustomValue(tx, ref, renaming);
 
     await tx.ebook.updateMany({
@@ -250,26 +262,33 @@ async function renameValue(
     return ebookIds;
 }
 
-/** Every default field whose values can be changed is a list. */
-async function renameDefaultItem(
+async function renameDefaultValue(
     tx: Prisma.TransactionClient,
     userId: string,
     ref: DefaultFieldRef,
     renaming: Renaming,
 ): Promise<string[]> {
+    const isList = ref.type === 'list';
     const column = Prisma.raw(`"${ref.column}"`);
+    const items = isList
+        ? column
+        : Prisma.sql`array_remove(ARRAY[${column}], NULL)`;
     const rows = await tx.$queryRaw<
         { readonly id: string; readonly items: string[] }[]
     >`
-        SELECT "id", ${column} AS "items"
+        SELECT "id", ${items} AS "items"
         FROM "ebooks"
-        WHERE "user_id" = ${userId}::uuid AND cardinality(${column}) > 0`;
+        WHERE "user_id" = ${userId}::uuid AND cardinality(${items}) > 0`;
     const changed = rows.filter((row) => row.items.some(renaming.isReplaced));
 
     for (const { id, items } of changed) {
         await tx.ebook.update({
             where: { id },
-            data: { [ref.key]: renamedItems(items, renaming) },
+            data: {
+                [ref.key]: isList
+                    ? renamedItems(items, renaming)
+                    : renaming.name,
+            },
         });
     }
 

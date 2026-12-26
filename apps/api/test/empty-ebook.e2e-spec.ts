@@ -45,8 +45,8 @@ const KEEP_ALL_SAVED: AttachFileChoices = {
 };
 
 /**
- * An EPUB 2 package titled "Elements", published in 2011 by "Pub", with a
- * "Course" field; with a cover, its meta names a PNG in the manifest.
+ * An EPUB 2 package titled "Elements", in Latin, published in 2011 by "Pub",
+ * with a "Course" field; with a cover, its meta names a PNG in the manifest.
  */
 async function epub(withCover: boolean): Promise<Buffer> {
     return writeZip([
@@ -64,6 +64,7 @@ async function epub(withCover: boolean): Promise<Buffer> {
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="uid">urn:uuid:7</dc:identifier>
     <dc:title>Elements</dc:title>
+    <dc:language>lat</dc:language>
     <dc:publisher>Pub</dc:publisher>
     <dc:date>2011</dc:date>
     <meta name="Course" content="MAT201"/>
@@ -376,6 +377,35 @@ describe('empty e-books (e2e)', () => {
         expect(attached.filename).toBe('elements.epub');
         expect(attached.fileSizeBytes).toBeGreaterThan(0);
         expect(attached.customFields).toEqual([]);
+    });
+
+    it('adds the language of the file to those of the user when chosen', async () => {
+        const languages = async (): Promise<readonly string[]> =>
+            (
+                await prisma.user.findUniqueOrThrow({
+                    where: { id: owner.userId },
+                })
+            ).languages;
+        const kept = await createEmpty({ title: 'Without a language' });
+
+        await attach(
+            kept.id,
+            await epub(false),
+            'elements.epub',
+            KEEP_ALL_SAVED,
+        ).expect(200);
+        expect(await languages()).toEqual([]);
+
+        const taken = await createEmpty({ title: 'With a language' });
+        const response = await attach(
+            taken.id,
+            await epub(false),
+            'elements.epub',
+            { ...KEEP_ALL_SAVED, defaultFields: ['language'] },
+        ).expect(200);
+
+        expect((response.body as Ebook).language).toBe('la');
+        expect(await languages()).toEqual(['la']);
     });
 
     it('moves the slug with a title taken from the file', async () => {

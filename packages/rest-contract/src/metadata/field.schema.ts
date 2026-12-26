@@ -88,30 +88,23 @@ export interface DefaultMetadataField {
     readonly key: DefaultMetadataFieldKey;
     readonly name: string;
     readonly type: MetadataFieldType;
-    /** The allowed values of a select field; empty for every other type. */
-    readonly options: readonly string[];
 }
 
 /**
- * The fields every e-book has, in display order. The options of the language
- * are codes; clients show them by name.
+ * The fields every e-book has, in display order. The only select among them is
+ * the language; its options are the languages the user has.
  */
 export const DEFAULT_METADATA_FIELDS: readonly DefaultMetadataField[] = [
-    { key: 'title', name: 'Title', type: 'text', options: [] },
-    { key: 'authors', name: 'Authors', type: 'list', options: [] },
-    {
-        key: 'language',
-        name: 'Language',
-        type: 'select',
-        options: LANGUAGE_CODES,
-    },
-    { key: 'publisher', name: 'Publisher', type: 'list', options: [] },
-    { key: 'year', name: 'Year', type: 'number', options: [] },
-    { key: 'isbn', name: 'ISBN', type: 'text', options: [] },
-    { key: 'series', name: 'Series', type: 'text', options: [] },
-    { key: 'seriesNumber', name: 'Series number', type: 'number', options: [] },
-    { key: 'description', name: 'Description', type: 'longText', options: [] },
-    { key: 'tags', name: 'Tags', type: 'list', options: [] },
+    { key: 'title', name: 'Title', type: 'text' },
+    { key: 'authors', name: 'Authors', type: 'list' },
+    { key: 'language', name: 'Language', type: 'select' },
+    { key: 'publisher', name: 'Publisher', type: 'list' },
+    { key: 'year', name: 'Year', type: 'number' },
+    { key: 'isbn', name: 'ISBN', type: 'text' },
+    { key: 'series', name: 'Series', type: 'text' },
+    { key: 'seriesNumber', name: 'Series number', type: 'number' },
+    { key: 'description', name: 'Description', type: 'longText' },
+    { key: 'tags', name: 'Tags', type: 'list' },
 ];
 
 export function defaultMetadataField(
@@ -143,12 +136,34 @@ const listItemSchema = z.string().trim().min(1).max(LIST_ITEM_MAX_LENGTH);
 
 export const authorsSchema = z.array(listItemSchema).max(AUTHORS_MAX_ITEMS);
 
+const LANGUAGE_CODE_MESSAGE = 'Enter an ISO 639 language code';
+
 /** ISO 639: the two-letter code where one exists, the three-letter otherwise. */
 export const languageSchema = z
     .string()
     .refine((code) => LANGUAGE_CODES.includes(code), {
-        message: 'Enter an ISO 639 language code',
+        message: LANGUAGE_CODE_MESSAGE,
     });
+
+/**
+ * The code of the language that any code or tag of it stands for, such as
+ * "eng" or "en-US"; null when it stands for none.
+ */
+export function languageCodeOf(tag: string): string | null {
+    try {
+        const code = new Intl.Locale(tag.trim().replace(/_/g, '-')).language;
+
+        return languageSchema.safeParse(code).success ? code : null;
+    } catch {
+        return null;
+    }
+}
+
+/** Accepted language input: any code or tag of the language. */
+export const languageInputSchema = z
+    .string()
+    .transform((tag) => languageCodeOf(tag) ?? tag)
+    .pipe(languageSchema);
 
 /** The names of the publishers: a book may have several. */
 export const publisherSchema = z.array(shortTextSchema).max(LIST_MAX_ITEMS);
@@ -217,8 +232,17 @@ export const customListValueSchema = z
 const VALUE_ALIASES_MAX_ITEMS = 100;
 
 /** One value of a select or list field. */
-export function fieldItemSchema(key: MetadataFieldKey): typeof shortTextSchema {
-    return key === 'publisher' ? shortTextSchema : listItemSchema;
+export function fieldItemSchema(
+    key: MetadataFieldKey,
+): z.ZodType<string, string> {
+    switch (key) {
+        case 'language':
+            return languageInputSchema;
+        case 'publisher':
+            return shortTextSchema;
+        default:
+            return listItemSchema;
+    }
 }
 
 /**
@@ -229,15 +253,20 @@ export const valueAliasesSchema = z
     .array(shortTextSchema)
     .max(VALUE_ALIASES_MAX_ITEMS);
 
+/** Whether values of the field can be changed: those of a select or a list. */
+export function canEditValues(type: MetadataFieldType): boolean {
+    return type === 'select' || type === 'list';
+}
+
 /**
- * Whether values of the field can be changed and have aliases: those of a
- * select or a list. The language is one of a fixed list of codes.
+ * Whether values of the field have aliases: those that can be changed, except
+ * the languages, as each has one code only.
  */
-export function canEditValues(
+export function canHaveAliases(
     key: MetadataFieldKey,
     type: MetadataFieldType,
 ): boolean {
-    return (type === 'select' || type === 'list') && key !== 'language';
+    return canEditValues(type) && key !== 'language';
 }
 
 /* ---------------------------------------------------------------------------
@@ -255,4 +284,13 @@ export const selectOptionsSchema = z
     .max(SELECT_OPTIONS_MAX_ITEMS)
     .refine((options) => new Set(options).size === options.length, {
         message: 'Options must be unique',
+    });
+
+/** The user's languages, by any code or tag of each; one may be given twice. */
+export const languageOptionsSchema = selectOptionsSchema
+    .transform((tags) => [
+        ...new Set(tags.map((tag) => languageCodeOf(tag) ?? tag)),
+    ])
+    .refine((codes) => codes.every((code) => LANGUAGE_CODES.includes(code)), {
+        message: LANGUAGE_CODE_MESSAGE,
     });

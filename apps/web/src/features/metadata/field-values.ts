@@ -12,8 +12,6 @@ import {
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg, t } from '@lingui/core/macro';
 
-import { languageName } from './language';
-
 /** What a field holds on the wire. */
 export type FieldValue = string | number | boolean | readonly string[];
 
@@ -216,10 +214,6 @@ export function formatFieldValue(
         return value
             ? t({ id: 'common.yes', message: 'Yes' })
             : t({ id: 'common.no', message: 'No' });
-    }
-
-    if (field.key === 'language' && typeof value === 'string') {
-        return languageName(value);
     }
 
     if (field.key === 'year' && typeof value === 'number') {

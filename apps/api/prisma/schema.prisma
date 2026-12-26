@@ -42,6 +42,10 @@ model User {
   /// values are deleted from new files. No field is in both lists.
   blockedDefaultFields String[] @default([]) @map("blocked_default_fields")
 
+  /// The options of the language field, as ISO 639 codes. Every language an
+  /// e-book of the user has is among them.
+  languages String[] @default([])
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

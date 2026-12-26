@@ -102,6 +102,10 @@ describe('values of a field (e2e)', () => {
         );
     }
 
+    async function setLanguages(codes: string[]): Promise<void> {
+        await updateField('language', { options: codes }).expect(200);
+    }
+
     async function storedFile(id: string): Promise<string> {
         return readFile(
             join(process.cwd(), 'storage', owner.userId, `${id}.fb2`),
@@ -182,6 +186,10 @@ describe('values of a field (e2e)', () => {
         });
         await prisma.fieldValueAlias.deleteMany({
             where: { userId: owner.userId },
+        });
+        await prisma.user.update({
+            where: { id: owner.userId },
+            data: { languages: [] },
         });
     });
 
@@ -339,11 +347,17 @@ describe('values of a field (e2e)', () => {
 
     describe('the default fields', () => {
         it('take a language of the list only', async () => {
-            await asOwner(
-                request(server)
-                    .post('/ebooks/empty')
-                    .send({ title: 'Unknown', language: 'qq' }),
-            ).expect(400);
+            await setLanguages(['grc', 'la']);
+
+            // One that is no language, and one that is not on the list.
+            for (const language of ['qq', 'en']) {
+                await asOwner(
+                    request(server)
+                        .post('/ebooks/empty')
+                        .send({ title: 'Unknown', language }),
+                ).expect(400);
+            }
+
             await createEbook({ title: 'Iliad', language: 'grc' });
             await createEbook({ title: 'Aeneid', language: 'la' });
 
@@ -358,6 +372,68 @@ describe('values of a field (e2e)', () => {
                 { value: 'grc', aliases: [], ebookCount: 1 },
                 { value: 'la', aliases: [], ebookCount: 1 },
             ]);
+        });
+
+        it('have the languages the user gives, by any code of theirs', async () => {
+            const response = await updateField('language', {
+                options: ['lav', 'en-US', 'en', 'grc'],
+            }).expect(200);
+
+            expect(response.body).toMatchObject({
+                options: ['lv', 'en', 'grc'],
+            });
+            expect(await values('language')).toEqual([
+                { value: 'en', aliases: [], ebookCount: 0 },
+                { value: 'grc', aliases: [], ebookCount: 0 },
+                { value: 'lv', aliases: [], ebookCount: 0 },
+            ]);
+
+            await updateField('language', { options: ['English'] }).expect(400);
+            await updateField('tags', { options: ['a'] }).expect(400);
+            await updateField('language', { type: 'text' }).expect(400);
+        });
+
+        it('get the language of an uploaded file, once', async () => {
+            await setLanguages(['la']);
+            await upload(fb2('First', ''));
+            await upload(fb2('Second', ''));
+
+            expect(await values('language')).toEqual([
+                { value: 'en', aliases: [], ebookCount: 2 },
+                { value: 'la', aliases: [], ebookCount: 0 },
+            ]);
+        });
+
+        it('change to a listed language in bulk only', async () => {
+            await setLanguages(['la']);
+            const { id } = await createEbook({ title: 'Aeneid' });
+            const setLanguage = (value: string): request.Test =>
+                asOwner(
+                    request(server)
+                        .patch('/ebooks')
+                        .send({
+                            ids: [id],
+                            changes: [
+                                { field: 'language', operation: 'set', value },
+                            ],
+                        }),
+                );
+
+            await setLanguage('en').expect(400);
+            await setLanguage('la').expect(200);
+            expect(await findEbook(id)).toMatchObject({ language: 'la' });
+        });
+
+        it('keep a language some e-book has', async () => {
+            await setLanguages(['en', 'la']);
+            await createEbook({ title: 'Aeneid', language: 'la' });
+
+            await updateField('language', { options: ['en'] }).expect(409);
+            expect(
+                (await values('language')).map((item) => item.value),
+            ).toEqual(['en', 'la']);
+
+            await updateField('language', { options: ['la'] }).expect(200);
         });
 
         it('hold several publishers', async () => {
@@ -597,14 +673,32 @@ describe('values of a field (e2e)', () => {
             );
         });
 
+        it('puts another language in the place of one', async () => {
+            await setLanguages(['ru']);
+            const ebook = await upload(fb2('Book', ''));
+
+            await replaceValue('language', 'en', 'Latvian', []).expect(400);
+            await replaceValue('language', 'en', 'lav', []).expect(204);
+            expect(await values('language')).toEqual([
+                { value: 'lv', aliases: [], ebookCount: 1 },
+                { value: 'ru', aliases: [], ebookCount: 0 },
+            ]);
+            expect(await storedFile(ebook.id)).toContain('<lang>lv</lang>');
+
+            await replaceValue('language', 'lv', 'ru', []).expect(409);
+            await replaceValue('language', 'lv', 'ru', [], true).expect(204);
+            expect(await values('language')).toEqual([
+                { value: 'ru', aliases: [], ebookCount: 1 },
+            ]);
+            expect(await findEbook(ebook.id)).toMatchObject({ language: 'ru' });
+        });
+
         it('suits a select or list field, and the e-books of its user', async () => {
             await createEbook({
                 title: 'Book',
-                language: 'en',
                 tags: ['a'],
                 publisher: ['P'],
             });
-            await replaceValue('language', 'en', 'la', []).expect(400);
             await replaceValue('title', 'Book', 'Tome', []).expect(400);
             await replaceValue('tags', 'a', ' ', []).expect(400);
             await replaceValue('tags', 'a', 'x'.repeat(201), []).expect(400);
@@ -686,6 +780,7 @@ describe('values of a field (e2e)', () => {
         });
 
         it('exist for select and list fields only', async () => {
+            await setLanguages(['en']);
             await createEbook({ title: 'Book', language: 'en', year: 2000 });
             await replaceAliases('language', 'en', ['English']).expect(400);
             await replaceAliases('title', 'Book', ['Tome']).expect(400);

@@ -6,7 +6,6 @@ import { Select, type SelectOption } from '../../../ui/Select';
 import { TextArea } from '../../../ui/TextArea';
 import { TextInput } from '../../../ui/TextInput';
 import type { DraftValue, FieldShape } from '../field-values';
-import { languageOptions } from '../language';
 
 const NO_VALUE_OPTION: SelectOption = { value: '', label: '—' };
 
@@ -49,25 +48,6 @@ export function FieldValueInput({
                 }
                 commaAdds={field.key !== 'publisher'}
                 value={typeof value === 'string' ? [] : value}
-                onChange={onChange}
-            />
-        );
-    }
-
-    if (field.key === 'language') {
-        return (
-            <Select
-                {...common}
-                value={text}
-                options={[
-                    NO_VALUE_OPTION,
-                    ...languageOptions(text === '' ? null : text).map(
-                        (option) => ({
-                            value: option.code,
-                            label: option.name,
-                        }),
-                    ),
-                ]}
                 onChange={onChange}
             />
         );

@@ -25,6 +25,7 @@ import type {
 } from '../metadata/file-metadata/file-metadata';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
+import { addLanguage } from '../metadata/language-options';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { StorageUsageService } from '../storage-usage/storage-usage.service';
 import { EbookCoverService } from './ebook-cover.service';
@@ -170,6 +171,13 @@ export class EbookFileService {
                     updatedAt: new Date(),
                 },
             });
+
+            if (
+                metadata.language !== null &&
+                choices.defaultFields.includes('language')
+            ) {
+                await addLanguage(tx, userId, metadata.language);
+            }
 
             for (const write of customWrites) {
                 await writeCustomField(tx, ebookId, write);

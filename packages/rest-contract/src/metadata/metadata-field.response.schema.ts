@@ -18,8 +18,8 @@ export type MetadataFieldListResponse = z.infer<
  * than LONG_TEXT_START_LENGTH when the text goes on beyond that length.
  *
  * An alias is no value of its own: the e-books that hold it count with the
- * value it is an alias of. A value with aliases, and an option of a custom
- * select field, is listed even when no e-book holds it.
+ * value it is an alias of. A value with aliases, and an option of a select
+ * field, is listed even when no e-book holds it.
  */
 export const metadataFieldValueSchema = z.object({
     value: z.union([z.string(), z.number(), z.boolean()]),

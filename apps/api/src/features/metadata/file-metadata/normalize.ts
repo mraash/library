@@ -3,7 +3,7 @@ import {
     DEFAULT_METADATA_FIELDS,
     FIELD_NAME_MAX_LENGTH,
     isbnInputSchema,
-    languageSchema,
+    languageCodeOf,
     LIST_ITEM_MAX_LENGTH,
     LIST_MAX_ITEMS,
     LONG_TEXT_MAX_LENGTH,
@@ -45,7 +45,7 @@ export function normalizeFileMetadata(raw: RawFileMetadata): FileMetadata {
             AUTHORS_MAX_ITEMS,
             LIST_ITEM_MAX_LENGTH,
         ),
-        language: normalizeLanguage(raw.language),
+        language: languageCodeOf(raw.language ?? ''),
         publisher: cleanList(
             raw.publisher,
             LIST_MAX_ITEMS,
@@ -59,23 +59,6 @@ export function normalizeFileMetadata(raw: RawFileMetadata): FileMetadata {
         tags: cleanList(raw.tags, LIST_MAX_ITEMS, LIST_ITEM_MAX_LENGTH),
         custom: normalizeCustom(raw.custom ?? []),
     };
-}
-
-/** Any language tag or code the file has, as an ISO 639 code. */
-export function normalizeLanguage(
-    raw: string | null | undefined,
-): string | null {
-    if (raw === null || raw === undefined) {
-        return null;
-    }
-
-    try {
-        const code = new Intl.Locale(raw.trim().replace(/_/g, '-')).language;
-
-        return languageSchema.safeParse(code).success ? code : null;
-    } catch {
-        return null;
-    }
 }
 
 function normalizeYear(raw: string | null | undefined): number | null {

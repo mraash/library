@@ -95,12 +95,22 @@ export class EbookBulkEditService {
                     )),
                 };
             } else {
-                changes.push(
-                    resolveChange(
-                        change,
-                        resolveFieldRef(change.field, customFields),
-                    ),
+                const resolved = resolveChange(
+                    change,
+                    resolveFieldRef(change.field, customFields),
                 );
+
+                if (
+                    change.field === 'language' &&
+                    typeof resolved.value === 'string'
+                ) {
+                    await this.metadataFields.assertLanguageListed(
+                        userId,
+                        resolved.value,
+                    );
+                }
+
+                changes.push(resolved);
             }
         }
 

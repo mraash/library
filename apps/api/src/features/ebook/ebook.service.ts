@@ -30,6 +30,7 @@ import {
 import { EbookFileLock } from '../metadata/file-metadata/ebook-file-lock';
 import { FileMetadataService } from '../metadata/file-metadata/file-metadata.service';
 import { StoredFileMetadataService } from '../metadata/file-metadata/stored-file-metadata.service';
+import { addLanguage } from '../metadata/language-options';
 import { uniqueItems } from '../metadata/list-items';
 import { MetadataFieldService } from '../metadata/metadata-field.service';
 import { CategoryService } from '../organization/category.service';
@@ -65,7 +66,8 @@ export class EbookService {
     /**
      * Creates an e-book from an uploaded file, taking its metadata from the
      * file. Custom fields the file holds go to the user's fields of the same
-     * name, which are created when missing, and so does the cover image.
+     * name, which are created when missing, and so does the cover image. Its
+     * language joins the user's languages.
      * What the file holds in blocked fields is deleted from it.
      * The e-book gets the user's default status. A file the user has no
      * storage left for is refused, and so is an encrypted or signed PDF.
@@ -136,6 +138,10 @@ export class EbookService {
                 },
             });
 
+            if (metadata.language !== null) {
+                await addLanguage(tx, userId, metadata.language);
+            }
+
             for (const write of customWrites) {
                 await writeCustomField(tx, id, write);
             }
@@ -158,6 +164,9 @@ export class EbookService {
         request: CreateEmptyEbookRequest,
     ): Promise<EbookResponse> {
         const id = randomUUID();
+
+        await this.assertLanguageListed(userId, request);
+
         const customWrites = await this.customWrites(userId, request);
         const organizationData = await this.organizationData(userId, request);
         const { defaultStatusId } = await this.prisma.user.findUniqueOrThrow({
@@ -309,6 +318,9 @@ export class EbookService {
         request: UpdateEbookRequest,
     ): Promise<EbookResponse> {
         const ebook = await this.findOwned(userId, id);
+
+        await this.assertLanguageListed(userId, request);
+
         const customWrites = await this.customWrites(userId, request);
         const organizationData = await this.organizationData(userId, request);
 
@@ -437,6 +449,15 @@ export class EbookService {
         }
 
         return ebooks;
+    }
+
+    private async assertLanguageListed(
+        userId: string,
+        { language }: Pick<UpdateEbookRequest, 'language'>,
+    ): Promise<void> {
+        if (language !== undefined && language !== null) {
+            await this.metadataFields.assertLanguageListed(userId, language);
+        }
     }
 
     /** The custom field changes of the request, checked against the fields. */

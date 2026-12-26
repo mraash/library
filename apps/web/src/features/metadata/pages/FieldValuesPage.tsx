@@ -1,5 +1,6 @@
 import {
     canEditValues,
+    canHaveAliases,
     type MetadataField,
     type MetadataFieldValue,
 } from '@coorpus/rest-contract';
@@ -110,7 +111,7 @@ function FieldValueTable({
     const { t } = useLingui();
     /** The value being edited. */
     const [edited, setEdited] = useState<MetadataFieldValue | null>(null);
-    const hasEditableValues = canEditValues(field.key, field.type);
+    const hasEditableValues = canEditValues(field.type);
     const columns: readonly TableColumn<MetadataFieldValue>[] = [
         {
             kind: 'content',
@@ -120,7 +121,7 @@ function FieldValueTable({
             tone: 'strong',
             cell: (item) => formatListedValue(field, item.value),
         },
-        ...(hasEditableValues
+        ...(canHaveAliases(field.key, field.type)
             ? [
                   {
                       kind: 'content',

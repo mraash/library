@@ -1,5 +1,7 @@
 import {
+    languageOptionsSchema,
     type MetadataField,
+    type MetadataFieldKey,
     metadataFieldNameSchema,
     metadataFieldTypeSchema,
     selectOptionsSchema,
@@ -32,14 +34,22 @@ import styles from './FieldDialog.module.css';
 
 const visibilitySchema = z.enum(['global', 'local']);
 
-const editFieldFormSchema = z.object({
-    name: metadataFieldNameSchema,
-    type: metadataFieldTypeSchema,
-    visibility: visibilitySchema,
-    options: selectOptionsSchema,
-});
+function editFieldFormSchema(key: MetadataFieldKey): z.ZodObject<{
+    name: typeof metadataFieldNameSchema;
+    type: typeof metadataFieldTypeSchema;
+    visibility: typeof visibilitySchema;
+    options: z.ZodType<string[], string[]>;
+}> {
+    return z.object({
+        name: metadataFieldNameSchema,
+        type: metadataFieldTypeSchema,
+        visibility: visibilitySchema,
+        options:
+            key === 'language' ? languageOptionsSchema : selectOptionsSchema,
+    });
+}
 
-type EditFieldForm = z.infer<typeof editFieldFormSchema>;
+type EditFieldForm = z.infer<ReturnType<typeof editFieldFormSchema>>;
 
 interface EditFieldDialogProps {
     readonly field: MetadataField | null;
@@ -47,8 +57,8 @@ interface EditFieldDialogProps {
 }
 
 /**
- * Makes a field global or local. A custom field is also renamed here, given
- * another type and, as a select field, other options.
+ * Makes a field global or local, and gives a select field other options. A
+ * custom field is also renamed here and given another type.
  */
 export function EditFieldDialog({
     field,
@@ -101,13 +111,14 @@ function EditFieldForm({
         setError,
         formState: { errors, isSubmitting },
     } = useForm<EditFieldForm>({
-        resolver: localizedResolver(zodResolver(editFieldFormSchema)),
+        resolver: localizedResolver(
+            zodResolver(editFieldFormSchema(field.key)),
+        ),
         defaultValues: {
             name: field.name,
             type: field.type,
             visibility: field.isGlobal ? 'global' : 'local',
-            // The options of a default field are its own.
-            options: field.isCustom ? field.options : [],
+            options: field.options,
         },
     });
     const type = useWatch({ control, name: 'type' });
@@ -120,8 +131,9 @@ function EditFieldForm({
                     {
                         isGlobal: form.visibility === 'global',
                         ...(field.isCustom
-                            ? customFieldChange(field, form)
+                            ? { name: form.name, type: form.type }
                             : {}),
+                        ...optionsChange(field, form),
                     },
                     accessToken,
                 ),
@@ -232,7 +244,7 @@ function EditFieldForm({
                         )}
                     />
                 </Field>
-                {field.isCustom && type === 'select' ? (
+                {type === 'select' ? (
                     <Field
                         id={optionsId}
                         label={t({ id: 'field.options', message: 'Options' })}
@@ -273,20 +285,15 @@ function EditFieldForm({
 }
 
 /**
- * What changes only on a custom field. A field becoming a select one takes its
- * values as options, so none need to be given.
+ * The options of a select field. A field becoming one takes its values as
+ * options, so none need to be given.
  */
-function customFieldChange(
+function optionsChange(
     field: MetadataField,
     form: EditFieldForm,
-): UpdateMetadataFieldRequest {
-    const givesOptions =
-        form.type === 'select' &&
-        (field.type === 'select' || form.options.length > 0);
-
-    return {
-        name: form.name,
-        type: form.type,
-        ...(givesOptions ? { options: form.options } : {}),
-    };
+): Pick<UpdateMetadataFieldRequest, 'options'> {
+    return form.type === 'select' &&
+        (field.type === 'select' || form.options.length > 0)
+        ? { options: form.options }
+        : {};
 }

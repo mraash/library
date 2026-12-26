@@ -27,7 +27,6 @@ export interface DefaultFieldRef {
     readonly key: DefaultMetadataFieldKey;
     readonly name: string;
     readonly type: MetadataFieldType;
-    readonly options: readonly string[];
     /** The column name in the ebooks table. */
     readonly column: string;
 }
@@ -83,7 +82,6 @@ export function defaultFieldRef(key: DefaultMetadataFieldKey): DefaultFieldRef {
         key,
         name: field.name,
         type: field.type,
-        options: field.options,
         column: DEFAULT_FIELD_COLUMNS[key],
     };
 }

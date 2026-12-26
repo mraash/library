@@ -117,6 +117,12 @@ describe('e-book metadata (e2e)', () => {
     });
 
     it('updates default fields, normalising lists and the ISBN', async () => {
+        await asOwner(
+            request(server)
+                .patch('/metadata-fields/language')
+                .send({ options: ['de'] }),
+        ).expect(200);
+
         const response = await asOwner(
             request(server)
                 .patch(`/ebooks/${ids[0] ?? ''}`)

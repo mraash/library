@@ -97,7 +97,7 @@ msgid "settings.storage.usage"
 msgstr "{used} из {limit}"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:237
+#: src/features/metadata/field-values.ts:231
 msgid "year.beforeCommonEra"
 msgstr "{yearsBefore} до н. э."
 
@@ -127,15 +127,15 @@ msgid "validation.contract.aliasHasAliases"
 msgstr "Значение, у которого есть псевдонимы, само не может быть псевдонимом"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldValuesPage.tsx:162
+#: src/features/metadata/pages/FieldValuesPage.tsx:163
 msgid "common.actions"
 msgstr "Действия"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
-#: src/features/ebook/components/EbookEditForm.tsx:707
-#: src/features/metadata/components/EditValueDialog.tsx:182
-#: src/features/metadata/components/FieldValueInput.tsx:48
+#: src/features/ebook/components/EbookEditForm.tsx:708
+#: src/features/metadata/components/EditValueDialog.tsx:184
+#: src/features/metadata/components/FieldValueInput.tsx:47
 msgid "common.add"
 msgstr "Добавить"
 
@@ -181,7 +181,7 @@ msgid "ebook.edit.addCoverPage"
 msgstr "Добавить страницу обложки"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:567
+#: src/features/ebook/components/EbookEditForm.tsx:568
 msgid "ebook.edit.descriptionPlaceholder"
 msgstr "Добавьте описание"
 
@@ -196,17 +196,17 @@ msgid "fields.add"
 msgstr "Добавить поле"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:513
+#: src/features/ebook/components/EbookEditForm.tsx:514
 msgid "ebook.edit.isbnPlaceholder"
 msgstr "Добавьте ISBN"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:538
+#: src/features/ebook/components/EbookEditForm.tsx:539
 msgid "ebook.edit.seriesNumberPlaceholder"
 msgstr "Добавьте номер"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:524
+#: src/features/ebook/components/EbookEditForm.tsx:525
 msgid "ebook.edit.seriesPlaceholder"
 msgstr "Добавьте серию"
 
@@ -219,18 +219,18 @@ msgid "statuses.add"
 msgstr "Добавить статус"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:652
+#: src/features/ebook/components/EbookEditForm.tsx:653
 msgid "ebook.edit.addVariant"
 msgstr "Добавить вариант"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:501
+#: src/features/ebook/components/EbookEditForm.tsx:502
 msgid "ebook.edit.yearPlaceholder"
 msgstr "Добавьте год"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditValueDialog.tsx:173
-#: src/features/metadata/pages/FieldValuesPage.tsx:128
+#: src/features/metadata/components/EditValueDialog.tsx:175
+#: src/features/metadata/pages/FieldValuesPage.tsx:129
 msgid "field.aliases"
 msgstr "Псевдонимы"
 
@@ -321,7 +321,7 @@ msgstr "Заблокированные"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldTable.tsx:53
-#: src/features/metadata/pages/FieldValuesPage.tsx:139
+#: src/features/metadata/pages/FieldValuesPage.tsx:140
 #: src/features/organization/pages/StatusesPage.tsx:120
 msgid "common.ebooks"
 msgstr "Книги"
@@ -344,10 +344,10 @@ msgstr "Книги с «{name}»"
 #: src/features/ebook/pages/EbookEditPage.tsx:130
 #: src/features/ebook/pages/EbookEditPage.tsx:151
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:70
-#: src/features/metadata/components/ConfirmMergeDialog.tsx:51
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:56
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
-#: src/features/metadata/components/EditFieldDialog.tsx:264
-#: src/features/metadata/components/EditValueDialog.tsx:205
+#: src/features/metadata/components/EditFieldDialog.tsx:276
+#: src/features/metadata/components/EditValueDialog.tsx:208
 #: src/features/organization/components/CategoryDialog.tsx:202
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:48
 #: src/features/organization/components/StatusDialog.tsx:131
@@ -469,7 +469,7 @@ msgid "settings.themeOption.dark"
 msgstr "Тёмная"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:246
+#: src/features/metadata/field-values.ts:240
 msgid "fieldType.date"
 msgstr "Дата"
 
@@ -614,7 +614,7 @@ msgid "categories.edit"
 msgstr "Изменить категорию"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:73
+#: src/features/metadata/components/EditFieldDialog.tsx:83
 msgid "fields.edit"
 msgstr "Изменить поле"
 
@@ -624,9 +624,9 @@ msgid "statuses.edit"
 msgstr "Изменить статус"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditValueDialog.tsx:73
-#: src/features/metadata/pages/FieldValuesPage.tsx:170
-#: src/features/metadata/pages/FieldValuesPage.tsx:174
+#: src/features/metadata/components/EditValueDialog.tsx:74
+#: src/features/metadata/pages/FieldValuesPage.tsx:171
+#: src/features/metadata/pages/FieldValuesPage.tsx:175
 msgid "field.value.edit"
 msgstr "Изменить значение"
 
@@ -658,12 +658,12 @@ msgid "validation.contract.encryptedPdf"
 msgstr "Зашифрованные файлы PDF не поддерживаются"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:99
+#: src/features/metadata/field-values.ts:97
 msgid "validation.notADate"
 msgstr "Введите дату"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:88
+#: src/features/metadata/field-values.ts:86
 msgid "validation.notANumber"
 msgstr "Введите число"
 
@@ -700,7 +700,7 @@ msgstr "Развернуть всё"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:257
 #: src/features/ebook/components/FilterConditions.tsx:135
-#: src/features/metadata/pages/FieldValuesPage.tsx:52
+#: src/features/metadata/pages/FieldValuesPage.tsx:53
 msgid "common.field"
 msgstr "Поле"
 
@@ -716,7 +716,7 @@ msgid "nav.fields"
 msgstr "Поля"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:747
+#: src/features/ebook/components/EbookEditForm.tsx:748
 msgid "ebook.edit.fileName"
 msgstr "Имя файла"
 
@@ -779,7 +779,7 @@ msgid "password.hide"
 msgstr "Скрыть пароль"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:217
+#: src/features/metadata/components/EditFieldDialog.tsx:229
 msgid "field.visibility.global"
 msgstr "Во всех книгах"
 
@@ -891,7 +891,7 @@ msgid "auth.newPassword.expired"
 msgstr "Срок действия ссылки истёк"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:249
+#: src/features/metadata/field-values.ts:243
 msgid "fieldType.list"
 msgstr "Список"
 
@@ -906,7 +906,7 @@ msgstr "Список"
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:308
 #: src/features/metadata/pages/FieldListPage.tsx:100
-#: src/features/metadata/pages/FieldValuesPage.tsx:67
+#: src/features/metadata/pages/FieldValuesPage.tsx:68
 #: src/features/organization/pages/CategoriesPage.tsx:89
 #: src/features/organization/pages/StatusesPage.tsx:94
 #: src/features/settings/components/SidebarFields.tsx:48
@@ -926,7 +926,7 @@ msgid "account.logOut"
 msgstr "Выйти"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:244
+#: src/features/metadata/field-values.ts:238
 msgid "fieldType.longText"
 msgstr "Длинный текст"
 
@@ -936,12 +936,12 @@ msgid "nav.label"
 msgstr "Основная навигация"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/ConfirmMergeDialog.tsx:56
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:61
 msgid "field.value.merge"
 msgstr "Объединить"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/ConfirmMergeDialog.tsx:43
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:48
 msgid "field.value.merge.title"
 msgstr "Объединить «{value}» и «{newValue}»?"
 
@@ -959,8 +959,8 @@ msgstr "Переместить на верхний уровень"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
-#: src/features/metadata/components/EditFieldDialog.tsx:157
-#: src/features/metadata/components/EditFieldDialog.tsx:163
+#: src/features/metadata/components/EditFieldDialog.tsx:169
+#: src/features/metadata/components/EditFieldDialog.tsx:175
 #: src/features/metadata/components/FieldTable.tsx:33
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
@@ -991,13 +991,13 @@ msgid "auth.newPassword.title"
 msgstr "Новый пароль"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:102
-#: src/features/metadata/field-values.ts:218
+#: src/features/metadata/components/FieldValueInput.tsx:82
+#: src/features/metadata/field-values.ts:216
 msgid "common.no"
 msgstr "Нет"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldValuesPage.tsx:84
+#: src/features/metadata/pages/FieldValuesPage.tsx:85
 msgid "field.values.empty"
 msgstr "Ни у одной книги нет значения в этом поле."
 
@@ -1057,12 +1057,12 @@ msgid "notifications.viewportLabel"
 msgstr "Уведомления"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:245
+#: src/features/metadata/field-values.ts:239
 msgid "fieldType.number"
 msgstr "Число"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:534
+#: src/features/ebook/components/EbookEditForm.tsx:535
 msgid "ebook.edit.seriesNumber"
 msgstr "Номер в серии"
 
@@ -1077,7 +1077,7 @@ msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Варианты есть только у поля выбора"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:224
+#: src/features/metadata/components/EditFieldDialog.tsx:236
 msgid "field.visibility.local"
 msgstr "Только где заполнено"
 
@@ -1098,7 +1098,7 @@ msgstr "Оператор"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:146
-#: src/features/metadata/components/EditFieldDialog.tsx:238
+#: src/features/metadata/components/EditFieldDialog.tsx:250
 msgid "field.options"
 msgstr "Варианты"
 
@@ -1187,7 +1187,7 @@ msgid "auth.repeatPassword"
 msgstr "Повторите пароль"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:404
+#: src/features/ebook/components/EbookEditForm.tsx:405
 msgid "ebook.edit.replaceFile"
 msgstr "Заменить файл"
 
@@ -1237,8 +1237,8 @@ msgstr "Сброс пароля"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:268
-#: src/features/metadata/components/EditValueDialog.tsx:209
+#: src/features/metadata/components/EditFieldDialog.tsx:280
+#: src/features/metadata/components/EditValueDialog.tsx:212
 #: src/features/organization/components/CategoryDialog.tsx:207
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1275,7 +1275,7 @@ msgid "catalog.searchByTitle"
 msgstr "Поиск по названию"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:248
+#: src/features/metadata/field-values.ts:242
 msgid "fieldType.select"
 msgstr "Выбор из списка"
 
@@ -1439,7 +1439,7 @@ msgid "field.tags"
 msgstr "Теги"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:243
+#: src/features/metadata/field-values.ts:237
 msgid "fieldType.text"
 msgstr "Текст"
 
@@ -1502,8 +1502,8 @@ msgstr "Дерево"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
-#: src/features/metadata/components/EditFieldDialog.tsx:172
-#: src/features/metadata/components/EditFieldDialog.tsx:194
+#: src/features/metadata/components/EditFieldDialog.tsx:184
+#: src/features/metadata/components/EditFieldDialog.tsx:206
 #: src/features/metadata/components/FieldTable.tsx:45
 msgid "common.type"
 msgstr "Тип"
@@ -1537,15 +1537,15 @@ msgstr "Пользователь"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:179
-#: src/features/metadata/components/EditValueDialog.tsx:167
-#: src/features/metadata/pages/FieldValuesPage.tsx:118
+#: src/features/metadata/components/EditValueDialog.tsx:168
+#: src/features/metadata/pages/FieldValuesPage.tsx:119
 #: src/features/organization/pages/CategoriesPage.tsx:110
 #: src/features/organization/pages/StatusesPage.tsx:112
 msgid "common.value"
 msgstr "Значение"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookEditForm.tsx:644
+#: src/features/ebook/components/EbookEditForm.tsx:645
 msgid "ebook.edit.variants"
 msgstr "Варианты книги"
 
@@ -1557,7 +1557,7 @@ msgid "catalog.viewLabel"
 msgstr "Вид"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:202
+#: src/features/metadata/components/EditFieldDialog.tsx:214
 msgid "field.visibility"
 msgstr "Видимость"
 
@@ -1577,13 +1577,13 @@ msgid "field.year"
 msgstr "Год"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:98
-#: src/features/metadata/field-values.ts:217
+#: src/features/metadata/components/FieldValueInput.tsx:78
+#: src/features/metadata/field-values.ts:215
 msgid "common.yes"
 msgstr "Да"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/field-values.ts:247
+#: src/features/metadata/field-values.ts:241
 msgid "fieldType.boolean"
 msgstr "Да/нет"
 
