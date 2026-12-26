@@ -38,7 +38,7 @@
 }
 
 .fieldRow {
-    grid-template-columns: minmax(0, 1fr) 96px 72px 112px;
+    grid-template-columns: minmax(0, 1fr) 96px 72px 84px;
 }
 
 .valueRow {
@@ -91,10 +91,9 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Three places in every row, so that the same button is in one column. */
 .actions {
     display: grid;
-    grid-template-columns: repeat(3, 28px);
+    grid-template-columns: repeat(2, 28px);
     justify-content: end;
     gap: 2px;
 }
@@ -105,7 +104,7 @@
     }
 
     .fieldRow {
-        grid-template-columns: minmax(0, 1fr) 56px 100px;
+        grid-template-columns: minmax(0, 1fr) 56px 72px;
     }
 
     .fieldRow > :nth-child(2) {

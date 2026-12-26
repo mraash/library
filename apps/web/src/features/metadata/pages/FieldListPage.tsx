@@ -18,6 +18,7 @@ import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
 import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import responsiveStyles from '../../../ui/Responsive.module.css';
+import linkStyles from '../../../ui/TextLink.module.css';
 import { sessionStore } from '../../auth/session.store';
 import {
     useCategories,
@@ -57,9 +58,9 @@ function totalEbookCount(values: readonly CountedValue[]): number {
  * Every field, default and custom, with how many e-books have a value in it:
  * the global fields first, then the local ones. With no local fields the table
  * is not divided. Category and status are listed after the default fields. A
- * field's name opens its values, or the category's or status's own page;
- * custom fields are managed here. Editing and hiding a field that is not
- * custom are drawn, but inert for now.
+ * field's name opens its values, or the category's or status's own page; its
+ * count opens the list of those e-books. Custom fields are managed here.
+ * Editing and hiding a field that is not custom are drawn, but inert for now.
  */
 export function FieldListPage(): ReactElement {
     const queryClient = useQueryClient();
@@ -276,7 +277,7 @@ interface FieldRowProps {
     /** The field's name as shown: a link where there is a page to open. */
     readonly name: ReactNode;
     readonly onReview: (field: ListedField) => void;
-    /** The two buttons after the one that shows the field's e-books. */
+    /** The two buttons at the end of the row. */
     readonly children: ReactNode;
 }
 
@@ -287,24 +288,20 @@ function FieldRow({
     children,
 }: FieldRowProps): ReactElement {
     const { t } = useLingui();
+    const showEbooksLabel = t({
+        id: 'fields.showEbooksNamed',
+        message: `Show books with ${field.name}`,
+    });
 
     return (
         <li className={styles.fieldRow}>
             <span className={styles.name}>{name}</span>
             <span className={styles.muted}>{fieldTypeName(field.type)}</span>
-            <span className={classNames(styles.muted, styles.number)}>
-                {field.ebookCount}
-            </span>
-            <span className={styles.actions}>
-                <Button
-                    variant="ghost"
-                    size="small"
-                    iconOnly
-                    leadingIcon="library_books"
-                    aria-label={t({
-                        id: 'fields.showEbooksNamed',
-                        message: `Show books with ${field.name}`,
-                    })}
+            <span className={styles.number}>
+                <button
+                    type="button"
+                    className={linkStyles.link}
+                    aria-label={`${String(field.ebookCount)}, ${showEbooksLabel}`}
                     title={t({
                         id: 'fields.showEbooks',
                         message: 'Show books',
@@ -312,9 +309,11 @@ function FieldRow({
                     onClick={() => {
                         onReview(field);
                     }}
-                />
-                {children}
+                >
+                    {field.ebookCount}
+                </button>
             </span>
+            <span className={styles.actions}>{children}</span>
         </li>
     );
 }

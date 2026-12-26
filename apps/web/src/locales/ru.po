@@ -198,8 +198,8 @@ msgstr "Добавьте описание"
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
 #: src/features/metadata/components/CreateFieldDialog.tsx:193
-#: src/features/metadata/pages/FieldListPage.tsx:171
-#: src/features/metadata/pages/FieldListPage.tsx:177
+#: src/features/metadata/pages/FieldListPage.tsx:172
+#: src/features/metadata/pages/FieldListPage.tsx:178
 msgid "fields.add"
 msgstr "Добавить поле"
 
@@ -312,7 +312,7 @@ msgid "auth.backToLogIn"
 msgstr "Назад ко входу"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:216
+#: src/features/metadata/pages/FieldListPage.tsx:217
 #: src/features/organization/pages/StatusesPage.tsx:115
 msgid "common.ebooks"
 msgstr "Книги"
@@ -479,7 +479,7 @@ msgstr "Статус по умолчанию"
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
 #: src/features/metadata/components/DeleteFieldDialog.tsx:79
-#: src/features/metadata/pages/FieldListPage.tsx:381
+#: src/features/metadata/pages/FieldListPage.tsx:380
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:59
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
@@ -504,7 +504,7 @@ msgstr "Удалить «{title}»?"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:377
+#: src/features/metadata/pages/FieldListPage.tsx:376
 #: src/features/organization/pages/StatusesPage.tsx:181
 msgid "common.deleteNamed"
 msgstr "Удалить «{0}»"
@@ -565,7 +565,7 @@ msgstr "Каждое поле можно изменить только один 
 #: src/features/ebook/components/SelectionBar.tsx:54
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
-#: src/features/metadata/pages/FieldListPage.tsx:367
+#: src/features/metadata/pages/FieldListPage.tsx:366
 #: src/features/organization/pages/CategoriesPage.tsx:244
 #: src/features/organization/pages/StatusesPage.tsx:165
 msgid "common.edit"
@@ -574,8 +574,8 @@ msgstr "Изменить"
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
 #. placeholder {0}: status.name
-#: src/features/metadata/pages/FieldListPage.tsx:363
-#: src/features/metadata/pages/FieldListPage.tsx:405
+#: src/features/metadata/pages/FieldListPage.tsx:362
+#: src/features/metadata/pages/FieldListPage.tsx:404
 #: src/features/organization/pages/StatusesPage.tsx:161
 msgid "common.editNamed"
 msgstr "Изменить «{0}»"
@@ -680,7 +680,7 @@ msgid "ebook.attach.field"
 msgstr "Поле"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:161
+#: src/features/metadata/pages/FieldListPage.tsx:162
 #: src/layout/Sidebar.tsx:55
 msgid "nav.fields"
 msgstr "Поля"
@@ -750,7 +750,7 @@ msgstr "Есть подкатегории"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/metadata/pages/FieldListPage.tsx:417
+#: src/features/metadata/pages/FieldListPage.tsx:416
 msgid "fields.hideNamed"
 msgstr "Скрыть «{0}»"
 
@@ -760,7 +760,7 @@ msgid "password.hide"
 msgstr "Скрыть пароль"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:222
+#: src/features/metadata/pages/FieldListPage.tsx:223
 msgid "fields.global"
 msgstr "Во всех книгах"
 
@@ -876,7 +876,7 @@ msgstr "Список"
 #: src/features/ebook/components/EbookPageFallback.tsx:25
 #: src/features/ebook/pages/EbookListPage.tsx:302
 #: src/features/metadata/components/FieldEbooksDialog.tsx:89
-#: src/features/metadata/pages/FieldListPage.tsx:188
+#: src/features/metadata/pages/FieldListPage.tsx:189
 #: src/features/metadata/pages/FieldValuesPage.tsx:61
 #: src/features/organization/pages/CategoriesPage.tsx:85
 #: src/features/organization/pages/StatusesPage.tsx:89
@@ -920,7 +920,7 @@ msgstr "Переместить на верхний уровень"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:117
 #: src/features/metadata/components/EditFieldDialog.tsx:143
-#: src/features/metadata/pages/FieldListPage.tsx:205
+#: src/features/metadata/pages/FieldListPage.tsx:206
 #: src/features/organization/components/CategoryDialog.tsx:159
 #: src/features/organization/components/StatusDialog.tsx:118
 #: src/features/organization/pages/CategoriesPage.tsx:106
@@ -1044,7 +1044,7 @@ msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Варианты есть только у поля выбора"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:236
+#: src/features/metadata/pages/FieldListPage.tsx:237
 msgid "fields.local"
 msgstr "Только где заполнено"
 
@@ -1318,13 +1318,13 @@ msgid "nav.settings"
 msgstr "Настройки"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/pages/FieldListPage.tsx:308
+#: src/features/metadata/pages/FieldListPage.tsx:305
 msgid "fields.showEbooks"
 msgstr "Показать книги"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/metadata/pages/FieldListPage.tsx:304
+#: src/features/metadata/pages/FieldListPage.tsx:291
 msgid "fields.showEbooksNamed"
 msgstr "Показать книги с полем «{0}»"
 
@@ -1485,7 +1485,7 @@ msgstr "Дерево"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/CreateFieldDialog.tsx:123
 #: src/features/metadata/components/EditFieldDialog.tsx:148
-#: src/features/metadata/pages/FieldListPage.tsx:208
+#: src/features/metadata/pages/FieldListPage.tsx:209
 msgid "common.type"
 msgstr "Тип"
 
