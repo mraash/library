@@ -35,19 +35,13 @@ export function ConfirmDeleteDialog({
                         overlayStyles.dialog,
                         overlayStyles.dialogNarrow,
                     )}
+                    aria-describedby={undefined}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
                         <Trans id="organization.delete.title">
                             Delete &ldquo;{name}&rdquo;?
                         </Trans>
                     </AlertDialog.Title>
-                    <AlertDialog.Description
-                        className={overlayStyles.dialogDescription}
-                    >
-                        <Trans id="common.cannotBeUndone">
-                            This cannot be undone.
-                        </Trans>
-                    </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">

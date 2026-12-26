@@ -1,5 +1,5 @@
 import type { MetadataField } from '@coorpus/rest-contract';
-import { Plural, Trans } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import type { ReactElement } from 'react';
 
@@ -20,7 +20,6 @@ export function DeleteFieldDialog({
     onConfirm,
 }: DeleteFieldDialogProps): ReactElement {
     const fieldName = field?.name;
-    const ebookCount = field?.ebookCount ?? 0;
 
     return (
         <AlertDialog.Root
@@ -38,29 +37,13 @@ export function DeleteFieldDialog({
                         overlayStyles.dialog,
                         overlayStyles.dialogNarrow,
                     )}
+                    aria-describedby={undefined}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
                         <Trans id="field.delete.title">
                             Delete &ldquo;{fieldName}&rdquo;?
                         </Trans>
                     </AlertDialog.Title>
-                    <AlertDialog.Description
-                        className={overlayStyles.dialogDescription}
-                    >
-                        {ebookCount === 0 ? (
-                            <Trans id="field.delete.noValues">
-                                No book has a value in this field. This cannot
-                                be undone.
-                            </Trans>
-                        ) : (
-                            <Plural
-                                id="field.delete.valuesRemoved"
-                                value={ebookCount}
-                                one="Its value is removed from # book. This cannot be undone."
-                                other="Its value is removed from # books. This cannot be undone."
-                            />
-                        )}
-                    </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">

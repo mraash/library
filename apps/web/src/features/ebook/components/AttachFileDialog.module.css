@@ -136,12 +136,6 @@
     cursor: pointer;
 }
 
-.placementDescription {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 13px;
-}
-
 .nothing {
     margin: 0;
     color: var(--color-muted);

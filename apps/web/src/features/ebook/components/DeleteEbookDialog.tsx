@@ -29,20 +29,13 @@ export function DeleteEbookDialog({
                         overlayStyles.dialog,
                         overlayStyles.dialogNarrow,
                     )}
+                    aria-describedby={undefined}
                 >
                     <AlertDialog.Title className={overlayStyles.dialogTitle}>
                         <Trans id="ebook.delete.title">
                             Delete &ldquo;{title}&rdquo;?
                         </Trans>
                     </AlertDialog.Title>
-                    <AlertDialog.Description
-                        className={overlayStyles.dialogDescription}
-                    >
-                        <Trans id="ebook.delete.description">
-                            This removes the book and its file. This cannot be
-                            undone.
-                        </Trans>
-                    </AlertDialog.Description>
                     <div className={overlayStyles.dialogFooter}>
                         <AlertDialog.Cancel asChild>
                             <Button variant="secondary">

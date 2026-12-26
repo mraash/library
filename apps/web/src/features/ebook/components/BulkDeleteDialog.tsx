@@ -37,6 +37,7 @@ export function BulkDeleteDialog({
                         overlayStyles.dialog,
                         overlayStyles.dialogNarrow,
                     )}
+                    aria-describedby={undefined}
                 >
                     {/* Mounted on every opening, so each starts afresh. */}
                     <BulkDeleteConfirmation
@@ -98,14 +99,6 @@ function BulkDeleteConfirmation({
                     other="Delete # books?"
                 />
             </AlertDialog.Title>
-            <AlertDialog.Description
-                className={overlayStyles.dialogDescription}
-            >
-                <Trans id="bulkDelete.description">
-                    This removes the selected books and their files. This cannot
-                    be undone.
-                </Trans>
-            </AlertDialog.Description>
             {error === null ? null : (
                 <p role="alert" className={styles.error}>
                     {error}

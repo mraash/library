@@ -121,7 +121,10 @@ export function BulkEditDialog({
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
                 <Dialog.Overlay className={overlayStyles.scrim} />
-                <Dialog.Content className={overlayStyles.dialog}>
+                <Dialog.Content
+                    className={overlayStyles.dialog}
+                    aria-describedby={undefined}
+                >
                     {/* Mounted on every opening, so each starts afresh. */}
                     <BulkEditForm
                         fields={fields}
@@ -244,11 +247,6 @@ function BulkEditForm({
                     />
                 </Dialog.Close>
             </div>
-            <Dialog.Description className={overlayStyles.dialogDescription}>
-                <Trans id="bulkEdit.description">
-                    Each change applies to every selected book.
-                </Trans>
-            </Dialog.Description>
             <div className={styles.changes}>
                 {changes.map((change, index) => {
                     const field = fieldOf(change.field);

@@ -531,18 +531,6 @@ function PlacementChoice({
                     Replace first page
                 </Trans>
             </label>
-            <p className={styles.placementDescription}>
-                {value === 'add' ? (
-                    <Trans id="ebook.attach.addCoverPage.description">
-                        The image is added before the first page of the PDF.
-                        From then on, the cover can only be replaced.
-                    </Trans>
-                ) : (
-                    <Trans id="ebook.attach.replaceFirstPage.description">
-                        The image takes the place of the first page of the PDF.
-                    </Trans>
-                )}
-            </p>
         </fieldset>
     );
 }

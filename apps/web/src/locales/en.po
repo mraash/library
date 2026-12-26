@@ -20,19 +20,19 @@ msgstr "{0, plural, one {# book} other {# books}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkDeleteDialog.tsx:94
+#: src/features/ebook/components/BulkDeleteDialog.tsx:95
 msgid "bulkDelete.title"
 msgstr "{0, plural, one {Delete # book?} other {Delete # books?}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkEditDialog.tsx:230
+#: src/features/ebook/components/BulkEditDialog.tsx:233
 msgid "bulkEdit.title"
 msgstr "{0, plural, one {Edit # book} other {Edit # books}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/ebook/components/BulkEditDialog.tsx:322
+#: src/features/ebook/components/BulkEditDialog.tsx:320
 msgid "bulkEdit.valueLabel"
 msgstr "{0} value"
 
@@ -40,11 +40,6 @@ msgstr "{0} value"
 #: src/features/ebook/components/SelectionBar.tsx:50
 msgid "selection.count"
 msgstr "{count} selected"
-
-#. js-lingui-explicit-id
-#: src/features/metadata/components/DeleteFieldDialog.tsx:56
-msgid "field.delete.valuesRemoved"
-msgstr "{ebookCount, plural, one {Its value is removed from # book. This cannot be undone.} other {Its value is removed from # books. This cannot be undone.}}"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:79
@@ -112,12 +107,7 @@ msgid "validation.contract.defaultFieldName"
 msgstr "A default field already has this name"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:159
-msgid "field.visibility.hint"
-msgstr "A field can be shown in all books, or only in those where it has a value."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:187
+#: src/features/ebook/components/BulkEditDialog.tsx:190
 msgid "bulkEdit.error.fieldGone"
 msgstr "A field no longer exists"
 
@@ -144,7 +134,7 @@ msgid "bulkEdit.operation.add"
 msgstr "Add"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:166
+#: src/features/ebook/components/ChangeCoverButton.tsx:167
 msgid "ebook.edit.addCoverPage.title"
 msgstr "Add a cover page?"
 
@@ -155,15 +145,10 @@ msgstr "Add a sub-category to {name}"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:133
-#: src/features/ebook/components/CatalogEmptyState.tsx:39
+#: src/features/ebook/components/CatalogEmptyState.tsx:34
 #: src/features/ebook/pages/EbookListPage.tsx:266
 msgid "catalog.addEbooks"
 msgstr "Add books"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:33
-msgid "catalog.empty.text"
-msgstr "Add books by uploading files."
 
 #. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:67
@@ -174,7 +159,7 @@ msgid "categories.add"
 msgstr "Add category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:352
+#: src/features/ebook/components/BulkEditDialog.tsx:350
 msgid "bulkEdit.addChange"
 msgstr "Add change"
 
@@ -197,7 +182,7 @@ msgstr "Add description"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
-#: src/features/metadata/components/CreateFieldDialog.tsx:193
+#: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/pages/FieldListPage.tsx:172
 #: src/features/metadata/pages/FieldListPage.tsx:178
 msgid "fields.add"
@@ -247,12 +232,7 @@ msgid "ebook.edit.yearPlaceholder"
 msgstr "Add year"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:197
-msgid "field.edit.optionsHint"
-msgstr "An option still chosen on a book cannot be removed."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:372
+#: src/features/ebook/components/BulkEditDialog.tsx:370
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:110
 #: src/features/ebook/components/CatalogToolbar.tsx:246
 msgid "common.apply"
@@ -325,20 +305,20 @@ msgstr "Books with “{fieldName}”"
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:388
-#: src/features/ebook/components/BulkDeleteDialog.tsx:117
-#: src/features/ebook/components/BulkEditDialog.tsx:363
+#: src/features/ebook/components/BulkDeleteDialog.tsx:110
+#: src/features/ebook/components/BulkEditDialog.tsx:361
 #: src/features/ebook/components/CatalogToolbar.tsx:238
-#: src/features/ebook/components/ChangeCoverButton.tsx:182
-#: src/features/ebook/components/DeleteEbookDialog.tsx:49
+#: src/features/ebook/components/ChangeCoverButton.tsx:174
+#: src/features/ebook/components/DeleteEbookDialog.tsx:42
 #: src/features/ebook/pages/EbookCreatePage.tsx:99
 #: src/features/ebook/pages/EbookCreatePage.tsx:120
 #: src/features/ebook/pages/EbookEditPage.tsx:130
 #: src/features/ebook/pages/EbookEditPage.tsx:151
-#: src/features/metadata/components/CreateFieldDialog.tsx:185
-#: src/features/metadata/components/DeleteFieldDialog.tsx:67
-#: src/features/metadata/components/EditFieldDialog.tsx:227
+#: src/features/metadata/components/CreateFieldDialog.tsx:177
+#: src/features/metadata/components/DeleteFieldDialog.tsx:50
+#: src/features/metadata/components/EditFieldDialog.tsx:217
 #: src/features/organization/components/CategoryDialog.tsx:202
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:54
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:48
 #: src/features/organization/components/StatusDialog.tsx:131
 msgid "common.cancel"
 msgstr "Cancel"
@@ -355,7 +335,7 @@ msgid "field.category"
 msgstr "Category"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:283
+#: src/features/ebook/components/BulkEditDialog.tsx:281
 msgid "bulkEdit.operationLabel"
 msgstr "Change"
 
@@ -376,7 +356,7 @@ msgid "auth.checkEmail.title"
 msgstr "Check your email"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:191
+#: src/features/ebook/components/ChangeCoverButton.tsx:183
 msgid "ebook.edit.chooseImage"
 msgstr "Choose image"
 
@@ -395,7 +375,7 @@ msgstr "Clear all"
 #: src/features/ebook/components/AddEbooksDialog.tsx:141
 #: src/features/ebook/components/AttachFileDialog.tsx:95
 #: src/features/ebook/components/AttachFileDialog.tsx:170
-#: src/features/ebook/components/BulkEditDialog.tsx:243
+#: src/features/ebook/components/BulkEditDialog.tsx:246
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/metadata/components/FieldEbooksDialog.tsx:55
 #: src/features/notifications/NotificationHost.tsx:121
@@ -439,7 +419,7 @@ msgstr "Cover from file"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:223
-#: src/features/ebook/components/CatalogEmptyState.tsx:46
+#: src/features/ebook/components/CatalogEmptyState.tsx:41
 msgid "catalog.createEmptyEbook"
 msgstr "Create empty book"
 
@@ -474,13 +454,13 @@ msgid "statuses.default"
 msgstr "Default status"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkDeleteDialog.tsx:128
-#: src/features/ebook/components/DeleteEbookDialog.tsx:54
+#: src/features/ebook/components/BulkDeleteDialog.tsx:121
+#: src/features/ebook/components/DeleteEbookDialog.tsx:47
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
-#: src/features/metadata/components/DeleteFieldDialog.tsx:79
+#: src/features/metadata/components/DeleteFieldDialog.tsx:62
 #: src/features/metadata/pages/FieldListPage.tsx:380
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:59
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:53
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
 msgid "common.delete"
@@ -492,12 +472,12 @@ msgid "field.delete.title"
 msgstr "Delete “{fieldName}”?"
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:40
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:41
 msgid "organization.delete.title"
 msgstr "Delete “{name}”?"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/DeleteEbookDialog.tsx:34
+#: src/features/ebook/components/DeleteEbookDialog.tsx:35
 msgid "ebook.delete.title"
 msgstr "Delete “{title}”?"
 
@@ -545,11 +525,6 @@ msgstr "Download"
 #: src/features/ebook/components/AddEbooksDialog.tsx:172
 msgid "upload.dropFiles"
 msgstr "Drop files here"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:248
-msgid "bulkEdit.description"
-msgstr "Each change applies to every selected book."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:165
@@ -668,7 +643,7 @@ msgid "catalog.tree.expandAll"
 msgstr "Expand all"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:259
+#: src/features/ebook/components/BulkEditDialog.tsx:257
 #: src/features/ebook/components/FilterConditions.tsx:135
 #: src/features/metadata/pages/FieldValuesPage.tsx:55
 msgid "common.field"
@@ -765,7 +740,7 @@ msgid "fields.global"
 msgstr "In all books"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:175
+#: src/features/metadata/components/EditFieldDialog.tsx:170
 msgid "field.visibility.global"
 msgstr "In all books"
 
@@ -964,11 +939,6 @@ msgid "field.values.empty"
 msgstr "No book has a value in this field."
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/DeleteFieldDialog.tsx:51
-msgid "field.delete.noValues"
-msgstr "No book has a value in this field. This cannot be undone."
-
-#. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookListPage.tsx:314
 msgid "catalog.noMatches"
 msgstr "No books match the search or filter."
@@ -1034,11 +1004,6 @@ msgid "common.ok"
 msgstr "OK"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:173
-msgid "ebook.edit.addCoverPage.description"
-msgstr "On save, the image is added before the first page of the PDF. From then on, the cover can only be replaced."
-
-#. js-lingui-explicit-id
 #: src/lib/validation.ts:130
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Only a select field has options"
@@ -1049,7 +1014,7 @@ msgid "fields.local"
 msgstr "Only where filled in"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:182
+#: src/features/metadata/components/EditFieldDialog.tsx:177
 msgid "field.visibility.local"
 msgstr "Only where filled in"
 
@@ -1064,8 +1029,8 @@ msgid "filter.operatorLabel"
 msgstr "Operator"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:150
-#: src/features/metadata/components/EditFieldDialog.tsx:196
+#: src/features/metadata/components/CreateFieldDialog.tsx:146
+#: src/features/metadata/components/EditFieldDialog.tsx:191
 msgid "field.options"
 msgstr "Options"
 
@@ -1103,11 +1068,6 @@ msgid "auth.password.mismatch"
 msgstr "Passwords do not match"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:154
-msgid "field.create.optionsHint"
-msgstr "Press Enter after each option."
-
-#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:20
 msgid "field.publisher"
 msgstr "Publisher"
@@ -1129,8 +1089,8 @@ msgid "chips.remove"
 msgstr "Remove {item}"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:305
-#: src/features/ebook/components/BulkEditDialog.tsx:309
+#: src/features/ebook/components/BulkEditDialog.tsx:303
+#: src/features/ebook/components/BulkEditDialog.tsx:307
 msgid "bulkEdit.removeChange"
 msgstr "Remove change"
 
@@ -1203,7 +1163,7 @@ msgstr "Reset password"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:231
+#: src/features/metadata/components/EditFieldDialog.tsx:221
 #: src/features/organization/components/CategoryDialog.tsx:207
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1411,24 +1371,9 @@ msgid "ebook.attach.nothingDiffers"
 msgstr "The file holds nothing that differs from the saved metadata."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:536
-msgid "ebook.attach.addCoverPage.description"
-msgstr "The image is added before the first page of the PDF. From then on, the cover can only be replaced."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:541
-msgid "ebook.attach.replaceFirstPage.description"
-msgstr "The image takes the place of the first page of the PDF."
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/AttachFileDialog.tsx:508
 msgid "ebook.attach.placement"
 msgstr "The saved cover goes into the PDF as"
-
-#. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:124
-msgid "field.create.typeHint"
-msgstr "The type cannot be changed later."
 
 #. js-lingui-explicit-id
 #: src/features/settings/components/ThemeMenu.tsx:27
@@ -1453,24 +1398,9 @@ msgid "auth.confirmEmail.alreadyConfirmed"
 msgstr "This address was already confirmed."
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:47
-msgid "common.cannotBeUndone"
-msgstr "This cannot be undone."
-
-#. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:31
 msgid "auth.confirmEmail.expired"
 msgstr "This link has expired"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/DeleteEbookDialog.tsx:41
-msgid "ebook.delete.description"
-msgstr "This removes the book and its file. This cannot be undone."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkDeleteDialog.tsx:104
-msgid "bulkDelete.description"
-msgstr "This removes the selected books and their files. This cannot be undone."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:17

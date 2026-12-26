@@ -159,6 +159,7 @@ export function ChangeCoverButton({
                             overlayStyles.dialog,
                             overlayStyles.dialogNarrow,
                         )}
+                        aria-describedby={undefined}
                     >
                         <AlertDialog.Title
                             className={overlayStyles.dialogTitle}
@@ -167,15 +168,6 @@ export function ChangeCoverButton({
                                 Add a cover page?
                             </Trans>
                         </AlertDialog.Title>
-                        <AlertDialog.Description
-                            className={overlayStyles.dialogDescription}
-                        >
-                            <Trans id="ebook.edit.addCoverPage.description">
-                                On save, the image is added before the first
-                                page of the PDF. From then on, the cover can
-                                only be replaced.
-                            </Trans>
-                        </AlertDialog.Description>
                         <div className={overlayStyles.dialogFooter}>
                             <AlertDialog.Cancel asChild>
                                 <Button variant="secondary">

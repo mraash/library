@@ -121,10 +121,6 @@ export function CreateFieldDialog({
                         <Field
                             id={`${formId}-type`}
                             label={t({ id: 'common.type', message: 'Type' })}
-                            hint={t({
-                                id: 'field.create.typeHint',
-                                message: 'The type cannot be changed later.',
-                            })}
                         >
                             <Controller
                                 control={control}
@@ -150,10 +146,6 @@ export function CreateFieldDialog({
                                 label={t({
                                     id: 'field.options',
                                     message: 'Options',
-                                })}
-                                hint={t({
-                                    id: 'field.create.optionsHint',
-                                    message: 'Press Enter after each option.',
                                 })}
                                 error={errors.options?.message}
                             >

@@ -29,11 +29,6 @@ export function CatalogEmptyState({
                         Your library is empty
                     </Trans>
                 </h2>
-                <p className={styles.text}>
-                    <Trans id="catalog.empty.text">
-                        Add books by uploading files.
-                    </Trans>
-                </p>
                 <div className={styles.actions}>
                     <Button leadingIcon="upload" onClick={onAdd}>
                         <Trans id="catalog.addEbooks">Add books</Trans>

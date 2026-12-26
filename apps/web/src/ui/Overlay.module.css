@@ -48,11 +48,6 @@
     line-height: 1.3;
 }
 
-.dialogDescription {
-    margin: 0;
-    color: var(--color-muted);
-}
-
 .dialogFooter {
     display: flex;
     align-items: center;

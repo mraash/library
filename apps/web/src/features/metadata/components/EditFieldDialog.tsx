@@ -156,11 +156,6 @@ function EditFieldForm({
                         id: 'field.visibility',
                         message: 'Visibility',
                     })}
-                    hint={t({
-                        id: 'field.visibility.hint',
-                        message:
-                            'A field can be shown in all books, or only in those where it has a value.',
-                    })}
                 >
                     <Controller
                         control={control}
@@ -194,11 +189,6 @@ function EditFieldForm({
                     <Field
                         id={optionsId}
                         label={t({ id: 'field.options', message: 'Options' })}
-                        hint={t({
-                            id: 'field.edit.optionsHint',
-                            message:
-                                'An option still chosen on a book cannot be removed.',
-                        })}
                         error={errors.options?.message}
                     >
                         <Controller

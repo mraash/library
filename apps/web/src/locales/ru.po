@@ -20,19 +20,19 @@ msgstr "{0, plural, one {# книга} few {# книги} many {# книг} othe
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkDeleteDialog.tsx:94
+#: src/features/ebook/components/BulkDeleteDialog.tsx:95
 msgid "bulkDelete.title"
 msgstr "{0, plural, one {Удалить # книгу?} few {Удалить # книги?} many {Удалить # книг?} other {Удалить # книги?}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: ids.length
-#: src/features/ebook/components/BulkEditDialog.tsx:230
+#: src/features/ebook/components/BulkEditDialog.tsx:233
 msgid "bulkEdit.title"
 msgstr "{0, plural, one {Изменить # книгу} few {Изменить # книги} many {Изменить # книг} other {Изменить # книги}}"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: field.name
-#: src/features/ebook/components/BulkEditDialog.tsx:322
+#: src/features/ebook/components/BulkEditDialog.tsx:320
 msgid "bulkEdit.valueLabel"
 msgstr "{0}: значение"
 
@@ -40,11 +40,6 @@ msgstr "{0}: значение"
 #: src/features/ebook/components/SelectionBar.tsx:50
 msgid "selection.count"
 msgstr "Выбрано: {count}"
-
-#. js-lingui-explicit-id
-#: src/features/metadata/components/DeleteFieldDialog.tsx:56
-msgid "field.delete.valuesRemoved"
-msgstr "{ebookCount, plural, one {Значение будет удалено из # книги. Это действие нельзя отменить.} few {Значение будет удалено из # книг. Это действие нельзя отменить.} many {Значение будет удалено из # книг. Это действие нельзя отменить.} other {Значение будет удалено из # книги. Это действие нельзя отменить.}}"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/BulkEditDialog.tsx:79
@@ -112,12 +107,7 @@ msgid "validation.contract.defaultFieldName"
 msgstr "Это имя уже занято стандартным полем"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:159
-msgid "field.visibility.hint"
-msgstr "Поле можно показывать во всех книгах или только в тех, где у него есть значение."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:187
+#: src/features/ebook/components/BulkEditDialog.tsx:190
 msgid "bulkEdit.error.fieldGone"
 msgstr "Одно из полей больше не существует"
 
@@ -144,7 +134,7 @@ msgid "bulkEdit.operation.add"
 msgstr "Добавить"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:166
+#: src/features/ebook/components/ChangeCoverButton.tsx:167
 msgid "ebook.edit.addCoverPage.title"
 msgstr "Добавить страницу обложки?"
 
@@ -155,15 +145,10 @@ msgstr "Добавить подкатегорию в «{name}»"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:133
-#: src/features/ebook/components/CatalogEmptyState.tsx:39
+#: src/features/ebook/components/CatalogEmptyState.tsx:34
 #: src/features/ebook/pages/EbookListPage.tsx:266
 msgid "catalog.addEbooks"
 msgstr "Добавить книги"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/CatalogEmptyState.tsx:33
-msgid "catalog.empty.text"
-msgstr "Добавьте книги, загрузив файлы."
 
 #. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:67
@@ -174,7 +159,7 @@ msgid "categories.add"
 msgstr "Добавить категорию"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:352
+#: src/features/ebook/components/BulkEditDialog.tsx:350
 msgid "bulkEdit.addChange"
 msgstr "Добавить изменение"
 
@@ -197,7 +182,7 @@ msgstr "Добавьте описание"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddFieldMenu.tsx:31
 #: src/features/metadata/components/CreateFieldDialog.tsx:104
-#: src/features/metadata/components/CreateFieldDialog.tsx:193
+#: src/features/metadata/components/CreateFieldDialog.tsx:185
 #: src/features/metadata/pages/FieldListPage.tsx:172
 #: src/features/metadata/pages/FieldListPage.tsx:178
 msgid "fields.add"
@@ -247,12 +232,7 @@ msgid "ebook.edit.yearPlaceholder"
 msgstr "Добавьте год"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:197
-msgid "field.edit.optionsHint"
-msgstr "Вариант, выбранный хотя бы у одной книги, удалить нельзя."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:372
+#: src/features/ebook/components/BulkEditDialog.tsx:370
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:110
 #: src/features/ebook/components/CatalogToolbar.tsx:246
 msgid "common.apply"
@@ -325,20 +305,20 @@ msgstr "Книги с полем «{fieldName}»"
 #. js-lingui-explicit-id
 #: src/features/account/PasswordDialog.tsx:327
 #: src/features/ebook/components/AttachFileDialog.tsx:388
-#: src/features/ebook/components/BulkDeleteDialog.tsx:117
-#: src/features/ebook/components/BulkEditDialog.tsx:363
+#: src/features/ebook/components/BulkDeleteDialog.tsx:110
+#: src/features/ebook/components/BulkEditDialog.tsx:361
 #: src/features/ebook/components/CatalogToolbar.tsx:238
-#: src/features/ebook/components/ChangeCoverButton.tsx:182
-#: src/features/ebook/components/DeleteEbookDialog.tsx:49
+#: src/features/ebook/components/ChangeCoverButton.tsx:174
+#: src/features/ebook/components/DeleteEbookDialog.tsx:42
 #: src/features/ebook/pages/EbookCreatePage.tsx:99
 #: src/features/ebook/pages/EbookCreatePage.tsx:120
 #: src/features/ebook/pages/EbookEditPage.tsx:130
 #: src/features/ebook/pages/EbookEditPage.tsx:151
-#: src/features/metadata/components/CreateFieldDialog.tsx:185
-#: src/features/metadata/components/DeleteFieldDialog.tsx:67
-#: src/features/metadata/components/EditFieldDialog.tsx:227
+#: src/features/metadata/components/CreateFieldDialog.tsx:177
+#: src/features/metadata/components/DeleteFieldDialog.tsx:50
+#: src/features/metadata/components/EditFieldDialog.tsx:217
 #: src/features/organization/components/CategoryDialog.tsx:202
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:54
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:48
 #: src/features/organization/components/StatusDialog.tsx:131
 msgid "common.cancel"
 msgstr "Отмена"
@@ -355,7 +335,7 @@ msgid "field.category"
 msgstr "Категория"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:283
+#: src/features/ebook/components/BulkEditDialog.tsx:281
 msgid "bulkEdit.operationLabel"
 msgstr "Изменение"
 
@@ -376,7 +356,7 @@ msgid "auth.checkEmail.title"
 msgstr "Проверьте почту"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:191
+#: src/features/ebook/components/ChangeCoverButton.tsx:183
 msgid "ebook.edit.chooseImage"
 msgstr "Выбрать изображение"
 
@@ -395,7 +375,7 @@ msgstr "Очистить всё"
 #: src/features/ebook/components/AddEbooksDialog.tsx:141
 #: src/features/ebook/components/AttachFileDialog.tsx:95
 #: src/features/ebook/components/AttachFileDialog.tsx:170
-#: src/features/ebook/components/BulkEditDialog.tsx:243
+#: src/features/ebook/components/BulkEditDialog.tsx:246
 #: src/features/ebook/components/CatalogOptionsSheet.tsx:85
 #: src/features/metadata/components/FieldEbooksDialog.tsx:55
 #: src/features/notifications/NotificationHost.tsx:121
@@ -439,7 +419,7 @@ msgstr "Обложка из файла"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/AddEbooksDialog.tsx:223
-#: src/features/ebook/components/CatalogEmptyState.tsx:46
+#: src/features/ebook/components/CatalogEmptyState.tsx:41
 msgid "catalog.createEmptyEbook"
 msgstr "Создать пустую книгу"
 
@@ -474,13 +454,13 @@ msgid "statuses.default"
 msgstr "Статус по умолчанию"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkDeleteDialog.tsx:128
-#: src/features/ebook/components/DeleteEbookDialog.tsx:54
+#: src/features/ebook/components/BulkDeleteDialog.tsx:121
+#: src/features/ebook/components/DeleteEbookDialog.tsx:47
 #: src/features/ebook/components/SelectionBar.tsx:81
 #: src/features/ebook/pages/EbookDetailPage.tsx:292
-#: src/features/metadata/components/DeleteFieldDialog.tsx:79
+#: src/features/metadata/components/DeleteFieldDialog.tsx:62
 #: src/features/metadata/pages/FieldListPage.tsx:380
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:59
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:53
 #: src/features/organization/pages/CategoriesPage.tsx:258
 #: src/features/organization/pages/StatusesPage.tsx:191
 msgid "common.delete"
@@ -492,12 +472,12 @@ msgid "field.delete.title"
 msgstr "Удалить «{fieldName}»?"
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:40
+#: src/features/organization/components/ConfirmDeleteDialog.tsx:41
 msgid "organization.delete.title"
 msgstr "Удалить «{name}»?"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/DeleteEbookDialog.tsx:34
+#: src/features/ebook/components/DeleteEbookDialog.tsx:35
 msgid "ebook.delete.title"
 msgstr "Удалить «{title}»?"
 
@@ -545,11 +525,6 @@ msgstr "Скачать"
 #: src/features/ebook/components/AddEbooksDialog.tsx:172
 msgid "upload.dropFiles"
 msgstr "Перетащите файлы сюда"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:248
-msgid "bulkEdit.description"
-msgstr "Каждое изменение применяется ко всем выбранным книгам."
 
 #. js-lingui-explicit-id
 #: src/lib/validation.ts:165
@@ -668,7 +643,7 @@ msgid "catalog.tree.expandAll"
 msgstr "Развернуть всё"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:259
+#: src/features/ebook/components/BulkEditDialog.tsx:257
 #: src/features/ebook/components/FilterConditions.tsx:135
 #: src/features/metadata/pages/FieldValuesPage.tsx:55
 msgid "common.field"
@@ -765,7 +740,7 @@ msgid "fields.global"
 msgstr "Во всех книгах"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:175
+#: src/features/metadata/components/EditFieldDialog.tsx:170
 msgid "field.visibility.global"
 msgstr "Во всех книгах"
 
@@ -964,11 +939,6 @@ msgid "field.values.empty"
 msgstr "Ни у одной книги нет значения в этом поле."
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/DeleteFieldDialog.tsx:51
-msgid "field.delete.noValues"
-msgstr "Ни у одной книги нет значения в этом поле. Это действие нельзя отменить."
-
-#. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookListPage.tsx:314
 msgid "catalog.noMatches"
 msgstr "Нет книг, соответствующих поиску или фильтру."
@@ -1034,11 +1004,6 @@ msgid "common.ok"
 msgstr "ОК"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/ChangeCoverButton.tsx:173
-msgid "ebook.edit.addCoverPage.description"
-msgstr "При сохранении изображение добавляется перед первой страницей PDF. После этого обложку можно только заменить."
-
-#. js-lingui-explicit-id
 #: src/lib/validation.ts:130
 msgid "validation.contract.optionsOnlyForSelect"
 msgstr "Варианты есть только у поля выбора"
@@ -1049,7 +1014,7 @@ msgid "fields.local"
 msgstr "Только где заполнено"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/EditFieldDialog.tsx:182
+#: src/features/metadata/components/EditFieldDialog.tsx:177
 msgid "field.visibility.local"
 msgstr "Только где заполнено"
 
@@ -1064,8 +1029,8 @@ msgid "filter.operatorLabel"
 msgstr "Оператор"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:150
-#: src/features/metadata/components/EditFieldDialog.tsx:196
+#: src/features/metadata/components/CreateFieldDialog.tsx:146
+#: src/features/metadata/components/EditFieldDialog.tsx:191
 msgid "field.options"
 msgstr "Варианты"
 
@@ -1103,11 +1068,6 @@ msgid "auth.password.mismatch"
 msgstr "Пароли не совпадают"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:154
-msgid "field.create.optionsHint"
-msgstr "Нажимайте Enter после каждого варианта."
-
-#. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:20
 msgid "field.publisher"
 msgstr "Издатель"
@@ -1129,8 +1089,8 @@ msgid "chips.remove"
 msgstr "Удалить «{item}»"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/BulkEditDialog.tsx:305
-#: src/features/ebook/components/BulkEditDialog.tsx:309
+#: src/features/ebook/components/BulkEditDialog.tsx:303
+#: src/features/ebook/components/BulkEditDialog.tsx:307
 msgid "bulkEdit.removeChange"
 msgstr "Удалить изменение"
 
@@ -1203,7 +1163,7 @@ msgstr "Сброс пароля"
 #. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
-#: src/features/metadata/components/EditFieldDialog.tsx:231
+#: src/features/metadata/components/EditFieldDialog.tsx:221
 #: src/features/organization/components/CategoryDialog.tsx:207
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1411,24 +1371,9 @@ msgid "ebook.attach.nothingDiffers"
 msgstr "В файле нет ничего, что отличалось бы от сохранённых метаданных."
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:536
-msgid "ebook.attach.addCoverPage.description"
-msgstr "Изображение добавляется перед первой страницей PDF. После этого обложку можно только заменить."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/AttachFileDialog.tsx:541
-msgid "ebook.attach.replaceFirstPage.description"
-msgstr "Изображение заменяет первую страницу PDF."
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/AttachFileDialog.tsx:508
 msgid "ebook.attach.placement"
 msgstr "Сохранённая обложка попадёт в PDF как"
-
-#. js-lingui-explicit-id
-#: src/features/metadata/components/CreateFieldDialog.tsx:124
-msgid "field.create.typeHint"
-msgstr "Тип нельзя будет изменить позже."
 
 #. js-lingui-explicit-id
 #: src/features/settings/components/ThemeMenu.tsx:27
@@ -1453,24 +1398,9 @@ msgid "auth.confirmEmail.alreadyConfirmed"
 msgstr "Этот адрес уже был подтверждён."
 
 #. js-lingui-explicit-id
-#: src/features/organization/components/ConfirmDeleteDialog.tsx:47
-msgid "common.cannotBeUndone"
-msgstr "Это действие нельзя отменить."
-
-#. js-lingui-explicit-id
 #: src/features/auth/pages/ConfirmEmailPage.tsx:31
 msgid "auth.confirmEmail.expired"
 msgstr "Срок действия этой ссылки истёк"
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/DeleteEbookDialog.tsx:41
-msgid "ebook.delete.description"
-msgstr "Книга и её файл будут удалены. Это действие нельзя отменить."
-
-#. js-lingui-explicit-id
-#: src/features/ebook/components/BulkDeleteDialog.tsx:104
-msgid "bulkDelete.description"
-msgstr "Выбранные книги и их файлы будут удалены. Это действие нельзя отменить."
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:17
