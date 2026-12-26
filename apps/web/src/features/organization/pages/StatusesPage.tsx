@@ -17,6 +17,7 @@ import responsiveStyles from '../../../ui/Responsive.module.css';
 import { Select } from '../../../ui/Select';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
+import { BackToFields } from '../../metadata/components/BackToFields';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
 import { OrganizationFieldActions } from '../components/OrganizationFieldActions';
 import {
@@ -66,7 +67,8 @@ export function StatusesPage(): ReactElement {
 
     return (
         <>
-            <PageHeader withMenu>
+            <PageHeader>
+                <BackToFields />
                 <PageTitle>
                     <Trans id="field.status">Status</Trans>
                 </PageTitle>

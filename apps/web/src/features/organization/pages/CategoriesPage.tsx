@@ -14,6 +14,7 @@ import { toFormError } from '../../../lib/forms';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import { sessionStore } from '../../auth/session.store';
+import { BackToFields } from '../../metadata/components/BackToFields';
 import { flattenTree, hasChildren } from '../category-tree';
 import {
     CategoryDialog,
@@ -58,7 +59,8 @@ export function CategoriesPage(): ReactElement {
 
     return (
         <>
-            <PageHeader withMenu>
+            <PageHeader>
+                <BackToFields />
                 <PageTitle>
                     <Trans id="nav.categories">Categories</Trans>
                 </PageTitle>

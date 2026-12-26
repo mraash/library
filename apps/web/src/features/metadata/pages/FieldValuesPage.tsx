@@ -5,7 +5,7 @@ import {
 } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams } from '@tanstack/react-router';
+import { useParams } from '@tanstack/react-router';
 import { type ReactElement, useState } from 'react';
 
 import {
@@ -13,12 +13,11 @@ import {
     PageHeaderSpacer,
     PageTitle,
 } from '../../../layout/PageHeader';
-import { useBackLinkClick } from '../../../lib/use-history-back';
-import { Button, ButtonContent } from '../../../ui/Button';
-import { buttonClassName } from '../../../ui/button-look';
+import { Button } from '../../../ui/Button';
 import { Table, type TableColumn } from '../../../ui/Table';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
+import { BackToFields } from '../components/BackToFields';
 import { EditValueDialog } from '../components/EditValueDialog';
 import { FieldActions } from '../components/FieldActions';
 import { formatListedValue, isCountedIn } from '../field-values';
@@ -34,7 +33,6 @@ export function FieldValuesPage(): ReactElement {
     const { fieldKey: key } = useParams({ from: '/app/fields/$fieldKey' });
     const fields = useMetadataFields();
     const { t } = useLingui();
-    const backLinkClick = useBackLinkClick();
     const [actionError, setActionError] = useState<string | null>(null);
     const field = fields.data?.find((candidate) => candidate.key === key);
 
@@ -49,24 +47,7 @@ export function FieldValuesPage(): ReactElement {
     return (
         <>
             <PageHeader>
-                {/* Reached from the field list, so going back returns there. */}
-                <Link
-                    to="/fields"
-                    replace
-                    onClick={backLinkClick}
-                    aria-label={t({
-                        id: 'fields.back',
-                        message: 'Back to fields',
-                    })}
-                    title={t({ id: 'fields.back', message: 'Back to fields' })}
-                    className={buttonClassName({
-                        variant: 'ghost',
-                        iconOnly: true,
-                        leadingIcon: 'arrow_back',
-                    })}
-                >
-                    <ButtonContent leadingIcon="arrow_back" />
-                </Link>
+                <BackToFields />
                 <PageTitle>
                     {field?.name ?? t({ id: 'common.field', message: 'Field' })}
                 </PageTitle>
