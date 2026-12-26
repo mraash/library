@@ -1,6 +1,13 @@
 import { EbookFormat } from '@coorpus/prisma-client';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { degrees, PDFDict, PDFDocument, PDFHexString, PDFName } from 'pdf-lib';
+import {
+    degrees,
+    PDFDict,
+    PDFDocument,
+    PDFHexString,
+    PDFName,
+    PDFStream,
+} from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 
 import { EpubMetadataHandler } from '../src/features/metadata/file-metadata/epub-metadata';
@@ -486,17 +493,208 @@ describe('PDF metadata', () => {
         });
     });
 
-    it('writes what a PDF can hold and reads it back', async () => {
+    it('writes every field and reads the same values', async () => {
         const written = await handler.write(await pdf(), EDITED);
 
         expect(await handler.read(written)).toEqual({
-            ...EMPTY_FILE_METADATA,
-            title: EDITED.title,
-            authors: EDITED.authors,
-            language: EDITED.language,
-            description: EDITED.description,
-            tags: EDITED.tags,
+            ...EDITED,
             custom: [{ name: 'Edition', value: 'Revised' }],
+        });
+    });
+
+    it('removes the fields that have no value', async () => {
+        const full = await handler.write(await pdf(), EDITED);
+        const written = await handler.write(full, {
+            ...EMPTY_FILE_METADATA,
+            custom: [{ name: 'Edition', value: null }],
+        });
+
+        expect(await handler.read(written)).toEqual(EMPTY_FILE_METADATA);
+    });
+
+    it('keeps the number of a series without a name', async () => {
+        const metadata = { ...EMPTY_FILE_METADATA, seriesNumber: 1.5 };
+
+        expect(
+            await handler.read(await handler.write(await pdf(), metadata)),
+        ).toEqual({ ...metadata, custom: [{ name: 'Shelf', value: 'B2' }] });
+    });
+
+    it('takes over fields named in another letter case', async () => {
+        const document = await PDFDocument.load(await pdf());
+        const info = document.context.lookup(
+            document.context.trailerInfo.Info,
+            PDFDict,
+        );
+
+        info.set(PDFName.of('publisher'), PDFHexString.fromText('Loeb'));
+        info.set(PDFName.of('isbn'), PDFHexString.fromText('978-0140447804'));
+
+        const source = Buffer.from(await document.save());
+
+        expect(await handler.read(source)).toMatchObject({
+            publisher: 'Loeb',
+            isbn: '9780140447804',
+            custom: [{ name: 'Shelf', value: 'B2' }],
+        });
+        expect(
+            await handler.read(
+                await handler.write(source, { ...EDITED, publisher: null }),
+            ),
+        ).toMatchObject({ publisher: null, isbn: EDITED.isbn });
+    });
+
+    /** The document with an XMP packet, compressed or as it is. */
+    async function withXmp(
+        source: Buffer,
+        xmp: string,
+        compressed = false,
+    ): Promise<Buffer> {
+        const document = await PDFDocument.load(source);
+        const { context } = document;
+        const dictionary = { Type: 'Metadata', Subtype: 'XML' };
+        const bytes = Buffer.from(xmp, 'utf8');
+
+        document.catalog.set(
+            PDFName.of('Metadata'),
+            context.register(
+                compressed
+                    ? context.flateStream(bytes, dictionary)
+                    : context.stream(bytes, dictionary),
+            ),
+        );
+
+        return Buffer.from(await document.save());
+    }
+
+    async function emptyPdf(): Promise<Buffer> {
+        const document = await PDFDocument.create({ updateMetadata: false });
+
+        document.addPage();
+
+        return Buffer.from(await document.save());
+    }
+
+    const XMP = `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">
+   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">Summa &amp; more</rdf:li></rdf:Alt></dc:title>
+   <dc:creator><rdf:Seq><rdf:li>Thomas Aquinas</rdf:li><rdf:li>Laurence Shapcote</rdf:li></rdf:Seq></dc:creator>
+   <dc:language><rdf:Bag><rdf:li>la</rdf:li></rdf:Bag></dc:language>
+   <dc:publisher><rdf:Bag><rdf:li>Aquinas Institute</rdf:li></rdf:Bag></dc:publisher>
+   <dc:date><rdf:Seq><rdf:li>2012-05-01</rdf:li></rdf:Seq></dc:date>
+   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">Prima pars.</rdf:li></rdf:Alt></dc:description>
+   <dc:subject><rdf:Bag><rdf:li>theology</rdf:li><rdf:li>latin</rdf:li></rdf:Bag></dc:subject>
+  </rdf:Description>
+  <rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpidq="http://ns.adobe.com/xmp/Identifier/qual/1.0/" xmlns:calibre="http://calibre-ebook.com/xmp-namespace" xmlns:calibreSI="http://calibre-ebook.com/xmp-namespace-series-index">
+   <xmp:Identifier><rdf:Bag>
+    <rdf:li rdf:parseType="Resource"><xmpidq:Scheme>goodreads</xmpidq:Scheme><rdf:value>1234567890</rdf:value></rdf:li>
+    <rdf:li rdf:parseType="Resource"><xmpidq:Scheme>isbn</xmpidq:Scheme><rdf:value>9781623400064</rdf:value></rdf:li>
+   </rdf:Bag></xmp:Identifier>
+   <calibre:series rdf:parseType="Resource"><rdf:value>Opera omnia</rdf:value><calibreSI:series_index>13.00</calibreSI:series_index></calibre:series>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>`;
+
+    it.each([false, true])(
+        'reads the fields Info lacks from XMP (compressed: %s)',
+        async (compressed) => {
+            const source = await withXmp(await emptyPdf(), XMP, compressed);
+
+            expect(await handler.read(source)).toEqual({
+                title: 'Summa & more',
+                authors: ['Thomas Aquinas', 'Laurence Shapcote'],
+                language: 'la',
+                publisher: 'Aquinas Institute',
+                year: 2012,
+                isbn: '9781623400064',
+                series: 'Opera omnia',
+                seriesNumber: 13,
+                description: 'Prima pars.',
+                tags: ['theology', 'latin'],
+                custom: [],
+            });
+        },
+    );
+
+    it('reads XMP values written as attributes', async () => {
+        const source = await withXmp(
+            await emptyPdf(),
+            `<x:xmpmeta xmlns:x="adobe:ns:meta/">
+              <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+               <rdf:Description xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+                xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/"
+                pdf:Keywords="theology, latin" prism:isbn="978-1-62340-006-4"/>
+              </rdf:RDF>
+             </x:xmpmeta>`,
+        );
+
+        expect(await handler.read(source)).toEqual({
+            ...EMPTY_FILE_METADATA,
+            isbn: '9781623400064',
+            tags: ['theology', 'latin'],
+        });
+    });
+
+    it('takes no year from the date the file was made', async () => {
+        const source = await withXmp(
+            await emptyPdf(),
+            `<x:xmpmeta xmlns:x="adobe:ns:meta/">
+              <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+               <rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/"
+                xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+                xmp:CreateDate="2026-07-19T11:48:34-04:00">
+                <dc:date><rdf:Seq><rdf:li>2026-07-19T11:48:34-04:00</rdf:li></rdf:Seq></dc:date>
+               </rdf:Description>
+              </rdf:RDF>
+             </x:xmpmeta>`,
+        );
+
+        expect(await handler.read(source)).toEqual(EMPTY_FILE_METADATA);
+    });
+
+    it('prefers Info to XMP', async () => {
+        expect(await handler.read(await withXmp(await pdf(), XMP))).toEqual({
+            title: 'De consolatione',
+            authors: ['Boethius', 'Watts'],
+            language: 'la',
+            publisher: 'Aquinas Institute',
+            year: 2012,
+            isbn: '9781623400064',
+            series: 'Opera omnia',
+            seriesNumber: 13,
+            description: 'Written in prison.',
+            tags: ['philosophy', 'latin'],
+            custom: [{ name: 'Shelf', value: 'B2' }],
+        });
+    });
+
+    it('reads Info when XMP is broken', async () => {
+        const source = await withXmp(await pdf(), '<x:xmpmeta <<< &&&');
+
+        expect(await handler.read(source)).toEqual(
+            await handler.read(await pdf()),
+        );
+    });
+
+    it('removes XMP when it writes', async () => {
+        const written = await handler.write(
+            await withXmp(await pdf(), XMP),
+            EMPTY_FILE_METADATA,
+        );
+        const document = await PDFDocument.load(written);
+
+        expect(document.catalog.has(PDFName.of('Metadata'))).toBe(false);
+        expect(
+            document.context
+                .enumerateIndirectObjects()
+                .filter(([, object]) => object instanceof PDFStream),
+        ).toHaveLength(0);
+        expect(await handler.read(written)).toEqual({
+            ...EMPTY_FILE_METADATA,
+            custom: [{ name: 'Shelf', value: 'B2' }],
         });
     });
 

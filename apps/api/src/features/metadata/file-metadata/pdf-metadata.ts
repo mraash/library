@@ -1,5 +1,6 @@
 import type { CoverPlacement } from '@coorpus/rest-contract';
 import {
+    decodePDFRawStream,
     PDFDict,
     PDFDocument,
     PDFHexString,
@@ -7,6 +8,8 @@ import {
     PDFName,
     type PDFObject,
     type PDFPage,
+    PDFRawStream,
+    PDFRef,
     PDFString,
 } from 'pdf-lib';
 
@@ -18,14 +21,36 @@ import {
 } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import { renderFirstPage } from './pdf-cover';
+import { readXmp } from './pdf-xmp';
 
 const TITLE = 'Title';
 const AUTHOR = 'Author';
 const SUBJECT = 'Subject';
 const KEYWORDS = 'Keywords';
-const LANGUAGE = 'Lang';
 
-/** Info entries the PDF format defines; any other entry is a custom field. */
+/**
+ * Info entries of the application's own, as the format defines none for
+ * these fields. They are named as the fields are, and no custom field can
+ * have the name of a default one.
+ */
+const PUBLISHER = 'Publisher';
+const YEAR = 'Year';
+const ISBN = 'ISBN';
+const SERIES = 'Series';
+const SERIES_NUMBER = 'Series number';
+const OWN_INFO_KEYS: readonly string[] = [
+    PUBLISHER,
+    YEAR,
+    ISBN,
+    SERIES,
+    SERIES_NUMBER,
+];
+
+/** Entries of the document catalog. */
+const LANGUAGE = 'Lang';
+const XMP = 'Metadata';
+
+/** Info entries the PDF format defines, which are never custom fields. */
 const STANDARD_INFO_KEYS: readonly string[] = [
     TITLE,
     AUTHOR,
@@ -42,10 +67,11 @@ const STANDARD_INFO_KEYS: readonly string[] = [
 const AUTHOR_SEPARATOR = '; ';
 
 /**
- * PDF: the document information dictionary (title, author, subject as the
- * description, keywords as tags, custom entries) and the catalog's language.
- * The format has no place for the publisher, year, ISBN or series. An
- * encrypted document is neither read nor changed.
+ * PDF: the document information dictionary (Info) holds every field but the
+ * language, which has its place in the catalog. A PDF may describe itself a
+ * second time, in an XMP packet. Fields that Info lacks are read from it,
+ * and writing removes it, so that the file never holds two versions of its
+ * metadata. An encrypted document is neither read nor changed.
  */
 export class PdfMetadataHandler implements FileMetadataHandler {
     public async read(data: Buffer): Promise<FileMetadata> {
@@ -55,28 +81,7 @@ export class PdfMetadataHandler implements FileMetadataHandler {
             return EMPTY_FILE_METADATA;
         }
 
-        const info = infoDictOf(document);
-
-        return normalizeFileMetadata({
-            title: document.getTitle() ?? null,
-            authors: (document.getAuthor() ?? '').split(/[;&]/),
-            language: textOf(document.catalog.get(PDFName.of(LANGUAGE))),
-            description: document.getSubject() ?? null,
-            tags: splitKeywords(document.getKeywords() ?? ''),
-            custom:
-                info === null
-                    ? []
-                    : info
-                          .entries()
-                          .map(([key, value]) => ({
-                              name: key.decodeText(),
-                              value: textOf(value) ?? '',
-                          }))
-                          .filter(
-                              (entry) =>
-                                  !STANDARD_INFO_KEYS.includes(entry.name),
-                          ),
-        });
+        return withMissingFrom(readInfo(document), readXmpOf(document));
     }
 
     public async write(data: Buffer, metadata: FileMetadata): Promise<Buffer> {
@@ -103,6 +108,23 @@ export class PdfMetadataHandler implements FileMetadataHandler {
             metadata.tags.length === 0 ? null : metadata.tags.join(', '),
         );
 
+        // Another program may have written these in another letter case.
+        for (const key of info.keys()) {
+            if (ownInfoKeyOf(key) !== null) {
+                info.delete(key);
+            }
+        }
+
+        setOrDelete(info, PUBLISHER, metadata.publisher);
+        setOrDelete(info, YEAR, metadata.year?.toString() ?? null);
+        setOrDelete(info, ISBN, metadata.isbn);
+        setOrDelete(info, SERIES, metadata.series);
+        setOrDelete(
+            info,
+            SERIES_NUMBER,
+            metadata.seriesNumber?.toString() ?? null,
+        );
+
         for (const field of metadata.custom) {
             if (!STANDARD_INFO_KEYS.includes(field.name)) {
                 setOrDelete(info, field.name, field.value);
@@ -110,6 +132,7 @@ export class PdfMetadataHandler implements FileMetadataHandler {
         }
 
         setOrDelete(document.catalog, LANGUAGE, metadata.language);
+        removeXmp(document);
 
         return Buffer.from(await document.save());
     }
@@ -152,6 +175,102 @@ export class PdfMetadataHandler implements FileMetadataHandler {
             .drawImage(image, { x: 0, y: 0, width, height });
 
         return Buffer.from(await document.save());
+    }
+}
+
+function readInfo(document: PDFDocument): FileMetadata {
+    const entries = infoDictOf(document)?.entries() ?? [];
+    const own = new Map<string, string>();
+    const custom: { name: string; value: string }[] = [];
+
+    for (const [key, object] of entries) {
+        const name = key.decodeText();
+        const ownKey = ownInfoKeyOf(key);
+        const value = textOf(object) ?? '';
+
+        if (ownKey !== null) {
+            own.set(ownKey, value);
+        } else if (!STANDARD_INFO_KEYS.includes(name)) {
+            custom.push({ name, value });
+        }
+    }
+
+    const isbn = own.get(ISBN);
+
+    return normalizeFileMetadata({
+        title: document.getTitle() ?? null,
+        authors: (document.getAuthor() ?? '').split(/[;&]/),
+        language: textOf(document.catalog.get(PDFName.of(LANGUAGE))),
+        publisher: own.get(PUBLISHER) ?? null,
+        date: own.get(YEAR) ?? null,
+        isbnCandidates: isbn === undefined ? [] : [isbn],
+        series: own.get(SERIES) ?? null,
+        seriesNumber: own.get(SERIES_NUMBER) ?? null,
+        description: document.getSubject() ?? null,
+        tags: splitKeywords(document.getKeywords() ?? ''),
+        custom,
+    });
+}
+
+/** The application's own Info key that this one is, ignoring case. */
+function ownInfoKeyOf(key: PDFName): string | null {
+    const name = key.decodeText().toLowerCase();
+
+    return OWN_INFO_KEYS.find((own) => own.toLowerCase() === name) ?? null;
+}
+
+/** An XMP packet that cannot be read is as good as none: Info still counts. */
+function readXmpOf(document: PDFDocument): FileMetadata {
+    try {
+        const stream = document.catalog.lookup(PDFName.of(XMP));
+
+        return stream instanceof PDFRawStream
+            ? readXmp(
+                  Buffer.from(decodePDFRawStream(stream).decode()).toString(
+                      'utf8',
+                  ),
+              )
+            : EMPTY_FILE_METADATA;
+    } catch {
+        return EMPTY_FILE_METADATA;
+    }
+}
+
+/** The metadata, its empty default fields filled from the other one. */
+function withMissingFrom(
+    metadata: FileMetadata,
+    other: FileMetadata,
+): FileMetadata {
+    // The number belongs to the series it is read with.
+    const { series, seriesNumber } =
+        metadata.series === null && metadata.seriesNumber === null
+            ? other
+            : metadata;
+
+    return {
+        title: metadata.title ?? other.title,
+        authors: metadata.authors.length > 0 ? metadata.authors : other.authors,
+        language: metadata.language ?? other.language,
+        publisher: metadata.publisher ?? other.publisher,
+        year: metadata.year ?? other.year,
+        isbn: metadata.isbn ?? other.isbn,
+        series,
+        seriesNumber,
+        description: metadata.description ?? other.description,
+        tags: metadata.tags.length > 0 ? metadata.tags : other.tags,
+        custom: metadata.custom,
+    };
+}
+
+/** Removes the document's XMP packet; those of its images stay. */
+function removeXmp(document: PDFDocument): void {
+    const key = PDFName.of(XMP);
+    const reference = document.catalog.get(key);
+
+    document.catalog.delete(key);
+
+    if (reference instanceof PDFRef) {
+        document.context.delete(reference);
     }
 }
 
