@@ -1,10 +1,5 @@
-import {
-    isOrganizationFieldKey,
-    type MetadataField,
-    type OrganizationFieldKey,
-} from '@coorpus/rest-contract';
+import type { MetadataField } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { Button } from '../../../ui/Button';
@@ -13,13 +8,8 @@ import { Table, type TableColumn, type TableGroup } from '../../../ui/Table';
 import { EbookCount } from '../../ebook/components/EbookCount';
 import { fieldTypeName } from '../field-values';
 import type { ListedField } from '../listed-field';
+import { FieldLink } from './FieldLink';
 import styles from './FieldTable.module.css';
-
-/** Where the values of an organization field are managed. */
-const ORGANIZATION_FIELD_PAGES = {
-    category: '/categories',
-    status: '/statuses',
-} as const satisfies Readonly<Record<OrganizationFieldKey, string>>;
 
 interface FieldTableProps {
     readonly globalFields: readonly ListedField[];
@@ -114,34 +104,16 @@ interface FieldProps {
     readonly field: ListedField;
 }
 
-/**
- * Opens the field's values, or the category's or status's own page. Long text
- * has no distinct values to browse, so its name is no link.
- */
+/** Long text has no distinct values to browse, so its name is no link. */
 function FieldName({ field }: FieldProps): ReactElement {
-    if (isOrganizationFieldKey(field.key)) {
-        return (
-            <Link
-                to={ORGANIZATION_FIELD_PAGES[field.key]}
-                className={styles.link}
-            >
-                {field.name}
-            </Link>
-        );
-    }
-
     if (field.type === 'longText') {
         return <>{field.name}</>;
     }
 
     return (
-        <Link
-            to="/fields/$fieldKey"
-            params={{ fieldKey: field.key }}
-            className={styles.link}
-        >
+        <FieldLink fieldKey={field.key} className={styles.link}>
             {field.name}
-        </Link>
+        </FieldLink>
     );
 }
 

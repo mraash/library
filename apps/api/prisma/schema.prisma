@@ -25,6 +25,11 @@ model User {
   /// The status a new e-book gets; null gives it none.
   defaultStatusId String? @unique @map("default_status_id") @db.Uuid
 
+  /// Keys of the pinned fields, in the order they are shown. A default field
+  /// has no row to refer to, so these are not foreign keys: deleting a custom
+  /// field removes its key from here.
+  pinnedFields String[] @default(["category", "status", "authors"]) @map("pinned_fields")
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

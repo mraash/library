@@ -13,6 +13,7 @@ export * from './metadata/field.schema.js';
 export * from './metadata/metadata-field.request.schema.js';
 export * from './metadata/metadata-field.response.schema.js';
 export * from './metadata/metadata-field.schema.js';
+export * from './metadata/pinned-field.schema.js';
 export * from './organization/category.request.schema.js';
 export * from './organization/category.response.schema.js';
 export * from './organization/category.schema.js';

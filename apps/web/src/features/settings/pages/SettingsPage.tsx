@@ -4,14 +4,15 @@ import type { ReactElement, ReactNode } from 'react';
 import { PageHeader, PageTitle } from '../../../layout/PageHeader';
 import { Segmented } from '../../../ui/Segmented';
 import { LanguageSelect } from '../components/LanguageSelect';
+import { SidebarFields } from '../components/SidebarFields';
 import { StorageUsage } from '../components/StorageUsage';
 import { useSettings } from '../settings.context';
 import { useThemeOptions } from '../use-theme-options';
 import styles from './SettingsPage.module.css';
 
 /**
- * E-09: the theme and the interface language, both kept on this device, and
- * the storage the user's files take up.
+ * E-09: the theme and the interface language, both kept on this device, the
+ * fields pinned in the sidebar, and the storage the user's files take up.
  */
 export function SettingsPage(): ReactElement {
     const { t } = useLingui();
@@ -43,6 +44,14 @@ export function SettingsPage(): ReactElement {
                     title={t({ id: 'common.language', message: 'Language' })}
                 >
                     <LanguageSelect className={styles.languageSelect} />
+                </Section>
+                <Section
+                    title={t({
+                        id: 'settings.sidebar.title',
+                        message: 'Sidebar pinned fields',
+                    })}
+                >
+                    <SidebarFields />
                 </Section>
                 <Section
                     title={t({

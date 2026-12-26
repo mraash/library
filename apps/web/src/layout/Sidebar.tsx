@@ -2,6 +2,17 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link, useRouterState } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
+import { FieldLink } from '../features/metadata/components/FieldLink';
+import {
+    useMetadataFields,
+    usePinnedFieldKeys,
+} from '../features/metadata/metadata.queries';
+import {
+    isFieldPage,
+    ORGANIZATION_FIELD_PAGES,
+    pinnableFields,
+    pinnedFields,
+} from '../features/metadata/pinned-fields';
 import { classNames } from '../lib/class-names';
 import { BookcaseIcon } from '../ui/BookcaseIcon';
 import { Icon, type IconName } from '../ui/Icon';
@@ -21,10 +32,17 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
     });
     const inCatalog = pathname === '/' || pathname.startsWith('/ebooks/');
     const inAccount = pathname === '/account';
-    const inAuthors = pathname === '/fields/authors';
-    const inFields = pathname.startsWith('/fields') && !inAuthors;
-    const inCategories = pathname === '/categories';
-    const inStatuses = pathname === '/statuses';
+    const pinned = pinnedFields(
+        usePinnedFieldKeys().data ?? [],
+        pinnableFields(useMetadataFields().data ?? []),
+    );
+    // A field that is not pinned has no item of its own.
+    const inFields =
+        (pathname.startsWith('/fields') ||
+            Object.values<string>(ORGANIZATION_FIELD_PAGES).includes(
+                pathname,
+            )) &&
+        !pinned.some((field) => isFieldPage(pathname, field.key));
     const inSettings = pathname === '/settings';
     const { t } = useLingui();
 
@@ -54,43 +72,25 @@ export function Sidebar({ onNavigate }: SidebarProps): ReactElement {
                 <ItemIcon name="tune" />
                 <Trans id="nav.fields">Fields</Trans>
             </Link>
-            <Link
-                to="/categories"
-                className={classNames(
-                    styles.item,
-                    styles.subItem,
-                    inCategories && styles.current,
-                )}
-                aria-current={inCategories ? 'page' : undefined}
-                onClick={onNavigate}
-            >
-                <Trans id="nav.categories">Categories</Trans>
-            </Link>
-            <Link
-                to="/statuses"
-                className={classNames(
-                    styles.item,
-                    styles.subItem,
-                    inStatuses && styles.current,
-                )}
-                aria-current={inStatuses ? 'page' : undefined}
-                onClick={onNavigate}
-            >
-                <Trans id="field.status">Status</Trans>
-            </Link>
-            <Link
-                to="/fields/$fieldKey"
-                params={{ fieldKey: 'authors' }}
-                className={classNames(
-                    styles.item,
-                    styles.subItem,
-                    inAuthors && styles.current,
-                )}
-                aria-current={inAuthors ? 'page' : undefined}
-                onClick={onNavigate}
-            >
-                <Trans id="field.authors">Authors</Trans>
-            </Link>
+            {pinned.map((field) => {
+                const isCurrent = isFieldPage(pathname, field.key);
+
+                return (
+                    <FieldLink
+                        key={field.key}
+                        fieldKey={field.key}
+                        className={classNames(
+                            styles.item,
+                            styles.subItem,
+                            isCurrent && styles.current,
+                        )}
+                        aria-current={isCurrent ? 'page' : undefined}
+                        onClick={onNavigate}
+                    >
+                        <span className={styles.fieldName}>{field.name}</span>
+                    </FieldLink>
+                );
+            })}
             <div className={styles.spacer} />
             <Link
                 to="/account"

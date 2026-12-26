@@ -220,14 +220,20 @@ export class MetadataFieldService {
 
     /**
      * Deleting a field deletes its values on every e-book with it, and from
-     * the files of those e-books.
+     * the files of those e-books. It is no longer pinned either.
      */
     public async remove(userId: string, key: MetadataFieldKey): Promise<void> {
         const field = await this.findOwnedCustom(userId, key);
 
         const ebookIds = await this.ebookIdsWithValue(field.id);
 
-        await this.prisma.metadataField.delete({ where: { id: field.id } });
+        await this.prisma.$transaction([
+            this.prisma.metadataField.delete({ where: { id: field.id } }),
+            this.prisma.$executeRaw`
+                UPDATE "users"
+                SET "pinned_fields" = array_remove("pinned_fields", ${key})
+                WHERE "id" = ${userId}::uuid`,
+        ]);
         await this.storedFiles.write(ebookIds, field.name);
     }
 

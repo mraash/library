@@ -29,6 +29,7 @@ import type { ListedOrganizationField } from '../listed-field';
 import { deleteMetadataField } from '../metadata.api';
 import {
     METADATA_FIELDS_QUERY_KEY,
+    PINNED_FIELDS_QUERY_KEY,
     useMetadataFields,
 } from '../metadata.queries';
 import styles from './FieldPages.module.css';
@@ -81,6 +82,9 @@ export function FieldListPage(): ReactElement {
             await Promise.all([
                 queryClient.invalidateQueries({
                     queryKey: METADATA_FIELDS_QUERY_KEY,
+                }),
+                queryClient.invalidateQueries({
+                    queryKey: PINNED_FIELDS_QUERY_KEY,
                 }),
                 queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
             ]);

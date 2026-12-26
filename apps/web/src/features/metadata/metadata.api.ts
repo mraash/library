@@ -7,6 +7,8 @@ import {
     metadataFieldSchema,
     type MetadataFieldValueListResponse,
     metadataFieldValueListResponseSchema,
+    type PinnedFields,
+    pinnedFieldsSchema,
     type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
 import { z } from 'zod';
@@ -69,6 +71,28 @@ export function listMetadataFieldValues(
     return apiRequest({
         path: `/metadata-fields/${encodeURIComponent(key)}/values`,
         schema: metadataFieldValueListResponseSchema,
+        accessToken,
+    });
+}
+
+export function fetchPinnedFields(accessToken: string): Promise<PinnedFields> {
+    return apiRequest({
+        path: '/pinned-fields',
+        schema: pinnedFieldsSchema,
+        accessToken,
+    });
+}
+
+/** Replaces the pinned fields by the given ones. */
+export function savePinnedFields(
+    request: PinnedFields,
+    accessToken: string,
+): Promise<PinnedFields> {
+    return apiRequest({
+        path: '/pinned-fields',
+        method: 'PUT',
+        body: request,
+        schema: pinnedFieldsSchema,
         accessToken,
     });
 }

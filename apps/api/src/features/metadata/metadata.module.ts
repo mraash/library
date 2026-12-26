@@ -5,11 +5,14 @@ import { FileMetadataService } from './file-metadata/file-metadata.service';
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
 import { MetadataFieldController } from './metadata-field.controller';
 import { MetadataFieldService } from './metadata-field.service';
+import { PinnedFieldController } from './pinned-field.controller';
+import { PinnedFieldService } from './pinned-field.service';
 
 @Module({
-    controllers: [MetadataFieldController],
+    controllers: [MetadataFieldController, PinnedFieldController],
     providers: [
         MetadataFieldService,
+        PinnedFieldService,
         FileMetadataService,
         StoredFileMetadataService,
         EbookFileLock,

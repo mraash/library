@@ -1,0 +1,50 @@
+.list {
+    width: 320px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The label, not the button's padding, lines up with the rows. */
+.addButton {
+    margin-left: -12px;
+}
+
+.menu {
+    width: 260px;
+    max-height: min(360px, var(--radix-dropdown-menu-content-available-height));
+}
+
+.options {
+    overflow-y: auto;
+}
+
+.notice,
+.error {
+    margin: 0;
+}
+
+.notice {
+    color: var(--color-muted);
+}
+
+.error {
+    color: var(--color-danger);
+}
