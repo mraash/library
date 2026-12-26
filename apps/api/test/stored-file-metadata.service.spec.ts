@@ -126,7 +126,7 @@ describe('StoredFileMetadataService', () => {
     });
 
     it('takes a removed custom field out of the file', async () => {
-        await service.write(['a'], 'Shelf');
+        await service.write(['a'], ['Shelf']);
 
         expect((await storedMetadata()).custom).toEqual([]);
     });

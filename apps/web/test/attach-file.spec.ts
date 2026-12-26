@@ -27,6 +27,7 @@ const COURSE_FIELD: MetadataField = {
     options: [],
     isCustom: true,
     isGlobal: false,
+    state: 'active',
     ebookCount: 1,
 };
 
@@ -37,6 +38,7 @@ const EDITION_FIELD: MetadataField = {
     options: [],
     isCustom: true,
     isGlobal: false,
+    state: 'active',
     ebookCount: 1,
 };
 

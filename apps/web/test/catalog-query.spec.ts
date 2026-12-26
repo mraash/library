@@ -31,6 +31,7 @@ const TITLE_FIELD: MetadataField = {
     options: [],
     isCustom: false,
     isGlobal: true,
+    state: 'active',
     ebookCount: 0,
 };
 
@@ -41,6 +42,7 @@ const CUSTOM_FIELD: MetadataField = {
     options: [],
     isCustom: true,
     isGlobal: false,
+    state: 'active',
     ebookCount: 0,
 };
 

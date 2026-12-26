@@ -1,7 +1,6 @@
-import {
-    isOrganizationFieldKey,
-    type MetadataField,
-    type OrganizationFieldKey,
+import type {
+    MetadataField,
+    OrganizationFieldKey,
 } from '@coorpus/rest-contract';
 
 /**
@@ -18,7 +17,3 @@ export interface ListedOrganizationField extends Pick<
 
 /** A field as the field list shows it. */
 export type ListedField = MetadataField | ListedOrganizationField;
-
-export function isMetadataField(field: ListedField): field is MetadataField {
-    return !isOrganizationFieldKey(field.key);
-}

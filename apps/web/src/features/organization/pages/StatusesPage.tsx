@@ -18,6 +18,7 @@ import { Select } from '../../../ui/Select';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
+import { OrganizationFieldActions } from '../components/OrganizationFieldActions';
 import {
     StatusDialog,
     type StatusDialogTarget,
@@ -70,6 +71,7 @@ export function StatusesPage(): ReactElement {
                     <Trans id="field.status">Status</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
+                <OrganizationFieldActions />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={add}>
                         <Trans id="statuses.add">Add status</Trans>
@@ -105,7 +107,7 @@ export function StatusesPage(): ReactElement {
                         <div>
                             <div className={styles.statusRow}>
                                 <span className={styles.heading}>
-                                    <Trans id="common.name">Name</Trans>
+                                    <Trans id="common.value">Value</Trans>
                                 </span>
                                 <span
                                     className={classNames(

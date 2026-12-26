@@ -34,17 +34,17 @@ export class StoredFileMetadataService {
      * fails nothing: it is logged, and the next change or download writes
      * all the metadata again.
      *
-     * `removedCustomField` names a custom field that no longer exists under
-     * that name, to take out of the files.
+     * `removedCustomFields` names custom fields to take out of the files,
+     * where the user has no field under that exact name.
      */
     public async write(
         ebookIds: readonly string[],
-        removedCustomField: string | null = null,
+        removedCustomFields: readonly string[] = [],
     ): Promise<void> {
         for (const ebookId of ebookIds) {
             try {
                 await this.lock.run(ebookId, () =>
-                    this.writeOne(ebookId, removedCustomField),
+                    this.writeOne(ebookId, removedCustomFields),
                 );
             } catch (error) {
                 this.logger.error(
@@ -58,7 +58,7 @@ export class StoredFileMetadataService {
 
     private async writeOne(
         ebookId: string,
-        removedCustomField: string | null,
+        removedCustomFields: readonly string[],
     ): Promise<void> {
         // Read under the lock, so the last write has the latest metadata.
         const ebook = await this.prisma.ebook.findUnique({
@@ -87,7 +87,7 @@ export class StoredFileMetadataService {
         const changed = await this.fileMetadata.write(
             ebook.format,
             stored,
-            withoutCustomField(metadata, removedCustomField),
+            withoutCustomFields(metadata, removedCustomFields),
         );
 
         if (changed.equals(stored)) {
@@ -107,14 +107,20 @@ export class StoredFileMetadataService {
     }
 }
 
-/** Has the field removed from the file, unless a field has the name again. */
-function withoutCustomField(
+/** Has the fields removed from the file, unless a field has the name again. */
+function withoutCustomFields(
     metadata: FileMetadata,
-    name: string | null,
+    names: readonly string[],
 ): FileMetadata {
-    if (name === null || metadata.custom.some((field) => field.name === name)) {
-        return metadata;
-    }
+    const removed = names.filter(
+        (name) => !metadata.custom.some((field) => field.name === name),
+    );
 
-    return { ...metadata, custom: [...metadata.custom, { name, value: null }] };
+    return {
+        ...metadata,
+        custom: [
+            ...metadata.custom,
+            ...removed.map((name) => ({ name, value: null })),
+        ],
+    };
 }

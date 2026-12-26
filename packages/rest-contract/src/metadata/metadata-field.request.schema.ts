@@ -6,6 +6,7 @@ import {
     metadataFieldTypeSchema,
     selectOptionsSchema,
 } from './field.schema.js';
+import { metadataFieldStateSchema } from './metadata-field.schema.js';
 
 /** A custom field may not be named like a default one, in any case. */
 const customFieldNameSchema = metadataFieldNameSchema.refine(
@@ -50,14 +51,19 @@ export type CreateMetadataFieldInput = z.input<
 
 /**
  * The type is fixed once a field exists; stored values are typed by it. Of a
- * default field, only whether it is global can change.
+ * default field, only whether it is global and its state can change.
  */
 export const updateMetadataFieldRequestSchema = z.object({
     name: customFieldNameSchema.optional(),
-    /** Replaces the options of a select field; refused for any other type. */
+    /** Replaces the options of a select field; refused for other types. */
     options: selectOptionsSchema.min(1).optional(),
     /** Makes the field global or local; a new custom field is local. */
     isGlobal: z.boolean().optional(),
+    /**
+     * Any state but active deletes the field's values from every e-book, files
+     * included. Refused where the field cannot have the state.
+     */
+    state: metadataFieldStateSchema.optional(),
 });
 
 export type UpdateMetadataFieldRequest = z.infer<

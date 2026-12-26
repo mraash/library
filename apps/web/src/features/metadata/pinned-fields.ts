@@ -21,12 +21,15 @@ export interface PinnableField {
 
 /**
  * Every field that can be pinned, in the order of the field list. Long text
- * has no distinct values to browse, so there is nothing to pin.
+ * has no distinct values to browse, so there is nothing to pin. A disabled
+ * or blocked field is left out; if it was pinned, it is again once active.
  */
 export function pinnableFields(
     metadataFields: readonly MetadataField[],
 ): readonly PinnableField[] {
-    const fields = metadataFields.filter((field) => field.type !== 'longText');
+    const fields = metadataFields.filter(
+        (field) => field.state === 'active' && field.type !== 'longText',
+    );
 
     return [
         ...fields.filter((field) => !field.isCustom && field.isGlobal),

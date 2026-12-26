@@ -13,7 +13,8 @@ export type MetadataFieldListResponse = z.infer<
 
 /**
  * A distinct value of a field. A list field counts each item separately;
- * a date is YYYY-MM-DD.
+ * a date is YYYY-MM-DD. A long text is given by its start, one character longer
+ * than LONG_TEXT_START_LENGTH when the text goes on beyond that length.
  */
 export const metadataFieldValueSchema = z.object({
     value: z.union([z.string(), z.number(), z.boolean()]),

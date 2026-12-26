@@ -1,36 +1,31 @@
-import type { MetadataField } from '@coorpus/rest-contract';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Trans } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
-import { Button } from '../../../ui/Button';
-import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import { Table, type TableColumn, type TableGroup } from '../../../ui/Table';
 import { EbookCount } from '../../ebook/components/EbookCount';
 import { fieldTypeName } from '../field-values';
-import { isMetadataField, type ListedField } from '../listed-field';
+import type { ListedField } from '../listed-field';
 import { FieldLink } from './FieldLink';
 import styles from './FieldTable.module.css';
 
 interface FieldTableProps {
     readonly globalFields: readonly ListedField[];
     readonly localFields: readonly ListedField[];
-    readonly onEdit: (field: MetadataField) => void;
-    readonly onDelete: (field: MetadataField) => void;
+    readonly disabledFields: readonly ListedField[];
+    readonly blockedFields: readonly ListedField[];
 }
 
 /**
  * The fields with how many e-books have a value in each: the global ones
- * first, then the local ones. With no local fields the table is not divided.
+ * first, then the local, the disabled and the blocked ones. With global fields
+ * only, the table is not divided.
  */
 export function FieldTable({
     globalFields,
     localFields,
-    onEdit,
-    onDelete,
+    disabledFields,
+    blockedFields,
 }: FieldTableProps): ReactElement {
-    const { t } = useLingui();
-    const hasLocalFields = localFields.length > 0;
-
     const columns: readonly TableColumn<ListedField>[] = [
         {
             kind: 'content',
@@ -38,7 +33,11 @@ export function FieldTable({
             heading: <Trans id="common.name">Name</Trans>,
             fill: true,
             tone: 'strong',
-            cell: (field) => <FieldName field={field} />,
+            cell: (field) => (
+                <FieldLink fieldKey={field.key} className={styles.link}>
+                    {field.name}
+                </FieldLink>
+            ),
         },
         {
             kind: 'content',
@@ -61,138 +60,40 @@ export function FieldTable({
                 />
             ),
         },
-        {
-            kind: 'actions',
-            key: 'actions',
-            label: t({ id: 'common.actions', message: 'Actions' }),
-            slots: [
-                (field) => <EditButton field={field} onEdit={onEdit} />,
-                (field) =>
-                    field.isCustom ? (
-                        <DeleteButton field={field} onDelete={onDelete} />
-                    ) : (
-                        <HideButton field={field} />
-                    ),
-            ],
-        },
     ];
+
+    const otherGroups = [
+        {
+            key: 'local',
+            heading: <Trans id="fields.local">Only where filled in</Trans>,
+            items: localFields,
+        },
+        {
+            key: 'disabled',
+            heading: <Trans id="fields.disabled">Disabled</Trans>,
+            items: disabledFields,
+        },
+        {
+            key: 'blocked',
+            heading: <Trans id="fields.blocked">Blocked</Trans>,
+            items: blockedFields,
+        },
+    ].filter((group) => group.items.length > 0);
 
     const globalGroup: TableGroup<ListedField> = {
         key: 'global',
-        heading: hasLocalFields ? (
-            <Trans id="fields.global">In all books</Trans>
-        ) : null,
+        heading:
+            otherGroups.length === 0 ? null : (
+                <Trans id="fields.global">In all books</Trans>
+            ),
         items: globalFields,
-    };
-
-    const localGroup: TableGroup<ListedField> = {
-        key: 'local',
-        heading: <Trans id="fields.local">Only where filled in</Trans>,
-        items: localFields,
     };
 
     return (
         <Table
             columns={columns}
-            groups={hasLocalFields ? [globalGroup, localGroup] : [globalGroup]}
+            groups={[globalGroup, ...otherGroups]}
             itemKey={(field) => field.key}
-        />
-    );
-}
-
-interface FieldProps {
-    readonly field: ListedField;
-}
-
-/** Long text has no distinct values to browse, so its name is no link. */
-function FieldName({ field }: FieldProps): ReactElement {
-    if (field.type === 'longText') {
-        return <>{field.name}</>;
-    }
-
-    return (
-        <FieldLink fieldKey={field.key} className={styles.link}>
-            {field.name}
-        </FieldLink>
-    );
-}
-
-interface EditButtonProps extends FieldProps {
-    readonly onEdit: (field: MetadataField) => void;
-}
-
-/** The category and status cannot be edited for now. */
-function EditButton({ field, onEdit }: EditButtonProps): ReactElement {
-    const { t } = useLingui();
-    const editable = isMetadataField(field);
-
-    return (
-        <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon="edit"
-            aria-label={t({
-                id: 'common.editNamed',
-                message: `Edit ${field.name}`,
-            })}
-            title={
-                editable
-                    ? t({ id: 'common.edit', message: 'Edit' })
-                    : t(UNAVAILABLE_TITLE)
-            }
-            disabled={!editable}
-            onClick={() => {
-                if (editable) {
-                    onEdit(field);
-                }
-            }}
-        />
-    );
-}
-
-interface DeleteButtonProps {
-    readonly field: MetadataField;
-    readonly onDelete: (field: MetadataField) => void;
-}
-
-function DeleteButton({ field, onDelete }: DeleteButtonProps): ReactElement {
-    const { t } = useLingui();
-
-    return (
-        <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon="delete"
-            aria-label={t({
-                id: 'common.deleteNamed',
-                message: `Delete ${field.name}`,
-            })}
-            title={t({ id: 'common.delete', message: 'Delete' })}
-            onClick={() => {
-                onDelete(field);
-            }}
-        />
-    );
-}
-
-/** Not available yet. */
-function HideButton({ field }: FieldProps): ReactElement {
-    const { t } = useLingui();
-
-    return (
-        <Button
-            variant="ghost"
-            size="small"
-            iconOnly
-            leadingIcon="visibility_off"
-            aria-label={t({
-                id: 'fields.hideNamed',
-                message: `Hide ${field.name}`,
-            })}
-            title={t(UNAVAILABLE_TITLE)}
-            disabled
         />
     );
 }

@@ -2,26 +2,35 @@ import type { MetadataField, MetadataFieldValue } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
-import type { ReactElement } from 'react';
+import { type ReactElement, useState } from 'react';
 
-import { PageHeader, PageTitle } from '../../../layout/PageHeader';
+import {
+    PageHeader,
+    PageHeaderSpacer,
+    PageTitle,
+} from '../../../layout/PageHeader';
 import { useBackLinkClick } from '../../../lib/use-history-back';
 import { ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
 import { Table, type TableColumn } from '../../../ui/Table';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
-import { formatFieldValue, hasFieldValue } from '../field-values';
+import { FieldActions } from '../components/FieldActions';
+import { formatListedValue, isCountedIn } from '../field-values';
 import { listMetadataFieldValues } from '../metadata.api';
 import { useMetadataFields } from '../metadata.queries';
 import styles from './FieldPages.module.css';
 
-/** The distinct values of one field and how many e-books hold each. */
+/**
+ * One field: what can be done to it, and its distinct values with how many
+ * e-books hold each.
+ */
 export function FieldValuesPage(): ReactElement {
     const { fieldKey: key } = useParams({ from: '/app/fields/$fieldKey' });
     const fields = useMetadataFields();
     const { t } = useLingui();
     const backLinkClick = useBackLinkClick();
+    const [actionError, setActionError] = useState<string | null>(null);
     const field = fields.data?.find((candidate) => candidate.key === key);
 
     const { data, error, isPending } = useQuery({
@@ -56,6 +65,15 @@ export function FieldValuesPage(): ReactElement {
                 <PageTitle>
                     {field?.name ?? t({ id: 'common.field', message: 'Field' })}
                 </PageTitle>
+                <PageHeaderSpacer />
+                {field === undefined ? null : (
+                    <FieldActions
+                        // Another field's page starts with no dialog open.
+                        key={field.key}
+                        field={field}
+                        onError={setActionError}
+                    />
+                )}
             </PageHeader>
             <main className={styles.content}>
                 {isPending ? (
@@ -66,6 +84,11 @@ export function FieldValuesPage(): ReactElement {
                 {error === null ? null : (
                     <p role="alert" className={styles.error}>
                         {error.message}
+                    </p>
+                )}
+                {actionError === null ? null : (
+                    <p role="alert" className={styles.error}>
+                        {actionError}
                     </p>
                 )}
                 {data === undefined || field === undefined ? null : (
@@ -105,7 +128,7 @@ function FieldValueTable({
             heading: <Trans id="common.value">Value</Trans>,
             fill: true,
             tone: 'strong',
-            cell: (item) => formatFieldValue(field, item.value),
+            cell: (item) => formatListedValue(field, item.value),
         },
         {
             kind: 'content',
@@ -115,15 +138,16 @@ function FieldValueTable({
             cell: (item) => (
                 <EbookCount
                     count={item.ebookCount}
-                    name={formatFieldValue(field, item.value)}
+                    name={formatListedValue(field, item.value)}
                     condition={{
                         field: field.key,
-                        operator: field.type === 'list' ? 'contains' : 'is',
+                        operator:
+                            field.type === 'list' || field.type === 'longText'
+                                ? 'contains'
+                                : 'is',
                         value: item.value,
                     }}
-                    isCounted={(ebook) =>
-                        hasFieldValue(ebook, field.key, item.value)
-                    }
+                    isCounted={(ebook) => isCountedIn(ebook, field, item.value)}
                 />
             ),
         },

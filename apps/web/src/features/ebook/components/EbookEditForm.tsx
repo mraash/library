@@ -289,7 +289,9 @@ function LoadedEbookEditForm({
     const customFields = fields.filter(
         (field) => field.isCustom && isShown(field),
     );
-    const hiddenFields = fields.filter((field) => !isShown(field));
+    const addableFields = fields.filter(
+        (field) => field.state === 'active' && !isShown(field),
+    );
     const file = ebook === null ? null : fileNameParts(ebook);
     const {
         register,
@@ -625,7 +627,7 @@ function LoadedEbookEditForm({
                     })}
                     <div className={styles.addField}>
                         <AddFieldMenu
-                            fields={hiddenFields}
+                            fields={addableFields}
                             onAdd={(field) => {
                                 setAddedKeys((keys) => [...keys, field.key]);
                             }}

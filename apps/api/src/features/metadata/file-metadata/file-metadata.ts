@@ -1,4 +1,7 @@
-import type { CoverPlacement } from '@coorpus/rest-contract';
+import type {
+    CoverPlacement,
+    DefaultMetadataFieldKey,
+} from '@coorpus/rest-contract';
 
 import type { CoverImage } from './cover-image';
 
@@ -79,3 +82,28 @@ export const EMPTY_FILE_METADATA: FileMetadata = {
     tags: [],
     custom: [],
 };
+
+/** Whether the file has a value in the field. */
+export function hasDefaultField(
+    metadata: FileMetadata,
+    key: DefaultMetadataFieldKey,
+): boolean {
+    const value = metadata[key];
+
+    return typeof value === 'object' && value !== null
+        ? value.length > 0
+        : value !== null;
+}
+
+/** The metadata as if the file had no value in the given fields. */
+export function withoutDefaultFields(
+    metadata: FileMetadata,
+    keys: readonly DefaultMetadataFieldKey[],
+): FileMetadata {
+    return {
+        ...metadata,
+        ...Object.fromEntries(
+            keys.map((key) => [key, EMPTY_FILE_METADATA[key]]),
+        ),
+    };
+}

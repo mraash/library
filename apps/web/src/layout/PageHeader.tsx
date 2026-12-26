@@ -76,6 +76,49 @@ export function HeaderIconButton({
     );
 }
 
+interface HeaderActionButtonProps {
+    readonly icon: IconName;
+    readonly label: string;
+    readonly disabled?: boolean;
+    /** The feature behind it does not exist yet: drawn as designed, inert. */
+    readonly unavailable?: boolean;
+    readonly onClick?: () => void;
+}
+
+/** A header action with its label beside the icon; on a phone, icon-only. */
+export function HeaderActionButton({
+    icon,
+    label,
+    disabled = false,
+    unavailable = false,
+    onClick,
+}: HeaderActionButtonProps): ReactElement {
+    return (
+        <>
+            <span className={responsiveStyles.desktopOnly}>
+                <Button
+                    variant="secondary"
+                    leadingIcon={icon}
+                    disabled={disabled}
+                    unavailable={unavailable}
+                    onClick={onClick}
+                >
+                    {label}
+                </Button>
+            </span>
+            <span className={responsiveStyles.mobileOnly}>
+                <HeaderIconButton
+                    icon={icon}
+                    label={label}
+                    disabled={disabled}
+                    unavailable={unavailable}
+                    onClick={onClick}
+                />
+            </span>
+        </>
+    );
+}
+
 function MenuButton(): ReactElement {
     const drawer = useNavigationDrawer();
     const { t } = useLingui();

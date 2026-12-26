@@ -66,7 +66,7 @@ export function parseFilter(value: unknown): CatalogFilter {
 }
 
 /**
- * The query without what names a field that no longer exists, or a value
+ * The query without what names a field that is gone or not active, or a value
  * the field cannot take: a condition so is left out, a sort so falls back
  * to the default. A stored query may outlive a custom field.
  */

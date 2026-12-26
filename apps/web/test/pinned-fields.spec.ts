@@ -27,6 +27,7 @@ function field(
         options: [],
         isCustom: false,
         isGlobal: true,
+        state: 'active',
         ebookCount: 0,
         ...overrides,
     };
@@ -44,6 +45,16 @@ beforeAll(() => {
 });
 
 describe('pinnableFields', () => {
+    it('leaves out fields that are not active', () => {
+        const fields = [
+            field('year', { state: 'disabled' }),
+            field('isbn', { state: 'blocked' }),
+            ...FIELDS,
+        ];
+
+        expect(pinnableFields(fields)).toEqual(pinnableFields(FIELDS));
+    });
+
     it('lists local default fields with the other local ones', () => {
         const fields = [field('year', { isGlobal: false }), ...FIELDS];
 

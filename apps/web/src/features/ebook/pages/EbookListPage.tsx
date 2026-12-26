@@ -324,6 +324,7 @@ export function EbookListPage(): ReactElement {
                             ) : null}
                             {items.length > 0 && view === 'list' ? (
                                 <EbookTable
+                                    fields={fields}
                                     ebooks={items}
                                     sort={sort}
                                     selecting={selecting}

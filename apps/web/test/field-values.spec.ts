@@ -1,8 +1,14 @@
-import type { Ebook, MetadataField } from '@coorpus/rest-contract';
+import {
+    type Ebook,
+    LONG_TEXT_START_LENGTH,
+    type MetadataField,
+} from '@coorpus/rest-contract';
 import { describe, expect, it } from 'vitest';
 
 import {
+    formatListedValue,
     hasFieldValue,
+    isCountedIn,
     isFieldShownOn,
 } from '../src/features/metadata/field-values';
 
@@ -15,6 +21,7 @@ const LOCAL_FIELD: MetadataField = {
     options: [],
     isCustom: true,
     isGlobal: false,
+    state: 'active',
     ebookCount: 1,
 };
 
@@ -40,9 +47,40 @@ describe('isFieldShownOn', () => {
         expect(isFieldShownOn(LOCAL_FIELD, FILLED_EBOOK)).toBe(true);
     });
 
+    it('shows a disabled or blocked field on no book, even a filled one', () => {
+        for (const state of ['disabled', 'blocked'] as const) {
+            const field: MetadataField = { ...GLOBAL_FIELD, state };
+
+            expect(isFieldShownOn(field, FILLED_EBOOK)).toBe(false);
+            expect(isFieldShownOn(field, null)).toBe(false);
+        }
+    });
+
     it('shows only global fields on a book not created yet', () => {
         expect(isFieldShownOn(GLOBAL_FIELD, null)).toBe(true);
         expect(isFieldShownOn(LOCAL_FIELD, null)).toBe(false);
+    });
+});
+
+describe('the listed values of a long text', () => {
+    const LONG_FIELD: MetadataField = { ...LOCAL_FIELD, type: 'longText' };
+    const start = '𝔸'.repeat(LONG_TEXT_START_LENGTH);
+
+    it('are cut with an ellipsis only where the text goes on', () => {
+        expect(formatListedValue(LONG_FIELD, start)).toBe(start);
+        expect(formatListedValue(LONG_FIELD, `${start}b`)).toBe(`${start}…`);
+        expect(formatListedValue(LOCAL_FIELD, `${start}b`)).toBe(`${start}b`);
+    });
+
+    it('count the books whose text starts so', () => {
+        const ebook = ebookWith([
+            { fieldId: FIELD_ID, type: 'longText', value: 'Algebra and logic' },
+        ]);
+
+        expect(isCountedIn(ebook, LONG_FIELD, 'Algebra')).toBe(true);
+        expect(isCountedIn(ebook, LONG_FIELD, 'logic')).toBe(false);
+        expect(isCountedIn(ebook, LOCAL_FIELD, 'Algebra')).toBe(false);
+        expect(isCountedIn(EMPTY_EBOOK, LONG_FIELD, 'Algebra')).toBe(false);
     });
 });
 

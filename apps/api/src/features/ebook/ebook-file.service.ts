@@ -70,10 +70,14 @@ export class EbookFileService {
 
         await ensureNotProtected(format.stored, file.buffer);
 
-        const [metadata, cover] = await Promise.all([
+        const [fileMetadata, cover] = await Promise.all([
             this.fileMetadata.read(format.stored, file.buffer),
             this.fileMetadata.readCover(format.stored, file.buffer),
         ]);
+        const { metadata } = await this.metadataFields.readForImport(
+            userId,
+            fileMetadata,
+        );
 
         return {
             format: format.wire,
@@ -117,10 +121,11 @@ export class EbookFileService {
 
         await ensureNotProtected(format.stored, file.buffer);
 
-        const metadata = await this.fileMetadata.read(
-            format.stored,
-            file.buffer,
-        );
+        const { metadata, blockedCustomFields } =
+            await this.metadataFields.readForImport(
+                userId,
+                await this.fileMetadata.read(format.stored, file.buffer),
+            );
         const stored = await this.withKeptCover(
             ebook,
             format.stored,
@@ -178,7 +183,7 @@ export class EbookFileService {
             await this.files.delete(ebook.coverStorageKey);
         }
 
-        await this.storedFiles.write([ebookId]);
+        await this.storedFiles.write([ebookId], blockedCustomFields);
     }
 
     /**

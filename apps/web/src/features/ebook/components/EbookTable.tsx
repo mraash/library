@@ -4,7 +4,7 @@ import {
     NO_STATUS_LABEL,
 } from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
 import { Checkbox } from '../../../ui/Checkbox';
@@ -18,7 +18,7 @@ import {
     type OrganizationLabels,
     useOrganizationLabels,
 } from '../../organization/organization-fields';
-import type { CatalogSort } from '../catalog';
+import type { CatalogField, CatalogSort } from '../catalog';
 import type { SelectEbook, SelectGesture } from '../ebook-selection';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTable.module.css';
@@ -27,7 +27,15 @@ import { SelectableEbookLink } from './SelectableEbookLink';
 
 const SORT_ARROW_SIZE = 14;
 
+/** The columns of fields that may not be active. */
+interface ShownColumns {
+    readonly authors: boolean;
+    readonly year: boolean;
+}
+
 interface EbookTableProps {
+    /** The active fields. */
+    readonly fields: readonly CatalogField[];
     readonly ebooks: readonly Ebook[];
     readonly sort: CatalogSort;
     /** In select mode a row toggles its selection instead of opening. */
@@ -40,6 +48,7 @@ interface EbookTableProps {
 
 /** The list view: one row per e-book, a category read as its path. */
 export function EbookTable({
+    fields,
     ebooks,
     sort,
     selecting,
@@ -49,6 +58,10 @@ export function EbookTable({
 }: EbookTableProps): ReactElement {
     const { t } = useLingui();
     const labels = useOrganizationLabels();
+    const columns: ShownColumns = {
+        authors: fields.some((field) => field.key === 'authors'),
+        year: fields.some((field) => field.key === 'year'),
+    };
     const selectedCount = ebooks.filter((ebook) =>
         selected.has(ebook.id),
     ).length;
@@ -61,7 +74,7 @@ export function EbookTable({
     };
 
     return (
-        <div>
+        <div style={{ '--tracks': gridTracks(columns) } as CSSProperties}>
             <div className={classNames(styles.row, styles.headings)}>
                 {selecting ? (
                     <Checkbox
@@ -83,18 +96,22 @@ export function EbookTable({
                 <Heading field="title" sort={sort}>
                     {defaultFieldName('title')}
                 </Heading>
-                <Heading wide field="authors" sort={sort}>
-                    {defaultFieldName('authors')}
-                </Heading>
+                {columns.authors ? (
+                    <Heading wide field="authors" sort={sort}>
+                        {defaultFieldName('authors')}
+                    </Heading>
+                ) : null}
                 <Heading wide field="category" sort={sort}>
                     {organizationFieldName('category')}
                 </Heading>
                 <Heading wide field="status" sort={sort}>
                     {organizationFieldName('status')}
                 </Heading>
-                <Heading wide field="year" sort={sort}>
-                    {defaultFieldName('year')}
-                </Heading>
+                {columns.year ? (
+                    <Heading wide field="year" sort={sort}>
+                        {defaultFieldName('year')}
+                    </Heading>
+                ) : null}
                 <Heading>
                     <Trans id="common.format">Format</Trans>
                 </Heading>
@@ -114,7 +131,11 @@ export function EbookTable({
                                 selected.has(ebook.id) && styles.selected,
                             )}
                         >
-                            <RowCells ebook={ebook} labels={labels} />
+                            <RowCells
+                                ebook={ebook}
+                                labels={labels}
+                                columns={columns}
+                            />
                         </SelectableEbookLink>
                     </li>
                 ))}
@@ -123,12 +144,26 @@ export function EbookTable({
     );
 }
 
+/** The widths of the columns, from the cover to the format. */
+function gridTracks(columns: ShownColumns): string {
+    return [
+        '32px',
+        'minmax(0, 2.2fr)',
+        ...(columns.authors ? ['minmax(0, 1.4fr)'] : []),
+        'minmax(0, 1.1fr)',
+        '104px',
+        ...(columns.year ? ['56px'] : []),
+        '64px',
+    ].join(' ');
+}
+
 interface RowCellsProps {
     readonly ebook: Ebook;
     readonly labels: OrganizationLabels;
+    readonly columns: ShownColumns;
 }
 
-function RowCells({ ebook, labels }: RowCellsProps): ReactElement {
+function RowCells({ ebook, labels, columns }: RowCellsProps): ReactElement {
     const category =
         ebook.categoryId === null
             ? undefined
@@ -140,7 +175,7 @@ function RowCells({ ebook, labels }: RowCellsProps): ReactElement {
         <>
             <EbookCover ebook={ebook} size="thumbnail" />
             <span className={styles.title}>{ebook.title}</span>
-            {ebook.authors.length === 0 ? (
+            {!columns.authors ? null : ebook.authors.length === 0 ? (
                 <Missing />
             ) : (
                 <span className={classNames(styles.text, styles.wideOnly)}>
@@ -163,7 +198,7 @@ function RowCells({ ebook, labels }: RowCellsProps): ReactElement {
                     {status}
                 </span>
             )}
-            {ebook.year === null ? (
+            {!columns.year ? null : ebook.year === null ? (
                 <Missing />
             ) : (
                 <span className={styles.wideOnly}>

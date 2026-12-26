@@ -66,6 +66,7 @@ export class EbookService {
      * Creates an e-book from an uploaded file, taking its metadata from the
      * file. Custom fields the file holds go to the user's fields of the same
      * name, which are created when missing, and so does the cover image.
+     * What the file holds in blocked fields is deleted from it.
      * The e-book gets the user's default status. A file the user has no
      * storage left for is refused, and so is an encrypted or signed PDF.
      */
@@ -82,10 +83,11 @@ export class EbookService {
         const id = randomUUID();
         const storageKey = `${userId}/${id}${format.extension}`;
 
-        const metadata = await this.fileMetadata.read(
-            format.stored,
-            file.buffer,
-        );
+        const { metadata, hasBlockedFields, blockedCustomFields } =
+            await this.metadataFields.readForImport(
+                userId,
+                await this.fileMetadata.read(format.stored, file.buffer),
+            );
         const customWrites = await this.metadataFields.fieldsForImport(
             userId,
             metadata.custom,
@@ -138,6 +140,10 @@ export class EbookService {
                 await writeCustomField(tx, id, write);
             }
         });
+
+        if (hasBlockedFields) {
+            await this.storedFiles.write([id], blockedCustomFields);
+        }
 
         return this.findOne(userId, id);
     }

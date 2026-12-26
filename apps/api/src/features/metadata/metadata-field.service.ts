@@ -11,9 +11,11 @@ import {
     DEFAULT_METADATA_FIELDS,
     type DefaultMetadataFieldKey,
     defaultMetadataFieldKeySchema,
+    LONG_TEXT_START_LENGTH,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldListResponse,
+    type MetadataFieldState,
     type MetadataFieldValueListResponse,
     type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
@@ -31,16 +33,45 @@ import { checkedWrite, type CustomFieldWrite } from './custom-field-writes';
 import {
     type CustomFieldMap,
     customFieldRef,
+    type DefaultFieldRef,
     defaultFieldRef,
     type FieldRef,
     resolveFieldRef,
 } from './field-ref';
 import { fieldValueSql } from './field-sql';
-import type { FileCustomField } from './file-metadata/file-metadata';
+import {
+    type FileCustomField,
+    type FileMetadata,
+    hasDefaultField,
+    withoutDefaultFields,
+} from './file-metadata/file-metadata';
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
 
 /** Browsing stops here; a catalog of hundreds of e-books stays well under. */
 const MAX_BROWSED_VALUES = 1000;
+
+/** The columns of the users table that list default fields by key. */
+type DefaultFieldListColumn =
+    | 'local_default_fields'
+    | 'disabled_default_fields'
+    | 'blocked_default_fields';
+
+/** The keys of the default fields the user made local, disabled and blocked. */
+interface DefaultFieldSettings {
+    readonly localDefaultFields: readonly string[];
+    readonly disabledDefaultFields: readonly string[];
+    readonly blockedDefaultFields: readonly string[];
+}
+
+/** What a file's metadata brings along when the file is added. */
+export interface ImportedMetadata {
+    /** Without the values of the fields that are not active. */
+    readonly metadata: FileMetadata;
+    /** Whether the file has a value in a blocked field, to be deleted from it. */
+    readonly hasBlockedFields: boolean;
+    /** The blocked custom fields of the file, by the name it gives them. */
+    readonly blockedCustomFields: readonly string[];
+}
 
 interface ValueRow {
     readonly value: string | number | boolean;
@@ -61,6 +92,44 @@ export class MetadataFieldService {
         });
 
         return new Map(fields.map((field) => [field.id, field]));
+    }
+
+    /** Sorts out what a file's metadata brings into the user's fields. */
+    public async readForImport(
+        userId: string,
+        metadata: FileMetadata,
+    ): Promise<ImportedMetadata> {
+        const [settings, blockedFields] = await Promise.all([
+            this.findDefaultSettings(userId),
+            this.prisma.metadataField.findMany({
+                where: { userId, isBlocked: true },
+                select: { name: true },
+            }),
+        ]);
+        const disabledKeys = toDefaultKeys(settings.disabledDefaultFields);
+        const blockedKeys = toDefaultKeys(settings.blockedDefaultFields);
+        const blockedNames = new Set(
+            blockedFields.map((field) => field.name.toLowerCase()),
+        );
+        const isBlocked = (field: FileCustomField): boolean =>
+            blockedNames.has(field.name.toLowerCase());
+        const blockedCustomFields = metadata.custom
+            .filter(isBlocked)
+            .map((field) => field.name);
+
+        return {
+            metadata: {
+                ...withoutDefaultFields(metadata, [
+                    ...disabledKeys,
+                    ...blockedKeys,
+                ]),
+                custom: metadata.custom.filter((field) => !isBlocked(field)),
+            },
+            hasBlockedFields:
+                blockedCustomFields.length > 0 ||
+                blockedKeys.some((key) => hasDefaultField(metadata, key)),
+            blockedCustomFields,
+        };
     }
 
     /**
@@ -123,10 +192,10 @@ export class MetadataFieldService {
     }
 
     public async findAll(userId: string): Promise<MetadataFieldListResponse> {
-        const [defaultCounts, localDefaultKeys, customFields, customCounts] =
+        const [defaultCounts, defaultSettings, customFields, customCounts] =
             await Promise.all([
                 this.countDefaultValues(userId),
-                this.findLocalDefaultKeys(userId),
+                this.findDefaultSettings(userId),
                 this.prisma.metadataField.findMany({
                     where: { userId },
                     orderBy: { name: 'asc' },
@@ -147,7 +216,7 @@ export class MetadataFieldService {
                 ...DEFAULT_METADATA_FIELDS.map((field) =>
                     toDefaultResponse(
                         field.key,
-                        !localDefaultKeys.includes(field.key),
+                        defaultSettings,
                         defaultCounts[field.key] ?? 0,
                     ),
                 ),
@@ -190,7 +259,11 @@ export class MetadataFieldService {
             : this.updateCustom(userId, key, request);
     }
 
-    /** A default field is the application's own: it only turns global or local. */
+    /**
+     * A default field is the application's own: it only turns global or local,
+     * and changes its state. The title is what an e-book is known by, so it is
+     * always active.
+     */
     private async updateDefault(
         userId: string,
         key: DefaultMetadataFieldKey,
@@ -198,42 +271,81 @@ export class MetadataFieldService {
     ): Promise<MetadataField> {
         if (request.name !== undefined || request.options !== undefined) {
             throw new BadRequestException(
-                'A default field can only be made global or local',
+                'The name and options of a default field cannot be changed',
             );
         }
 
-        if (request.isGlobal !== undefined) {
-            // Changed in place, so that parallel changes do not undo each other.
-            const others = Prisma.sql`array_remove("local_default_fields", ${key})`;
-            const changed = request.isGlobal
-                ? others
-                : Prisma.sql`array_append(${others}, ${key})`;
-
-            await this.prisma.$executeRaw`
-                UPDATE "users"
-                SET "local_default_fields" = ${changed}
-                WHERE "id" = ${userId}::uuid`;
+        if (
+            key === 'title' &&
+            request.state !== undefined &&
+            request.state !== 'active'
+        ) {
+            throw new BadRequestException(
+                'The title cannot be disabled or blocked',
+            );
         }
 
-        const [localKeys, counts] = await Promise.all([
-            this.findLocalDefaultKeys(userId),
+        const clearedIds = await this.prisma.$transaction(async (tx) => {
+            if (request.isGlobal !== undefined) {
+                await listDefaultField(
+                    tx,
+                    userId,
+                    'local_default_fields',
+                    key,
+                    !request.isGlobal,
+                );
+            }
+
+            if (request.state === undefined) {
+                return [];
+            }
+
+            await listDefaultField(
+                tx,
+                userId,
+                'disabled_default_fields',
+                key,
+                request.state === 'disabled',
+            );
+            await listDefaultField(
+                tx,
+                userId,
+                'blocked_default_fields',
+                key,
+                request.state === 'blocked',
+            );
+
+            return request.state === 'active'
+                ? []
+                : clearDefaultField(tx, userId, defaultFieldRef(key));
+        });
+
+        await this.storedFiles.write(clearedIds);
+
+        const [settings, counts] = await Promise.all([
+            this.findDefaultSettings(userId),
             this.countDefaultValues(userId),
         ]);
 
-        return toDefaultResponse(
-            key,
-            !localKeys.includes(key),
-            counts[key] ?? 0,
-        );
+        return toDefaultResponse(key, settings, counts[key] ?? 0);
     }
 
-    /** A new name also replaces the old one in the files that hold it. */
+    /**
+     * A new name also replaces the old one in the files that hold it. Blocking
+     * the field deletes its values, from those files too.
+     */
     private async updateCustom(
         userId: string,
         key: MetadataFieldKey,
         request: UpdateMetadataFieldRequest,
     ): Promise<MetadataField> {
         const field = await this.findOwnedCustom(userId, key);
+
+        if (request.state === 'disabled') {
+            throw new BadRequestException(
+                'Only a default field can be disabled',
+            );
+        }
 
         if (request.name !== undefined) {
             await this.assertNameFree(userId, request.name, field.id);
@@ -243,6 +355,7 @@ export class MetadataFieldService {
             await this.assertOptionsCoverValues(field, request.options);
         }
 
+        const ebookIds = await this.ebookIdsWithValue(field.id);
         const updated = await this.prisma.metadataField.update({
             where: { id: field.id },
             data: {
@@ -253,14 +366,17 @@ export class MetadataFieldService {
                 ...(request.isGlobal !== undefined
                     ? { isGlobal: request.isGlobal }
                     : {}),
+                ...(request.state !== undefined
+                    ? { isBlocked: request.state === 'blocked' }
+                    : {}),
+                ...(request.state === 'blocked'
+                    ? { values: { deleteMany: {} } }
+                    : {}),
             },
         });
 
-        if (updated.name !== field.name) {
-            await this.storedFiles.write(
-                await this.ebookIdsWithValue(field.id),
-                field.name,
-            );
+        if (updated.name !== field.name || request.state === 'blocked') {
+            await this.storedFiles.write(ebookIds, [field.name]);
         }
 
         return toCustomResponse(
@@ -287,7 +403,7 @@ export class MetadataFieldService {
                 SET "pinned_fields" = array_remove("pinned_fields", ${key})
                 WHERE "id" = ${userId}::uuid`,
         ]);
-        await this.storedFiles.write(ebookIds, field.name);
+        await this.storedFiles.write(ebookIds, [field.name]);
     }
 
     private async ebookIdsWithValue(fieldId: string): Promise<string[]> {
@@ -299,18 +415,15 @@ export class MetadataFieldService {
         return rows.map((row) => row.ebookId);
     }
 
-    /** The distinct values a field holds across the user's e-books. */
+    /**
+     * The distinct values a field holds across the user's e-books; long texts
+     * that start the same count as one.
+     */
     public async findValues(
         userId: string,
         key: MetadataFieldKey,
     ): Promise<MetadataFieldValueListResponse> {
         const ref = resolveFieldRef(key, await this.findCustomFields(userId));
-
-        if (ref.type === 'longText') {
-            throw new BadRequestException(
-                'A long text field has no distinct values to browse',
-            );
-        }
 
         const value = fieldValueSql(ref);
 
@@ -338,16 +451,17 @@ export class MetadataFieldService {
         return { items: rows };
     }
 
-    /** The keys of the default fields the user made local. */
-    private async findLocalDefaultKeys(
+    private async findDefaultSettings(
         userId: string,
-    ): Promise<readonly string[]> {
-        const user = await this.prisma.user.findUniqueOrThrow({
+    ): Promise<DefaultFieldSettings> {
+        return this.prisma.user.findUniqueOrThrow({
             where: { id: userId },
-            select: { localDefaultFields: true },
+            select: {
+                localDefaultFields: true,
+                disabledDefaultFields: true,
+                blockedDefaultFields: true,
+            },
         });
-
-        return user.localDefaultFields;
     }
 
     private async countDefaultValues(
@@ -434,22 +548,98 @@ export class MetadataFieldService {
     }
 }
 
-/** A date browses as YYYY-MM-DD, the way the API carries dates. */
+function toDefaultKeys(keys: readonly string[]): DefaultMetadataFieldKey[] {
+    return keys.map((key) => defaultMetadataFieldKeySchema.parse(key));
+}
+
+/**
+ * Puts the field in the user's list or takes it out. The list is changed in
+ * place, so that parallel changes do not undo each other.
+ */
+async function listDefaultField(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    column: DefaultFieldListColumn,
+    key: DefaultMetadataFieldKey,
+    listed: boolean,
+): Promise<void> {
+    const list = Prisma.raw(`"${column}"`);
+    const others = Prisma.sql`array_remove(${list}, ${key})`;
+    const changed = listed
+        ? Prisma.sql`array_append(${others}, ${key})`
+        : others;
+
+    await tx.$executeRaw`
+        UPDATE "users"
+        SET ${list} = ${changed}
+        WHERE "id" = ${userId}::uuid`;
+}
+
+/** Deletes the field's values; returns the ids of the e-books that had one. */
+async function clearDefaultField(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    ref: DefaultFieldRef,
+): Promise<string[]> {
+    const value = fieldValueSql(ref);
+    const hasValue =
+        ref.type === 'list'
+            ? Prisma.sql`cardinality(${value}) > 0`
+            : Prisma.sql`${value} IS NOT NULL`;
+    const rows = await tx.$queryRaw<{ readonly id: string }[]>`
+        SELECT e."id"
+        FROM "ebooks" e
+        WHERE e."user_id" = ${userId}::uuid AND ${hasValue}`;
+    const ids = rows.map((row) => row.id);
+
+    await tx.ebook.updateMany({
+        where: { id: { in: ids } },
+        data: {
+            [ref.key]: ref.type === 'list' ? [] : null,
+            updatedAt: new Date(),
+        },
+    });
+
+    return ids;
+}
+
+/**
+ * A date browses as YYYY-MM-DD, the way the API carries dates; a long text by
+ * its start, with one character more to tell that the text goes on.
+ */
 function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
-    return ref.type === 'date'
-        ? Prisma.sql`to_char(${value}, 'YYYY-MM-DD')`
-        : value;
+    switch (ref.type) {
+        case 'date':
+            return Prisma.sql`to_char(${value}, 'YYYY-MM-DD')`;
+        case 'longText':
+            return Prisma.sql`left(${value}, ${LONG_TEXT_START_LENGTH + 1}::int)`;
+        default:
+            return value;
+    }
 }
 
 function browsedOrderSql(ref: FieldRef): Prisma.Sql {
-    return ref.type === 'text' || ref.type === 'select'
+    return ref.type === 'text' ||
+        ref.type === 'longText' ||
+        ref.type === 'select'
         ? Prisma.sql`${naturalSortSql(Prisma.sql`x."value"`)}, x."value"`
         : Prisma.sql`x."value"`;
 }
 
+function defaultFieldState(
+    key: DefaultMetadataFieldKey,
+    settings: DefaultFieldSettings,
+): MetadataFieldState {
+    if (settings.blockedDefaultFields.includes(key)) {
+        return 'blocked';
+    }
+
+    return settings.disabledDefaultFields.includes(key) ? 'disabled' : 'active';
+}
+
 function toDefaultResponse(
     key: DefaultMetadataFieldKey,
-    isGlobal: boolean,
+    settings: DefaultFieldSettings,
     ebookCount: number,
 ): MetadataField {
     const ref = defaultFieldRef(key);
@@ -460,7 +650,8 @@ function toDefaultResponse(
         type: ref.type,
         options: [],
         isCustom: false,
-        isGlobal,
+        isGlobal: !settings.localDefaultFields.includes(key),
+        state: defaultFieldState(key, settings),
         ebookCount,
     };
 }
@@ -478,6 +669,7 @@ function toCustomResponse(
         options: field.options,
         isCustom: true,
         isGlobal: field.isGlobal,
+        state: field.isBlocked ? 'blocked' : 'active',
         ebookCount,
     };
 }

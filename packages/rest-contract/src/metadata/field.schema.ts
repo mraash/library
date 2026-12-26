@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 export const SHORT_TEXT_MAX_LENGTH = 300;
 export const LONG_TEXT_MAX_LENGTH = 20000;
+/** How much of a long text stands for it among a field's values. */
+export const LONG_TEXT_START_LENGTH = 100;
 export const CUSTOM_TEXT_MAX_LENGTH = 1000;
 export const LIST_ITEM_MAX_LENGTH = 200;
 export const LIST_MAX_ITEMS = 100;

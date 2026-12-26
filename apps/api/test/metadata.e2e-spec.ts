@@ -1,15 +1,18 @@
 import { randomUUID } from 'node:crypto';
-import { rm } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type {
-    Ebook,
-    EbookListResponse,
-    FilterCondition,
-    MetadataField,
-    MetadataFieldKey,
-    MetadataFieldListResponse,
-    MetadataFieldValueListResponse,
+import {
+    type Ebook,
+    type EbookListResponse,
+    type FileMetadataPreview,
+    type FilterCondition,
+    LONG_TEXT_START_LENGTH,
+    type MetadataField,
+    type MetadataFieldKey,
+    type MetadataFieldListResponse,
+    type MetadataFieldState,
+    type MetadataFieldValueListResponse,
 } from '@coorpus/rest-contract';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -21,6 +24,23 @@ import { PrismaService } from '../src/prisma/prisma.service';
 import { createConfirmedUser, type LoggedIn, type Server } from './e2e-helpers';
 
 const FIXTURE_PATH = join(__dirname, 'fixtures', 'sample.epub');
+
+/** Holds a publisher, and a custom field "shelf". */
+const FB2_FILE = `<?xml version="1.0" encoding="UTF-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0">
+    <description>
+        <title-info>
+            <book-title>Meditations</book-title>
+            <lang>en</lang>
+        </title-info>
+        <publish-info>
+            <publisher>Penguin</publisher>
+            <year>1964</year>
+        </publish-info>
+        <custom-info info-type="shelf">Upper left</custom-info>
+    </description>
+    <body><section><p>Text</p></section></body>
+</FictionBook>`;
 
 describe('e-book metadata (e2e)', () => {
     const ownerEmail = `metadata-test-owner-${randomUUID()}@example.com`;
@@ -430,6 +450,287 @@ describe('e-book metadata (e2e)', () => {
             expect(await isYearGlobal(owner)).toBe(isGlobal);
             expect(await isYearGlobal(other)).toBe(true);
         }
+    });
+
+    describe('the state of a field', () => {
+        let emptyId: string;
+
+        async function change(
+            key: MetadataFieldKey,
+            state: MetadataFieldState,
+        ): Promise<MetadataField> {
+            const response = await asOwner(
+                request(server)
+                    .patch(`/metadata-fields/${key}`)
+                    .send({ state }),
+            ).expect(200);
+
+            return response.body as MetadataField;
+        }
+
+        async function upload(): Promise<Ebook> {
+            const response = await asOwner(
+                request(server)
+                    .post('/ebooks')
+                    .attach('file', Buffer.from(FB2_FILE), 'a.fb2'),
+            ).expect(201);
+
+            return response.body as Ebook;
+        }
+
+        async function preview(): Promise<FileMetadataPreview> {
+            const response = await asOwner(
+                request(server)
+                    .post(`/ebooks/${emptyId}/file/preview`)
+                    .attach('file', Buffer.from(FB2_FILE), 'a.fb2'),
+            );
+
+            return response.body as FileMetadataPreview;
+        }
+
+        function storedFile(ebookId: string): Promise<string> {
+            return readFile(
+                join(process.cwd(), 'storage', owner.userId, `${ebookId}.fb2`),
+                'utf8',
+            );
+        }
+
+        async function removeEbook(ebookId: string): Promise<void> {
+            await asOwner(request(server).delete(`/ebooks/${ebookId}`)).expect(
+                204,
+            );
+        }
+
+        async function findField(name: string): Promise<MetadataField> {
+            const response = await asOwner(
+                request(server).get('/metadata-fields'),
+            ).expect(200);
+            const field = (
+                response.body as MetadataFieldListResponse
+            ).items.find((item) => item.name === name);
+
+            if (field === undefined) {
+                throw new Error(`No field is named ${name}`);
+            }
+
+            return field;
+        }
+
+        beforeAll(async () => {
+            const response = await asOwner(
+                request(server).post('/ebooks/empty').send({ title: 'Empty' }),
+            ).expect(201);
+
+            emptyId = (response.body as Ebook).id;
+        });
+
+        afterAll(async () => {
+            await removeEbook(emptyId);
+        });
+
+        it('cannot change for the title, nor be disabled for a custom field', async () => {
+            for (const [key, state] of [
+                ['title', 'disabled'],
+                ['title', 'blocked'],
+                [courseKey, 'disabled'],
+            ] as const) {
+                await asOwner(
+                    request(server)
+                        .patch(`/metadata-fields/${key}`)
+                        .send({ state }),
+                ).expect(400);
+            }
+        });
+
+        it('deletes the values of a field being disabled, files included', async () => {
+            const foreign = await request(server)
+                .post('/ebooks/empty')
+                .set('Authorization', `Bearer ${other.accessToken}`)
+                .send({ title: 'Foreign', publisher: 'Dover' })
+                .expect(201);
+            const uploaded = await upload();
+
+            expect(uploaded.publisher).toBe('Penguin');
+            expect(await change('publisher', 'disabled')).toMatchObject({
+                state: 'disabled',
+                ebookCount: 0,
+            });
+            expect(await storedFile(uploaded.id)).not.toContain('Penguin');
+            expect(await change('publisher', 'active')).toMatchObject({
+                state: 'active',
+                ebookCount: 0,
+            });
+
+            const kept = await request(server)
+                .get(`/ebooks/${(foreign.body as Ebook).id}`)
+                .set('Authorization', `Bearer ${other.accessToken}`)
+                .expect(200);
+
+            expect((kept.body as Ebook).publisher).toBe('Dover');
+
+            await removeEbook(uploaded.id);
+        });
+
+        it('deletes the values of a list field too', async () => {
+            expect((await findField('Authors')).ebookCount).toBeGreaterThan(0);
+            expect(await change('authors', 'disabled')).toMatchObject({
+                ebookCount: 0,
+            });
+
+            const algebra = await asOwner(
+                request(server).get(`/ebooks/${ids[0] ?? ''}`),
+            ).expect(200);
+
+            expect(algebra.body).toMatchObject({
+                title: 'Algebra',
+                authors: [],
+            });
+
+            await change('authors', 'active');
+        });
+
+        it('takes no value of a disabled field from a file, but leaves it there', async () => {
+            await change('publisher', 'disabled');
+
+            const uploaded = await upload();
+
+            expect(uploaded).toMatchObject({
+                title: 'Meditations',
+                publisher: null,
+                year: 1964,
+            });
+            expect(await storedFile(uploaded.id)).toBe(FB2_FILE);
+            expect(await preview()).toMatchObject({
+                publisher: null,
+                year: 1964,
+            });
+
+            await change('publisher', 'active');
+            expect(await preview()).toMatchObject({ publisher: 'Penguin' });
+            await removeEbook(uploaded.id);
+        });
+
+        it('deletes the values of a blocked field, from new files too', async () => {
+            // The file names it "shelf"; the letter case does not matter.
+            const earlier = await upload();
+            const shelfKey = (await findField('shelf')).key;
+
+            await asOwner(
+                request(server)
+                    .patch(`/metadata-fields/${shelfKey}`)
+                    .send({ name: 'Shelf' }),
+            ).expect(200);
+            expect((await findField('Shelf')).ebookCount).toBe(1);
+
+            for (const key of ['publisher', shelfKey] as const) {
+                expect(await change(key, 'blocked')).toMatchObject({
+                    state: 'blocked',
+                    ebookCount: 0,
+                });
+            }
+
+            const cleared = await storedFile(earlier.id);
+
+            expect(cleared).toContain('1964');
+            expect(cleared).not.toContain('Penguin');
+            expect(cleared).not.toContain('Upper left');
+
+            const uploaded = await upload();
+            const file = await storedFile(uploaded.id);
+
+            expect(uploaded).toMatchObject({
+                publisher: null,
+                year: 1964,
+                customFields: [],
+            });
+            expect(file).toContain('1964');
+            expect(file).not.toContain('Penguin');
+            expect(file).not.toContain('Upper left');
+            expect(await preview()).toMatchObject({
+                publisher: null,
+                customFields: [],
+            });
+
+            await asOwner(
+                request(server)
+                    .put(`/ebooks/${emptyId}/file`)
+                    .field(
+                        'choices',
+                        JSON.stringify({
+                            defaultFields: ['publisher', 'year'],
+                            customFields: ['shelf'],
+                            cover: 'file',
+                            coverPlacement: 'add',
+                        }),
+                    )
+                    .attach('file', Buffer.from(FB2_FILE), 'a.fb2'),
+            ).expect(200);
+
+            const attached = await storedFile(emptyId);
+
+            expect(attached).toContain('1964');
+            expect(attached).not.toContain('Penguin');
+            expect(attached).not.toContain('Upper left');
+
+            for (const key of ['publisher', shelfKey] as const) {
+                expect(await change(key, 'active')).toMatchObject({
+                    state: 'active',
+                    ebookCount: 0,
+                });
+            }
+
+            const again = await upload();
+
+            expect(again).toMatchObject({
+                publisher: 'Penguin',
+                customFields: [{ value: 'Upper left' }],
+            });
+
+            for (const ebookId of [earlier.id, uploaded.id, again.id]) {
+                await removeEbook(ebookId);
+            }
+
+            await asOwner(
+                request(server).delete(`/metadata-fields/${shelfKey}`),
+            ).expect(204);
+        });
+
+        it('changes a field from disabled to blocked', async () => {
+            await change('publisher', 'disabled');
+            expect(await change('publisher', 'blocked')).toMatchObject({
+                state: 'blocked',
+            });
+            expect(await change('publisher', 'active')).toMatchObject({
+                state: 'active',
+            });
+        });
+    });
+
+    it('browses long texts by their start', async () => {
+        const start = 'x'.repeat(LONG_TEXT_START_LENGTH);
+
+        for (const [index, description] of [
+            `${start}yz`,
+            `${start}y, and on`,
+            'Short',
+        ].entries()) {
+            await asOwner(
+                request(server)
+                    .patch(`/ebooks/${ids[index] ?? ''}`)
+                    .send({ description }),
+            ).expect(200);
+        }
+
+        const response = await asOwner(
+            request(server).get('/metadata-fields/description/values'),
+        ).expect(200);
+
+        expect((response.body as MetadataFieldValueListResponse).items).toEqual(
+            [
+                { value: 'Short', ebookCount: 1 },
+                { value: `${start}y`, ebookCount: 2 },
+            ],
+        );
     });
 
     it('refuses to rename or delete a default field', async () => {

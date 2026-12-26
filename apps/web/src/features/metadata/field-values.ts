@@ -2,6 +2,7 @@ import {
     customFieldIdOf,
     defaultMetadataFieldKeySchema,
     type Ebook,
+    LONG_TEXT_START_LENGTH,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldType,
@@ -143,17 +144,52 @@ export function hasFieldValue(
 }
 
 /**
- * Whether the e-book's page and form show the field: a global one always, a
- * local one only when the e-book has a value in it. Null is a new e-book.
+ * Whether the e-book's page and form show the field: one that is not active
+ * never, a global one always, a local one only when the e-book has a value in
+ * it. Null is a new e-book.
  */
 export function isFieldShownOn(
     field: MetadataField,
     ebook: Ebook | null,
 ): boolean {
     return (
-        field.isGlobal ||
-        (ebook !== null && ebookFieldValue(ebook, field.key) !== null)
+        field.state === 'active' &&
+        (field.isGlobal ||
+            (ebook !== null && ebookFieldValue(ebook, field.key) !== null))
     );
+}
+
+/**
+ * Whether the e-book is among those a value of the field's list counts: a
+ * long text is listed by its start, any other value as it is.
+ */
+export function isCountedIn(
+    ebook: Ebook,
+    field: Pick<MetadataField, 'key' | 'type'>,
+    value: string | number | boolean,
+): boolean {
+    if (field.type !== 'longText') {
+        return hasFieldValue(ebook, field.key, value);
+    }
+
+    const held = ebookFieldValue(ebook, field.key);
+
+    return typeof held === 'string' && held.startsWith(String(value));
+}
+
+/** A value of the field's list as text; a long text is cut with an ellipsis. */
+export function formatListedValue(
+    field: Pick<MetadataField, 'key' | 'type'>,
+    value: string | number | boolean,
+): string {
+    const text = formatFieldValue(field, value);
+    // By character, as the API counts them, not by UTF-16 unit.
+    const characters = Array.from(text);
+
+    return field.type === 'longText' &&
+        characters.length > LONG_TEXT_START_LENGTH
+        ? `${characters.slice(0, LONG_TEXT_START_LENGTH).join('').trimEnd()}…`
+        : text;
 }
 
 /** A value as text for reading. */
