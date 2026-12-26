@@ -9,6 +9,8 @@ import {
     customFieldIdOf,
     customFieldKey,
     DEFAULT_METADATA_FIELDS,
+    type DefaultMetadataFieldKey,
+    defaultMetadataFieldKeySchema,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldListResponse,
@@ -121,18 +123,20 @@ export class MetadataFieldService {
     }
 
     public async findAll(userId: string): Promise<MetadataFieldListResponse> {
-        const [defaultCounts, customFields, customCounts] = await Promise.all([
-            this.countDefaultValues(userId),
-            this.prisma.metadataField.findMany({
-                where: { userId },
-                orderBy: { name: 'asc' },
-            }),
-            this.prisma.ebookFieldValue.groupBy({
-                by: ['fieldId'],
-                where: { field: { userId } },
-                _count: { _all: true },
-            }),
-        ]);
+        const [defaultCounts, localDefaultKeys, customFields, customCounts] =
+            await Promise.all([
+                this.countDefaultValues(userId),
+                this.findLocalDefaultKeys(userId),
+                this.prisma.metadataField.findMany({
+                    where: { userId },
+                    orderBy: { name: 'asc' },
+                }),
+                this.prisma.ebookFieldValue.groupBy({
+                    by: ['fieldId'],
+                    where: { field: { userId } },
+                    _count: { _all: true },
+                }),
+            ]);
 
         const countByFieldId = new Map(
             customCounts.map((row) => [row.fieldId, row._count._all]),
@@ -141,16 +145,14 @@ export class MetadataFieldService {
         return {
             items: [
                 ...DEFAULT_METADATA_FIELDS.map((field) =>
-                    toResponse(
-                        defaultFieldRef(field.key),
+                    toDefaultResponse(
+                        field.key,
+                        !localDefaultKeys.includes(field.key),
                         defaultCounts[field.key] ?? 0,
                     ),
                 ),
                 ...customFields.map((field) =>
-                    toResponse(
-                        customFieldRef(field),
-                        countByFieldId.get(field.id) ?? 0,
-                    ),
+                    toCustomResponse(field, countByFieldId.get(field.id) ?? 0),
                 ),
             ],
         };
@@ -171,11 +173,62 @@ export class MetadataFieldService {
             },
         });
 
-        return toResponse(customFieldRef(created), 0);
+        return toCustomResponse(created, 0);
+    }
+
+    public async update(
+        userId: string,
+        key: MetadataFieldKey,
+        request: UpdateMetadataFieldRequest,
+    ): Promise<MetadataField> {
+        return customFieldIdOf(key) === null
+            ? this.updateDefault(
+                  userId,
+                  defaultMetadataFieldKeySchema.parse(key),
+                  request,
+              )
+            : this.updateCustom(userId, key, request);
+    }
+
+    /** A default field is the application's own: it only turns global or local. */
+    private async updateDefault(
+        userId: string,
+        key: DefaultMetadataFieldKey,
+        request: UpdateMetadataFieldRequest,
+    ): Promise<MetadataField> {
+        if (request.name !== undefined || request.options !== undefined) {
+            throw new BadRequestException(
+                'A default field can only be made global or local',
+            );
+        }
+
+        if (request.isGlobal !== undefined) {
+            // Changed in place, so that parallel changes do not undo each other.
+            const others = Prisma.sql`array_remove("local_default_fields", ${key})`;
+            const changed = request.isGlobal
+                ? others
+                : Prisma.sql`array_append(${others}, ${key})`;
+
+            await this.prisma.$executeRaw`
+                UPDATE "users"
+                SET "local_default_fields" = ${changed}
+                WHERE "id" = ${userId}::uuid`;
+        }
+
+        const [localKeys, counts] = await Promise.all([
+            this.findLocalDefaultKeys(userId),
+            this.countDefaultValues(userId),
+        ]);
+
+        return toDefaultResponse(
+            key,
+            !localKeys.includes(key),
+            counts[key] ?? 0,
+        );
     }
 
     /** A new name also replaces the old one in the files that hold it. */
-    public async update(
+    private async updateCustom(
         userId: string,
         key: MetadataFieldKey,
         request: UpdateMetadataFieldRequest,
@@ -210,8 +263,8 @@ export class MetadataFieldService {
             );
         }
 
-        return toResponse(
-            customFieldRef(updated),
+        return toCustomResponse(
+            updated,
             await this.prisma.ebookFieldValue.count({
                 where: { fieldId: field.id },
             }),
@@ -285,6 +338,18 @@ export class MetadataFieldService {
         return { items: rows };
     }
 
+    /** The keys of the default fields the user made local. */
+    private async findLocalDefaultKeys(
+        userId: string,
+    ): Promise<readonly string[]> {
+        const user = await this.prisma.user.findUniqueOrThrow({
+            where: { id: userId },
+            select: { localDefaultFields: true },
+        });
+
+        return user.localDefaultFields;
+    }
+
     private async countDefaultValues(
         userId: string,
     ): Promise<Partial<Record<string, number>>> {
@@ -313,7 +378,7 @@ export class MetadataFieldService {
         const id = customFieldIdOf(key);
 
         if (id === null) {
-            throw new BadRequestException('A default field cannot be changed');
+            throw new BadRequestException('A default field cannot be deleted');
         }
 
         const field = await this.prisma.metadataField.findFirst({
@@ -382,24 +447,37 @@ function browsedOrderSql(ref: FieldRef): Prisma.Sql {
         : Prisma.sql`x."value"`;
 }
 
-function toResponse(ref: FieldRef, ebookCount: number): MetadataField {
-    return ref.kind === 'default'
-        ? {
-              key: ref.key,
-              name: ref.name,
-              type: ref.type,
-              options: [],
-              isCustom: false,
-              isGlobal: true,
-              ebookCount,
-          }
-        : {
-              key: customFieldKey(ref.field.id),
-              name: ref.name,
-              type: ref.type,
-              options: ref.field.options,
-              isCustom: true,
-              isGlobal: ref.field.isGlobal,
-              ebookCount,
-          };
+function toDefaultResponse(
+    key: DefaultMetadataFieldKey,
+    isGlobal: boolean,
+    ebookCount: number,
+): MetadataField {
+    const ref = defaultFieldRef(key);
+
+    return {
+        key,
+        name: ref.name,
+        type: ref.type,
+        options: [],
+        isCustom: false,
+        isGlobal,
+        ebookCount,
+    };
+}
+
+function toCustomResponse(
+    field: StoredMetadataField,
+    ebookCount: number,
+): MetadataField {
+    const ref = customFieldRef(field);
+
+    return {
+        key: customFieldKey(field.id),
+        name: ref.name,
+        type: ref.type,
+        options: field.options,
+        isCustom: true,
+        isGlobal: field.isGlobal,
+        ebookCount,
+    };
 }

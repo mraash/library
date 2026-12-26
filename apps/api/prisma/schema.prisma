@@ -30,6 +30,10 @@ model User {
   /// field removes its key from here.
   pinnedFields String[] @default(["category", "status", "authors"]) @map("pinned_fields")
 
+  /// Keys of the default fields shown only on the e-books with a value in
+  /// them; every other default field is shown on all of them.
+  localDefaultFields String[] @default([]) @map("local_default_fields")
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

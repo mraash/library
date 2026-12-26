@@ -41,8 +41,8 @@ interface EditFieldDialogProps {
 }
 
 /**
- * Renames a custom field, makes it global or local and, for a select field,
- * changes its options.
+ * Makes a field global or local. A custom field is also renamed here and, if
+ * it is a select field, given other options.
  */
 export function EditFieldDialog({
     field,
@@ -108,7 +108,7 @@ function EditFieldForm({
                 updateMetadataField(
                     field.key,
                     {
-                        name: form.name,
+                        ...(field.isCustom ? { name: form.name } : {}),
                         isGlobal: form.visibility === 'global',
                         ...(field.type === 'select'
                             ? { options: form.options }
@@ -139,11 +139,20 @@ function EditFieldForm({
                     void handleSubmit(submit)(event);
                 }}
             >
-                <TextField
-                    label={t({ id: 'common.name', message: 'Name' })}
-                    error={errors.name?.message}
-                    {...register('name')}
-                />
+                {field.isCustom ? (
+                    <TextField
+                        label={t({ id: 'common.name', message: 'Name' })}
+                        error={errors.name?.message}
+                        {...register('name')}
+                    />
+                ) : (
+                    <TextField
+                        label={t({ id: 'common.name', message: 'Name' })}
+                        value={field.name}
+                        disabled
+                        readOnly
+                    />
+                )}
                 <TextField
                     label={t({ id: 'common.type', message: 'Type' })}
                     value={fieldTypeName(field.type)}

@@ -2,6 +2,7 @@ import {
     authorsSchema,
     type CreateEmptyEbookRequest,
     type CustomFieldValueChange,
+    type DefaultMetadataFieldKey,
     descriptionSchema,
     type Ebook,
     ebookFilenameStemSchema,
@@ -234,8 +235,9 @@ interface EbookEditFormProps {
 
 /**
  * Edits an e-book's metadata and organization, or describes a new e-book:
- * the default fields, category and status, then the user's global fields and
- * the local ones the e-book has a value in or that are added to the form.
+ * the default fields, category and status, then the custom fields. Of both
+ * kinds, the global ones are shown, and the local ones the e-book has a value
+ * in or that are added to the form.
  * Variants are drawn as designed, but inert.
  */
 export function EbookEditForm({
@@ -277,8 +279,13 @@ function LoadedEbookEditForm({
     const [addedKeys, setAddedKeys] = useState<readonly string[]>([]);
     const [cover, setCover] = useState<CoverChange | null>(null);
     const organizationFields = useOrganizationFields();
+    // No e-book is saved without a title, so its field is always there.
     const isShown = (field: MetadataField): boolean =>
-        isFieldShownOn(field, ebook) || addedKeys.includes(field.key);
+        field.key === 'title' ||
+        isFieldShownOn(field, ebook) ||
+        addedKeys.includes(field.key);
+    const isDefaultShown = (key: DefaultMetadataFieldKey): boolean =>
+        fields.some((field) => field.key === key && isShown(field));
     const customFields = fields.filter(
         (field) => field.isCustom && isShown(field),
     );
@@ -417,12 +424,14 @@ function LoadedEbookEditForm({
                             {...register('title')}
                         />
                     </div>
-                    <ListField
-                        control={control}
-                        name="authors"
-                        label={defaultFieldName('authors')}
-                        error={errors.authors?.message}
-                    />
+                    {isDefaultShown('authors') ? (
+                        <ListField
+                            control={control}
+                            name="authors"
+                            label={defaultFieldName('authors')}
+                            error={errors.authors?.message}
+                        />
+                    ) : null}
                     {organizationFields.map((organizationField) => (
                         <Controller
                             key={organizationField.key}
@@ -446,105 +455,125 @@ function LoadedEbookEditForm({
                             )}
                         />
                     ))}
-                    <Controller
-                        control={control}
-                        name="language"
-                        render={({ field }) => (
+                    {isDefaultShown('language') ? (
+                        <Controller
+                            control={control}
+                            name="language"
+                            render={({ field }) => (
+                                <DraftField
+                                    label={defaultFieldName('language')}
+                                    error={errors.language?.message}
+                                >
+                                    {(id) => (
+                                        <FieldValueInput
+                                            id={id}
+                                            field={{
+                                                key: 'language',
+                                                type: 'text',
+                                                options: [],
+                                            }}
+                                            value={field.value}
+                                            invalid={
+                                                errors.language !== undefined
+                                            }
+                                            onChange={field.onChange}
+                                        />
+                                    )}
+                                </DraftField>
+                            )}
+                        />
+                    ) : null}
+                    {isDefaultShown('publisher') ? (
+                        <TextField
+                            label={defaultFieldName('publisher')}
+                            placeholder={t({
+                                id: 'ebook.edit.publisherPlaceholder',
+                                message: 'Add publisher',
+                            })}
+                            error={errors.publisher?.message}
+                            {...register('publisher')}
+                        />
+                    ) : null}
+                    {isDefaultShown('year') ? (
+                        <TextField
+                            label={defaultFieldName('year')}
+                            placeholder={t({
+                                id: 'ebook.edit.yearPlaceholder',
+                                message: 'Add year',
+                            })}
+                            inputMode="numeric"
+                            error={errors.year?.message}
+                            {...register('year')}
+                        />
+                    ) : null}
+                    {isDefaultShown('isbn') ? (
+                        <TextField
+                            label={defaultFieldName('isbn')}
+                            placeholder={t({
+                                id: 'ebook.edit.isbnPlaceholder',
+                                message: 'Add ISBN',
+                            })}
+                            error={errors.isbn?.message}
+                            {...register('isbn')}
+                        />
+                    ) : null}
+                    {isDefaultShown('series') ? (
+                        <TextField
+                            label={defaultFieldName('series')}
+                            placeholder={t({
+                                id: 'ebook.edit.seriesPlaceholder',
+                                message: 'Add series',
+                            })}
+                            error={errors.series?.message}
+                            {...register('series')}
+                        />
+                    ) : null}
+                    {isDefaultShown('seriesNumber') ? (
+                        <TextField
+                            label={t({
+                                id: 'ebook.edit.seriesNumber',
+                                message: 'Number in series',
+                            })}
+                            placeholder={t({
+                                id: 'ebook.edit.seriesNumberPlaceholder',
+                                message: 'Add number',
+                            })}
+                            inputMode="decimal"
+                            error={errors.seriesNumber?.message}
+                            {...register('seriesNumber')}
+                        />
+                    ) : null}
+                    {isDefaultShown('tags') ? (
+                        <ListField
+                            control={control}
+                            name="tags"
+                            label={defaultFieldName('tags')}
+                            error={errors.tags?.message}
+                        />
+                    ) : null}
+                    {isDefaultShown('description') ? (
+                        <div className={styles.wide}>
                             <DraftField
-                                label={defaultFieldName('language')}
-                                error={errors.language?.message}
+                                label={defaultFieldName('description')}
+                                error={errors.description?.message}
                             >
                                 {(id) => (
-                                    <FieldValueInput
+                                    <TextArea
                                         id={id}
-                                        field={{
-                                            key: 'language',
-                                            type: 'text',
-                                            options: [],
-                                        }}
-                                        value={field.value}
-                                        invalid={errors.language !== undefined}
-                                        onChange={field.onChange}
+                                        invalid={
+                                            errors.description !== undefined
+                                        }
+                                        placeholder={t({
+                                            id: 'ebook.edit.descriptionPlaceholder',
+                                            message: 'Add description',
+                                        })}
+                                        rows={6}
+                                        {...register('description')}
                                     />
                                 )}
                             </DraftField>
-                        )}
-                    />
-                    <TextField
-                        label={defaultFieldName('publisher')}
-                        placeholder={t({
-                            id: 'ebook.edit.publisherPlaceholder',
-                            message: 'Add publisher',
-                        })}
-                        error={errors.publisher?.message}
-                        {...register('publisher')}
-                    />
-                    <TextField
-                        label={defaultFieldName('year')}
-                        placeholder={t({
-                            id: 'ebook.edit.yearPlaceholder',
-                            message: 'Add year',
-                        })}
-                        inputMode="numeric"
-                        error={errors.year?.message}
-                        {...register('year')}
-                    />
-                    <TextField
-                        label={defaultFieldName('isbn')}
-                        placeholder={t({
-                            id: 'ebook.edit.isbnPlaceholder',
-                            message: 'Add ISBN',
-                        })}
-                        error={errors.isbn?.message}
-                        {...register('isbn')}
-                    />
-                    <TextField
-                        label={defaultFieldName('series')}
-                        placeholder={t({
-                            id: 'ebook.edit.seriesPlaceholder',
-                            message: 'Add series',
-                        })}
-                        error={errors.series?.message}
-                        {...register('series')}
-                    />
-                    <TextField
-                        label={t({
-                            id: 'ebook.edit.seriesNumber',
-                            message: 'Number in series',
-                        })}
-                        placeholder={t({
-                            id: 'ebook.edit.seriesNumberPlaceholder',
-                            message: 'Add number',
-                        })}
-                        inputMode="decimal"
-                        error={errors.seriesNumber?.message}
-                        {...register('seriesNumber')}
-                    />
-                    <ListField
-                        control={control}
-                        name="tags"
-                        label={defaultFieldName('tags')}
-                        error={errors.tags?.message}
-                    />
-                    <div className={styles.wide}>
-                        <DraftField
-                            label={defaultFieldName('description')}
-                            error={errors.description?.message}
-                        >
-                            {(id) => (
-                                <TextArea
-                                    id={id}
-                                    invalid={errors.description !== undefined}
-                                    placeholder={t({
-                                        id: 'ebook.edit.descriptionPlaceholder',
-                                        message: 'Add description',
-                                    })}
-                                    rows={6}
-                                    {...register('description')}
-                                />
-                            )}
-                        </DraftField>
-                    </div>
+                        </div>
+                    ) : null}
                     {customFields.map((customField) => {
                         const id = customIdOf(customField);
 

@@ -402,12 +402,46 @@ describe('e-book metadata (e2e)', () => {
         }
     });
 
-    it('refuses to make a default field local', async () => {
+    it('makes a default field local and global again, for its user only', async () => {
+        const isYearGlobal = async (user: LoggedIn): Promise<boolean> => {
+            const response = await request(server)
+                .get('/metadata-fields')
+                .set('Authorization', `Bearer ${user.accessToken}`)
+                .expect(200);
+
+            return (response.body as MetadataFieldListResponse).items.some(
+                (field) => field.key === 'year' && field.isGlobal,
+            );
+        };
+
+        for (const isGlobal of [false, true]) {
+            const response = await asOwner(
+                request(server)
+                    .patch('/metadata-fields/year')
+                    .send({ isGlobal }),
+            ).expect(200);
+
+            expect(response.body).toMatchObject({
+                key: 'year',
+                isCustom: false,
+                isGlobal,
+                ebookCount: 1,
+            });
+            expect(await isYearGlobal(owner)).toBe(isGlobal);
+            expect(await isYearGlobal(other)).toBe(true);
+        }
+    });
+
+    it('refuses to rename or delete a default field', async () => {
         await asOwner(
             request(server)
-                .patch('/metadata-fields/title')
-                .send({ isGlobal: false }),
+                .patch('/metadata-fields/year')
+                .send({ name: 'Published' }),
         ).expect(400);
+
+        await asOwner(request(server).delete('/metadata-fields/year')).expect(
+            400,
+        );
     });
 
     it('browses the values of a field', async () => {

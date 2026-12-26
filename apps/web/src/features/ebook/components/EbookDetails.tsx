@@ -52,6 +52,7 @@ export function EbookDetails({
             fields.filter(
                 (field) =>
                     field.key === key &&
+                    isFieldShownOn(field, ebook) &&
                     !(
                         PLACED_PROPERTIES.includes(key) &&
                         ebookFieldValue(ebook, field.key) !== null

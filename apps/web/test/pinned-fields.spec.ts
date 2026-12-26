@@ -44,6 +44,19 @@ beforeAll(() => {
 });
 
 describe('pinnableFields', () => {
+    it('lists local default fields with the other local ones', () => {
+        const fields = [field('year', { isGlobal: false }), ...FIELDS];
+
+        expect(pinnableFields(fields).map(({ key }) => key)).toEqual([
+            'authors',
+            'category',
+            'status',
+            GLOBAL_KEY,
+            'year',
+            LOCAL_KEY,
+        ]);
+    });
+
     it('follows the field list and leaves long text out', () => {
         expect(pinnableFields(FIELDS).map(({ key }) => key)).toEqual([
             'authors',

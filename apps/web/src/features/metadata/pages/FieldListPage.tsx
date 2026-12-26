@@ -58,8 +58,9 @@ function organizationField(
 
 /**
  * Every field, default and custom, with the category and status after the
- * default ones. Custom fields are managed here; editing and hiding any other
- * field are drawn, but inert for now.
+ * default ones. Custom fields are managed here, and default ones made global
+ * or local; hiding a field, and editing the category and status, are drawn,
+ * but inert for now.
  */
 export function FieldListPage(): ReactElement {
     const queryClient = useQueryClient();
@@ -102,7 +103,7 @@ export function FieldListPage(): ReactElement {
         statuses.data !== undefined;
 
     const fields = metadataFields.data ?? [];
-    const customFields = fields.filter((field) => field.isCustom);
+    const globalFields = fields.filter((field) => field.isGlobal);
 
     return (
         <>
@@ -151,14 +152,12 @@ export function FieldListPage(): ReactElement {
                 {!isLoaded ? null : (
                     <FieldTable
                         globalFields={[
-                            ...fields.filter((field) => !field.isCustom),
+                            ...globalFields.filter((field) => !field.isCustom),
                             organizationField('category', categories.data),
                             organizationField('status', statuses.data.items),
-                            ...customFields.filter((field) => field.isGlobal),
+                            ...globalFields.filter((field) => field.isCustom),
                         ]}
-                        localFields={customFields.filter(
-                            (field) => !field.isGlobal,
-                        )}
+                        localFields={fields.filter((field) => !field.isGlobal)}
                         onEdit={setEditing}
                         onDelete={setDeleting}
                     />

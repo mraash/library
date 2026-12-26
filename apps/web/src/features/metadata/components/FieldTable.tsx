@@ -7,7 +7,7 @@ import { UNAVAILABLE_TITLE } from '../../../ui/button-look';
 import { Table, type TableColumn, type TableGroup } from '../../../ui/Table';
 import { EbookCount } from '../../ebook/components/EbookCount';
 import { fieldTypeName } from '../field-values';
-import type { ListedField } from '../listed-field';
+import { isMetadataField, type ListedField } from '../listed-field';
 import { FieldLink } from './FieldLink';
 import styles from './FieldTable.module.css';
 
@@ -121,9 +121,10 @@ interface EditButtonProps extends FieldProps {
     readonly onEdit: (field: MetadataField) => void;
 }
 
-/** Only a custom field can be edited for now. */
+/** The category and status cannot be edited for now. */
 function EditButton({ field, onEdit }: EditButtonProps): ReactElement {
     const { t } = useLingui();
+    const editable = isMetadataField(field);
 
     return (
         <Button
@@ -136,13 +137,13 @@ function EditButton({ field, onEdit }: EditButtonProps): ReactElement {
                 message: `Edit ${field.name}`,
             })}
             title={
-                field.isCustom
+                editable
                     ? t({ id: 'common.edit', message: 'Edit' })
                     : t(UNAVAILABLE_TITLE)
             }
-            disabled={!field.isCustom}
+            disabled={!editable}
             onClick={() => {
-                if (field.isCustom) {
+                if (editable) {
                     onEdit(field);
                 }
             }}

@@ -29,11 +29,11 @@ export function pinnableFields(
     const fields = metadataFields.filter((field) => field.type !== 'longText');
 
     return [
-        ...fields.filter((field) => !field.isCustom),
+        ...fields.filter((field) => !field.isCustom && field.isGlobal),
         { key: 'category', name: organizationFieldName('category') },
         { key: 'status', name: organizationFieldName('status') },
         ...fields.filter((field) => field.isCustom && field.isGlobal),
-        ...fields.filter((field) => field.isCustom && !field.isGlobal),
+        ...fields.filter((field) => !field.isGlobal),
     ];
 }
 

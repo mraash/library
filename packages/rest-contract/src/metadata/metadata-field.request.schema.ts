@@ -48,12 +48,15 @@ export type CreateMetadataFieldInput = z.input<
     typeof createMetadataFieldRequestSchema
 >;
 
-/** The type is fixed once a field exists; stored values are typed by it. */
+/**
+ * The type is fixed once a field exists; stored values are typed by it. Of a
+ * default field, only whether it is global can change.
+ */
 export const updateMetadataFieldRequestSchema = z.object({
     name: customFieldNameSchema.optional(),
     /** Replaces the options of a select field; refused for any other type. */
     options: selectOptionsSchema.min(1).optional(),
-    /** Makes the field global or local; a new field is local. */
+    /** Makes the field global or local; a new custom field is local. */
     isGlobal: z.boolean().optional(),
 });
 

@@ -67,7 +67,7 @@ export class MetadataFieldController {
     @Patch(':key')
     @ZodResponse({
         status: 200,
-        description: 'The custom field with its name or options changed.',
+        description: 'The field with the changes made.',
         type: MetadataFieldResponseDto,
     })
     public update(
