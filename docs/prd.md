@@ -113,6 +113,7 @@ Serves 2-10 test users.
 - Choose the theme: light, dark, or system
 - Choose the interface language: English, Russian, Latvian or Latin
 - Both choices are not synchronized between devices
+- Pin fields for quick access
 
 #### E-10. MCP connector
 - The user connects their library to Claude
