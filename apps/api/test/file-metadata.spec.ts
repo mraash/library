@@ -47,7 +47,7 @@ const EDITED: FileMetadata = {
     title: 'Consolation of Philosophy',
     authors: ['Anicius Manlius Severinus Boethius', 'Victor Watts'],
     language: 'en',
-    publisher: 'Penguin',
+    publisher: ['Penguin', 'Farrar, Straus & Giroux'],
     year: 1999,
     isbn: '9780140447804',
     series: 'Penguin Classics',
@@ -119,7 +119,7 @@ ${metadata}
             title: 'De consolatione',
             authors: ['Boethius'],
             language: 'la',
-            publisher: null,
+            publisher: [],
             year: 524,
             isbn: '9780140447804',
             series: 'Classics',
@@ -362,7 +362,7 @@ describe('FB2 metadata', () => {
             title: 'Утешение философией',
             authors: ['Аниций Боэций'],
             language: 'ru',
-            publisher: 'Наука',
+            publisher: ['Наука'],
             year: 1990,
             isbn: '5020126390',
             series: 'Памятники',
@@ -578,15 +578,15 @@ describe('PDF metadata', () => {
         const source = Buffer.from(await document.save());
 
         expect(await handler.read(source)).toMatchObject({
-            publisher: 'Loeb',
+            publisher: ['Loeb'],
             isbn: '9780140447804',
             custom: [{ name: 'Shelf', value: 'B2' }],
         });
         expect(
             await handler.read(
-                await handler.write(source, { ...EDITED, publisher: null }),
+                await handler.write(source, { ...EDITED, publisher: [] }),
             ),
-        ).toMatchObject({ publisher: null, isbn: EDITED.isbn });
+        ).toMatchObject({ publisher: [], isbn: EDITED.isbn });
     });
 
     /** The document with an XMP packet, compressed or as it is. */
@@ -652,7 +652,7 @@ describe('PDF metadata', () => {
                 title: 'Summa & more',
                 authors: ['Thomas Aquinas', 'Laurence Shapcote'],
                 language: 'la',
-                publisher: 'Aquinas Institute',
+                publisher: ['Aquinas Institute'],
                 year: 2012,
                 isbn: '9781623400064',
                 series: null,
@@ -705,7 +705,7 @@ describe('PDF metadata', () => {
             title: 'De consolatione',
             authors: ['Boethius', 'Watts'],
             language: 'la',
-            publisher: 'Aquinas Institute',
+            publisher: ['Aquinas Institute'],
             year: 2012,
             isbn: '9781623400064',
             series: null,

@@ -32,7 +32,7 @@ interface CreateFieldDialogProps {
     readonly onCreated?: (field: MetadataField) => void;
 }
 
-/** Adds a custom field; its type cannot change afterwards. */
+/** Adds a custom field. */
 export function CreateFieldDialog({
     open,
     onOpenChange,

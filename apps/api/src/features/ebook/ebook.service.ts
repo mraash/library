@@ -120,7 +120,7 @@ export class EbookService {
                     slug: await uniqueSlug(tx, userId, title, null),
                     authors: [...metadata.authors],
                     language: metadata.language,
-                    publisher: metadata.publisher,
+                    publisher: [...metadata.publisher],
                     year: metadata.year,
                     isbn: metadata.isbn,
                     series: metadata.series,
@@ -193,12 +193,16 @@ export class EbookService {
         userId: string,
         query: EbookListQuery,
     ): Promise<EbookListResponse> {
-        const customFields = await this.metadataFields.findCustomFields(userId);
+        const [customFields, aliases] = await Promise.all([
+            this.metadataFields.findCustomFields(userId),
+            this.metadataFields.findAliases(userId),
+        ]);
         const where = ebookWhereSql(
             userId,
             query.search,
             query.filters ?? [],
             customFields,
+            aliases,
         );
         const orderBy = ebookOrderSql(
             query.sortBy,
@@ -549,7 +553,7 @@ function defaultFieldData(
             ? { language: request.language }
             : {}),
         ...(request.publisher !== undefined
-            ? { publisher: request.publisher }
+            ? { publisher: uniqueItems(request.publisher) }
             : {}),
         ...(request.year !== undefined ? { year: request.year } : {}),
         ...(request.isbn !== undefined ? { isbn: request.isbn } : {}),

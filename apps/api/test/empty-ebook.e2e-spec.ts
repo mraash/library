@@ -324,7 +324,7 @@ describe('empty e-books (e2e)', () => {
 
         expect(filePreview.format).toBe('epub');
         expect(filePreview.title).toBe('Elements');
-        expect(filePreview.publisher).toBe('Pub');
+        expect(filePreview.publisher).toEqual(['Pub']);
         expect(filePreview.year).toBe(2011);
         expect(filePreview.customFields).toEqual([
             { name: 'Course', value: 'MAT201' },
@@ -369,7 +369,7 @@ describe('empty e-books (e2e)', () => {
         expect(attached.title).toBe('Saved title');
         expect(attached.slug).toBe(ebook.slug);
         expect(attached.year).toBe(2000);
-        expect(attached.publisher).toBe('Pub');
+        expect(attached.publisher).toEqual(['Pub']);
         // The file has no authors, so the saved ones stay.
         expect(attached.authors).toEqual(['Saved Author']);
         expect(attached.format).toBe('epub');

@@ -18,8 +18,10 @@ import {
     EMPTY_FILE_METADATA,
     type FileMetadata,
     type FileMetadataHandler,
+    joinPublishers,
     SERIES_NAME,
     SERIES_NUMBER_NAME,
+    splitPublishers,
 } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import { renderFirstPage } from './pdf-cover';
@@ -115,7 +117,7 @@ export class PdfMetadataHandler implements FileMetadataHandler {
             }
         }
 
-        setOrDelete(info, PUBLISHER, metadata.publisher);
+        setOrDelete(info, PUBLISHER, joinPublishers(metadata.publisher));
         setOrDelete(info, YEAR, metadata.year?.toString() ?? null);
         setOrDelete(info, ISBN, metadata.isbn);
         setOrDelete(info, SERIES_NAME, metadata.series);
@@ -201,7 +203,7 @@ function readInfo(document: PDFDocument): FileMetadata {
         title: document.getTitle() ?? null,
         authors: (document.getAuthor() ?? '').split(/[;&]/),
         language: textOf(document.catalog.get(PDFName.of(LANGUAGE))),
-        publisher: own.get(PUBLISHER) ?? null,
+        publisher: splitPublishers(own.get(PUBLISHER) ?? null),
         date: own.get(YEAR) ?? null,
         isbnCandidates: isbn === undefined ? [] : [isbn],
         series: own.get(SERIES_NAME) ?? null,
@@ -245,7 +247,10 @@ function withMissingFrom(
         title: metadata.title ?? other.title,
         authors: metadata.authors.length > 0 ? metadata.authors : other.authors,
         language: metadata.language ?? other.language,
-        publisher: metadata.publisher ?? other.publisher,
+        publisher:
+            metadata.publisher.length > 0
+                ? metadata.publisher
+                : other.publisher,
         year: metadata.year ?? other.year,
         isbn: metadata.isbn ?? other.isbn,
         series: metadata.series ?? other.series,

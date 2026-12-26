@@ -262,6 +262,7 @@ function defaultFieldData(
 
     switch (key) {
         case 'authors':
+        case 'publisher':
         case 'tags':
             return {
                 [key]: nextList(ebook[key], change),
@@ -273,7 +274,6 @@ function defaultFieldData(
         case 'seriesNumber':
             return { seriesNumber: change.value as number | null };
         case 'language':
-        case 'publisher':
         case 'isbn':
         case 'series':
         case 'description':

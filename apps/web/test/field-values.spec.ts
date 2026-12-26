@@ -2,6 +2,7 @@ import {
     type Ebook,
     LONG_TEXT_START_LENGTH,
     type MetadataField,
+    type MetadataFieldValue,
 } from '@coorpus/rest-contract';
 import { describe, expect, it } from 'vitest';
 
@@ -29,6 +30,14 @@ const GLOBAL_FIELD: MetadataField = { ...LOCAL_FIELD, isGlobal: true };
 
 function ebookWith(customFields: Ebook['customFields']): Ebook {
     return { customFields } as Ebook;
+}
+
+/** A value of the field's list. */
+function named(
+    value: string,
+    ...aliases: string[]
+): Pick<MetadataFieldValue, 'value' | 'aliases'> {
+    return { value, aliases };
 }
 
 const EMPTY_EBOOK = ebookWith([]);
@@ -77,10 +86,35 @@ describe('the listed values of a long text', () => {
             { fieldId: FIELD_ID, type: 'longText', value: 'Algebra and logic' },
         ]);
 
-        expect(isCountedIn(ebook, LONG_FIELD, 'Algebra')).toBe(true);
-        expect(isCountedIn(ebook, LONG_FIELD, 'logic')).toBe(false);
-        expect(isCountedIn(ebook, LOCAL_FIELD, 'Algebra')).toBe(false);
-        expect(isCountedIn(EMPTY_EBOOK, LONG_FIELD, 'Algebra')).toBe(false);
+        expect(isCountedIn(ebook, LONG_FIELD, named('Algebra'))).toBe(true);
+        expect(isCountedIn(ebook, LONG_FIELD, named('logic'))).toBe(false);
+        expect(isCountedIn(ebook, LOCAL_FIELD, named('Algebra'))).toBe(false);
+        expect(isCountedIn(EMPTY_EBOOK, LONG_FIELD, named('Algebra'))).toBe(
+            false,
+        );
+    });
+});
+
+describe('the listed values of a list', () => {
+    const LIST_FIELD: MetadataField = { ...LOCAL_FIELD, type: 'list' };
+    const ebook = ebookWith([
+        { fieldId: FIELD_ID, type: 'list', value: ['Logic', 'J. Pelikan'] },
+    ]);
+
+    it('count the books that hold an alias of the value', () => {
+        expect(
+            isCountedIn(
+                ebook,
+                LIST_FIELD,
+                named('Jaroslav Pelikan', 'j. pelikan'),
+            ),
+        ).toBe(true);
+        expect(isCountedIn(ebook, LIST_FIELD, named('Jaroslav Pelikan'))).toBe(
+            false,
+        );
+        expect(
+            isCountedIn(EMPTY_EBOOK, LIST_FIELD, named('Logic', 'Logics')),
+        ).toBe(false);
     });
 });
 

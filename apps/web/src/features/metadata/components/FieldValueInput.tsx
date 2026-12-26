@@ -47,6 +47,7 @@ export function FieldValueInput({
                 placeholder={
                     placeholder ?? t({ id: 'common.add', message: 'Add' })
                 }
+                commaAdds={field.key !== 'publisher'}
                 value={typeof value === 'string' ? [] : value}
                 onChange={onChange}
             />
@@ -111,10 +112,13 @@ export function FieldValueInput({
                     value={text}
                     options={[
                         NO_VALUE_OPTION,
-                        ...field.options.map((option) => ({
-                            value: option,
-                            label: field.optionLabels?.get(option) ?? option,
-                        })),
+                        ...selectableValues(field.options, text).map(
+                            (option) => ({
+                                value: option,
+                                label:
+                                    field.optionLabels?.get(option) ?? option,
+                            }),
+                        ),
                     ]}
                     onChange={onChange}
                 />
@@ -142,4 +146,14 @@ export function FieldValueInput({
                 />
             );
     }
+}
+
+/** The options, and the current value when it is an alias of one of them. */
+function selectableValues(
+    options: readonly string[],
+    current: string,
+): readonly string[] {
+    return current === '' || options.includes(current)
+        ? options
+        : [...options, current];
 }

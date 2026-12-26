@@ -14,6 +14,7 @@ import {
     Param,
     Patch,
     Post,
+    Put,
     UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -27,16 +28,21 @@ import {
     MetadataFieldListResponseDto,
     MetadataFieldResponseDto,
     MetadataFieldValueListResponseDto,
+    ReplaceValueAliasesDto,
     UpdateMetadataFieldDto,
 } from './metadata-field.dto';
 import { MetadataFieldService } from './metadata-field.service';
+import { ValueAliasService } from './value-alias.service';
 
 @ApiTags('metadata-fields')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @Controller('metadata-fields')
 export class MetadataFieldController {
-    public constructor(private readonly fields: MetadataFieldService) {}
+    public constructor(
+        private readonly fields: MetadataFieldService,
+        private readonly aliases: ValueAliasService,
+    ) {}
 
     @Get()
     @ZodResponse({
@@ -99,5 +105,16 @@ export class MetadataFieldController {
         @CurrentUser() user: User,
     ): Promise<MetadataFieldValueListResponse> {
         return this.fields.findValues(user.id, params.key);
+    }
+
+    /** A value may hold any character, so it travels in the body. */
+    @Put(':key/aliases')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    public replaceAliases(
+        @Param() params: MetadataFieldKeyParamsDto,
+        @Body() body: ReplaceValueAliasesDto,
+        @CurrentUser() user: User,
+    ): Promise<void> {
+        return this.aliases.replace(user.id, params.key, body);
     }
 }

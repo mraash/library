@@ -1,4 +1,3 @@
-import type { MetadataField as StoredMetadataField } from '@coorpus/prisma-client';
 import {
     authorsSchema,
     customFieldIdOf,
@@ -20,7 +19,7 @@ import {
 import { BadRequestException } from '@nestjs/common';
 import type { z } from 'zod';
 
-import { toWireFieldType } from './custom-field-values';
+import { type CustomField, toWireFieldType } from './custom-field-values';
 
 /** A default field: a column of the ebooks table. */
 export interface DefaultFieldRef {
@@ -28,6 +27,7 @@ export interface DefaultFieldRef {
     readonly key: DefaultMetadataFieldKey;
     readonly name: string;
     readonly type: MetadataFieldType;
+    readonly options: readonly string[];
     /** The column name in the ebooks table. */
     readonly column: string;
 }
@@ -35,7 +35,7 @@ export interface DefaultFieldRef {
 /** A custom field: rows of the ebook_field_values table. */
 export interface CustomFieldRef {
     readonly kind: 'custom';
-    readonly field: StoredMetadataField;
+    readonly field: CustomField;
     readonly name: string;
     readonly type: MetadataFieldType;
 }
@@ -43,7 +43,7 @@ export interface CustomFieldRef {
 export type FieldRef = DefaultFieldRef | CustomFieldRef;
 
 /** The custom fields of one user, by id. */
-export type CustomFieldMap = ReadonlyMap<string, StoredMetadataField>;
+export type CustomFieldMap = ReadonlyMap<string, CustomField>;
 
 const DEFAULT_FIELD_COLUMNS: Readonly<Record<DefaultMetadataFieldKey, string>> =
     {
@@ -83,11 +83,12 @@ export function defaultFieldRef(key: DefaultMetadataFieldKey): DefaultFieldRef {
         key,
         name: field.name,
         type: field.type,
+        options: field.options,
         column: DEFAULT_FIELD_COLUMNS[key],
     };
 }
 
-export function customFieldRef(field: StoredMetadataField): CustomFieldRef {
+export function customFieldRef(field: CustomField): CustomFieldRef {
     return {
         kind: 'custom',
         field,

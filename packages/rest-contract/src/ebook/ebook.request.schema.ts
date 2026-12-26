@@ -137,7 +137,7 @@ export const updateEbookRequestSchema = z.object({
     title: ebookTitleSchema.optional(),
     authors: authorsSchema.optional(),
     language: languageSchema.nullable().optional(),
-    publisher: publisherSchema.nullable().optional(),
+    publisher: publisherSchema.optional(),
     year: yearSchema.nullable().optional(),
     isbn: isbnInputSchema.nullable().optional(),
     series: seriesSchema.nullable().optional(),

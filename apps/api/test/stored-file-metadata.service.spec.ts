@@ -48,7 +48,7 @@ function ebookRow(id: string, storageKey: string | null): object {
         title: 'New title',
         authors: ['Jane Doe'],
         language: 'lv',
-        publisher: null,
+        publisher: [],
         year: null,
         isbn: null,
         series: null,

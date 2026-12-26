@@ -15,11 +15,13 @@ interface ChipInputProps {
     readonly placeholder?: string | undefined;
     readonly invalid?: boolean | undefined;
     readonly maxLength?: number | undefined;
+    /** Whether a comma adds the item; otherwise it is a part of the text. */
+    readonly commaAdds?: boolean | undefined;
     readonly 'aria-label'?: string | undefined;
 }
 
 /**
- * A list of short texts. Enter or a comma adds what is typed; Backspace in
+ * A list of short texts. Enter, or a comma, adds what is typed; Backspace in
  * an empty input removes the last item. An item equal to one already there,
  * ignoring case, is not added twice.
  */
@@ -30,6 +32,7 @@ export function ChipInput({
     placeholder,
     invalid = false,
     maxLength,
+    commaAdds = true,
     'aria-label': ariaLabel,
 }: ChipInputProps): ReactElement {
     const { t } = useLingui();
@@ -96,7 +99,10 @@ export function ChipInput({
                     setDraft(event.target.value);
                 }}
                 onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ',') {
+                    if (
+                        event.key === 'Enter' ||
+                        (commaAdds && event.key === ',')
+                    ) {
                         event.preventDefault();
                         commit();
                     } else if (

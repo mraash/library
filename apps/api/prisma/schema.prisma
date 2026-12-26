@@ -49,6 +49,7 @@ model User {
   verificationTokens VerificationToken[]
   ebooks             Ebook[]
   metadataFields     MetadataField[]
+  fieldValueAliases  FieldValueAlias[]
   categories         Category[]
   statuses           Status[]            @relation("UserStatuses")
   defaultStatus      Status?             @relation("DefaultStatus", fields: [defaultStatusId], references: [id], onDelete: SetNull)
@@ -125,7 +126,8 @@ model Ebook {
   authors      String[] @default([])
   /// ISO 639 language code: two letters where one exists, three otherwise.
   language     String?
-  publisher    String?
+  /// Every publisher of the book, usually one.
+  publisher    String[] @default([])
   year         Int?
   /// Digits only, with an optional trailing X for an ISBN-10.
   isbn         String?
@@ -191,7 +193,7 @@ model MetadataField {
 
   userId    String            @map("user_id") @db.Uuid
   name      String
-  /// Fixed once the field exists: stored values are typed by it.
+  /// Stored values are typed by it, and converted when it changes.
   type      MetadataFieldType
   /// The allowed values of a SELECT field; empty for every other type.
   options   String[]          @default([])
@@ -230,6 +232,26 @@ model EbookFieldValue {
   @@id([ebookId, fieldId])
   @@index([fieldId])
   @@map("ebook_field_values")
+}
+
+/// Another name of one value of a field: the e-books that hold the alias count
+/// and filter as those that hold the value. They keep it as it is written.
+model FieldValueAlias {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId   String @map("user_id") @db.Uuid
+  /// The key of a select or list field. A default field has no row to refer
+  /// to, so this is not a foreign key: deleting a custom field deletes its
+  /// aliases.
+  fieldKey String @map("field_key")
+  value    String
+  /// Unique within the field ignoring case, and never a value with aliases.
+  alias    String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fieldKey, alias])
+  @@map("field_value_aliases")
 }
 
 /// A node of the user's category tree. Sibling names are unique ignoring

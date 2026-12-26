@@ -27,7 +27,7 @@ function ebook(id: string, categoryId: string | null): Ebook {
         title: id,
         authors: [],
         language: null,
-        publisher: null,
+        publisher: [],
         year: null,
         isbn: null,
         series: null,

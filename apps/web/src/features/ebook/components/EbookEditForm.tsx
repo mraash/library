@@ -8,12 +8,14 @@ import {
     ebookFilenameStemSchema,
     ebookTitleSchema,
     isbnInputSchema,
+    LANGUAGE_CODES,
     languageSchema,
     LIST_ITEM_MAX_LENGTH,
     type MetadataField,
     publisherSchema,
     seriesNumberSchema,
     seriesSchema,
+    SHORT_TEXT_MAX_LENGTH,
     tagsSchema,
     yearSchema,
 } from '@coorpus/rest-contract';
@@ -77,7 +79,7 @@ const ebookFormSchema = z.object({
     title: ebookTitleSchema,
     authors: authorsSchema,
     language: optionalText.pipe(languageSchema.nullable()),
-    publisher: optionalText.pipe(publisherSchema.nullable()),
+    publisher: publisherSchema,
     year: optionalNumber.pipe(yearSchema.nullable()),
     isbn: optionalText.pipe(isbnInputSchema.nullable()),
     series: optionalText.pipe(seriesSchema.nullable()),
@@ -139,7 +141,7 @@ function newEbookValues(
         title: '',
         authors: [],
         language: '',
-        publisher: '',
+        publisher: [],
         year: '',
         isbn: '',
         series: '',
@@ -171,7 +173,7 @@ function ebookValues(
         title: ebook.title,
         authors: ebook.authors,
         language: text(ebook.language),
-        publisher: text(ebook.publisher),
+        publisher: ebook.publisher,
         year: text(ebook.year),
         isbn: text(ebook.isbn),
         series: text(ebook.series),
@@ -471,8 +473,8 @@ function LoadedEbookEditForm({
                                             id={id}
                                             field={{
                                                 key: 'language',
-                                                type: 'text',
-                                                options: [],
+                                                type: 'select',
+                                                options: LANGUAGE_CODES,
                                             }}
                                             value={field.value}
                                             invalid={
@@ -486,14 +488,11 @@ function LoadedEbookEditForm({
                         />
                     ) : null}
                     {isDefaultShown('publisher') ? (
-                        <TextField
+                        <ListField
+                            control={control}
+                            name="publisher"
                             label={defaultFieldName('publisher')}
-                            placeholder={t({
-                                id: 'ebook.edit.publisherPlaceholder',
-                                message: 'Add publisher',
-                            })}
                             error={errors.publisher?.message}
-                            {...register('publisher')}
                         />
                     ) : null}
                     {isDefaultShown('year') ? (
@@ -680,7 +679,7 @@ function DraftField({ label, error, children }: DraftFieldProps): ReactElement {
 
 interface ListFieldProps {
     readonly control: Control<EbookFormInput, unknown, EbookForm>;
-    readonly name: 'authors' | 'tags';
+    readonly name: 'authors' | 'publisher' | 'tags';
     readonly label: string;
     readonly error?: string | undefined;
 }
@@ -692,9 +691,11 @@ function ListField({
     error,
 }: ListFieldProps): ReactElement {
     const { t } = useLingui();
+    // The name of a publisher is longer, and may hold a comma.
+    const isPublisher = name === 'publisher';
 
     return (
-        <div className={styles.wide}>
+        <div className={classNames(!isPublisher && styles.wide)}>
             <Controller
                 control={control}
                 name={name}
@@ -707,7 +708,12 @@ function ListField({
                                     id: 'common.add',
                                     message: 'Add',
                                 })}
-                                maxLength={LIST_ITEM_MAX_LENGTH}
+                                maxLength={
+                                    isPublisher
+                                        ? SHORT_TEXT_MAX_LENGTH
+                                        : LIST_ITEM_MAX_LENGTH
+                                }
+                                commaAdds={!isPublisher}
                                 value={field.value}
                                 invalid={error !== undefined}
                                 onChange={field.onChange}

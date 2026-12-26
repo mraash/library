@@ -126,7 +126,7 @@ export class EpubMetadataHandler implements FileMetadataHandler {
                 .filter((creator) => isAuthor(creator, metadata))
                 .map(textOf),
             language: first('language'),
-            publisher: first('publisher'),
+            publisher: dc('publisher').map(textOf),
             date: first('date'),
             // An identifier without a scheme may still be a bare ISBN.
             isbnCandidates: dc('identifier')
@@ -743,8 +743,8 @@ function managedElements(
         nodes.push(textElement(dc('language'), metadata.language));
     }
 
-    if (metadata.publisher !== null) {
-        nodes.push(textElement(dc('publisher'), metadata.publisher));
+    for (const publisher of metadata.publisher) {
+        nodes.push(textElement(dc('publisher'), publisher));
     }
 
     if (metadata.year !== null) {

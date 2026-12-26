@@ -4,6 +4,7 @@ import {
     metadataFieldListResponseSchema,
     metadataFieldSchema,
     metadataFieldValueListResponseSchema,
+    replaceValueAliasesRequestSchema,
     updateMetadataFieldRequestSchema,
 } from '@coorpus/rest-contract';
 import { createZodDto } from 'nestjs-zod';
@@ -15,6 +16,10 @@ export class CreateMetadataFieldDto extends createZodDto(
 
 export class UpdateMetadataFieldDto extends createZodDto(
     updateMetadataFieldRequestSchema,
+) {}
+
+export class ReplaceValueAliasesDto extends createZodDto(
+    replaceValueAliasesRequestSchema,
 ) {}
 
 export class MetadataFieldKeyParamsDto extends createZodDto(

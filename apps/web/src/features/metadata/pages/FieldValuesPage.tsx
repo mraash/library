@@ -1,4 +1,8 @@
-import type { MetadataField, MetadataFieldValue } from '@coorpus/rest-contract';
+import {
+    canHaveAliases,
+    type MetadataField,
+    type MetadataFieldValue,
+} from '@coorpus/rest-contract';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
@@ -10,12 +14,13 @@ import {
     PageTitle,
 } from '../../../layout/PageHeader';
 import { useBackLinkClick } from '../../../lib/use-history-back';
-import { ButtonContent } from '../../../ui/Button';
+import { Button, ButtonContent } from '../../../ui/Button';
 import { buttonClassName } from '../../../ui/button-look';
 import { Table, type TableColumn } from '../../../ui/Table';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
 import { FieldActions } from '../components/FieldActions';
+import { ValueAliasesDialog } from '../components/ValueAliasesDialog';
 import { formatListedValue, isCountedIn } from '../field-values';
 import { listMetadataFieldValues } from '../metadata.api';
 import { useMetadataFields } from '../metadata.queries';
@@ -23,7 +28,7 @@ import styles from './FieldPages.module.css';
 
 /**
  * One field: what can be done to it, and its distinct values with how many
- * e-books hold each.
+ * e-books hold each, and their aliases where the field has such.
  */
 export function FieldValuesPage(): ReactElement {
     const { fieldKey: key } = useParams({ from: '/app/fields/$fieldKey' });
@@ -121,6 +126,10 @@ function FieldValueTable({
     field,
     values,
 }: FieldValueTableProps): ReactElement {
+    const { t } = useLingui();
+    /** The value whose aliases are being edited. */
+    const [edited, setEdited] = useState<MetadataFieldValue | null>(null);
+    const hasAliases = canHaveAliases(field.key, field.type);
     const columns: readonly TableColumn<MetadataFieldValue>[] = [
         {
             kind: 'content',
@@ -130,6 +139,19 @@ function FieldValueTable({
             tone: 'strong',
             cell: (item) => formatListedValue(field, item.value),
         },
+        ...(hasAliases
+            ? [
+                  {
+                      kind: 'content',
+                      key: 'aliases',
+                      heading: <Trans id="field.aliases">Aliases</Trans>,
+                      fill: true,
+                      tone: 'muted',
+                      // A comma may be a part of an alias.
+                      cell: (item) => item.aliases.join('; '),
+                  } as const satisfies TableColumn<MetadataFieldValue>,
+              ]
+            : []),
         {
             kind: 'content',
             key: 'ebooks',
@@ -147,17 +169,56 @@ function FieldValueTable({
                                 : 'is',
                         value: item.value,
                     }}
-                    isCounted={(ebook) => isCountedIn(ebook, field, item.value)}
+                    isCounted={(ebook) => isCountedIn(ebook, field, item)}
                 />
             ),
         },
+        ...(hasAliases && field.state === 'active'
+            ? [
+                  {
+                      kind: 'actions',
+                      key: 'actions',
+                      label: t({ id: 'common.actions', message: 'Actions' }),
+                      slots: [
+                          (item) => (
+                              <Button
+                                  variant="ghost"
+                                  size="small"
+                                  iconOnly
+                                  leadingIcon="edit"
+                                  aria-label={t({
+                                      id: 'field.aliases.edit',
+                                      message: 'Edit aliases',
+                                  })}
+                                  title={t({
+                                      id: 'field.aliases.edit',
+                                      message: 'Edit aliases',
+                                  })}
+                                  onClick={() => {
+                                      setEdited(item);
+                                  }}
+                              />
+                          ),
+                      ],
+                  } as const satisfies TableColumn<MetadataFieldValue>,
+              ]
+            : []),
     ];
 
     return (
-        <Table
-            columns={columns}
-            groups={[{ key: 'values', heading: null, items: values }]}
-            itemKey={(item) => String(item.value)}
-        />
+        <>
+            <Table
+                columns={columns}
+                groups={[{ key: 'values', heading: null, items: values }]}
+                itemKey={(item) => String(item.value)}
+            />
+            <ValueAliasesDialog
+                field={field}
+                item={edited}
+                onClose={() => {
+                    setEdited(null);
+                }}
+            />
+        </>
     );
 }

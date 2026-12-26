@@ -1,7 +1,12 @@
 import type { CoverPlacement } from '@coorpus/rest-contract';
 
 import type { CoverImage } from './cover-image';
-import type { FileMetadata, FileMetadataHandler } from './file-metadata';
+import {
+    type FileMetadata,
+    type FileMetadataHandler,
+    joinPublishers,
+    splitPublishers,
+} from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import {
     attributeOf,
@@ -97,7 +102,9 @@ export class Fb2MetadataHandler implements FileMetadataHandler {
                         ? []
                         : childElements(titleInfo, 'author').map(authorName),
                 language: optionalText(fromTitle('lang')),
-                publisher: optionalText(fromPublish('publisher')),
+                publisher: splitPublishers(
+                    optionalText(fromPublish('publisher')),
+                ),
                 date:
                     optionalText(fromPublish('year')) ??
                     (date === null
@@ -492,11 +499,11 @@ function rewritePublishInfo(
     publishInfo: XmlNode,
     metadata: FileMetadata,
 ): XmlNode {
+    // The format has room for one publisher element.
+    const publisher = joinPublishers(metadata.publisher);
     const replaced: Record<string, XmlNode[]> = {
         publisher:
-            metadata.publisher === null
-                ? []
-                : [textElement('publisher', metadata.publisher)],
+            publisher === null ? [] : [textElement('publisher', publisher)],
         year:
             metadata.year === null
                 ? []

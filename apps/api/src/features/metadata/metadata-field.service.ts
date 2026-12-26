@@ -28,11 +28,16 @@ import {
 
 import { naturalSortSql } from '../../prisma/natural-sort';
 import { PrismaService } from '../../prisma/prisma.service';
-import { fromFileText, toStoredFieldType } from './custom-field-values';
+import {
+    type CustomField,
+    fromFileText,
+    toStoredFieldType,
+    toWireFieldType,
+} from './custom-field-values';
 import { checkedWrite, type CustomFieldWrite } from './custom-field-writes';
+import { convertFieldValues } from './field-conversion';
 import {
     type CustomFieldMap,
-    customFieldRef,
     type DefaultFieldRef,
     defaultFieldRef,
     type FieldRef,
@@ -46,9 +51,13 @@ import {
     withoutDefaultFields,
 } from './file-metadata/file-metadata';
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
+import { type ValueAlias, valueNamed } from './value-aliases';
 
 /** Browsing stops here; a catalog of hundreds of e-books stays well under. */
 const MAX_BROWSED_VALUES = 1000;
+
+/** Hundreds of values to convert take well under this. */
+const TRANSACTION_TIMEOUT_MS = 30000;
 
 /** The columns of the users table that list default fields by key. */
 type DefaultFieldListColumn =
@@ -87,11 +96,22 @@ export class MetadataFieldService {
 
     /** The user's custom fields, by id, to resolve field keys against. */
     public async findCustomFields(userId: string): Promise<CustomFieldMap> {
-        const fields = await this.prisma.metadataField.findMany({
-            where: { userId },
-        });
+        const [fields, aliases] = await Promise.all([
+            this.prisma.metadataField.findMany({ where: { userId } }),
+            this.findAliases(userId),
+        ]);
 
-        return new Map(fields.map((field) => [field.id, field]));
+        return new Map(
+            fields.map((field) => [field.id, withAliases(field, aliases)]),
+        );
+    }
+
+    /** Every alias of a value, in any of the user's fields. */
+    public async findAliases(userId: string): Promise<ValueAlias[]> {
+        return this.prisma.fieldValueAlias.findMany({
+            where: { userId },
+            orderBy: { alias: 'asc' },
+        });
     }
 
     /** Sorts out what a file's metadata brings into the user's fields. */
@@ -142,35 +162,38 @@ export class MetadataFieldService {
         fileFields: readonly FileCustomField[],
     ): Promise<CustomFieldWrite[]> {
         const writes: CustomFieldWrite[] = [];
+        const customFields = [
+            ...(await this.findCustomFields(userId)).values(),
+        ];
 
         for (const fileField of fileFields) {
             if (fileField.value === null) {
                 continue;
             }
 
+            const name = fileField.name.toLowerCase();
             const field =
-                (await this.prisma.metadataField.findFirst({
-                    where: {
-                        userId,
-                        name: {
-                            equals: fileField.name,
-                            mode: Prisma.QueryMode.insensitive,
+                customFields.find(
+                    (candidate) => candidate.name.toLowerCase() === name,
+                ) ??
+                withAliases(
+                    // Upsert, as uploads in parallel may bring the same field.
+                    await this.prisma.metadataField.upsert({
+                        where: {
+                            userId_name: { userId, name: fileField.name },
                         },
-                    },
-                })) ??
-                // Upsert, as uploads in parallel may bring the same field.
-                (await this.prisma.metadataField.upsert({
-                    where: { userId_name: { userId, name: fileField.name } },
-                    create: {
-                        userId,
-                        name: fileField.name,
-                        type:
-                            fileField.value.length > CUSTOM_TEXT_MAX_LENGTH
-                                ? StoredFieldType.LONG_TEXT
-                                : StoredFieldType.TEXT,
-                    },
-                    update: {},
-                }));
+                        create: {
+                            userId,
+                            name: fileField.name,
+                            type:
+                                fileField.value.length > CUSTOM_TEXT_MAX_LENGTH
+                                    ? StoredFieldType.LONG_TEXT
+                                    : StoredFieldType.TEXT,
+                        },
+                        update: {},
+                    }),
+                    [],
+                );
 
             try {
                 const write = checkedWrite(
@@ -269,9 +292,13 @@ export class MetadataFieldService {
         key: DefaultMetadataFieldKey,
         request: UpdateMetadataFieldRequest,
     ): Promise<MetadataField> {
-        if (request.name !== undefined || request.options !== undefined) {
+        if (
+            request.name !== undefined ||
+            request.type !== undefined ||
+            request.options !== undefined
+        ) {
             throw new BadRequestException(
-                'The name and options of a default field cannot be changed',
+                'The name, type and options of a default field cannot be changed',
             );
         }
 
@@ -331,8 +358,9 @@ export class MetadataFieldService {
     }
 
     /**
-     * A new name also replaces the old one in the files that hold it. Blocking
-     * the field deletes its values, from those files too.
+     * A new name also replaces the old one in the files that hold it, and a
+     * new type may write the values in another way. Blocking the field deletes
+     * its values, from those files too.
      */
     private async updateCustom(
         userId: string,
@@ -340,6 +368,8 @@ export class MetadataFieldService {
         request: UpdateMetadataFieldRequest,
     ): Promise<MetadataField> {
         const field = await this.findOwnedCustom(userId, key);
+        const currentType = toWireFieldType(field.type);
+        const type = request.type ?? currentType;
 
         if (request.state === 'disabled') {
             throw new BadRequestException(
@@ -351,31 +381,58 @@ export class MetadataFieldService {
             await this.assertNameFree(userId, request.name, field.id);
         }
 
-        if (request.options !== undefined) {
-            await this.assertOptionsCoverValues(field, request.options);
+        if (request.options !== undefined && type !== 'select') {
+            throw new BadRequestException('Only a select field has options');
         }
 
         const ebookIds = await this.ebookIdsWithValue(field.id);
-        const updated = await this.prisma.metadataField.update({
-            where: { id: field.id },
-            data: {
-                ...(request.name !== undefined ? { name: request.name } : {}),
-                ...(request.options !== undefined
-                    ? { options: request.options }
-                    : {}),
-                ...(request.isGlobal !== undefined
-                    ? { isGlobal: request.isGlobal }
-                    : {}),
-                ...(request.state !== undefined
-                    ? { isBlocked: request.state === 'blocked' }
-                    : {}),
-                ...(request.state === 'blocked'
-                    ? { values: { deleteMany: {} } }
-                    : {}),
-            },
-        });
+        const updated = await this.prisma.$transaction(
+            async (tx) => {
+                let options = request.options;
 
-        if (updated.name !== field.name || request.state === 'blocked') {
+                if (type !== currentType) {
+                    options = await convertFieldValues(
+                        tx,
+                        field,
+                        type,
+                        request.options ?? [],
+                    );
+                } else if (options !== undefined) {
+                    await removeOtherOptions(tx, field, key, options);
+                }
+
+                if (type === 'longText') {
+                    await unpinField(tx, userId, key);
+                }
+
+                return tx.metadataField.update({
+                    where: { id: field.id },
+                    data: {
+                        type: toStoredFieldType(type),
+                        ...(request.name !== undefined
+                            ? { name: request.name }
+                            : {}),
+                        ...(options !== undefined ? { options } : {}),
+                        ...(request.isGlobal !== undefined
+                            ? { isGlobal: request.isGlobal }
+                            : {}),
+                        ...(request.state !== undefined
+                            ? { isBlocked: request.state === 'blocked' }
+                            : {}),
+                        ...(request.state === 'blocked'
+                            ? { values: { deleteMany: {} } }
+                            : {}),
+                    },
+                });
+            },
+            { timeout: TRANSACTION_TIMEOUT_MS },
+        );
+
+        if (
+            updated.name !== field.name ||
+            updated.type !== field.type ||
+            request.state === 'blocked'
+        ) {
             await this.storedFiles.write(ebookIds, [field.name]);
         }
 
@@ -389,20 +446,21 @@ export class MetadataFieldService {
 
     /**
      * Deleting a field deletes its values on every e-book with it, and from
-     * the files of those e-books. It is no longer pinned either.
+     * the files of those e-books. It is no longer pinned either, and the
+     * aliases of its values are gone.
      */
     public async remove(userId: string, key: MetadataFieldKey): Promise<void> {
         const field = await this.findOwnedCustom(userId, key);
 
         const ebookIds = await this.ebookIdsWithValue(field.id);
 
-        await this.prisma.$transaction([
-            this.prisma.metadataField.delete({ where: { id: field.id } }),
-            this.prisma.$executeRaw`
-                UPDATE "users"
-                SET "pinned_fields" = array_remove("pinned_fields", ${key})
-                WHERE "id" = ${userId}::uuid`,
-        ]);
+        await this.prisma.$transaction(async (tx) => {
+            await tx.metadataField.delete({ where: { id: field.id } });
+            await tx.fieldValueAlias.deleteMany({
+                where: { userId, fieldKey: key },
+            });
+            await unpinField(tx, userId, key);
+        });
         await this.storedFiles.write(ebookIds, [field.name]);
     }
 
@@ -417,7 +475,7 @@ export class MetadataFieldService {
 
     /**
      * The distinct values a field holds across the user's e-books; long texts
-     * that start the same count as one.
+     * that start the same count as one. An alias counts as its value.
      */
     public async findValues(
         userId: string,
@@ -425,30 +483,87 @@ export class MetadataFieldService {
     ): Promise<MetadataFieldValueListResponse> {
         const ref = resolveFieldRef(key, await this.findCustomFields(userId));
 
+        if (ref.type === 'list' || ref.type === 'select') {
+            return this.findNamedValues(userId, key, ref);
+        }
+
+        const rows = await this.prisma.$queryRaw<ValueRow[]>`
+            SELECT x."value", count(*)::int AS "ebookCount"
+            FROM (
+                SELECT ${browsedValueSql(ref, fieldValueSql(ref))} AS "value"
+                FROM "ebooks" e
+                WHERE e."user_id" = ${userId}::uuid
+            ) x
+            WHERE x."value" IS NOT NULL
+            GROUP BY x."value"
+            ORDER BY ${browsedOrderSql(ref)}
+            LIMIT ${MAX_BROWSED_VALUES}`;
+
+        return { items: rows.map((row) => ({ ...row, aliases: [] })) };
+    }
+
+    /**
+     * The values of a select or list field, each with its aliases. The options
+     * of a custom select and the values with aliases are there even when no
+     * e-book holds them, unless the field is not in use.
+     */
+    private async findNamedValues(
+        userId: string,
+        key: MetadataFieldKey,
+        ref: FieldRef,
+    ): Promise<MetadataFieldValueListResponse> {
+        const aliases = (await this.findAliases(userId)).filter(
+            (alias) => alias.fieldKey === key,
+        );
+        const listed = (await this.isActive(userId, ref))
+            ? [
+                  ...(ref.kind === 'custom' ? ref.field.options : []).filter(
+                      (option) => valueNamed(aliases, key, option) === option,
+                  ),
+                  ...aliases.map((alias) => alias.value),
+              ]
+            : [];
         const value = fieldValueSql(ref);
+        const items = ref.type === 'list' ? value : Prisma.sql`ARRAY[${value}]`;
 
-        const rows =
-            ref.type === 'list'
-                ? await this.prisma.$queryRaw<ValueRow[]>`
-                    SELECT item AS "value", count(*)::int AS "ebookCount"
-                    FROM "ebooks" e CROSS JOIN LATERAL unnest(${value}) AS item
-                    WHERE e."user_id" = ${userId}::uuid
-                    GROUP BY item
-                    ORDER BY ${naturalSortSql(Prisma.sql`item`)}, item
-                    LIMIT ${MAX_BROWSED_VALUES}`
-                : await this.prisma.$queryRaw<ValueRow[]>`
-                    SELECT x."value", count(*)::int AS "ebookCount"
-                    FROM (
-                        SELECT ${browsedValueSql(ref, value)} AS "value"
-                        FROM "ebooks" e
-                        WHERE e."user_id" = ${userId}::uuid
-                    ) x
-                    WHERE x."value" IS NOT NULL
-                    GROUP BY x."value"
-                    ORDER BY ${browsedOrderSql(ref)}
-                    LIMIT ${MAX_BROWSED_VALUES}`;
+        const rows = await this.prisma.$queryRaw<
+            { readonly value: string; readonly ebookCount: number }[]
+        >`
+            SELECT x."value", count(DISTINCT x."ebook_id")::int AS "ebookCount"
+            FROM (
+                SELECT e."id" AS "ebook_id", COALESCE(a."value", item) AS "value"
+                FROM "ebooks" e
+                CROSS JOIN LATERAL unnest(${items}) AS item
+                LEFT JOIN "field_value_aliases" a
+                    ON a."user_id" = e."user_id"
+                    AND a."field_key" = ${key}
+                    AND lower(a."alias") = lower(item)
+                WHERE e."user_id" = ${userId}::uuid AND item IS NOT NULL
+                UNION ALL
+                SELECT NULL::uuid, name
+                FROM unnest(${listed}::text[]) AS name
+            ) x
+            GROUP BY x."value"
+            ORDER BY ${browsedOrderSql(ref)}
+            LIMIT ${MAX_BROWSED_VALUES}`;
 
-        return { items: rows };
+        return {
+            items: rows.map((row) => ({
+                ...row,
+                aliases: aliases
+                    .filter((alias) => alias.value === row.value)
+                    .map((alias) => alias.alias),
+            })),
+        };
+    }
+
+    private async isActive(userId: string, ref: FieldRef): Promise<boolean> {
+        return ref.kind === 'custom'
+            ? !ref.field.isBlocked
+            : defaultFieldState(
+                  ref.key,
+                  await this.findDefaultSettings(userId),
+              ) === 'active';
     }
 
     private async findDefaultSettings(
@@ -526,26 +641,67 @@ export class MetadataFieldService {
             );
         }
     }
+}
 
-    /** An option still chosen on some e-book cannot be removed. */
-    private async assertOptionsCoverValues(
-        field: StoredMetadataField,
-        options: readonly string[],
-    ): Promise<void> {
-        if (field.type !== StoredFieldType.SELECT) {
-            throw new BadRequestException('Only a select field has options');
-        }
+/** The field with the aliases of its own values. */
+function withAliases(
+    field: StoredMetadataField,
+    aliases: readonly ValueAlias[],
+): CustomField {
+    const key = customFieldKey(field.id);
 
-        const orphaned = await this.prisma.ebookFieldValue.findFirst({
-            where: { fieldId: field.id, textValue: { notIn: [...options] } },
-        });
+    return {
+        ...field,
+        aliases: aliases
+            .filter((alias) => alias.fieldKey === key)
+            .map((alias) => alias.alias),
+    };
+}
 
-        if (orphaned !== null) {
-            throw new ConflictException(
-                `The option "${orphaned.textValue ?? ''}" is still in use`,
-            );
-        }
+/**
+ * Clears the way for the options to replace those of the select field. An
+ * option still chosen on some e-book, by itself or by an alias, cannot be
+ * removed; the aliases of a removed one go with it.
+ */
+async function removeOtherOptions(
+    tx: Prisma.TransactionClient,
+    field: StoredMetadataField,
+    key: MetadataFieldKey,
+    options: readonly string[],
+): Promise<void> {
+    const ofField = { userId: field.userId, fieldKey: key };
+
+    await tx.fieldValueAlias.deleteMany({
+        where: { ...ofField, value: { notIn: [...options] } },
+    });
+
+    const aliases = await tx.fieldValueAlias.findMany({ where: ofField });
+    const orphaned = await tx.ebookFieldValue.findFirst({
+        where: {
+            fieldId: field.id,
+            textValue: {
+                notIn: [...options, ...aliases.map((alias) => alias.alias)],
+            },
+        },
+    });
+
+    if (orphaned !== null) {
+        // Undoes the deletion too.
+        throw new ConflictException(
+            `The option "${orphaned.textValue ?? ''}" is still in use`,
+        );
     }
+}
+
+async function unpinField(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    key: MetadataFieldKey,
+): Promise<void> {
+    await tx.$executeRaw`
+        UPDATE "users"
+        SET "pinned_fields" = array_remove("pinned_fields", ${key})
+        WHERE "id" = ${userId}::uuid`;
 }
 
 function toDefaultKeys(keys: readonly string[]): DefaultMetadataFieldKey[] {
@@ -621,7 +777,8 @@ function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
 function browsedOrderSql(ref: FieldRef): Prisma.Sql {
     return ref.type === 'text' ||
         ref.type === 'longText' ||
-        ref.type === 'select'
+        ref.type === 'select' ||
+        ref.type === 'list'
         ? Prisma.sql`${naturalSortSql(Prisma.sql`x."value"`)}, x."value"`
         : Prisma.sql`x."value"`;
 }
@@ -648,7 +805,7 @@ function toDefaultResponse(
         key,
         name: ref.name,
         type: ref.type,
-        options: [],
+        options: [...ref.options],
         isCustom: false,
         isGlobal: !settings.localDefaultFields.includes(key),
         state: defaultFieldState(key, settings),
@@ -660,12 +817,10 @@ function toCustomResponse(
     field: StoredMetadataField,
     ebookCount: number,
 ): MetadataField {
-    const ref = customFieldRef(field);
-
     return {
         key: customFieldKey(field.id),
-        name: ref.name,
-        type: ref.type,
+        name: field.name,
+        type: toWireFieldType(field.type),
         options: field.options,
         isCustom: true,
         isGlobal: field.isGlobal,

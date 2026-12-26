@@ -48,7 +48,7 @@ export const fileMetadataPreviewSchema = z.object({
     title: ebookTitleSchema.nullable(),
     authors: authorsSchema,
     language: languageSchema.nullable(),
-    publisher: publisherSchema.nullable(),
+    publisher: publisherSchema,
     year: yearSchema.nullable(),
     isbn: isbnSchema.nullable(),
     series: seriesSchema.nullable(),

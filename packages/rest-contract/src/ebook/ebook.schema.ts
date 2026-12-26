@@ -6,7 +6,6 @@ import {
     descriptionSchema,
     ebookTitleSchema,
     isbnSchema,
-    languageSchema,
     publisherSchema,
     seriesNumberSchema,
     seriesSchema,
@@ -22,8 +21,9 @@ export const ebookSchema = z.object({
 
     title: ebookTitleSchema,
     authors: authorsSchema,
-    language: languageSchema.nullable(),
-    publisher: publisherSchema.nullable(),
+    /** A code; one saved earlier may be outside the languages to choose. */
+    language: z.string().nullable(),
+    publisher: publisherSchema,
     year: yearSchema.nullable(),
     isbn: isbnSchema.nullable(),
     series: seriesSchema.nullable(),

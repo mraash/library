@@ -19,6 +19,11 @@ import type { z } from 'zod';
 
 import { uniqueItems } from './list-items';
 
+/** A custom field, with the aliases of its values. */
+export interface CustomField extends StoredMetadataField {
+    readonly aliases: readonly string[];
+}
+
 /** A value of any custom field type, as it travels on the wire. */
 export type CustomValue = string | number | boolean | readonly string[];
 
@@ -114,33 +119,50 @@ export function toStoredFieldType(wire: MetadataFieldType): StoredFieldType {
 }
 
 /**
- * Checks a value against a custom field: its type, and for a select field
- * its options. Returns the value normalised as the field stores it.
+ * The value normalised as a field of the type stores it, or null when it does
+ * not suit the type.
  */
-export function parseCustomValue(
-    field: StoredMetadataField,
+export function parseTypedValue(
+    type: StoredFieldType,
     value: unknown,
-): CustomValue {
-    const result = typeInfoForStored(field.type).valueSchema.safeParse(value);
+): CustomValue | null {
+    const result = typeInfoForStored(type).valueSchema.safeParse(value);
 
     if (!result.success) {
+        return null;
+    }
+
+    return Array.isArray(result.data) ? uniqueItems(result.data) : result.data;
+}
+
+/**
+ * Checks a value against a custom field: its type, and for a select field
+ * its options and their aliases. Returns the value normalised as the field
+ * stores it.
+ */
+export function parseCustomValue(
+    field: CustomField,
+    value: unknown,
+): CustomValue {
+    const parsed = parseTypedValue(field.type, value);
+
+    if (parsed === null) {
         throw new BadRequestException(
             `The value does not suit the field "${field.name}"`,
         );
     }
 
-    const parsed = result.data;
-
     if (
         field.type === StoredFieldType.SELECT &&
-        !field.options.includes(parsed as string)
+        !field.options.includes(parsed as string) &&
+        !field.aliases.includes(parsed as string)
     ) {
         throw new BadRequestException(
             `"${String(parsed)}" is not an option of the field "${field.name}"`,
         );
     }
 
-    return Array.isArray(parsed) ? uniqueItems(parsed) : parsed;
+    return parsed;
 }
 
 /**

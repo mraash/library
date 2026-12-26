@@ -5,8 +5,28 @@ import {
     metadataFieldNameSchema,
     metadataFieldTypeSchema,
     selectOptionsSchema,
+    valueAliasesSchema,
 } from './field.schema.js';
 import { metadataFieldStateSchema } from './metadata-field.schema.js';
+
+export const SELECT_NEEDS_OPTION_MESSAGE =
+    'A select field needs at least one option';
+
+/** The type cannot change: some e-book has a value the new type cannot hold. */
+export const NOT_CONVERTIBLE_MESSAGE =
+    'Some values cannot be converted to this type';
+
+/** The type cannot change to one whose values have no aliases. */
+export const TYPE_WITHOUT_ALIASES_MESSAGE =
+    'The values of this field have aliases';
+
+export const ALIAS_TAKEN_MESSAGE = 'An alias can belong to only one value';
+
+export const ALIAS_HAS_ALIASES_MESSAGE =
+    'A value that has aliases cannot be an alias itself';
+
+/** Without the alias, a select field would hold what is not its option. */
+export const ALIAS_IN_USE_MESSAGE = 'An alias that is in use cannot be removed';
 
 /** A custom field may not be named like a default one, in any case. */
 const customFieldNameSchema = metadataFieldNameSchema.refine(
@@ -28,7 +48,7 @@ export const createMetadataFieldRequestSchema = z
             context.addIssue({
                 code: 'custom',
                 path: ['options'],
-                message: 'A select field needs at least one option',
+                message: SELECT_NEEDS_OPTION_MESSAGE,
             });
         }
 
@@ -49,13 +69,18 @@ export type CreateMetadataFieldInput = z.input<
     typeof createMetadataFieldRequestSchema
 >;
 
-/**
- * The type is fixed once a field exists; stored values are typed by it. Of a
- * default field, only whether it is global and its state can change.
- */
+/** Of a default field, only whether it is global and its state can change. */
 export const updateMetadataFieldRequestSchema = z.object({
     name: customFieldNameSchema.optional(),
-    /** Replaces the options of a select field; refused for other types. */
+    /**
+     * Converts the field's values on every e-book. Refused when there is one
+     * the new type cannot hold.
+     */
+    type: metadataFieldTypeSchema.optional(),
+    /**
+     * Replaces the options of a select field; refused for other types. A field
+     * that becomes a select has its values as options besides these.
+     */
     options: selectOptionsSchema.min(1).optional(),
     /** Makes the field global or local; a new custom field is local. */
     isGlobal: z.boolean().optional(),
@@ -68,4 +93,14 @@ export const updateMetadataFieldRequestSchema = z.object({
 
 export type UpdateMetadataFieldRequest = z.infer<
     typeof updateMetadataFieldRequestSchema
+>;
+
+/** Replaces the aliases of one value of a field; an empty list removes them. */
+export const replaceValueAliasesRequestSchema = z.object({
+    value: z.string().min(1),
+    aliases: valueAliasesSchema,
+});
+
+export type ReplaceValueAliasesRequest = z.infer<
+    typeof replaceValueAliasesRequestSchema
 >;

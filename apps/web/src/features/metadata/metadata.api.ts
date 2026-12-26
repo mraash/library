@@ -9,6 +9,7 @@ import {
     metadataFieldValueListResponseSchema,
     type PinnedFields,
     pinnedFieldsSchema,
+    type ReplaceValueAliasesRequest,
     type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
 import { z } from 'zod';
@@ -71,6 +72,21 @@ export function listMetadataFieldValues(
     return apiRequest({
         path: `/metadata-fields/${encodeURIComponent(key)}/values`,
         schema: metadataFieldValueListResponseSchema,
+        accessToken,
+    });
+}
+
+/** Replaces the aliases of one value by the given ones. */
+export function replaceValueAliases(
+    key: MetadataFieldKey,
+    request: ReplaceValueAliasesRequest,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}/aliases`,
+        method: 'PUT',
+        body: request,
+        schema: z.void(),
         accessToken,
     });
 }

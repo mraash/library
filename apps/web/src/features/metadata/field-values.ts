@@ -6,6 +6,7 @@ import {
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldType,
+    type MetadataFieldValue,
     type OrganizationFieldKey,
 } from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
@@ -161,20 +162,30 @@ export function isFieldShownOn(
 
 /**
  * Whether the e-book is among those a value of the field's list counts: a
- * long text is listed by its start, any other value as it is.
+ * long text is listed by its start, any other value as it is, or under one of
+ * its aliases, in any letter case.
  */
 export function isCountedIn(
     ebook: Ebook,
     field: Pick<MetadataField, 'key' | 'type'>,
-    value: string | number | boolean,
+    { value, aliases }: Pick<MetadataFieldValue, 'value' | 'aliases'>,
 ): boolean {
-    if (field.type !== 'longText') {
-        return hasFieldValue(ebook, field.key, value);
-    }
-
     const held = ebookFieldValue(ebook, field.key);
 
-    return typeof held === 'string' && held.startsWith(String(value));
+    if (field.type === 'longText') {
+        return typeof held === 'string' && held.startsWith(String(value));
+    }
+
+    if (hasFieldValue(ebook, field.key, value)) {
+        return true;
+    }
+
+    const names = new Set(aliases.map((alias) => alias.toLowerCase()));
+    const items = typeof held === 'object' && held !== null ? held : [held];
+
+    return items.some(
+        (item) => typeof item === 'string' && names.has(item.toLowerCase()),
+    );
 }
 
 /** A value of the field's list as text; a long text is cut with an ellipsis. */

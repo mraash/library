@@ -20,7 +20,7 @@ export interface RawFileMetadata {
     readonly title?: string | null;
     readonly authors?: readonly string[];
     readonly language?: string | null;
-    readonly publisher?: string | null;
+    readonly publisher?: readonly string[];
     /** Any date that starts with the year. */
     readonly date?: string | null;
     /** Every identifier that may be an ISBN; the first valid one wins. */
@@ -40,15 +40,23 @@ const DEFAULT_FIELD_NAMES = new Set(
 export function normalizeFileMetadata(raw: RawFileMetadata): FileMetadata {
     return {
         title: cleanLine(raw.title, SHORT_TEXT_MAX_LENGTH),
-        authors: cleanList(raw.authors, AUTHORS_MAX_ITEMS),
+        authors: cleanList(
+            raw.authors,
+            AUTHORS_MAX_ITEMS,
+            LIST_ITEM_MAX_LENGTH,
+        ),
         language: normalizeLanguage(raw.language),
-        publisher: cleanLine(raw.publisher, SHORT_TEXT_MAX_LENGTH),
+        publisher: cleanList(
+            raw.publisher,
+            LIST_MAX_ITEMS,
+            SHORT_TEXT_MAX_LENGTH,
+        ),
         year: normalizeYear(raw.date),
         isbn: normalizeIsbn(raw.isbnCandidates ?? []),
         series: cleanLine(raw.series, SHORT_TEXT_MAX_LENGTH),
         seriesNumber: normalizeSeriesNumber(raw.seriesNumber),
         description: cleanParagraphs(raw.description, LONG_TEXT_MAX_LENGTH),
-        tags: cleanList(raw.tags, LIST_MAX_ITEMS),
+        tags: cleanList(raw.tags, LIST_MAX_ITEMS, LIST_ITEM_MAX_LENGTH),
         custom: normalizeCustom(raw.custom ?? []),
     };
 }
@@ -161,9 +169,10 @@ function cleanParagraphs(
 function cleanList(
     raw: readonly string[] | undefined,
     maxItems: number,
+    maxItemLength: number,
 ): string[] {
     const items = (raw ?? [])
-        .map((item) => cleanLine(item, LIST_ITEM_MAX_LENGTH))
+        .map((item) => cleanLine(item, maxItemLength))
         .filter((item) => item !== null);
 
     return uniqueItems(items).slice(0, maxItems);

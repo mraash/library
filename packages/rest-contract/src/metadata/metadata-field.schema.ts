@@ -4,7 +4,6 @@ import {
     metadataFieldKeySchema,
     metadataFieldNameSchema,
     metadataFieldTypeSchema,
-    selectOptionsSchema,
 } from './field.schema.js';
 
 /**
@@ -27,7 +26,7 @@ export const metadataFieldSchema = z.object({
     name: metadataFieldNameSchema,
     type: metadataFieldTypeSchema,
     /** The allowed values of a select field; empty for every other type. */
-    options: selectOptionsSchema,
+    options: z.array(z.string()),
     isCustom: z.boolean(),
     /**
      * A global field is shown on every e-book, a local one only on those

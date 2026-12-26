@@ -7,12 +7,14 @@ import { MetadataFieldController } from './metadata-field.controller';
 import { MetadataFieldService } from './metadata-field.service';
 import { PinnedFieldController } from './pinned-field.controller';
 import { PinnedFieldService } from './pinned-field.service';
+import { ValueAliasService } from './value-alias.service';
 
 @Module({
     controllers: [MetadataFieldController, PinnedFieldController],
     providers: [
         MetadataFieldService,
         PinnedFieldService,
+        ValueAliasService,
         FileMetadataService,
         StoredFileMetadataService,
         EbookFileLock,

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { LANGUAGE_CODES } from './language-codes.js';
+
 export const SHORT_TEXT_MAX_LENGTH = 300;
 export const LONG_TEXT_MAX_LENGTH = 20000;
 /** How much of a long text stands for it among a field's values. */
@@ -86,23 +88,30 @@ export interface DefaultMetadataField {
     readonly key: DefaultMetadataFieldKey;
     readonly name: string;
     readonly type: MetadataFieldType;
+    /** The allowed values of a select field; empty for every other type. */
+    readonly options: readonly string[];
 }
 
 /**
- * The fields every e-book has, in display order. The language is stored as a
- * code and typed as text; clients show it by name.
+ * The fields every e-book has, in display order. The options of the language
+ * are codes; clients show them by name.
  */
 export const DEFAULT_METADATA_FIELDS: readonly DefaultMetadataField[] = [
-    { key: 'title', name: 'Title', type: 'text' },
-    { key: 'authors', name: 'Authors', type: 'list' },
-    { key: 'language', name: 'Language', type: 'text' },
-    { key: 'publisher', name: 'Publisher', type: 'text' },
-    { key: 'year', name: 'Year', type: 'number' },
-    { key: 'isbn', name: 'ISBN', type: 'text' },
-    { key: 'series', name: 'Series', type: 'text' },
-    { key: 'seriesNumber', name: 'Series number', type: 'number' },
-    { key: 'description', name: 'Description', type: 'longText' },
-    { key: 'tags', name: 'Tags', type: 'list' },
+    { key: 'title', name: 'Title', type: 'text', options: [] },
+    { key: 'authors', name: 'Authors', type: 'list', options: [] },
+    {
+        key: 'language',
+        name: 'Language',
+        type: 'select',
+        options: LANGUAGE_CODES,
+    },
+    { key: 'publisher', name: 'Publisher', type: 'list', options: [] },
+    { key: 'year', name: 'Year', type: 'number', options: [] },
+    { key: 'isbn', name: 'ISBN', type: 'text', options: [] },
+    { key: 'series', name: 'Series', type: 'text', options: [] },
+    { key: 'seriesNumber', name: 'Series number', type: 'number', options: [] },
+    { key: 'description', name: 'Description', type: 'longText', options: [] },
+    { key: 'tags', name: 'Tags', type: 'list', options: [] },
 ];
 
 export function defaultMetadataField(
@@ -137,9 +146,12 @@ export const authorsSchema = z.array(listItemSchema).max(AUTHORS_MAX_ITEMS);
 /** ISO 639: the two-letter code where one exists, the three-letter otherwise. */
 export const languageSchema = z
     .string()
-    .regex(/^[a-z]{2,3}$/, { message: 'Enter an ISO 639 language code' });
+    .refine((code) => LANGUAGE_CODES.includes(code), {
+        message: 'Enter an ISO 639 language code',
+    });
 
-export const publisherSchema = shortTextSchema;
+/** The names of the publishers: a book may have several. */
+export const publisherSchema = z.array(shortTextSchema).max(LIST_MAX_ITEMS);
 
 /** Negative years are BCE: a catalog of learning material holds old texts. */
 export const yearSchema = z
@@ -197,6 +209,31 @@ export const customSelectValueSchema = listItemSchema;
 export const customListValueSchema = z
     .array(listItemSchema)
     .max(LIST_MAX_ITEMS);
+
+/* ---------------------------------------------------------------------------
+ * Aliases of values
+ * ------------------------------------------------------------------------- */
+
+const VALUE_ALIASES_MAX_ITEMS = 100;
+
+/**
+ * Other names of one value of a field. A default field's list may hold longer
+ * items than a custom one's, so its limit is the one here.
+ */
+export const valueAliasesSchema = z
+    .array(shortTextSchema)
+    .max(VALUE_ALIASES_MAX_ITEMS);
+
+/**
+ * Whether values of the field can have aliases: those of a select or a list.
+ * The language is one of a fixed list of codes, which have no other names.
+ */
+export function canHaveAliases(
+    key: MetadataFieldKey,
+    type: MetadataFieldType,
+): boolean {
+    return (type === 'select' || type === 'list') && key !== 'language';
+}
 
 /* ---------------------------------------------------------------------------
  * Custom field definitions

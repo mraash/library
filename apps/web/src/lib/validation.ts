@@ -1,8 +1,14 @@
 import {
+    ALIAS_HAS_ALIASES_MESSAGE,
+    ALIAS_IN_USE_MESSAGE,
+    ALIAS_TAKEN_MESSAGE,
     ENCRYPTED_PDF_MESSAGE,
     FILENAME_CHARACTERS_MESSAGE,
+    NOT_CONVERTIBLE_MESSAGE,
+    SELECT_NEEDS_OPTION_MESSAGE,
     SIGNED_PDF_MESSAGE,
     STORAGE_FULL_MESSAGE,
+    TYPE_WITHOUT_ALIASES_MESSAGE,
 } from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg, plural, t } from '@lingui/core/macro';
@@ -119,7 +125,7 @@ const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
         }),
     ],
     [
-        'A select field needs at least one option',
+        SELECT_NEEDS_OPTION_MESSAGE,
         msg({
             id: 'validation.contract.selectNeedsOption',
             message: 'A select field needs at least one option',
@@ -158,6 +164,41 @@ const CONTRACT_MESSAGES: ReadonlyMap<string, MessageDescriptor> = new Map([
         msg({
             id: 'validation.contract.uniqueOptions',
             message: 'Options must be unique',
+        }),
+    ],
+    [
+        NOT_CONVERTIBLE_MESSAGE,
+        msg({
+            id: 'validation.contract.notConvertible',
+            message: 'Some values cannot be converted to this type',
+        }),
+    ],
+    [
+        TYPE_WITHOUT_ALIASES_MESSAGE,
+        msg({
+            id: 'validation.contract.typeWithoutAliases',
+            message: 'The values of this field have aliases',
+        }),
+    ],
+    [
+        ALIAS_TAKEN_MESSAGE,
+        msg({
+            id: 'validation.contract.aliasTaken',
+            message: 'An alias can belong to only one value',
+        }),
+    ],
+    [
+        ALIAS_HAS_ALIASES_MESSAGE,
+        msg({
+            id: 'validation.contract.aliasHasAliases',
+            message: 'A value that has aliases cannot be an alias itself',
+        }),
+    ],
+    [
+        ALIAS_IN_USE_MESSAGE,
+        msg({
+            id: 'validation.contract.aliasInUse',
+            message: 'An alias that is in use cannot be removed',
         }),
     ],
     [

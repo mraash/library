@@ -1,14 +1,16 @@
 import {
     type MetadataField,
     metadataFieldNameSchema,
+    metadataFieldTypeSchema,
     selectOptionsSchema,
+    type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
 import { toFormError } from '../../../lib/forms';
@@ -22,13 +24,17 @@ import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
 import { fieldTypeName } from '../field-values';
 import { updateMetadataField } from '../metadata.api';
-import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
+import {
+    METADATA_FIELDS_QUERY_KEY,
+    PINNED_FIELDS_QUERY_KEY,
+} from '../metadata.queries';
 import styles from './FieldDialog.module.css';
 
 const visibilitySchema = z.enum(['global', 'local']);
 
 const editFieldFormSchema = z.object({
     name: metadataFieldNameSchema,
+    type: metadataFieldTypeSchema,
     visibility: visibilitySchema,
     options: selectOptionsSchema,
 });
@@ -41,8 +47,8 @@ interface EditFieldDialogProps {
 }
 
 /**
- * Makes a field global or local. A custom field is also renamed here and, if
- * it is a select field, given other options.
+ * Makes a field global or local. A custom field is also renamed here, given
+ * another type and, as a select field, other options.
  */
 export function EditFieldDialog({
     field,
@@ -85,6 +91,7 @@ function EditFieldForm({
     const queryClient = useQueryClient();
     const formId = useId();
     const optionsId = useId();
+    const typeId = useId();
     const visibilityId = useId();
     const { t } = useLingui();
     const {
@@ -97,10 +104,13 @@ function EditFieldForm({
         resolver: localizedResolver(zodResolver(editFieldFormSchema)),
         defaultValues: {
             name: field.name,
+            type: field.type,
             visibility: field.isGlobal ? 'global' : 'local',
-            options: field.options,
+            // The options of a default field are its own.
+            options: field.isCustom ? field.options : [],
         },
     });
+    const type = useWatch({ control, name: 'type' });
 
     const submit = async (form: EditFieldForm): Promise<void> => {
         try {
@@ -108,10 +118,9 @@ function EditFieldForm({
                 updateMetadataField(
                     field.key,
                     {
-                        ...(field.isCustom ? { name: form.name } : {}),
                         isGlobal: form.visibility === 'global',
-                        ...(field.type === 'select'
-                            ? { options: form.options }
+                        ...(field.isCustom
+                            ? customFieldChange(field, form)
                             : {}),
                     },
                     accessToken,
@@ -120,6 +129,10 @@ function EditFieldForm({
             await Promise.all([
                 queryClient.invalidateQueries({
                     queryKey: METADATA_FIELDS_QUERY_KEY,
+                }),
+                // A field that becomes a long text is no longer pinned.
+                queryClient.invalidateQueries({
+                    queryKey: PINNED_FIELDS_QUERY_KEY,
                 }),
                 queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
             ]);
@@ -153,12 +166,37 @@ function EditFieldForm({
                         readOnly
                     />
                 )}
-                <TextField
-                    label={t({ id: 'common.type', message: 'Type' })}
-                    value={fieldTypeName(field.type)}
-                    disabled
-                    readOnly
-                />
+                {field.isCustom ? (
+                    <Field
+                        id={typeId}
+                        label={t({ id: 'common.type', message: 'Type' })}
+                    >
+                        <Controller
+                            control={control}
+                            name="type"
+                            render={({ field: typeField }) => (
+                                <Select
+                                    id={typeId}
+                                    value={typeField.value}
+                                    options={metadataFieldTypeSchema.options.map(
+                                        (option) => ({
+                                            value: option,
+                                            label: fieldTypeName(option),
+                                        }),
+                                    )}
+                                    onChange={typeField.onChange}
+                                />
+                            )}
+                        />
+                    </Field>
+                ) : (
+                    <TextField
+                        label={t({ id: 'common.type', message: 'Type' })}
+                        value={fieldTypeName(field.type)}
+                        disabled
+                        readOnly
+                    />
+                )}
                 <Field
                     id={visibilityId}
                     label={t({
@@ -194,7 +232,7 @@ function EditFieldForm({
                         )}
                     />
                 </Field>
-                {field.type === 'select' ? (
+                {field.isCustom && type === 'select' ? (
                     <Field
                         id={optionsId}
                         label={t({ id: 'field.options', message: 'Options' })}
@@ -232,4 +270,23 @@ function EditFieldForm({
             </div>
         </>
     );
+}
+
+/**
+ * What changes only on a custom field. A field becoming a select one takes its
+ * values as options, so none need to be given.
+ */
+function customFieldChange(
+    field: MetadataField,
+    form: EditFieldForm,
+): UpdateMetadataFieldRequest {
+    const givesOptions =
+        form.type === 'select' &&
+        (field.type === 'select' || form.options.length > 0);
+
+    return {
+        name: form.name,
+        type: form.type,
+        ...(givesOptions ? { options: form.options } : {}),
+    };
 }

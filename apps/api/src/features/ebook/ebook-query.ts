@@ -19,6 +19,7 @@ import type { z } from 'zod';
 import { naturalSortSql } from '../../prisma/natural-sort';
 import { type CustomFieldMap, resolveFieldRef } from '../metadata/field-ref';
 import { fieldValueSql } from '../metadata/field-sql';
+import { namesOfValue, type ValueAlias } from '../metadata/value-aliases';
 import {
     organizationConditionSql,
     organizationSortSql,
@@ -30,12 +31,15 @@ interface QueryField {
     readonly name: string;
     readonly type: MetadataFieldType;
     readonly value: Prisma.Sql;
+    /** Every name of a value given by one of its names, itself included. */
+    readonly namesOf: (name: string) => string[];
 }
 
 const FORMAT_FIELD: QueryField = {
     name: 'Format',
     type: 'select',
     value: Prisma.sql`e."format"::text`,
+    namesOf: (name) => [name],
 };
 
 const FILE_SORT_COLUMNS: Readonly<
@@ -47,13 +51,15 @@ const FILE_SORT_COLUMNS: Readonly<
 
 /**
  * The WHERE clause for the user's e-books matching the search and every
- * condition. The e-book row is aliased `e`.
+ * condition. A value of a select or list field is matched under any of its
+ * names. The e-book row is aliased `e`.
  */
 export function ebookWhereSql(
     userId: string,
     search: string | undefined,
     conditions: readonly FilterCondition[],
     customFields: CustomFieldMap,
+    aliases: readonly ValueAlias[],
 ): Prisma.Sql {
     const clauses = [Prisma.sql`e."user_id" = ${userId}::uuid`];
 
@@ -62,7 +68,7 @@ export function ebookWhereSql(
     }
 
     for (const condition of conditions) {
-        clauses.push(conditionSql(condition, customFields));
+        clauses.push(conditionSql(condition, customFields, aliases));
     }
 
     return Prisma.join(clauses, ' AND ');
@@ -121,6 +127,7 @@ function sortValueSql(
 function queryField(
     field: Exclude<FilterCondition['field'], OrganizationFieldKey>,
     customFields: CustomFieldMap,
+    aliases: readonly ValueAlias[],
 ): QueryField {
     if (field === 'format') {
         return FORMAT_FIELD;
@@ -128,12 +135,18 @@ function queryField(
 
     const ref = resolveFieldRef(field, customFields);
 
-    return { name: ref.name, type: ref.type, value: fieldValueSql(ref) };
+    return {
+        name: ref.name,
+        type: ref.type,
+        value: fieldValueSql(ref),
+        namesOf: (name) => namesOfValue(aliases, field, name),
+    };
 }
 
 function conditionSql(
     condition: FilterCondition,
     customFields: CustomFieldMap,
+    aliases: readonly ValueAlias[],
 ): Prisma.Sql {
     if (isOrganizationFieldKey(condition.field)) {
         return organizationConditionSql(
@@ -143,7 +156,7 @@ function conditionSql(
         );
     }
 
-    const field = queryField(condition.field, customFields);
+    const field = queryField(condition.field, customFields, aliases);
     const { operator } = condition;
 
     if (!FILTER_OPERATORS_BY_TYPE[field.type].includes(operator)) {
@@ -162,6 +175,14 @@ function conditionSql(
 
     if (operator === 'isNotEmpty') {
         return Prisma.sql`${field.value} IS NOT NULL`;
+    }
+
+    if (field.type === 'select' && field !== FORMAT_FIELD) {
+        const names = field.namesOf(requireString(field, condition));
+
+        return operator === 'is'
+            ? Prisma.sql`${field.value} = ANY(${names}::text[])`
+            : Prisma.sql`(${field.value} IS NULL OR ${field.value} <> ALL(${names}::text[]))`;
     }
 
     const value = conditionValueSql(field, condition);
@@ -198,7 +219,12 @@ function listConditionSql(
         default:
             return Prisma.sql`EXISTS (
                 SELECT 1 FROM unnest(${field.value}) AS item
-                WHERE lower(item) = lower(${requireString(field, condition)})
+                WHERE lower(item) IN (
+                    SELECT lower(name)
+                    FROM unnest(${field.namesOf(
+                        requireString(field, condition),
+                    )}::text[]) AS name
+                )
             )`;
     }
 }

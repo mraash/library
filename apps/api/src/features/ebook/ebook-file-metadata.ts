@@ -1,5 +1,6 @@
+import type { MetadataField as StoredMetadataField } from '@coorpus/prisma-client';
+
 import { fromValueColumns, toFileText } from '../metadata/custom-field-values';
-import type { CustomFieldMap } from '../metadata/field-ref';
 import type { FileMetadata } from '../metadata/file-metadata/file-metadata';
 import type { EbookWithValues } from './ebook-response';
 
@@ -9,7 +10,7 @@ import type { EbookWithValues } from './ebook-response';
  */
 export function toFileMetadata(
     ebook: EbookWithValues,
-    customFields: CustomFieldMap,
+    customFields: ReadonlyMap<string, StoredMetadataField>,
 ): FileMetadata {
     return {
         title: ebook.title,

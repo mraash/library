@@ -14,7 +14,7 @@ export interface FileMetadata {
     readonly authors: readonly string[];
     /** ISO 639 code. */
     readonly language: string | null;
-    readonly publisher: string | null;
+    readonly publisher: readonly string[];
     readonly year: number | null;
     /** Digits only, with an optional trailing X. */
     readonly isbn: string | null;
@@ -43,6 +43,21 @@ export interface FileCustomField {
  */
 export const SERIES_NAME = 'Series';
 export const SERIES_NUMBER_NAME = 'Series number';
+
+/** Several publishers share one place in a file, separated like this. */
+const PUBLISHER_SEPARATOR = '; ';
+
+/** The publishers as one text; null when there are none. */
+export function joinPublishers(publishers: readonly string[]): string | null {
+    return publishers.length === 0
+        ? null
+        : publishers.join(PUBLISHER_SEPARATOR);
+}
+
+/** The publishers one text names. A comma is a part of a name. */
+export function splitPublishers(text: string | null): string[] {
+    return (text ?? '').split(PUBLISHER_SEPARATOR.trim());
+}
 
 /** Reads and writes the metadata of one file format. */
 export interface FileMetadataHandler {
@@ -73,7 +88,7 @@ export const EMPTY_FILE_METADATA: FileMetadata = {
     title: null,
     authors: [],
     language: null,
-    publisher: null,
+    publisher: [],
     year: null,
     isbn: null,
     series: null,

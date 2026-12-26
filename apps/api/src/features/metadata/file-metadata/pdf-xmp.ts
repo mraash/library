@@ -1,4 +1,4 @@
-import type { FileMetadata } from './file-metadata';
+import { type FileMetadata, splitPublishers } from './file-metadata';
 import { normalizeFileMetadata } from './normalize';
 import {
     childElements,
@@ -39,7 +39,7 @@ export function readXmp(xml: string): FileMetadata {
         title: first('dc:title'),
         authors: values('dc:creator').flatMap((value) => value.split(/[;&]/)),
         language: first('dc:language'),
-        publisher: first('dc:publisher'),
+        publisher: values('dc:publisher').flatMap(splitPublishers),
         date:
             first('prism:publicationDate') ??
             publicationDate(first('dc:date'), first('xmp:CreateDate')),

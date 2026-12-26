@@ -85,7 +85,7 @@ export class EbookFileService {
             title: metadata.title,
             authors: [...metadata.authors],
             language: metadata.language,
-            publisher: metadata.publisher,
+            publisher: [...metadata.publisher],
             year: metadata.year,
             isbn: metadata.isbn,
             series: metadata.series,
@@ -293,9 +293,9 @@ function fileFieldValue(
                 ? {}
                 : { language: metadata.language };
         case 'publisher':
-            return metadata.publisher === null
+            return metadata.publisher.length === 0
                 ? {}
-                : { publisher: metadata.publisher };
+                : { publisher: [...metadata.publisher] };
         case 'year':
             return metadata.year === null ? {} : { year: metadata.year };
         case 'isbn':

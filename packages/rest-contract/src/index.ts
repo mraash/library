@@ -10,6 +10,7 @@ export * from './ebook/field.schema.js';
 export * from './ebook/filter.schema.js';
 export * from './metadata/custom-field-value.schema.js';
 export * from './metadata/field.schema.js';
+export * from './metadata/language-codes.js';
 export * from './metadata/metadata-field.request.schema.js';
 export * from './metadata/metadata-field.response.schema.js';
 export * from './metadata/metadata-field.schema.js';

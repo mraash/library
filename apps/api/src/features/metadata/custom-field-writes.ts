@@ -1,11 +1,9 @@
-import type {
-    MetadataField as StoredMetadataField,
-    Prisma,
-} from '@coorpus/prisma-client';
+import type { Prisma } from '@coorpus/prisma-client';
 import type { CustomFieldValueChange } from '@coorpus/rest-contract';
 import { BadRequestException } from '@nestjs/common';
 
 import {
+    type CustomField,
     type CustomValue,
     isEmptyValue,
     parseCustomValue,
@@ -16,7 +14,7 @@ import type { CustomFieldMap } from './field-ref';
 
 /** A checked write of one custom field: a value, or null to clear it. */
 export interface CustomFieldWrite {
-    readonly field: StoredMetadataField;
+    readonly field: CustomField;
     readonly value: CustomValue | null;
 }
 
@@ -44,7 +42,7 @@ export function resolveCustomFieldChange(
 
 /** A write of a value already known to be meant for this field. */
 export function checkedWrite(
-    field: StoredMetadataField,
+    field: CustomField,
     value: unknown,
 ): CustomFieldWrite {
     if (value === null) {

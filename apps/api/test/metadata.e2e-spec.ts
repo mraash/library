@@ -329,7 +329,7 @@ describe('e-book metadata (e2e)', () => {
                         {
                             field: 'publisher',
                             operation: 'set',
-                            value: 'Dover',
+                            value: ['Dover'],
                         },
                     ],
                 }),
@@ -343,7 +343,7 @@ describe('e-book metadata (e2e)', () => {
 
         expect(algebra.body).toMatchObject({
             tags: ['math', 'science'],
-            publisher: 'Dover',
+            publisher: ['Dover'],
             customFields: [
                 { fieldId: courseId, type: 'select', value: 'Year 2' },
             ],
@@ -546,11 +546,11 @@ describe('e-book metadata (e2e)', () => {
             const foreign = await request(server)
                 .post('/ebooks/empty')
                 .set('Authorization', `Bearer ${other.accessToken}`)
-                .send({ title: 'Foreign', publisher: 'Dover' })
+                .send({ title: 'Foreign', publisher: ['Dover'] })
                 .expect(201);
             const uploaded = await upload();
 
-            expect(uploaded.publisher).toBe('Penguin');
+            expect(uploaded.publisher).toEqual(['Penguin']);
             expect(await change('publisher', 'disabled')).toMatchObject({
                 state: 'disabled',
                 ebookCount: 0,
@@ -566,7 +566,7 @@ describe('e-book metadata (e2e)', () => {
                 .set('Authorization', `Bearer ${other.accessToken}`)
                 .expect(200);
 
-            expect((kept.body as Ebook).publisher).toBe('Dover');
+            expect((kept.body as Ebook).publisher).toEqual(['Dover']);
 
             await removeEbook(uploaded.id);
         });
@@ -596,17 +596,17 @@ describe('e-book metadata (e2e)', () => {
 
             expect(uploaded).toMatchObject({
                 title: 'Meditations',
-                publisher: null,
+                publisher: [],
                 year: 1964,
             });
             expect(await storedFile(uploaded.id)).toBe(FB2_FILE);
             expect(await preview()).toMatchObject({
-                publisher: null,
+                publisher: [],
                 year: 1964,
             });
 
             await change('publisher', 'active');
-            expect(await preview()).toMatchObject({ publisher: 'Penguin' });
+            expect(await preview()).toMatchObject({ publisher: ['Penguin'] });
             await removeEbook(uploaded.id);
         });
 
@@ -639,7 +639,7 @@ describe('e-book metadata (e2e)', () => {
             const file = await storedFile(uploaded.id);
 
             expect(uploaded).toMatchObject({
-                publisher: null,
+                publisher: [],
                 year: 1964,
                 customFields: [],
             });
@@ -647,7 +647,7 @@ describe('e-book metadata (e2e)', () => {
             expect(file).not.toContain('Penguin');
             expect(file).not.toContain('Upper left');
             expect(await preview()).toMatchObject({
-                publisher: null,
+                publisher: [],
                 customFields: [],
             });
 
@@ -682,7 +682,7 @@ describe('e-book metadata (e2e)', () => {
             const again = await upload();
 
             expect(again).toMatchObject({
-                publisher: 'Penguin',
+                publisher: ['Penguin'],
                 customFields: [{ value: 'Upper left' }],
             });
 
@@ -727,8 +727,8 @@ describe('e-book metadata (e2e)', () => {
 
         expect((response.body as MetadataFieldValueListResponse).items).toEqual(
             [
-                { value: 'Short', ebookCount: 1 },
-                { value: `${start}y`, ebookCount: 2 },
+                { value: 'Short', aliases: [], ebookCount: 1 },
+                { value: `${start}y`, aliases: [], ebookCount: 2 },
             ],
         );
     });
@@ -751,7 +751,7 @@ describe('e-book metadata (e2e)', () => {
         ).expect(200);
 
         expect((response.body as MetadataFieldValueListResponse).items).toEqual(
-            [{ value: 'science', ebookCount: 3 }],
+            [{ value: 'science', aliases: [], ebookCount: 3 }],
         );
     });
 

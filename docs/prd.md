@@ -92,6 +92,8 @@ Serves 2-10 test users.
 - Fields are of two kinds: default (known to the application) and custom (added by the user, or already present in the e-book file). Both are editable, filterable and sortable.
 - Default fields: title, authors, language, publisher, year, ISBN, series, series number, description, tags.
 - A custom field is given a type: text, long text, number, date, yes/no, select, list
+- Change the type of a custom field
+- Add aliases to a value of a select or list field
 - A field is global (shown on every e-book) or local (shown only on the e-books with a value in it)
 - See which e-books have a value in a field
 - View and change the cover
