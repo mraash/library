@@ -20,6 +20,9 @@ export const NOT_CONVERTIBLE_MESSAGE =
 export const TYPE_WITHOUT_ALIASES_MESSAGE =
     'The values of this field have aliases';
 
+/** The new name is that of another value; `merge` makes the two one. */
+export const VALUE_TAKEN_MESSAGE = 'Another value already has this name';
+
 export const ALIAS_TAKEN_MESSAGE = 'An alias can belong to only one value';
 
 export const ALIAS_HAS_ALIASES_MESSAGE =
@@ -95,12 +98,20 @@ export type UpdateMetadataFieldRequest = z.infer<
     typeof updateMetadataFieldRequestSchema
 >;
 
-/** Replaces the aliases of one value of a field; an empty list removes them. */
-export const replaceValueAliasesRequestSchema = z.object({
+/** Replaces one value of a field, on every e-book too, and its aliases. */
+export const replaceFieldValueRequestSchema = z.object({
     value: z.string().min(1),
+    /** The same as the value to change its aliases only. */
+    newValue: z.string().trim().min(1),
+    /** All its aliases; a value it merges with keeps its own besides these. */
     aliases: valueAliasesSchema,
+    /**
+     * Whether the value may become one with another that already has the new
+     * name, itself or as an alias. Refused otherwise, as it cannot be undone.
+     */
+    merge: z.boolean(),
 });
 
-export type ReplaceValueAliasesRequest = z.infer<
-    typeof replaceValueAliasesRequestSchema
+export type ReplaceFieldValueRequest = z.infer<
+    typeof replaceFieldValueRequestSchema
 >;

@@ -134,8 +134,8 @@ msgstr "Действия"
 #. js-lingui-explicit-id
 #: src/features/ebook/components/CatalogToolbar.tsx:87
 #: src/features/ebook/components/EbookEditForm.tsx:707
+#: src/features/metadata/components/EditValueDialog.tsx:182
 #: src/features/metadata/components/FieldValueInput.tsx:48
-#: src/features/metadata/components/ValueAliasesDialog.tsx:144
 msgid "common.add"
 msgstr "Добавить"
 
@@ -229,7 +229,7 @@ msgid "ebook.edit.yearPlaceholder"
 msgstr "Добавьте год"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/ValueAliasesDialog.tsx:135
+#: src/features/metadata/components/EditValueDialog.tsx:173
 #: src/features/metadata/pages/FieldValuesPage.tsx:147
 msgid "field.aliases"
 msgstr "Псевдонимы"
@@ -345,9 +345,10 @@ msgstr "Книги с «{name}»"
 #: src/features/ebook/pages/EbookEditPage.tsx:130
 #: src/features/ebook/pages/EbookEditPage.tsx:151
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:70
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:51
 #: src/features/metadata/components/CreateFieldDialog.tsx:177
 #: src/features/metadata/components/EditFieldDialog.tsx:264
-#: src/features/metadata/components/ValueAliasesDialog.tsx:167
+#: src/features/metadata/components/EditValueDialog.tsx:205
 #: src/features/organization/components/CategoryDialog.tsx:202
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:48
 #: src/features/organization/components/StatusDialog.tsx:131
@@ -604,13 +605,6 @@ msgid "categories.editNamed"
 msgstr "Изменить «{name}»"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/ValueAliasesDialog.tsx:60
-#: src/features/metadata/pages/FieldValuesPage.tsx:189
-#: src/features/metadata/pages/FieldValuesPage.tsx:193
-msgid "field.aliases.edit"
-msgstr "Изменить псевдонимы"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookEditPage.tsx:140
 msgid "ebook.edit.title"
 msgstr "Изменить книгу"
@@ -629,6 +623,13 @@ msgstr "Изменить поле"
 #: src/features/organization/components/StatusDialog.tsx:56
 msgid "statuses.edit"
 msgstr "Изменить статус"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/EditValueDialog.tsx:73
+#: src/features/metadata/pages/FieldValuesPage.tsx:189
+#: src/features/metadata/pages/FieldValuesPage.tsx:193
+msgid "field.value.edit"
+msgstr "Изменить значение"
 
 #. js-lingui-explicit-id
 #: src/features/auth/pages/LogInPage.tsx:80
@@ -936,6 +937,16 @@ msgid "nav.label"
 msgstr "Основная навигация"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:56
+msgid "field.value.merge"
+msgstr "Объединить"
+
+#. js-lingui-explicit-id
+#: src/features/metadata/components/ConfirmMergeDialog.tsx:43
+msgid "field.value.merge.title"
+msgstr "Объединить «{value}» и «{newValue}»?"
+
+#. js-lingui-explicit-id
 #: src/features/ebook/pages/EbookDetailPage.tsx:158
 #: src/features/ebook/pages/EbookDetailPage.tsx:162
 #: src/features/ebook/pages/EbookDetailPage.tsx:217
@@ -1228,7 +1239,7 @@ msgstr "Сброс пароля"
 #: src/features/ebook/pages/EbookCreatePage.tsx:124
 #: src/features/ebook/pages/EbookEditPage.tsx:155
 #: src/features/metadata/components/EditFieldDialog.tsx:268
-#: src/features/metadata/components/ValueAliasesDialog.tsx:171
+#: src/features/metadata/components/EditValueDialog.tsx:209
 #: src/features/organization/components/CategoryDialog.tsx:207
 #: src/features/organization/components/StatusDialog.tsx:136
 msgid "common.save"
@@ -1527,7 +1538,7 @@ msgstr "Пользователь"
 
 #. js-lingui-explicit-id
 #: src/features/ebook/components/FilterConditions.tsx:179
-#: src/features/metadata/components/ValueAliasesDialog.tsx:128
+#: src/features/metadata/components/EditValueDialog.tsx:167
 #: src/features/metadata/pages/FieldValuesPage.tsx:137
 #: src/features/organization/pages/CategoriesPage.tsx:108
 #: src/features/organization/pages/StatusesPage.tsx:110

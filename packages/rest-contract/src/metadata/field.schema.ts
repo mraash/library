@@ -211,10 +211,15 @@ export const customListValueSchema = z
     .max(LIST_MAX_ITEMS);
 
 /* ---------------------------------------------------------------------------
- * Aliases of values
+ * Single values of select and list fields, and their aliases
  * ------------------------------------------------------------------------- */
 
 const VALUE_ALIASES_MAX_ITEMS = 100;
+
+/** One value of a select or list field. */
+export function fieldItemSchema(key: MetadataFieldKey): typeof shortTextSchema {
+    return key === 'publisher' ? shortTextSchema : listItemSchema;
+}
 
 /**
  * Other names of one value of a field. A default field's list may hold longer
@@ -225,10 +230,10 @@ export const valueAliasesSchema = z
     .max(VALUE_ALIASES_MAX_ITEMS);
 
 /**
- * Whether values of the field can have aliases: those of a select or a list.
- * The language is one of a fixed list of codes, which have no other names.
+ * Whether values of the field can be changed and have aliases: those of a
+ * select or a list. The language is one of a fixed list of codes.
  */
-export function canHaveAliases(
+export function canEditValues(
     key: MetadataFieldKey,
     type: MetadataFieldType,
 ): boolean {

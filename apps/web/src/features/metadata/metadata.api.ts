@@ -9,7 +9,7 @@ import {
     metadataFieldValueListResponseSchema,
     type PinnedFields,
     pinnedFieldsSchema,
-    type ReplaceValueAliasesRequest,
+    type ReplaceFieldValueRequest,
     type UpdateMetadataFieldRequest,
 } from '@coorpus/rest-contract';
 import { z } from 'zod';
@@ -76,14 +76,14 @@ export function listMetadataFieldValues(
     });
 }
 
-/** Replaces the aliases of one value by the given ones. */
-export function replaceValueAliases(
+/** Replaces one value, on every e-book too, and its aliases. */
+export function replaceFieldValue(
     key: MetadataFieldKey,
-    request: ReplaceValueAliasesRequest,
+    request: ReplaceFieldValueRequest,
     accessToken: string,
 ): Promise<void> {
     return apiRequest({
-        path: `/metadata-fields/${encodeURIComponent(key)}/aliases`,
+        path: `/metadata-fields/${encodeURIComponent(key)}/values`,
         method: 'PUT',
         body: request,
         schema: z.void(),

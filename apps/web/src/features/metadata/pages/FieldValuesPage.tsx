@@ -1,5 +1,5 @@
 import {
-    canHaveAliases,
+    canEditValues,
     type MetadataField,
     type MetadataFieldValue,
 } from '@coorpus/rest-contract';
@@ -19,8 +19,8 @@ import { buttonClassName } from '../../../ui/button-look';
 import { Table, type TableColumn } from '../../../ui/Table';
 import { sessionStore } from '../../auth/session.store';
 import { EbookCount } from '../../ebook/components/EbookCount';
+import { EditValueDialog } from '../components/EditValueDialog';
 import { FieldActions } from '../components/FieldActions';
-import { ValueAliasesDialog } from '../components/ValueAliasesDialog';
 import { formatListedValue, isCountedIn } from '../field-values';
 import { listMetadataFieldValues } from '../metadata.api';
 import { useMetadataFields } from '../metadata.queries';
@@ -127,9 +127,9 @@ function FieldValueTable({
     values,
 }: FieldValueTableProps): ReactElement {
     const { t } = useLingui();
-    /** The value whose aliases are being edited. */
+    /** The value being edited. */
     const [edited, setEdited] = useState<MetadataFieldValue | null>(null);
-    const hasAliases = canHaveAliases(field.key, field.type);
+    const hasEditableValues = canEditValues(field.key, field.type);
     const columns: readonly TableColumn<MetadataFieldValue>[] = [
         {
             kind: 'content',
@@ -139,7 +139,7 @@ function FieldValueTable({
             tone: 'strong',
             cell: (item) => formatListedValue(field, item.value),
         },
-        ...(hasAliases
+        ...(hasEditableValues
             ? [
                   {
                       kind: 'content',
@@ -173,7 +173,7 @@ function FieldValueTable({
                 />
             ),
         },
-        ...(hasAliases && field.state === 'active'
+        ...(hasEditableValues && field.state === 'active'
             ? [
                   {
                       kind: 'actions',
@@ -187,12 +187,12 @@ function FieldValueTable({
                                   iconOnly
                                   leadingIcon="edit"
                                   aria-label={t({
-                                      id: 'field.aliases.edit',
-                                      message: 'Edit aliases',
+                                      id: 'field.value.edit',
+                                      message: 'Edit value',
                                   })}
                                   title={t({
-                                      id: 'field.aliases.edit',
-                                      message: 'Edit aliases',
+                                      id: 'field.value.edit',
+                                      message: 'Edit value',
                                   })}
                                   onClick={() => {
                                       setEdited(item);
@@ -212,7 +212,7 @@ function FieldValueTable({
                 groups={[{ key: 'values', heading: null, items: values }]}
                 itemKey={(item) => String(item.value)}
             />
-            <ValueAliasesDialog
+            <EditValueDialog
                 field={field}
                 item={edited}
                 onClose={() => {

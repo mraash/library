@@ -4,7 +4,7 @@ import {
     type Prisma,
 } from '@coorpus/prisma-client';
 import {
-    canHaveAliases,
+    canEditValues,
     type CustomFieldKey,
     customFieldKey,
     type MetadataFieldType,
@@ -114,7 +114,7 @@ export async function convertFieldValues(
         where: { userId: field.userId, fieldKey: key },
     });
 
-    if (aliases.length > 0 && !canHaveAliases(key, type)) {
+    if (aliases.length > 0 && !canEditValues(key, type)) {
         throw new ConflictException(TYPE_WITHOUT_ALIASES_MESSAGE);
     }
 

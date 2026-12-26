@@ -1,17 +1,21 @@
 import {
+    fieldItemSchema,
     type MetadataField,
+    type MetadataFieldKey,
     type MetadataFieldValue,
     SHORT_TEXT_MAX_LENGTH,
+    VALUE_TAKEN_MESSAGE,
     valueAliasesSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useQueryClient } from '@tanstack/react-query';
-import { type ReactElement, useId } from 'react';
+import { type ReactElement, useId, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
+import { ApiError } from '../../../lib/api';
 import { toFormError } from '../../../lib/forms';
 import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
@@ -20,27 +24,36 @@ import { Field } from '../../../ui/Field';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { TextField } from '../../../ui/TextField';
 import { sessionStore } from '../../auth/session.store';
-import { replaceValueAliases } from '../metadata.api';
+import { replaceFieldValue } from '../metadata.api';
 import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
+import { ConfirmMergeDialog } from './ConfirmMergeDialog';
 import styles from './FieldDialog.module.css';
 
-const valueAliasesFormSchema = z.object({ aliases: valueAliasesSchema });
+function editValueFormSchema(key: MetadataFieldKey): z.ZodObject<{
+    value: ReturnType<typeof fieldItemSchema>;
+    aliases: typeof valueAliasesSchema;
+}> {
+    return z.object({
+        value: fieldItemSchema(key),
+        aliases: valueAliasesSchema,
+    });
+}
 
-type ValueAliasesForm = z.infer<typeof valueAliasesFormSchema>;
+type EditValueFormValues = z.infer<ReturnType<typeof editValueFormSchema>>;
 
-interface ValueAliasesDialogProps {
+interface EditValueDialogProps {
     readonly field: MetadataField;
-    /** The value whose aliases are edited; null while the dialog is closed. */
+    /** The value being edited; null while the dialog is closed. */
     readonly item: MetadataFieldValue | null;
     readonly onClose: () => void;
 }
 
-/** Edits the aliases of one value of a select or list field. */
-export function ValueAliasesDialog({
+/** Edits one value of a select or list field, and its aliases. */
+export function EditValueDialog({
     field,
     item,
     onClose,
-}: ValueAliasesDialogProps): ReactElement {
+}: EditValueDialogProps): ReactElement {
     return (
         <Dialog.Root
             open={item !== null}
@@ -57,10 +70,10 @@ export function ValueAliasesDialog({
                     aria-describedby={undefined}
                 >
                     <Dialog.Title className={overlayStyles.dialogTitle}>
-                        <Trans id="field.aliases.edit">Edit aliases</Trans>
+                        <Trans id="field.value.edit">Edit value</Trans>
                     </Dialog.Title>
                     {item === null ? null : (
-                        <ValueAliasesForm
+                        <EditValueForm
                             field={field}
                             item={item}
                             onDone={onClose}
@@ -72,7 +85,7 @@ export function ValueAliasesDialog({
     );
 }
 
-function ValueAliasesForm({
+function EditValueForm({
     field,
     item,
     onDone,
@@ -88,28 +101,54 @@ function ValueAliasesForm({
     const value = String(item.value);
     const {
         control,
+        register,
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
-    } = useForm<ValueAliasesForm>({
-        resolver: localizedResolver(zodResolver(valueAliasesFormSchema)),
-        defaultValues: { aliases: item.aliases },
+    } = useForm<EditValueFormValues>({
+        resolver: localizedResolver(
+            zodResolver(editValueFormSchema(field.key)),
+        ),
+        defaultValues: { value, aliases: item.aliases },
     });
 
-    const submit = async ({ aliases }: ValueAliasesForm): Promise<void> => {
+    /** The taken name the user is asked to merge with; null while not. */
+    const [mergedName, setMergedName] = useState<string | null>(null);
+
+    const save = async (
+        form: EditValueFormValues,
+        merge: boolean,
+    ): Promise<void> => {
         try {
             await sessionStore.authorizedRequest((accessToken) =>
-                replaceValueAliases(field.key, { value, aliases }, accessToken),
+                replaceFieldValue(
+                    field.key,
+                    {
+                        value,
+                        newValue: form.value,
+                        aliases: form.aliases,
+                        merge,
+                    },
+                    accessToken,
+                ),
             );
             await Promise.all([
                 queryClient.invalidateQueries({
                     queryKey: METADATA_FIELDS_QUERY_KEY,
                 }),
-                // Filters match a value under its aliases too.
                 queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
             ]);
             onDone();
         } catch (caught: unknown) {
+            if (
+                caught instanceof ApiError &&
+                caught.message === VALUE_TAKEN_MESSAGE
+            ) {
+                setMergedName(form.value);
+
+                return;
+            }
+
             setError('root', { message: toFormError(caught).message });
         }
     };
@@ -121,14 +160,13 @@ function ValueAliasesForm({
                 className={styles.form}
                 noValidate
                 onSubmit={(event) => {
-                    void handleSubmit(submit)(event);
+                    void handleSubmit((form) => save(form, false))(event);
                 }}
             >
                 <TextField
                     label={t({ id: 'common.value', message: 'Value' })}
-                    value={value}
-                    disabled
-                    readOnly
+                    error={errors.value?.message}
+                    {...register('value')}
                 />
                 <Field
                     id={aliasesId}
@@ -171,6 +209,16 @@ function ValueAliasesForm({
                     <Trans id="common.save">Save</Trans>
                 </Button>
             </div>
+            <ConfirmMergeDialog
+                value={value}
+                newValue={mergedName}
+                onClose={() => {
+                    setMergedName(null);
+                }}
+                onConfirm={() => {
+                    void handleSubmit((form) => save(form, true))();
+                }}
+            />
         </>
     );
 }

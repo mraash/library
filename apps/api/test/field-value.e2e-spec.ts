@@ -19,6 +19,7 @@ import {
     SELECT_NEEDS_OPTION_MESSAGE,
     TYPE_WITHOUT_ALIASES_MESSAGE,
     type UpdateMetadataFieldRequest,
+    VALUE_TAKEN_MESSAGE,
 } from '@coorpus/rest-contract';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -84,10 +85,27 @@ describe('values of a field (e2e)', () => {
         value: string,
         aliases: readonly string[],
     ): request.Test {
+        return replaceValue(key, value, value, aliases);
+    }
+
+    function replaceValue(
+        key: MetadataFieldKey,
+        value: string,
+        newValue: string,
+        aliases: readonly string[],
+        merge = false,
+    ): request.Test {
         return asOwner(
             request(server)
-                .put(`/metadata-fields/${key}/aliases`)
-                .send({ value, aliases }),
+                .put(`/metadata-fields/${key}/values`)
+                .send({ value, newValue, aliases, merge }),
+        );
+    }
+
+    async function storedFile(id: string): Promise<string> {
+        return readFile(
+            join(process.cwd(), 'storage', owner.userId, `${id}.fb2`),
+            'utf8',
         );
     }
 
@@ -355,6 +373,252 @@ describe('values of a field (e2e)', () => {
                     value: 'penguin',
                 }),
             ).toEqual(['Joint']);
+        });
+    });
+
+    describe('a changed value', () => {
+        it('changes on the e-books that hold it, and in their files', async () => {
+            const uploaded = await upload(
+                fb2(
+                    'Uploaded',
+                    '<custom-info info-type="Shelf">Old</custom-info>',
+                ),
+            );
+            const key: MetadataFieldKey = `custom:${uploaded.customFields[0]?.fieldId ?? ''}`;
+            const other = await createEbook({ title: 'Other', tags: ['b'] });
+
+            await updateField(key, { type: 'list' }).expect(200);
+            await replaceValue(key, 'Old', ' New, 2nd ', []).expect(204);
+
+            const changed = await findEbook(uploaded.id);
+
+            expect(changed.customFields).toMatchObject([
+                { type: 'list', value: ['New, 2nd'] },
+            ]);
+            expect(changed.updatedAt > uploaded.updatedAt).toBe(true);
+            expect(await storedFile(uploaded.id)).toContain(
+                '<custom-info info-type="Shelf">New, 2nd</custom-info>',
+            );
+            expect((await findEbook(other.id)).updatedAt).toBe(other.updatedAt);
+        });
+
+        it('keeps its place in a default list, and its aliases', async () => {
+            const full = await createEbook({
+                title: 'Full',
+                authors: ['A', 'Jon', 'Z'],
+            });
+            const short = await createEbook({
+                title: 'Short',
+                authors: ['J.'],
+            });
+
+            await replaceAliases('authors', 'Jon', ['J.']).expect(204);
+            await replaceValue('authors', 'Jon', 'John', ['J.']).expect(204);
+
+            expect((await findEbook(full.id)).authors).toEqual([
+                'A',
+                'John',
+                'Z',
+            ]);
+            expect((await findEbook(short.id)).authors).toEqual(['J.']);
+            expect(await values('authors')).toEqual([
+                { value: 'A', aliases: [], ebookCount: 1 },
+                { value: 'John', aliases: ['J.'], ebookCount: 2 },
+                { value: 'Z', aliases: [], ebookCount: 1 },
+            ]);
+        });
+
+        it('can change its letter case only', async () => {
+            const ebook = await createEbook({ title: 'Book', tags: ['greek'] });
+
+            await replaceValue('tags', 'greek', 'Greek', []).expect(204);
+            expect((await findEbook(ebook.id)).tags).toEqual(['Greek']);
+        });
+
+        it('can change places with its alias, leaving the e-books', async () => {
+            const full = await createEbook({
+                title: 'Full',
+                authors: [FULL_NAME],
+            });
+            const short = await createEbook({
+                title: 'Short',
+                authors: [SHORT_NAME],
+            });
+
+            await replaceAliases('authors', FULL_NAME, [SHORT_NAME]).expect(
+                204,
+            );
+            await replaceValue('authors', FULL_NAME, SHORT_NAME, [
+                FULL_NAME,
+            ]).expect(204);
+
+            expect((await findEbook(full.id)).authors).toEqual([FULL_NAME]);
+            expect((await findEbook(short.id)).authors).toEqual([SHORT_NAME]);
+            expect(await values('authors')).toEqual([
+                { value: SHORT_NAME, aliases: [FULL_NAME], ebookCount: 2 },
+            ]);
+        });
+
+        it('takes over an alias that is no longer one', async () => {
+            const ebook = await createEbook({
+                title: 'Book',
+                authors: ['Jon', 'j.'],
+            });
+
+            await replaceAliases('authors', 'Jon', ['J.']).expect(204);
+            await replaceValue('authors', 'Jon', 'J.', []).expect(204);
+
+            expect((await findEbook(ebook.id)).authors).toEqual(['J.']);
+            expect(await values('authors')).toEqual([
+                { value: 'J.', aliases: [], ebookCount: 1 },
+            ]);
+        });
+
+        it('cannot take the name of another value unless they merge', async () => {
+            const ebook = await createEbook({
+                title: 'Book',
+                authors: ['A', 'B'],
+            });
+
+            await replaceAliases('authors', 'B', ['b.']).expect(204);
+
+            for (const name of ['b', 'B.']) {
+                const taken = await replaceValue(
+                    'authors',
+                    'A',
+                    name,
+                    [],
+                ).expect(409);
+
+                expect(taken.body).toMatchObject({
+                    message: VALUE_TAKEN_MESSAGE,
+                });
+            }
+
+            expect((await findEbook(ebook.id)).authors).toEqual(['A', 'B']);
+        });
+
+        it('merges with the value that has the name, aliases too', async () => {
+            const both = await createEbook({
+                title: 'Both',
+                authors: ['Jon', 'X', 'John'],
+            });
+            const one = await createEbook({ title: 'One', authors: ['Jon'] });
+
+            await createEbook({ title: 'Alias', authors: ['j.'] });
+            await replaceAliases('authors', 'Jon', ['J.']).expect(204);
+            await replaceAliases('authors', 'John', ['Johnny']).expect(204);
+            await replaceValue('authors', 'Jon', 'john', ['J.'], true).expect(
+                204,
+            );
+
+            // The name stays as the other value has it.
+            expect((await findEbook(both.id)).authors).toEqual(['John', 'X']);
+            expect((await findEbook(one.id)).authors).toEqual(['John']);
+            expect(await values('authors')).toEqual([
+                { value: 'John', aliases: ['J.', 'Johnny'], ebookCount: 3 },
+                { value: 'X', aliases: [], ebookCount: 1 },
+            ]);
+        });
+
+        it('merges by an alias of the other value', async () => {
+            const ebook = await createEbook({ title: 'A', authors: ['Jon'] });
+
+            await createEbook({ title: 'B', authors: ['John'] });
+            await replaceAliases('authors', 'John', ['J.']).expect(204);
+            await replaceValue('authors', 'Jon', 'j.', [], true).expect(204);
+
+            expect((await findEbook(ebook.id)).authors).toEqual(['J.']);
+            expect(await values('authors')).toEqual([
+                { value: 'John', aliases: ['J.'], ebookCount: 2 },
+            ]);
+        });
+
+        it('merges options of a select field', async () => {
+            const { key } = await createField({
+                name: 'Level',
+                type: 'select',
+                options: ['Beginner', 'Novice', 'Expert'],
+            });
+            const uploaded = await upload(
+                fb2(
+                    'Uploaded',
+                    '<custom-info info-type="Level">Beginner</custom-info>',
+                ),
+            );
+
+            await replaceAliases(key, 'Expert', ['Master']).expect(204);
+            await replaceValue(key, 'Beginner', 'Novice', [], true).expect(204);
+            expect((await findEbook(uploaded.id)).customFields).toMatchObject([
+                { value: 'Novice' },
+            ]);
+            // By an alias, which does not become an option.
+            await replaceValue(key, 'Novice', 'Master', [], true).expect(204);
+            expect((await findEbook(uploaded.id)).customFields).toMatchObject([
+                { value: 'Master' },
+            ]);
+            expect(await values(key)).toEqual([
+                { value: 'Expert', aliases: ['Master'], ebookCount: 1 },
+            ]);
+            expect(
+                await prisma.metadataField.findFirst({
+                    where: { userId: owner.userId, name: 'Level' },
+                }),
+            ).toMatchObject({ options: ['Expert'] });
+        });
+
+        it('changes the option of a select field', async () => {
+            const { key } = await createField({
+                name: 'Level',
+                type: 'select',
+                options: ['Beginner', 'Expert'],
+            });
+            const uploaded = await upload(
+                fb2(
+                    'Uploaded',
+                    '<custom-info info-type="Level">Beginner</custom-info>',
+                ),
+            );
+
+            await replaceValue(key, 'Beginner', 'Novice', []).expect(204);
+            // An option no e-book holds changes too.
+            await replaceValue(key, 'Expert', 'Master', []).expect(204);
+
+            expect((await findEbook(uploaded.id)).customFields).toMatchObject([
+                { type: 'select', value: 'Novice' },
+            ]);
+            expect(
+                await prisma.metadataField.findFirst({
+                    where: { userId: owner.userId, name: 'Level' },
+                }),
+            ).toMatchObject({ options: ['Novice', 'Master'] });
+            expect(await storedFile(uploaded.id)).toContain(
+                '<custom-info info-type="Level">Novice</custom-info>',
+            );
+        });
+
+        it('suits a select or list field, and the e-books of its user', async () => {
+            await createEbook({
+                title: 'Book',
+                language: 'en',
+                tags: ['a'],
+                publisher: ['P'],
+            });
+            await replaceValue('language', 'en', 'la', []).expect(400);
+            await replaceValue('title', 'Book', 'Tome', []).expect(400);
+            await replaceValue('tags', 'a', ' ', []).expect(400);
+            await replaceValue('tags', 'a', 'x'.repeat(201), []).expect(400);
+            await replaceValue('publisher', 'P', 'x'.repeat(201), []).expect(
+                204,
+            );
+            await request(server)
+                .put('/metadata-fields/tags/values')
+                .set('Authorization', `Bearer ${other.accessToken}`)
+                .send({ value: 'a', newValue: 'b', aliases: [], merge: false })
+                .expect(400);
+            expect(await values('tags')).toEqual([
+                { value: 'a', aliases: [], ebookCount: 1 },
+            ]);
         });
     });
 
