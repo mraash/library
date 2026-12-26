@@ -655,11 +655,6 @@ msgid "nav.fields"
 msgstr "Fields"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookDetails.tsx:92
-msgid "ebook.file"
-msgstr "File"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookEditForm.tsx:710
 msgid "ebook.edit.fileName"
 msgstr "File name"

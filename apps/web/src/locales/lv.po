@@ -655,11 +655,6 @@ msgid "nav.fields"
 msgstr "Lauki"
 
 #. js-lingui-explicit-id
-#: src/features/ebook/components/EbookDetails.tsx:92
-msgid "ebook.file"
-msgstr "Fails"
-
-#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookEditForm.tsx:710
 msgid "ebook.edit.fileName"
 msgstr "Faila nosaukums"

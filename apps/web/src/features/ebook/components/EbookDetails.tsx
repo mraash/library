@@ -1,5 +1,4 @@
 import type { Ebook, MetadataField } from '@coorpus/rest-contract';
-import { useLingui } from '@lingui/react/macro';
 import type { ReactElement, ReactNode } from 'react';
 
 import { defaultFieldName } from '../../metadata/field-names';
@@ -9,45 +8,49 @@ import {
     isFieldShownOn,
 } from '../../metadata/field-values';
 import { useMetadataFields } from '../../metadata/metadata.queries';
-import { formatFileSize } from '../file-size';
+import {
+    type OrganizationField,
+    useOrganizationFields,
+} from '../../organization/organization-fields';
 import { EbookCover } from './EbookCover';
 import styles from './EbookDetails.module.css';
 import layoutStyles from './EbookLayout.module.css';
-import { EbookOrganizationSelects } from './EbookOrganizationSelects';
 
 /**
- * The fields listed as properties, in order. The title and authors head the
- * page, the series reads as one property, the description follows the list.
+ * The default fields listed between the category and status and the series,
+ * in order. The title and authors head the page, the series reads as one
+ * property, the custom fields follow it, the description follows the list.
  */
 const LEADING_PROPERTIES: readonly string[] = [
+    'tags',
     'language',
     'publisher',
     'year',
     'isbn',
 ];
-const TRAILING_PROPERTIES: readonly string[] = ['tags'];
 
-/** An e-book as read: the cover, then its metadata. */
+/** An e-book as read: the cover and the file's name, then its metadata. */
 export function EbookDetails({
     ebook,
 }: {
     readonly ebook: Ebook;
 }): ReactElement {
-    const { t } = useLingui();
     const fields = useMetadataFields().data ?? [];
-    const leading = fields.filter((field) =>
-        LEADING_PROPERTIES.includes(field.key),
+    const organizationFields = useOrganizationFields();
+    const leading = LEADING_PROPERTIES.flatMap((key) =>
+        fields.filter((field) => field.key === key),
     );
-    const trailing = fields.filter(
-        (field) =>
-            (field.isCustom && isFieldShownOn(field, ebook)) ||
-            TRAILING_PROPERTIES.includes(field.key),
+    const custom = fields.filter(
+        (field) => field.isCustom && isFieldShownOn(field, ebook),
     );
 
     return (
         <div className={layoutStyles.body}>
             <div className={layoutStyles.side}>
                 <EbookCover ebook={ebook} size="large" />
+                {ebook.filename === null ? null : (
+                    <span className={styles.fileName}>{ebook.filename}</span>
+                )}
             </div>
             <div className={layoutStyles.main}>
                 <div className={styles.heading}>
@@ -58,11 +61,14 @@ export function EbookDetails({
                         </p>
                     )}
                 </div>
-                <EbookOrganizationSelects
-                    ebook={ebook}
-                    className={styles.pair}
-                />
                 <dl className={styles.properties}>
+                    {organizationFields.map((field) => (
+                        <OrganizationProperty
+                            key={field.key}
+                            ebook={ebook}
+                            field={field}
+                        />
+                    ))}
                     {leading.map((field) => (
                         <FieldProperty
                             key={field.key}
@@ -82,27 +88,13 @@ export function EbookDetails({
                             </span>
                         )}
                     </Property>
-                    {trailing.map((field) => (
+                    {custom.map((field) => (
                         <FieldProperty
                             key={field.key}
                             ebook={ebook}
                             field={field}
                         />
                     ))}
-                    <Property name={t({ id: 'ebook.file', message: 'File' })}>
-                        {ebook.filename === null ? (
-                            <span className={styles.missing}>—</span>
-                        ) : (
-                            <span className={styles.fileName}>
-                                {ebook.filename}
-                            </span>
-                        )}
-                        {ebook.fileSizeBytes === null ? null : (
-                            <span className={styles.fileSize}>
-                                {formatFileSize(ebook.fileSizeBytes)}
-                            </span>
-                        )}
-                    </Property>
                 </dl>
                 {ebook.description === null ? null : (
                     <section className={styles.description}>
@@ -118,6 +110,29 @@ export function EbookDetails({
                 )}
             </div>
         </div>
+    );
+}
+
+/** The category, as its path, or the status. */
+function OrganizationProperty({
+    ebook,
+    field,
+}: {
+    readonly ebook: Ebook;
+    readonly field: OrganizationField;
+}): ReactElement {
+    const id = field.key === 'category' ? ebook.categoryId : ebook.statusId;
+
+    return (
+        <Property name={field.name}>
+            {id === null ? (
+                <span className={styles.missing}>—</span>
+            ) : (
+                <span className={styles.value}>
+                    {field.optionLabels.get(id)}
+                </span>
+            )}
+        </Property>
     );
 }
 
