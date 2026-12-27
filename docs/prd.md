@@ -28,9 +28,9 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - **E-06. Plugins**
 
 #### Books
-- **E-07. E-book CRUD**
+- **E-07. E-book CRUD and catalog**
 - **E-08. Support for multiple file formats**
-- **E-09. Metadata and fields**
+- **E-09. Fields: metadata and properties**
 - **E-10. Empty e-book**
 - **E-11. Additional files, variants and links**
 - **E-12. Catalog view customization**
@@ -70,79 +70,93 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - Delete the account and all its data
 
 #### E-02. Desktop and mobile applications
-- ...
+- Windows, Linux, Android
+- Optionally macOS, iOS
+- Work locally, without authentication or a server
+- All books are kept in one folder that the user chooses
 
 #### E-03. Web interface
-- ...
+- Works in desktop and mobile browsers
+- Requires authentication
+- Works only with the books synchronized to the application's server
 
 #### E-04. Interface settings
-- Choose the theme: light, dark, or system
-- Choose the interface language: English, Russian, Latvian or Latin
-- Both choices are not synchronized between devices
+- Choose the mode: light, dark, or system
+- Choose the interface language: system, English, Russian, Latvian or Latin
 - Pin fields for quick access
+- Settings are not synchronized between devices (NOTE: revise later and move to E-18)
 
 
 #### E-05. Themes
-- ...
+- A theme changes the look of the whole interface
+- A theme can support light mode, dark mode or both
+- Search for themes in the store and download them
+- Install a theme from a local file
+- View the downloaded themes
+- Switch between the downloaded themes
+- Update and remove the downloaded themes
+- Develop and publish one's own themes
 
 #### E-06. Plugins
-- ...
+- The application is a core, and plugins add features to it
+- Default fields are plugins that come with the application, and can be disabled too
+- A plugin can add metadata and properties
+- A plugin can add file formats
+- A plugin can add metadata sources
+- A plugin can add commands that the user runs on one or several books
+- NOTE: possibly in the future, a plugin can add a custom catalog view and a custom single book view
+- Search for plugins in the store and download them
+- Install a plugin from a local file
+- View the downloaded plugins
+- Enable and disable the downloaded plugins
+- Update and remove the downloaded plugins
+- Develop and publish one's own plugins
 
 
-#### E-07. E-book CRUD
-- Create an e-book by uploading a file in a supported format
+#### E-07. E-book CRUD and catalog
+- Create one or several e-books at once by uploading files in a supported format
+- Edit the fields of the uploaded e-books before they are added to the catalog
 - Single: view; edit; delete
 - List: browse the catalog; filter and sort by fields; search by title
-- Download one, several or all e-books at once
-- Mass edit: delete several e-books at once
-- Each user has a storage limit: 15 GB for now
+- Mass edit e-book fields and mass delete
+- Download the files of one or several e-books at once
 
 #### E-08. Support for multiple file formats
 - Full support: pdf, epub, fb2
 - Limited support: azw3, azw, mobi, djvu, txt, html/htmlz
 - Limited support allows attaching the file, editing metadata (in the application, not in the file) and converting to a fully supported format
 
-#### E-09. Metadata and fields
-- E-book metadata
-  - View and edit the values of an e-book's fields
-  - View and change the cover
-  - Mass edit: change the fields of several e-books at once
-- Fields
-  - Default fields: title, authors, language, publisher, year, ISBN, series, series number, description, tags, category, status
-  - Custom fields: added by the user, or already present in the e-book file
-  - A custom field has a type: text, long text, number, date, yes/no, select, list
-  - Create a custom field, rename it, change its type, or delete it
-  - A field is global (shown on every e-book) or local (shown only on the e-books with a value in it)
-  - Disable a field, or block it so that it is also removed from new files
-  - Mass edit: change the visibility of several fields, or disable, block or delete them at once
-- Where values are kept
-  - Values are written into the e-book's file where the format allows it
-  - Category and status are kept only in the application, never in the file
-- Field values
-  - Browse the values of a field and the e-books that have them
-  - Edit, merge and delete values
-  - Add aliases to a value of a select or list field
-  - Choose which languages the language field offers
-  - Mass edit: merge or delete several values at once
-- Category and status
-  - Categories form a tree; an e-book has one category
-  - Default statuses: - (empty), planned, reading, abandoned, finished
-  - Edit the available statuses and set the default one
+#### E-09. Fields: metadata and properties
+- E-book fields are metadata (kept in the e-book's file where the format allows it) and properties (kept only in the application)
+- Field types: text, long text, number, date (in different formats), yes/no, select, tree, tag, list, object
+- Default metadata: title, cover (unique field type), authors, language, publisher, year, ISBN, series, series number, description
+- Default properties: category, status
+- Field list: view; mass edit; for each field, view all books that have it filled in
+- Single field: view; edit; view its values; view all books that have it filled in
+- Value list: view; mass edit (rename, merge, delete); for each value, view all books that have it
+- Single value: view; edit; view all books that have it
+- Default fields: enable and disable, except title
+- Custom properties: create; edit; delete; any type except object
+- Value aliases: an alias counts as its primary value in the value list, filters etc., but the e-book itself shows the alias
+- Unknown metadata in added files: block or allow by default, with a list of exceptions
+- Blocked metadata: delete it from the file, or keep it there without showing it
 
 #### E-10. Empty e-book
 - Create an e-book with no file attached
-- Add metadata and a cover to it
+- Fill in its fields
 - When attaching a file, choose between the metadata already saved and the metadata of the attached file
 
 #### E-11. Additional files, variants and links
-- Additional files: several files of one e-book, e.g. in pdf and fb2. They share the same metadata, and the user chooses which one is primary.
-- Variants: sub-books under a base e-book, e.g. translations. The user chooses which metadata they inherit. They do not appear in the catalog.
+- Additional files: several files of one e-book, e.g. in pdf and fb2. They share the same fields, and the user chooses which one is primary.
+- Variants: sub-books under a base e-book, e.g. translations. The user chooses which fields they inherit. They do not appear in the catalog.
 - Links: plain links from an e-book to other e-books in the catalog
 
 #### E-12. Catalog view customization
+- Switch between the grid, list and tree views
 - ...
 
 #### E-13. Single book view customization
+- Choose which fields and sections are shown, and in what order
 - ...
 
 
@@ -163,6 +177,7 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - ...
 
 #### E-19. Synchronize books
+- Each user has a storage limit: 15 GB for now
 - ...
 
 #### E-20. Synchronize reading progress
