@@ -188,9 +188,12 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - ...
 
 #### E-22. MCP connector
-- The user connects their library to Claude
-- Claude can read, edit and delete e-books; the user allows each of these separately
-- Claude can read the content of the files
+- Connect the library to any AI application that supports MCP, e.g. Claude or ChatGPT
+- The AI can search the catalog and read the fields of e-books
+- The AI can read the content of the files
+- The AI can add, edit and delete e-books
+- Reading fields, reading content, adding, editing and deleting are separate actions
+- View the connected AI applications and disconnect any of them
 
 #### E-23. Synchronize with external cloud storage
 - ...
