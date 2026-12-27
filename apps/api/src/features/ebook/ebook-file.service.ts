@@ -40,7 +40,7 @@ interface FileWithCover {
 }
 
 /**
- * Attaches a file to an empty e-book (E-06). The user first sees what the
+ * Attaches a file to an empty e-book (E-10). The user first sees what the
  * file holds next to the saved metadata, then chooses, field by field and
  * for the cover, which to keep.
  */

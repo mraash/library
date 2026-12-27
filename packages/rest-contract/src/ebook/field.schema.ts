@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { metadataFieldKeySchema } from '../metadata/field.schema.js';
 import { organizationFieldKeySchema } from '../organization/organization-field.schema.js';
 
-/** The formats E-02 accepts; the wire form is lowercase. */
+/** The formats E-07 accepts; the wire form is lowercase. */
 export const ebookFormatSchema = z.enum(['pdf', 'epub', 'fb2']);
 
 /** The longest file name most file systems accept. */

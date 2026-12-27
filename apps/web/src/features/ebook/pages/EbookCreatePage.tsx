@@ -24,7 +24,7 @@ import { ebookBySlugQueryKey } from '../ebook.queries';
 import { refreshEbookCover } from '../use-ebook-cover';
 import styles from './EbookPage.module.css';
 
-/** Describes a new e-book, which is created with no file attached (E-06). */
+/** Describes a new e-book, which is created with no file attached (E-10). */
 export function EbookCreatePage(): ReactElement {
     const navigate = useNavigate();
     const goBack = useGoBack();

@@ -7,7 +7,7 @@ import {
 import { type Theme, themeSchema } from './theme';
 
 /**
- * Both choices stay on this device (E-09). index.html reads the theme key
+ * Both choices stay on this device (E-04). index.html reads the theme key
  * before the first paint, so renaming it means changing it there too.
  */
 const THEME_STORAGE_KEY = 'coorpus.theme';

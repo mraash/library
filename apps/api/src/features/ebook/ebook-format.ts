@@ -15,7 +15,7 @@ interface FormatInfo {
     readonly contentType: string;
 }
 
-/** E-02 accepts only E-04's "full support" formats; the rest is later work. */
+/** E-07 accepts only E-08's "full support" formats; the rest is later work. */
 const FORMATS: readonly FormatInfo[] = [
     {
         wire: 'pdf',

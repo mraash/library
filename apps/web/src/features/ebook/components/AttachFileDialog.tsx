@@ -53,7 +53,7 @@ interface AttachFileDialogProps {
 }
 
 /**
- * Attaches a file to an empty e-book (E-06). The file is read first, then
+ * Attaches a file to an empty e-book (E-10). The file is read first, then
  * its metadata is shown next to the saved metadata, field by field, with the
  * cover when both have one; the user chooses which to keep.
  */

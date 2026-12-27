@@ -10,9 +10,8 @@ Read it before planning or implementing any feature. When the PRD does not
 answer a question, ask instead of inventing a requirement.
 
 It is the source of truth for scope, but it is not finished:
-- It lists all epics, and describes the features of some of them. Stages are
-  kept in Linear.
-- `NOTE:` marks a section to be completed later.
+- It lists all epics, and describes the features of some of them.
+- `...` marks a section to be completed later.
 
 ## Stack
 

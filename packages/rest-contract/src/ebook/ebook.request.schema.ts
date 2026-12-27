@@ -168,7 +168,7 @@ export type UpdateEbookRequest = z.infer<typeof updateEbookRequestSchema>;
 export type UpdateEbookInput = z.input<typeof updateEbookRequestSchema>;
 
 /**
- * An e-book with no file attached (E-06): its metadata and organization as
+ * An e-book with no file attached (E-10): its metadata and organization as
  * an update sets them, with the title required. A status left out is the
  * user's default one.
  */

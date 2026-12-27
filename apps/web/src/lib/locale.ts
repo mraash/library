@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * The interface languages (E-09). English is the source language: every
+ * The interface languages (E-04). English is the source language: every
  * message is written in it, and it fills in whatever a catalog lacks.
  */
 export const LOCALES = ['en', 'ru', 'lv', 'la'] as const;

@@ -155,7 +155,7 @@ export class EbookService {
     }
 
     /**
-     * Creates an e-book with no file attached (E-06), with the metadata and
+     * Creates an e-book with no file attached (E-10), with the metadata and
      * organization the request sets. Without a status in the request, the
      * e-book gets the user's default one. A new language joins the user's
      * languages.

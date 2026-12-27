@@ -11,7 +11,7 @@ import { useThemeOptions } from '../use-theme-options';
 import styles from './SettingsPage.module.css';
 
 /**
- * E-09: the theme and the interface language, both kept on this device, the
+ * E-04: the theme and the interface language, both kept on this device, the
  * fields pinned in the sidebar, and the storage the user's files take up.
  */
 export function SettingsPage(): ReactElement {

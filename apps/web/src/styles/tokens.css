@@ -2,7 +2,7 @@
  * Taken from the design (Library Figma). The light palette is the default.
  * The dark one applies when chosen (data-theme="dark"), or when no theme is
  * chosen and the system is dark: following the system is the design's
- * default theme choice (E-09).
+ * default theme choice (E-04).
  */
 :root {
     color-scheme: light;
