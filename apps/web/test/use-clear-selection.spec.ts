@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { listenForClear } from '../src/features/ebook/use-clear-selection';
+import { listenForClear } from '../src/lib/use-clear-selection';
 
 const onClear = vi.fn<() => void>();
 let stop: () => void;
@@ -46,6 +46,7 @@ beforeEach(() => {
             <div role="toolbar" id="bar"><b id="count">2 selected</b></div>
             <button type="button"><span id="category">IT</span></button>
             <a href="#book" id="link"><span id="book">Book</span></a>
+            <div data-selectable><span id="row">Row</span></div>
             <input type="search" id="search" />
         </main>`;
     onClear.mockClear();
@@ -65,7 +66,14 @@ describe('clearing the selection', () => {
     });
 
     it('does not happen on a click on something clickable', () => {
-        for (const id of ['bar', 'count', 'category', 'book', 'search']) {
+        for (const id of [
+            'bar',
+            'count',
+            'category',
+            'book',
+            'row',
+            'search',
+        ]) {
             click(id);
         }
 

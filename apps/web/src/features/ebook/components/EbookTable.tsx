@@ -7,6 +7,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { CSSProperties, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../../../lib/class-names';
+import type { SelectGesture, SelectItem } from '../../../lib/selection';
 import { Checkbox } from '../../../ui/Checkbox';
 import { Icon } from '../../../ui/Icon';
 import {
@@ -19,7 +20,6 @@ import {
     useOrganizationLabels,
 } from '../../organization/organization-fields';
 import type { CatalogField, CatalogSort } from '../catalog';
-import type { SelectEbook, SelectGesture } from '../ebook-selection';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTable.module.css';
 import { FormatBadge } from './FormatBadge';
@@ -42,7 +42,7 @@ interface EbookTableProps {
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
     /** Also called outside select mode, for a click with Ctrl or Shift. */
-    readonly onSelect: SelectEbook;
+    readonly onSelect: SelectItem;
     readonly onToggleAll: () => void;
 }
 

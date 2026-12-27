@@ -1,19 +1,17 @@
-import type { MetadataField, MetadataFieldState } from '@coorpus/rest-contract';
+import type { MetadataField } from '@coorpus/rest-contract';
 import { useLingui } from '@lingui/react/macro';
-import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { type ReactElement, useState } from 'react';
 
 import { HeaderActionButton } from '../../../layout/PageHeader';
-import { toFormError } from '../../../lib/forms';
 import { useGoBack } from '../../../lib/use-history-back';
-import { sessionStore } from '../../auth/session.store';
-import { deleteMetadataField, updateMetadataField } from '../metadata.api';
 import {
-    METADATA_FIELDS_QUERY_KEY,
-    PINNED_FIELDS_QUERY_KEY,
-} from '../metadata.queries';
-import { ConfirmFieldDialog, type FieldRemoval } from './ConfirmFieldDialog';
+    activationLabel,
+    canChangeField,
+    removalLabel,
+} from '../field-changes';
+import { useFieldChanges } from '../use-field-changes';
+import { ConfirmFieldDialog, type PendingRemoval } from './ConfirmFieldDialog';
 import { EditFieldDialog } from './EditFieldDialog';
 
 interface FieldActionsProps {
@@ -32,81 +30,29 @@ export function FieldActions({
     onError,
 }: FieldActionsProps): ReactElement {
     const { t } = useLingui();
-    const queryClient = useQueryClient();
     const navigate = useNavigate();
     const goBack = useGoBack();
+    const { saving, apply } = useFieldChanges(onError);
     const [editing, setEditing] = useState(false);
-    const [confirming, setConfirming] = useState<FieldRemoval | null>(null);
-    const [saving, setSaving] = useState(false);
-    // The title is always active.
-    const isTitle = field.key === 'title';
+    const [pending, setPending] = useState<PendingRemoval | null>(null);
 
-    const refresh = async (): Promise<void> => {
-        await Promise.all([
-            queryClient.invalidateQueries({
-                queryKey: METADATA_FIELDS_QUERY_KEY,
-            }),
-            queryClient.invalidateQueries({
-                queryKey: PINNED_FIELDS_QUERY_KEY,
-            }),
-            queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
-        ]);
-    };
-
-    const run = async (action: () => Promise<void>): Promise<void> => {
-        onError(null);
-        setSaving(true);
-
-        try {
-            await action();
-            await refresh();
-        } catch (caught: unknown) {
-            onError(toFormError(caught).message);
-        } finally {
-            setSaving(false);
-        }
-    };
-
-    const changeState = async (state: MetadataFieldState): Promise<void> => {
-        await sessionStore.authorizedRequest((accessToken) =>
-            updateMetadataField(field.key, { state }, accessToken),
-        );
-    };
-
-    const remove = async (): Promise<void> => {
-        await sessionStore.authorizedRequest((accessToken) =>
-            deleteMetadataField(field.key, accessToken),
-        );
-        // The deleted field's page does not stay behind in history.
-        await goBack(() => navigate({ to: '/fields', replace: true }));
-    };
-
-    const confirm = (removal: FieldRemoval): void => {
-        switch (removal) {
-            case 'delete':
-                void run(remove);
-                break;
-            case 'disable':
-                void run(() => changeState('disabled'));
-                break;
-            case 'block':
-                void run(() => changeState('blocked'));
-                break;
-        }
+    const confirm = ({ fields, removal }: PendingRemoval): void => {
+        void apply(fields, removal, async () => {
+            if (removal === 'remove' && field.isCustom) {
+                // The deleted field's page does not stay behind in history.
+                await goBack(() => navigate({ to: '/fields', replace: true }));
+            }
+        });
     };
 
     if (field.state !== 'active') {
         return (
             <HeaderActionButton
                 icon="check_circle"
-                label={
-                    field.state === 'disabled'
-                        ? t({ id: 'field.enable', message: 'Enable' })
-                        : t({ id: 'field.unblock', message: 'Unblock' })
-                }
+                label={activationLabel([field])}
                 disabled={saving}
                 onClick={() => {
-                    void run(() => changeState('active'));
+                    void apply([field], 'activate');
                 }}
             />
         );
@@ -122,31 +68,20 @@ export function FieldActions({
                     setEditing(true);
                 }}
             />
-            {field.isCustom ? (
-                <HeaderActionButton
-                    icon="delete"
-                    label={t({ id: 'common.delete', message: 'Delete' })}
-                    disabled={saving}
-                    onClick={() => {
-                        setConfirming('delete');
-                    }}
-                />
-            ) : (
-                <HeaderActionButton
-                    icon="toggle_off"
-                    label={t({ id: 'field.disable', message: 'Disable' })}
-                    disabled={saving || isTitle}
-                    onClick={() => {
-                        setConfirming('disable');
-                    }}
-                />
-            )}
+            <HeaderActionButton
+                icon={field.isCustom ? 'delete' : 'toggle_off'}
+                label={removalLabel([field], 'remove')}
+                disabled={saving || !canChangeField(field, 'remove')}
+                onClick={() => {
+                    setPending({ fields: [field], removal: 'remove' });
+                }}
+            />
             <HeaderActionButton
                 icon="block"
-                label={t({ id: 'field.block', message: 'Block' })}
-                disabled={saving || isTitle}
+                label={removalLabel([field], 'block')}
+                disabled={saving || !canChangeField(field, 'block')}
                 onClick={() => {
-                    setConfirming('block');
+                    setPending({ fields: [field], removal: 'block' });
                 }}
             />
             <EditFieldDialog
@@ -156,10 +91,9 @@ export function FieldActions({
                 }}
             />
             <ConfirmFieldDialog
-                fieldName={field.name}
-                removal={confirming}
+                pending={pending}
                 onClose={() => {
-                    setConfirming(null);
+                    setPending(null);
                 }}
                 onConfirm={confirm}
             />

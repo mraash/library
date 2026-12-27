@@ -17,3 +17,8 @@ export interface ListedOrganizationField extends Pick<
 
 /** A field as the field list shows it. */
 export type ListedField = MetadataField | ListedOrganizationField;
+
+/** Tells a metadata field from the category and status, managed elsewhere. */
+export function isMetadataField(field: ListedField): field is MetadataField {
+    return 'state' in field;
+}

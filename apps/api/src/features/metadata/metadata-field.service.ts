@@ -12,7 +12,7 @@ import {
     type DefaultMetadataFieldKey,
     defaultMetadataFieldKeySchema,
     languageOptionsSchema,
-    LONG_TEXT_START_LENGTH,
+    LISTED_VALUES_MAX_ITEMS,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldListResponse,
@@ -45,7 +45,7 @@ import {
     type FieldRef,
     resolveFieldRef,
 } from './field-ref';
-import { fieldValueSql } from './field-sql';
+import { browsedValueSql, fieldValueSql } from './field-sql';
 import {
     type FileCustomField,
     type FileMetadata,
@@ -55,9 +55,6 @@ import {
 import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.service';
 import { replaceLanguages } from './language-options';
 import { type ValueAlias, valueNamed } from './value-aliases';
-
-/** Browsing stops here; a catalog of hundreds of e-books stays well under. */
-const MAX_BROWSED_VALUES = 1000;
 
 /** Hundreds of values to convert take well under this. */
 const TRANSACTION_TIMEOUT_MS = 30000;
@@ -517,7 +514,7 @@ export class MetadataFieldService {
             WHERE x."value" IS NOT NULL
             GROUP BY x."value"
             ORDER BY ${browsedOrderSql(ref)}
-            LIMIT ${MAX_BROWSED_VALUES}`;
+            LIMIT ${LISTED_VALUES_MAX_ITEMS}`;
 
         return { items: rows.map((row) => ({ ...row, aliases: [] })) };
     }
@@ -566,7 +563,7 @@ export class MetadataFieldService {
             ) x
             GROUP BY x."value"
             ORDER BY ${browsedOrderSql(ref)}
-            LIMIT ${MAX_BROWSED_VALUES}`;
+            LIMIT ${LISTED_VALUES_MAX_ITEMS}`;
 
         return {
             items: rows.map((row) => ({
@@ -770,21 +767,6 @@ async function clearDefaultField(
     });
 
     return ids;
-}
-
-/**
- * A date browses as YYYY-MM-DD, the way the API carries dates; a long text by
- * its start, with one character more to tell that the text goes on.
- */
-function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
-    switch (ref.type) {
-        case 'date':
-            return Prisma.sql`to_char(${value}, 'YYYY-MM-DD')`;
-        case 'longText':
-            return Prisma.sql`left(${value}, ${LONG_TEXT_START_LENGTH + 1}::int)`;
-        default:
-            return value;
-    }
 }
 
 function browsedOrderSql(ref: FieldRef): Prisma.Sql {

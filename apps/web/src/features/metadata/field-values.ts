@@ -2,6 +2,8 @@ import {
     customFieldIdOf,
     defaultMetadataFieldKeySchema,
     type Ebook,
+    type ListedValue,
+    listedValueSchemaOf,
     LONG_TEXT_START_LENGTH,
     type MetadataField,
     type MetadataFieldKey,
@@ -11,6 +13,8 @@ import {
 } from '@coorpus/rest-contract';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg, t } from '@lingui/core/macro';
+
+import { localizeMessage } from '../../lib/validation';
 
 /** What a field holds on the wire. */
 export type FieldValue = string | number | boolean | readonly string[];
@@ -106,6 +110,52 @@ export function parseDraft(
     }
 }
 
+export type ParsedListedDraft =
+    | { readonly ok: true; readonly value: ListedValue }
+    | { readonly ok: false; readonly message: string };
+
+/** Reads what an input holds as one value of the field, which it has to suit. */
+export function parseListedDraft(
+    field: Pick<MetadataField, 'key' | 'type'>,
+    draft: DraftValue,
+): ParsedListedDraft {
+    const parsed = parseDraft(field.type, draft);
+
+    if (!parsed.ok) {
+        return parsed;
+    }
+
+    // With no value the schema would complain about its type.
+    if (parsed.value === null) {
+        return {
+            ok: false,
+            message: t({ id: 'validation.required', message: 'Required' }),
+        };
+    }
+
+    const result = listedValueSchemaOf(field.key, field.type).safeParse(
+        parsed.value,
+    );
+
+    return result.success
+        ? { ok: true, value: result.data }
+        : {
+              ok: false,
+              message: localizeMessage(result.error.issues[0]?.message ?? ''),
+          };
+}
+
+/** Whether the list has the value whole: a long text may be cut there. */
+export function isListedWhole(
+    field: Pick<MetadataField, 'type'>,
+    value: ListedValue,
+): boolean {
+    return (
+        field.type !== 'longText' ||
+        Array.from(String(value)).length <= LONG_TEXT_START_LENGTH
+    );
+}
+
 /** A value of the field on the e-book; null when it has none. */
 export function ebookFieldValue(
     ebook: Ebook,
@@ -184,6 +234,14 @@ export function isCountedIn(
     return items.some(
         (item) => typeof item === 'string' && names.has(item.toLowerCase()),
     );
+}
+
+/** The value the most e-books have; the first of them, if there are several. */
+export function mostUsedValue(items: readonly MetadataFieldValue[]): string {
+    const most = Math.max(...items.map((item) => item.ebookCount));
+    const found = items.find((item) => item.ebookCount === most);
+
+    return found === undefined ? '' : String(found.value);
 }
 
 /** A value of the field's list as text; a long text is cut with an ellipsis. */

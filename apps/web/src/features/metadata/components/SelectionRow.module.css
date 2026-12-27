@@ -1,0 +1,16 @@
+/* Keeps its height while empty, so that select mode moves nothing. */
+.row {
+    display: flex;
+    min-height: 32px;
+    margin-top: -12px;
+}
+
+@media (width < 1024px) {
+    .row {
+        margin-top: 0;
+    }
+
+    .row:empty {
+        display: none;
+    }
+}

@@ -3,9 +3,11 @@ import {
     ALIAS_HAS_ALIASES_MESSAGE,
     ALIAS_IN_USE_MESSAGE,
     ALIAS_TAKEN_MESSAGE,
-    canEditValues,
     canHaveAliases,
     fieldItemSchema,
+    hasNamedValues,
+    type ListedValue,
+    type MergeFieldValuesRequest,
     type MetadataFieldKey,
     type ReplaceFieldValueRequest,
     VALUE_TAKEN_MESSAGE,
@@ -27,6 +29,7 @@ import { StoredFileMetadataService } from './file-metadata/stored-file-metadata.
 import { renameLanguage } from './language-options';
 import { uniqueItems } from './list-items';
 import { MetadataFieldService } from './metadata-field.service';
+import { SingleValueService } from './single-value.service';
 import { isSameName, type ValueAlias, valueNamed } from './value-aliases';
 
 /** Hundreds of e-books to change take well under this. */
@@ -45,17 +48,21 @@ interface TakenName {
     readonly value: string;
 }
 
-/** The values of select and list fields, and their aliases. */
+/**
+ * Changes the values of fields: mostly those of select and list fields, which
+ * have aliases.
+ */
 @Injectable()
 export class FieldValueService {
     public constructor(
         private readonly prisma: PrismaService,
         private readonly fields: MetadataFieldService,
+        private readonly singleValues: SingleValueService,
         private readonly storedFiles: StoredFileMetadataService,
     ) {}
 
     /**
-     * Replaces one value, its aliases included. The e-books that hold the
+     * Replaces one value, its aliases included, if the field has such. The e-books that hold the
      * value get the new one, and so do their files. An e-book that holds an
      * alias goes on holding it; so does one with the old value, when that
      * stays as an alias of the new one. When the new name is taken, the value
@@ -71,35 +78,26 @@ export class FieldValueService {
             await this.fields.findCustomFields(userId),
         );
 
-        if (!canEditValues(ref.type)) {
-            throw new BadRequestException(
-                `The values of the field "${ref.name}" cannot be changed`,
-            );
-        }
-
         if (request.aliases.length > 0 && !canHaveAliases(key, ref.type)) {
             throw new BadRequestException(
                 `The values of the field "${ref.name}" have no aliases`,
             );
         }
 
-        const { value } = request;
-        const newValue = parseName(ref, key, request.newValue);
-        const listed = (await this.fields.findValues(userId, key)).items.map(
-            (item) => String(item.value),
-        );
+        if (!hasNamedValues(ref.type)) {
+            await this.singleValues.replace(userId, key, ref, request);
 
-        // An alias is not listed: it is changed with its value.
-        if (!listed.includes(value)) {
-            throw new BadRequestException(
-                `"${value}" is not a value of the field "${ref.name}"`,
-            );
+            return;
         }
 
+        const value = String(request.value);
+        const newValue = parseName(ref, key, request.newValue);
+        const listed = await this.findListedNames(userId, key);
+
+        assertListed(ref, listed, value);
+
         const aliases = uniqueItems(request.aliases);
-        const current = (await this.fields.findAliases(userId)).filter(
-            (alias) => alias.fieldKey === key,
-        );
+        const current = await this.findFieldAliases(userId, key);
         const taken =
             newValue === value
                 ? null
@@ -190,10 +188,124 @@ export class FieldValueService {
 
         await this.storedFiles.write(ebookIds);
     }
+
+    /**
+     * Makes the values one with the target. The e-books that hold any of them
+     * get the target instead, and so do their files; an e-book that holds an
+     * alias goes on holding it, now as an alias of the target.
+     */
+    public async merge(
+        userId: string,
+        key: MetadataFieldKey,
+        { values, target }: MergeFieldValuesRequest,
+    ): Promise<void> {
+        const ref = await this.findNamedField(userId, key);
+        const listed = await this.findListedNames(userId, key);
+
+        for (const value of [...values, target]) {
+            assertListed(ref, listed, value);
+        }
+
+        const aliases = await this.findFieldAliases(userId, key);
+        const merged = new Set(values);
+        const renaming: Renaming = {
+            name: target,
+            isReplaced: (held) => merged.has(held),
+        };
+
+        const ebookIds = await this.prisma.$transaction(
+            async (tx) => {
+                const changedIds = await renameValue(tx, userId, ref, renaming);
+
+                await tx.fieldValueAlias.updateMany({
+                    where: { userId, fieldKey: key, value: { in: values } },
+                    data: { value: target },
+                });
+
+                if (ref.kind === 'custom' && ref.type === 'select') {
+                    const options = ref.field.options.map((option) =>
+                        merged.has(option) ? target : option,
+                    );
+
+                    await replaceOptions(
+                        tx,
+                        ref,
+                        [...new Set(options)],
+                        aliases.map((alias) => alias.alias),
+                    );
+                }
+
+                if (key === 'language') {
+                    for (const value of merged) {
+                        await renameLanguage(tx, userId, value, target);
+                    }
+                }
+
+                return changedIds;
+            },
+            { timeout: TRANSACTION_TIMEOUT_MS },
+        );
+
+        await this.storedFiles.write(ebookIds);
+    }
+
+    /** The field, unless its values cannot be merged. */
+    private async findNamedField(
+        userId: string,
+        key: MetadataFieldKey,
+    ): Promise<FieldRef> {
+        const ref = resolveFieldRef(
+            key,
+            await this.fields.findCustomFields(userId),
+        );
+
+        if (!hasNamedValues(ref.type)) {
+            throw new BadRequestException(
+                `The values of the field "${ref.name}" cannot be merged`,
+            );
+        }
+
+        return ref;
+    }
+
+    private async findListedNames(
+        userId: string,
+        key: MetadataFieldKey,
+    ): Promise<string[]> {
+        const { items } = await this.fields.findValues(userId, key);
+
+        return items.map((item) => String(item.value));
+    }
+
+    private async findFieldAliases(
+        userId: string,
+        key: MetadataFieldKey,
+    ): Promise<ValueAlias[]> {
+        return (await this.fields.findAliases(userId)).filter(
+            (alias) => alias.fieldKey === key,
+        );
+    }
 }
 
-function parseName(ref: FieldRef, key: MetadataFieldKey, name: string): string {
-    const result = fieldItemSchema(key).safeParse(name);
+/** An alias is not listed: it is changed with its value. */
+function assertListed(
+    ref: FieldRef,
+    listed: readonly string[],
+    value: string,
+): void {
+    if (!listed.includes(value)) {
+        throw new BadRequestException(
+            `"${value}" is not a value of the field "${ref.name}"`,
+        );
+    }
+}
+
+function parseName(
+    ref: FieldRef,
+    key: MetadataFieldKey,
+    name: ListedValue,
+): string {
+    const result = fieldItemSchema(key).safeParse(String(name));
 
     if (!result.success) {
         throw new BadRequestException(

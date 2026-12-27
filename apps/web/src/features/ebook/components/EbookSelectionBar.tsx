@@ -1,12 +1,10 @@
-import { Trans, useLingui } from '@lingui/react/macro';
+import { useLingui } from '@lingui/react/macro';
 import type { ReactElement } from 'react';
 
-import { classNames } from '../../../lib/class-names';
-import { Icon, type IconName } from '../../../ui/Icon';
+import { SelectionAction, SelectionBar } from '../../../ui/SelectionBar';
 import { MAX_DOWNLOAD_MANY } from '../catalog';
-import styles from './SelectionBar.module.css';
 
-interface SelectionBarProps {
+interface EbookSelectionBarProps {
     readonly count: number;
     readonly onEdit: () => void;
     readonly onSetStatus: () => void;
@@ -17,7 +15,7 @@ interface SelectionBarProps {
 }
 
 /** Actions on the e-books picked in select mode. */
-export function SelectionBar({
+export function EbookSelectionBar({
     count,
     onEdit,
     onSetStatus,
@@ -25,7 +23,7 @@ export function SelectionBar({
     onDownload,
     onDelete,
     onClose,
-}: SelectionBarProps): ReactElement {
+}: EbookSelectionBarProps): ReactElement {
     const { t } = useLingui();
     const emptyReason =
         count === 0
@@ -41,27 +39,20 @@ export function SelectionBar({
             : undefined;
 
     return (
-        <div
-            className={styles.bar}
-            role="toolbar"
-            aria-label={t({ id: 'selection.label', message: 'Selection' })}
-        >
-            <b className={styles.count}>
-                <Trans id="selection.count">{count} selected</Trans>
-            </b>
-            <Action
+        <SelectionBar count={count} onClose={onClose}>
+            <SelectionAction
                 icon="edit"
                 label={t({ id: 'common.edit', message: 'Edit' })}
                 blockedReason={emptyReason}
                 onClick={onEdit}
             />
-            <Action
+            <SelectionAction
                 icon="label"
                 label={t({ id: 'selection.setStatus', message: 'Set status' })}
                 blockedReason={emptyReason}
                 onClick={onSetStatus}
             />
-            <Action
+            <SelectionAction
                 icon="folder"
                 label={t({
                     id: 'selection.setCategory',
@@ -70,65 +61,18 @@ export function SelectionBar({
                 blockedReason={emptyReason}
                 onClick={onSetCategory}
             />
-            <Action
+            <SelectionAction
                 icon="download"
                 label={t({ id: 'common.download', message: 'Download' })}
                 blockedReason={emptyReason ?? downloadBlockedReason}
                 onClick={onDownload}
             />
-            <Action
+            <SelectionAction
                 icon="delete"
                 label={t({ id: 'common.delete', message: 'Delete' })}
                 blockedReason={emptyReason}
                 onClick={onDelete}
             />
-            <span className={styles.divider} />
-            <button
-                type="button"
-                aria-label={t({
-                    id: 'selection.leave',
-                    message: 'Leave select mode',
-                })}
-                title={t({
-                    id: 'selection.leave',
-                    message: 'Leave select mode',
-                })}
-                className={classNames(styles.action, styles.iconOnly)}
-                onClick={onClose}
-            >
-                <Icon name="close" />
-            </button>
-        </div>
-    );
-}
-
-interface ActionProps {
-    readonly icon: IconName;
-    readonly label: string;
-    /** Set when the action cannot run on the current selection. */
-    readonly blockedReason?: string | undefined;
-    readonly onClick: () => void;
-}
-
-function Action({
-    icon,
-    label,
-    blockedReason,
-    onClick,
-}: ActionProps): ReactElement {
-    const blocked = blockedReason !== undefined;
-
-    return (
-        <button
-            type="button"
-            aria-label={label}
-            title={blockedReason ?? label}
-            disabled={blocked}
-            className={classNames(styles.action, blocked && styles.blocked)}
-            onClick={onClick}
-        >
-            <Icon name={icon} />
-            <span className={styles.label}>{label}</span>
-        </button>
+        </SelectionBar>
     );
 }

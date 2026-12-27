@@ -1,6 +1,6 @@
 /*
- * For the row of actions above the e-books, which the bar is in: stays below
- * the page header while the e-books scroll under it. The shadow hides them in
+ * For the row of actions above the items, which the bar is in: stays below
+ * the page header while the items scroll under it. The shadow hides them in
  * the gap between the two.
  */
 .pinnedRow {

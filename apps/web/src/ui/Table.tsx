@@ -1,6 +1,10 @@
-import type { CSSProperties, ReactElement, ReactNode } from 'react';
+import { useLingui } from '@lingui/react/macro';
+import type { CSSProperties, MouseEvent, ReactElement, ReactNode } from 'react';
 
 import { classNames } from '../lib/class-names';
+import { clickGesture, modifierGesture } from '../lib/selection';
+import type { SelectMode } from '../lib/use-select-mode';
+import { Checkbox } from './Checkbox';
 import styles from './Table.module.css';
 
 /** A column of ordinary cells. */
@@ -41,11 +45,23 @@ export interface TableGroup<Item> {
     readonly items: readonly Item[];
 }
 
+/**
+ * Makes the rows selectable. A click with Ctrl or Shift on a row selects it
+ * and turns select mode on; in select mode any click does, and so does Space.
+ */
+export interface TableSelection<Item> {
+    /** What is selected is told by the keys of the items. */
+    readonly mode: SelectMode;
+    readonly canSelect: (item: Item) => boolean;
+}
+
 interface TableProps<Item> {
     readonly columns: readonly TableColumn<Item>[];
     readonly groups: readonly TableGroup<Item>[];
-    /** Unique within the group. */
+    /** Unique within the group, and in the whole table if it has a selection. */
     readonly itemKey: (item: Item) => string;
+    /** Absent where no row can be selected. */
+    readonly selection?: TableSelection<Item> | undefined;
 }
 
 /**
@@ -58,6 +74,7 @@ export function Table<Item>({
     columns,
     groups,
     itemKey,
+    selection,
 }: TableProps<Item>): ReactElement {
     const tracks = {
         '--tracks': gridTracks(columns),
@@ -65,13 +82,28 @@ export function Table<Item>({
             columns.filter((column) => !isWideOnly(column)),
         ),
     } as CSSProperties;
+    const selectableKeys =
+        selection === undefined
+            ? []
+            : groups
+                  .flatMap((group) => group.items)
+                  .filter(selection.canSelect)
+                  .map(itemKey);
 
     return (
         <div role="table" className={styles.table} style={tracks}>
             <div role="rowgroup" className={styles.group}>
                 <div role="row" className={styles.row}>
-                    {columns.map((column) => (
-                        <ColumnHeading key={column.key} column={column} />
+                    {columns.map((column, index) => (
+                        <ColumnHeading key={column.key} column={column}>
+                            {index === 0 &&
+                            selection?.mode.selecting === true ? (
+                                <SelectAllCheckbox
+                                    mode={selection.mode}
+                                    keys={selectableKeys}
+                                />
+                            ) : null}
+                        </ColumnHeading>
                     ))}
                 </div>
             </div>
@@ -89,19 +121,14 @@ export function Table<Item>({
                         </div>
                     )}
                     {group.items.map((item) => (
-                        <div
+                        <Row
                             key={itemKey(item)}
-                            role="row"
-                            className={styles.row}
-                        >
-                            {columns.map((column) => (
-                                <Cell
-                                    key={column.key}
-                                    column={column}
-                                    item={item}
-                                />
-                            ))}
-                        </div>
+                            columns={columns}
+                            item={item}
+                            itemKey={itemKey(item)}
+                            selection={selection}
+                            selectableKeys={selectableKeys}
+                        />
                     ))}
                 </div>
             ))}
@@ -125,11 +152,18 @@ function gridTracks<Item>(columns: readonly TableColumn<Item>[]): string {
 
 function ColumnHeading<Item>({
     column,
+    children,
 }: {
     readonly column: TableColumn<Item>;
+    /** Shown before the heading. */
+    readonly children: ReactNode;
 }): ReactElement {
     if (column.kind === 'actions') {
-        return <div role="columnheader" aria-label={column.label} />;
+        return (
+            <div role="columnheader" aria-label={column.label}>
+                {children}
+            </div>
+        );
     }
 
     return (
@@ -141,8 +175,140 @@ function ColumnHeading<Item>({
                 column.wideOnly === true && styles.wideOnly,
             )}
         >
+            {children}
             {column.heading}
         </div>
+    );
+}
+
+function SelectAllCheckbox({
+    mode,
+    keys,
+}: {
+    readonly mode: SelectMode;
+    readonly keys: readonly string[];
+}): ReactElement {
+    const { t } = useLingui();
+    const selectedCount = keys.filter((key) => mode.selected.has(key)).length;
+
+    return (
+        <Checkbox
+            className={styles.selectAll}
+            aria-label={t({
+                id: 'selection.selectAll',
+                message: 'Select all',
+            })}
+            checked={keys.length > 0 && selectedCount === keys.length}
+            indeterminate={selectedCount > 0 && selectedCount < keys.length}
+            onChange={() => {
+                mode.toggleAll(keys);
+            }}
+        />
+    );
+}
+
+interface RowProps<Item> {
+    readonly columns: readonly TableColumn<Item>[];
+    readonly item: Item;
+    readonly itemKey: string;
+    readonly selection: TableSelection<Item> | undefined;
+    /** Every row that can be selected, in the order shown. */
+    readonly selectableKeys: readonly string[];
+}
+
+/** A click that selects does so anywhere on the row. */
+function Row<Item>({
+    columns,
+    item,
+    itemKey,
+    selection,
+    selectableKeys,
+}: RowProps<Item>): ReactElement {
+    const cells = columns.map((column) => (
+        <Cell key={column.key} column={column} item={item} />
+    ));
+
+    if (selection?.canSelect(item) !== true) {
+        return (
+            <div role="row" className={styles.row}>
+                {cells}
+            </div>
+        );
+    }
+
+    const { selecting, selected, select } = selection.mode;
+    const isSelected = selected.has(itemKey);
+
+    return (
+        <div
+            role="row"
+            data-selectable
+            aria-selected={selecting ? isSelected : undefined}
+            tabIndex={selecting ? 0 : undefined}
+            className={classNames(
+                styles.row,
+                selecting && styles.selectable,
+                isSelected && styles.selected,
+            )}
+            onMouseDown={(event) => {
+                // With Shift the browser would select the text up to here.
+                if (modifierGesture(event) !== null && isOnRow(event)) {
+                    event.preventDefault();
+                }
+            }}
+            onClick={(event) => {
+                const gesture = clickGesture(event, selecting);
+
+                if (gesture === null || !isOnRow(event)) {
+                    return;
+                }
+
+                // The browser would open the link in a new tab or window.
+                if (isOnLink(event)) {
+                    event.preventDefault();
+                }
+
+                select(itemKey, gesture, selectableKeys);
+            }}
+            onKeyDown={(event) => {
+                // On a button in the row Space presses the button.
+                if (
+                    selecting &&
+                    event.key === ' ' &&
+                    event.target === event.currentTarget
+                ) {
+                    // It would scroll the page.
+                    event.preventDefault();
+                    select(
+                        itemKey,
+                        modifierGesture(event) ?? 'toggle',
+                        selectableKeys,
+                    );
+                }
+            }}
+        >
+            {cells}
+        </div>
+    );
+}
+
+/**
+ * Whether the event is the row's to handle. A button keeps its clicks, and so
+ * does a link its plain ones. A dialog opened from the row is not in it,
+ * though its events come here through React.
+ */
+function isOnRow(event: MouseEvent<HTMLElement>): boolean {
+    return (
+        event.target instanceof Element &&
+        event.currentTarget.contains(event.target) &&
+        event.target.closest('button') === null &&
+        (modifierGesture(event) !== null || !isOnLink(event))
+    );
+}
+
+function isOnLink(event: MouseEvent<HTMLElement>): boolean {
+    return (
+        event.target instanceof Element && event.target.closest('a') !== null
     );
 }
 

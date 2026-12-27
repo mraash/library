@@ -41,6 +41,7 @@ export type IconName =
     | 'logout'
     | 'mail'
     | 'menu'
+    | 'merge'
     | 'more_horiz'
     | 'note_add'
     | 'person'

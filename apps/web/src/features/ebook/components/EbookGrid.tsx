@@ -2,7 +2,7 @@ import type { Ebook } from '@coorpus/rest-contract';
 import type { ReactElement } from 'react';
 
 import { classNames } from '../../../lib/class-names';
-import type { SelectEbook, SelectGesture } from '../ebook-selection';
+import type { SelectGesture, SelectItem } from '../../../lib/selection';
 import { EbookCover } from './EbookCover';
 import styles from './EbookGrid.module.css';
 import { SelectableEbookLink } from './SelectableEbookLink';
@@ -13,7 +13,7 @@ interface EbookGridProps {
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
     /** Also called outside select mode, for a click with Ctrl or Shift. */
-    readonly onSelect: SelectEbook;
+    readonly onSelect: SelectItem;
 }
 
 export function EbookGrid({

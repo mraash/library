@@ -3,7 +3,11 @@ import { useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 
-import { modifierGesture, type SelectGesture } from '../ebook-selection';
+import {
+    clickGesture,
+    modifierGesture,
+    type SelectGesture,
+} from '../../../lib/selection';
 
 /** What a view sets on the anchor itself, the tree's drag listeners included. */
 type AnchorProps = Pick<
@@ -58,8 +62,7 @@ export function SelectableEbookLink({
             to="/book/$slug"
             params={{ slug: ebook.slug }}
             onClick={(event) => {
-                const gesture =
-                    modifierGesture(event) ?? (selecting ? 'toggle' : null);
+                const gesture = clickGesture(event, selecting);
 
                 if (gesture !== null) {
                     event.preventDefault();

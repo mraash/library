@@ -7,6 +7,10 @@ import {
     selectOptionsSchema,
     valueAliasesSchema,
 } from './field.schema.js';
+import {
+    LISTED_VALUES_MAX_ITEMS,
+    listedValueSchema,
+} from './metadata-field.response.schema.js';
 import { metadataFieldStateSchema } from './metadata-field.schema.js';
 
 export const SELECT_NEEDS_OPTION_MESSAGE =
@@ -102,11 +106,14 @@ export type UpdateMetadataFieldRequest = z.infer<
     typeof updateMetadataFieldRequestSchema
 >;
 
-/** Replaces one value of a field, on every e-book too, and its aliases. */
+/**
+ * Replaces one value of a field, on every e-book too, and its aliases. A long
+ * text is given whole.
+ */
 export const replaceFieldValueRequestSchema = z.object({
-    value: z.string().min(1),
+    value: z.union([z.string().min(1), z.number(), z.boolean()]),
     /** The same as the value to change its aliases only. */
-    newValue: z.string().trim().min(1),
+    newValue: z.union([z.string().trim().min(1), z.number(), z.boolean()]),
     /** All its aliases; a value it merges with keeps its own besides these. */
     aliases: valueAliasesSchema,
     /**
@@ -118,4 +125,34 @@ export const replaceFieldValueRequestSchema = z.object({
 
 export type ReplaceFieldValueRequest = z.infer<
     typeof replaceFieldValueRequestSchema
+>;
+
+/**
+ * Deletes values of a field from every e-book, files included, together with
+ * their aliases. Each is given as the list of the field's values has it.
+ */
+export const deleteFieldValuesRequestSchema = z.object({
+    values: z.array(listedValueSchema).min(1).max(LISTED_VALUES_MAX_ITEMS),
+});
+
+export type DeleteFieldValuesRequest = z.infer<
+    typeof deleteFieldValuesRequestSchema
+>;
+
+/**
+ * Makes values of a field one with another of its values, on every e-book too.
+ * That one gets their aliases besides its own.
+ */
+export const mergeFieldValuesRequestSchema = z
+    .object({
+        values: z.array(z.string().min(1)).min(1).max(LISTED_VALUES_MAX_ITEMS),
+        target: z.string().min(1),
+    })
+    .refine((request) => !request.values.includes(request.target), {
+        path: ['target'],
+        message: 'A value cannot merge with itself',
+    });
+
+export type MergeFieldValuesRequest = z.infer<
+    typeof mergeFieldValuesRequestSchema
 >;

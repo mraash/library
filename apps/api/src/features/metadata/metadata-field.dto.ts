@@ -1,5 +1,7 @@
 import {
     createMetadataFieldRequestSchema,
+    deleteFieldValuesRequestSchema,
+    mergeFieldValuesRequestSchema,
     metadataFieldKeySchema,
     metadataFieldListResponseSchema,
     metadataFieldSchema,
@@ -20,6 +22,14 @@ export class UpdateMetadataFieldDto extends createZodDto(
 
 export class ReplaceFieldValueDto extends createZodDto(
     replaceFieldValueRequestSchema,
+) {}
+
+export class DeleteFieldValuesDto extends createZodDto(
+    deleteFieldValuesRequestSchema,
+) {}
+
+export class MergeFieldValuesDto extends createZodDto(
+    mergeFieldValuesRequestSchema,
 ) {}
 
 export class MetadataFieldKeyParamsDto extends createZodDto(

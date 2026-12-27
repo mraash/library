@@ -8,6 +8,7 @@ import {
     PageHeaderSpacer,
     PageTitle,
 } from '../../../layout/PageHeader';
+import { useSelectMode } from '../../../lib/use-select-mode';
 import { Button } from '../../../ui/Button';
 import responsiveStyles from '../../../ui/Responsive.module.css';
 import {
@@ -16,6 +17,7 @@ import {
 } from '../../organization/organization.queries';
 import { CreateFieldDialog } from '../components/CreateFieldDialog';
 import { FieldTable } from '../components/FieldTable';
+import { SelectButton } from '../components/SelectButton';
 import { organizationFieldName } from '../field-names';
 import type { ListedOrganizationField } from '../listed-field';
 import { useMetadataFields } from '../metadata.queries';
@@ -53,6 +55,7 @@ export function FieldListPage(): ReactElement {
     const categories = useCategories();
     const statuses = useStatuses();
     const [creating, setCreating] = useState(false);
+    const selectMode = useSelectMode();
 
     const error = metadataFields.error ?? categories.error ?? statuses.error;
     const isPending =
@@ -73,6 +76,7 @@ export function FieldListPage(): ReactElement {
                     <Trans id="nav.fields">Fields</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
+                <SelectButton selectMode={selectMode} />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button
                         leadingIcon="add"
@@ -122,6 +126,7 @@ export function FieldListPage(): ReactElement {
                         blockedFields={fields.filter(
                             (field) => field.state === 'blocked',
                         )}
+                        selectMode={selectMode}
                     />
                 )}
             </main>

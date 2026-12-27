@@ -12,6 +12,14 @@ export type MetadataFieldListResponse = z.infer<
     typeof metadataFieldListResponseSchema
 >;
 
+/** How many values of a field are listed; the rest are left out. */
+export const LISTED_VALUES_MAX_ITEMS = 1000;
+
+/** A value of a field, as the list of its values has it. */
+export const listedValueSchema = z.union([z.string(), z.number(), z.boolean()]);
+
+export type ListedValue = z.infer<typeof listedValueSchema>;
+
 /**
  * A distinct value of a field. A list field counts each item separately;
  * a date is YYYY-MM-DD. A long text is given by its start, one character longer
@@ -22,7 +30,7 @@ export type MetadataFieldListResponse = z.infer<
  * field, is listed even when no e-book holds it.
  */
 export const metadataFieldValueSchema = z.object({
-    value: z.union([z.string(), z.number(), z.boolean()]),
+    value: listedValueSchema,
     aliases: valueAliasesSchema,
     ebookCount: z.int().nonnegative(),
 });

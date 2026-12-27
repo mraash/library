@@ -80,6 +80,8 @@ interface HeaderActionButtonProps {
     readonly icon: IconName;
     readonly label: string;
     readonly disabled?: boolean;
+    /** For a toggle: whether it is on. */
+    readonly active?: boolean | undefined;
     readonly onClick?: () => void;
 }
 
@@ -88,6 +90,7 @@ export function HeaderActionButton({
     icon,
     label,
     disabled = false,
+    active,
     onClick,
 }: HeaderActionButtonProps): ReactElement {
     return (
@@ -97,6 +100,8 @@ export function HeaderActionButton({
                     variant="secondary"
                     leadingIcon={icon}
                     disabled={disabled}
+                    active={active}
+                    aria-pressed={active}
                     onClick={onClick}
                 >
                     {label}
@@ -107,6 +112,7 @@ export function HeaderActionButton({
                     icon={icon}
                     label={label}
                     disabled={disabled}
+                    aria-pressed={active}
                     onClick={onClick}
                 />
             </span>

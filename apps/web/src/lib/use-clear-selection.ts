@@ -1,7 +1,11 @@
 import { useEffect, useEffectEvent } from 'react';
 
-/** What a click acts on; the selection bar counts whole, gaps included. */
-const CLICKABLE = 'a, button, input, label, select, textarea, [role="toolbar"]';
+/**
+ * What a click acts on; the selection bar and a table row that can be selected
+ * count whole, gaps included.
+ */
+const CLICKABLE =
+    'a, button, input, label, select, textarea, [role="toolbar"], [data-selectable]';
 
 /** Open dialogs, popovers and menus: a click or Escape closes those first. */
 const OVERLAY =

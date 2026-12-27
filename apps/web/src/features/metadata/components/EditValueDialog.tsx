@@ -1,22 +1,20 @@
 import {
     canHaveAliases,
     fieldItemSchema,
+    hasNamedValues,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldValue,
     SHORT_TEXT_MAX_LENGTH,
-    VALUE_TAKEN_MESSAGE,
     valueAliasesSchema,
 } from '@coorpus/rest-contract';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as Dialog from '@radix-ui/react-dialog';
-import { useQueryClient } from '@tanstack/react-query';
 import { type ReactElement, useId, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import { ApiError } from '../../../lib/api';
 import { toFormError } from '../../../lib/forms';
 import { localizedResolver } from '../../../lib/validation';
 import { Button } from '../../../ui/Button';
@@ -24,10 +22,9 @@ import { ChipInput } from '../../../ui/ChipInput';
 import { Field } from '../../../ui/Field';
 import overlayStyles from '../../../ui/Overlay.module.css';
 import { TextField } from '../../../ui/TextField';
-import { sessionStore } from '../../auth/session.store';
-import { replaceFieldValue } from '../metadata.api';
-import { METADATA_FIELDS_QUERY_KEY } from '../metadata.queries';
+import { useReplaceValue } from '../use-replace-value';
 import { ConfirmMergeDialog } from './ConfirmMergeDialog';
+import { EditSingleValueForm } from './EditSingleValueForm';
 import styles from './FieldDialog.module.css';
 
 function editValueFormSchema(key: MetadataFieldKey): z.ZodObject<{
@@ -49,7 +46,7 @@ interface EditValueDialogProps {
     readonly onClose: () => void;
 }
 
-/** Edits one value of a select or list field, and its aliases, if any. */
+/** Edits one value of a field, and its aliases, if any. */
 export function EditValueDialog({
     field,
     item,
@@ -73,10 +70,16 @@ export function EditValueDialog({
                     <Dialog.Title className={overlayStyles.dialogTitle}>
                         <Trans id="field.value.edit">Edit value</Trans>
                     </Dialog.Title>
-                    {item === null ? null : (
-                        <EditValueForm
+                    {item === null ? null : hasNamedValues(field.type) ? (
+                        <EditNamedValueForm
                             field={field}
                             item={item}
+                            onDone={onClose}
+                        />
+                    ) : (
+                        <EditSingleValueForm
+                            field={field}
+                            value={item.value}
                             onDone={onClose}
                         />
                     )}
@@ -86,7 +89,8 @@ export function EditValueDialog({
     );
 }
 
-function EditValueForm({
+/** For a value of a select or list field. */
+function EditNamedValueForm({
     field,
     item,
     onDone,
@@ -95,7 +99,7 @@ function EditValueForm({
     readonly item: MetadataFieldValue;
     readonly onDone: () => void;
 }): ReactElement {
-    const queryClient = useQueryClient();
+    const replaceValue = useReplaceValue(field);
     const formId = useId();
     const aliasesId = useId();
     const { t } = useLingui();
@@ -121,35 +125,19 @@ function EditValueForm({
         merge: boolean,
     ): Promise<void> => {
         try {
-            await sessionStore.authorizedRequest((accessToken) =>
-                replaceFieldValue(
-                    field.key,
-                    {
-                        value,
-                        newValue: form.value,
-                        aliases: form.aliases,
-                        merge,
-                    },
-                    accessToken,
-                ),
-            );
-            await Promise.all([
-                queryClient.invalidateQueries({
-                    queryKey: METADATA_FIELDS_QUERY_KEY,
-                }),
-                queryClient.invalidateQueries({ queryKey: ['ebooks'] }),
-            ]);
-            onDone();
-        } catch (caught: unknown) {
-            if (
-                caught instanceof ApiError &&
-                caught.message === VALUE_TAKEN_MESSAGE
-            ) {
+            const outcome = await replaceValue({
+                value,
+                newValue: form.value,
+                aliases: form.aliases,
+                merge,
+            });
+
+            if (outcome === 'taken') {
                 setMergedName(form.value);
-
-                return;
+            } else {
+                onDone();
             }
-
+        } catch (caught: unknown) {
             setError('root', { message: toFormError(caught).message });
         }
     };

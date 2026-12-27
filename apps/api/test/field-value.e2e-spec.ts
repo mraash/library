@@ -10,6 +10,7 @@ import {
     type Ebook,
     type EbookListResponse,
     type FilterCondition,
+    type ListedValue,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldValue,
@@ -90,8 +91,8 @@ describe('values of a field (e2e)', () => {
 
     function replaceValue(
         key: MetadataFieldKey,
-        value: string,
-        newValue: string,
+        value: ListedValue,
+        newValue: ListedValue,
         aliases: readonly string[],
         merge = false,
     ): request.Test {
@@ -99,6 +100,29 @@ describe('values of a field (e2e)', () => {
             request(server)
                 .put(`/metadata-fields/${key}/values`)
                 .send({ value, newValue, aliases, merge }),
+        );
+    }
+
+    function mergeValues(
+        key: MetadataFieldKey,
+        values: readonly string[],
+        target: string,
+    ): request.Test {
+        return asOwner(
+            request(server)
+                .post(`/metadata-fields/${key}/values/merge`)
+                .send({ values, target }),
+        );
+    }
+
+    function deleteValues(
+        key: MetadataFieldKey,
+        values: readonly ListedValue[],
+    ): request.Test {
+        return asOwner(
+            request(server)
+                .post(`/metadata-fields/${key}/values/delete`)
+                .send({ values }),
         );
     }
 
@@ -714,6 +738,296 @@ describe('values of a field (e2e)', () => {
             expect(await values('tags')).toEqual([
                 { value: 'a', aliases: [], ebookCount: 1 },
             ]);
+        });
+    });
+
+    describe('a value of a field of another type', () => {
+        it('is replaced on the e-books and in their files', async () => {
+            const { id } = await upload(
+                fb2('Book', '<custom-info info-type="Shelf">Old</custom-info>'),
+            );
+            const fieldId = (await findEbook(id)).customFields[0]?.fieldId;
+            const key: MetadataFieldKey = `custom:${fieldId ?? ''}`;
+
+            await replaceValue(key, 'Old', 'New', []).expect(204);
+            expect((await findEbook(id)).customFields).toMatchObject([
+                { value: 'New' },
+            ]);
+            expect(await storedFile(id)).toContain(
+                '<custom-info info-type="Shelf">New</custom-info>',
+            );
+        });
+
+        it('may be of any custom type', async () => {
+            const changes = [
+                { type: 'number', text: '2.5', newValue: 3 },
+                { type: 'date', text: '2020-01-31', newValue: '2021-02-28' },
+                { type: 'boolean', text: 'yes', newValue: false },
+                { type: 'longText', text: 'Old', newValue: 'x'.repeat(150) },
+            ] as const;
+
+            for (const { type, text, newValue } of changes) {
+                const { key } = await createField({ name: type, type });
+                const { id } = await upload(
+                    fb2(
+                        'Book',
+                        `<custom-info info-type="${type}">${text}</custom-info>`,
+                    ),
+                );
+                const value = (await values(key))[0]?.value ?? '';
+
+                await replaceValue(key, value, newValue, []).expect(204);
+                expect((await findEbook(id)).customFields).toMatchObject([
+                    { value: newValue },
+                ]);
+            }
+        });
+
+        it('merges with the same value only when allowed', async () => {
+            const ebook = await createEbook({ title: 'A', year: 2000 });
+
+            await createEbook({ title: 'B', year: 2001 });
+
+            const taken = await replaceValue('year', 2000, 2001, []).expect(
+                409,
+            );
+
+            expect(taken.body).toMatchObject({ message: VALUE_TAKEN_MESSAGE });
+            await replaceValue('year', 2000, 2001, [], true).expect(204);
+            expect((await findEbook(ebook.id)).year).toBe(2001);
+            expect(await values('year')).toEqual([
+                { value: 2001, aliases: [], ebookCount: 2 },
+            ]);
+        });
+
+        it('has to suit the field, and be held whole', async () => {
+            const start = 'x'.repeat(150);
+
+            await createEbook({
+                title: 'A',
+                year: 2000,
+                series: 'S',
+                description: start,
+            });
+
+            const listed = (await values('description'))[0]?.value ?? '';
+
+            await replaceValue('year', 2000, 'soon', []).expect(400);
+            await replaceValue('year', 2000, 2000.5, []).expect(400);
+            await replaceValue('year', 1999, 2001, []).expect(400);
+            await replaceValue('series', 'S', 'T', ['U']).expect(400);
+            await replaceValue('description', listed, 'New', []).expect(400);
+            await replaceValue('series', 'S', 's', []).expect(204);
+            expect(await values('series')).toEqual([
+                { value: 's', aliases: [], ebookCount: 1 },
+            ]);
+        });
+    });
+
+    describe('several values merged', () => {
+        it('become the target, their aliases too', async () => {
+            const all = await createEbook({
+                title: 'All',
+                authors: ['Jon', 'X', 'John', 'Johan'],
+            });
+            const one = await createEbook({ title: 'One', authors: ['Johan'] });
+            const alias = await createEbook({
+                title: 'Alias',
+                authors: ['J.'],
+            });
+
+            await replaceAliases('authors', 'Jon', ['J.']).expect(204);
+            await replaceAliases('authors', 'John', ['Johnny']).expect(204);
+            await mergeValues('authors', ['Jon', 'Johan'], 'John').expect(204);
+
+            expect((await findEbook(all.id)).authors).toEqual(['John', 'X']);
+            expect((await findEbook(one.id)).authors).toEqual(['John']);
+            expect((await findEbook(alias.id)).authors).toEqual(['J.']);
+            expect(await values('authors')).toEqual([
+                { value: 'John', aliases: ['J.', 'Johnny'], ebookCount: 3 },
+                { value: 'X', aliases: [], ebookCount: 1 },
+            ]);
+        });
+
+        it('leave one option of a select field, in the files too', async () => {
+            const { key } = await createField({
+                name: 'Level',
+                type: 'select',
+                options: ['Beginner', 'Novice', 'Expert'],
+            });
+            const uploaded = await upload(
+                fb2(
+                    'Uploaded',
+                    '<custom-info info-type="Level">Beginner</custom-info>',
+                ),
+            );
+
+            await mergeValues(key, ['Beginner', 'Novice'], 'Expert').expect(
+                204,
+            );
+            expect(await values(key)).toEqual([
+                { value: 'Expert', aliases: [], ebookCount: 1 },
+            ]);
+            expect(await storedFile(uploaded.id)).toContain(
+                '<custom-info info-type="Level">Expert</custom-info>',
+            );
+        });
+
+        it('leave one language', async () => {
+            await setLanguages(['en', 'lv', 'ru']);
+            const ebook = await createEbook({ title: 'A', language: 'lv' });
+
+            await mergeValues('language', ['en', 'lv'], 'ru').expect(204);
+            expect(await findEbook(ebook.id)).toMatchObject({ language: 'ru' });
+            expect(await values('language')).toEqual([
+                { value: 'ru', aliases: [], ebookCount: 1 },
+            ]);
+        });
+
+        it('are values of a select or list field', async () => {
+            await createEbook({ title: 'A', tags: ['a', 'b'], series: 'S' });
+            await mergeValues('tags', ['a', 'c'], 'b').expect(400);
+            await mergeValues('tags', ['a'], 'c').expect(400);
+            await mergeValues('tags', ['a', 'b'], 'b').expect(400);
+            await mergeValues('series', ['S'], 'T').expect(400);
+            expect(await values('tags')).toHaveLength(2);
+        });
+    });
+
+    describe('deleted values', () => {
+        it('leave a list with the other items, aliases gone too', async () => {
+            const both = await createEbook({
+                title: 'Both',
+                authors: ['A', 'B', 'C'],
+            });
+            const alias = await createEbook({
+                title: 'Alias',
+                authors: ['a.'],
+            });
+
+            await replaceAliases('authors', 'A', ['A.']).expect(204);
+            await deleteValues('authors', ['A', 'C']).expect(204);
+
+            expect((await findEbook(both.id)).authors).toEqual(['B']);
+            expect((await findEbook(alias.id)).authors).toEqual([]);
+            expect(await values('authors')).toEqual([
+                { value: 'B', aliases: [], ebookCount: 1 },
+            ]);
+            expect(
+                await prisma.fieldValueAlias.count({
+                    where: { userId: owner.userId },
+                }),
+            ).toBe(0);
+        });
+
+        it('are no longer options of a select field, nor in files', async () => {
+            const { key } = await createField({
+                name: 'Level',
+                type: 'select',
+                options: ['Beginner', 'Expert'],
+            });
+            const uploaded = await upload(
+                fb2(
+                    'Uploaded',
+                    '<custom-info info-type="Level">Beginner</custom-info>',
+                ),
+            );
+            const all = await deleteValues(key, ['Beginner', 'Expert']).expect(
+                400,
+            );
+
+            expect(all.body).toMatchObject({
+                message: SELECT_NEEDS_OPTION_MESSAGE,
+            });
+            expect((await findEbook(uploaded.id)).customFields).toHaveLength(1);
+
+            await deleteValues(key, ['Beginner']).expect(204);
+            expect((await findEbook(uploaded.id)).customFields).toEqual([]);
+            expect(await values(key)).toEqual([
+                { value: 'Expert', aliases: [], ebookCount: 0 },
+            ]);
+            expect(await storedFile(uploaded.id)).not.toContain('Beginner');
+        });
+
+        it('are no longer among the languages', async () => {
+            await setLanguages(['en', 'lv']);
+            const ebook = await createEbook({ title: 'A', language: 'lv' });
+
+            await deleteValues('language', ['lv']).expect(204);
+            expect((await findEbook(ebook.id)).language).toBeNull();
+            expect(await values('language')).toEqual([
+                { value: 'en', aliases: [], ebookCount: 0 },
+            ]);
+        });
+
+        it('may be of any type', async () => {
+            const start = 'x'.repeat(150);
+            const ebook = await createEbook({
+                title: 'A',
+                year: 2000,
+                series: 'S',
+                seriesNumber: 1.5,
+                description: `${start} the rest`,
+            });
+            const kept = await createEbook({ title: 'B', year: 2001 });
+
+            for (const key of [
+                'year',
+                'series',
+                'seriesNumber',
+                'description',
+            ] as const) {
+                const listed = (await values(key))[0]?.value ?? '';
+
+                await deleteValues(key, [listed]).expect(204);
+            }
+
+            expect(await findEbook(ebook.id)).toMatchObject({
+                year: null,
+                series: null,
+                seriesNumber: null,
+                description: null,
+            });
+            expect((await findEbook(kept.id)).year).toBe(2001);
+        });
+
+        it('may be of any custom type', async () => {
+            const texts = {
+                number: '2.5',
+                date: '2020-01-31',
+                boolean: 'yes',
+                list: 'a',
+            } as const;
+
+            for (const [type, text] of Object.entries(texts)) {
+                const { key } = await createField({
+                    name: type,
+                    type: type as keyof typeof texts,
+                });
+                const { id } = await upload(
+                    fb2(
+                        'Book',
+                        `<custom-info info-type="${type}">${text}</custom-info>`,
+                    ),
+                );
+                const listed = await values(key);
+
+                expect(listed).toHaveLength(1);
+                await deleteValues(key, [listed[0]?.value ?? '']).expect(204);
+                expect(await values(key)).toEqual([]);
+                expect((await findEbook(id)).customFields).toEqual([]);
+            }
+        });
+
+        it('are never titles, nor of another user', async () => {
+            await createEbook({ title: 'Book', tags: ['a'] });
+            await deleteValues('title', ['Book']).expect(400);
+            await request(server)
+                .post('/metadata-fields/tags/values/delete')
+                .set('Authorization', `Bearer ${other.accessToken}`)
+                .send({ values: ['a'] })
+                .expect(204);
+            expect(await values('tags')).toHaveLength(1);
         });
     });
 

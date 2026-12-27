@@ -4,13 +4,16 @@ import {
     type MetadataField,
     type MetadataFieldValue,
 } from '@coorpus/rest-contract';
-import { describe, expect, it } from 'vitest';
+import { i18n } from '@lingui/core';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
     formatListedValue,
     hasFieldValue,
     isCountedIn,
     isFieldShownOn,
+    isListedWhole,
+    parseListedDraft,
 } from '../src/features/metadata/field-values';
 
 const FIELD_ID = '6f1d2c3b-4a5e-4f60-8a7b-9c0d1e2f3a4b';
@@ -145,5 +148,33 @@ describe('hasFieldValue', () => {
         expect(hasFieldValue(EMPTY_EBOOK, LOCAL_FIELD.key, 'Algebra')).toBe(
             false,
         );
+    });
+});
+
+describe('editing a listed value', () => {
+    beforeAll(() => {
+        i18n.loadAndActivate({ locale: 'en', messages: {} });
+    });
+
+    it('reads the draft as the type of the field', () => {
+        const year = { key: 'year', type: 'number' } as const;
+
+        expect(parseListedDraft(year, ' 2001 ')).toEqual({
+            ok: true,
+            value: 2001,
+        });
+        expect(parseListedDraft(year, '')).toMatchObject({ ok: false });
+        expect(parseListedDraft(year, '2000.5')).toMatchObject({ ok: false });
+        expect(
+            parseListedDraft({ key: 'isbn', type: 'text' }, '0-306-40615-2'),
+        ).toEqual({ ok: true, value: '0306406152' });
+    });
+
+    it('needs a long text whole', () => {
+        const start = '𝔸'.repeat(LONG_TEXT_START_LENGTH);
+
+        expect(isListedWhole({ type: 'longText' }, start)).toBe(true);
+        expect(isListedWhole({ type: 'longText' }, `${start}b`)).toBe(false);
+        expect(isListedWhole({ type: 'text' }, `${start}b`)).toBe(true);
     });
 });

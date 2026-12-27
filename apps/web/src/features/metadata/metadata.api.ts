@@ -1,5 +1,7 @@
 import {
     type CreateMetadataFieldRequest,
+    type DeleteFieldValuesRequest,
+    type MergeFieldValuesRequest,
     type MetadataField,
     type MetadataFieldKey,
     type MetadataFieldListResponse,
@@ -85,6 +87,36 @@ export function replaceFieldValue(
     return apiRequest({
         path: `/metadata-fields/${encodeURIComponent(key)}/values`,
         method: 'PUT',
+        body: request,
+        schema: z.void(),
+        accessToken,
+    });
+}
+
+/** Makes values one with another of the field's, on every e-book too. */
+export function mergeFieldValues(
+    key: MetadataFieldKey,
+    request: MergeFieldValuesRequest,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}/values/merge`,
+        method: 'POST',
+        body: request,
+        schema: z.void(),
+        accessToken,
+    });
+}
+
+/** Deletes values from every e-book, and their aliases. */
+export function deleteFieldValues(
+    key: MetadataFieldKey,
+    request: DeleteFieldValuesRequest,
+    accessToken: string,
+): Promise<void> {
+    return apiRequest({
+        path: `/metadata-fields/${encodeURIComponent(key)}/values/delete`,
+        method: 'POST',
         body: request,
         schema: z.void(),
         accessToken,

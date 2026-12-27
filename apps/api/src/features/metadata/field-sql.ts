@@ -1,5 +1,8 @@
 import { Prisma } from '@coorpus/prisma-client';
-import type { MetadataFieldType } from '@coorpus/rest-contract';
+import {
+    LONG_TEXT_START_LENGTH,
+    type MetadataFieldType,
+} from '@coorpus/rest-contract';
 
 import type { FieldRef } from './field-ref';
 
@@ -35,4 +38,19 @@ export function fieldValueSql(ref: FieldRef): Prisma.Sql {
     return ref.type === 'list'
         ? Prisma.sql`COALESCE(${value}, ARRAY[]::text[])`
         : value;
+}
+
+/**
+ * A date browses as YYYY-MM-DD, the way the API carries dates; a long text by
+ * its start, with one character more to tell that the text goes on.
+ */
+export function browsedValueSql(ref: FieldRef, value: Prisma.Sql): Prisma.Sql {
+    switch (ref.type) {
+        case 'date':
+            return Prisma.sql`to_char(${value}, 'YYYY-MM-DD')`;
+        case 'longText':
+            return Prisma.sql`left(${value}, ${LONG_TEXT_START_LENGTH + 1}::int)`;
+        default:
+            return value;
+    }
 }

@@ -25,11 +25,12 @@ import {
 } from 'react';
 
 import { classNames } from '../../../lib/class-names';
+import type { SelectGesture, SelectItem } from '../../../lib/selection';
 import { Button } from '../../../ui/Button';
 import { Icon, type IconName } from '../../../ui/Icon';
+import selectionBarStyles from '../../../ui/SelectionBar.module.css';
 import { useCategories } from '../../organization/organization.queries';
 import { useOrganizationLabels } from '../../organization/organization-fields';
-import type { SelectEbook, SelectGesture } from '../ebook-selection';
 import {
     buildEbookTree,
     type EbookTreeGroup,
@@ -50,7 +51,6 @@ import { useTreeMoves } from '../use-tree-moves';
 import { EbookCover } from './EbookCover';
 import styles from './EbookTree.module.css';
 import { SelectableEbookLink } from './SelectableEbookLink';
-import selectionBarStyles from './SelectionBar.module.css';
 
 const CHEVRON_SIZE = 18;
 
@@ -79,7 +79,7 @@ interface EbookTreeProps {
     readonly selecting: boolean;
     readonly selected: ReadonlySet<string>;
     /** Also called outside select mode, for a click with Ctrl or Shift. */
-    readonly onSelect: SelectEbook;
+    readonly onSelect: SelectItem;
     /** Called once the selected e-books are in another category. */
     readonly onSelectionMoved: () => void;
     /** Shown in the row of actions above the tree; null for none. */

@@ -33,6 +33,20 @@ export async function renameLanguage(
         WHERE "id" = ${userId}::uuid`;
 }
 
+/** Takes the languages out of the user's. */
+export async function removeLanguages(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    codes: readonly string[],
+): Promise<void> {
+    for (const code of codes) {
+        await tx.$executeRaw`
+            UPDATE "users"
+            SET "languages" = array_remove("languages", ${code})
+            WHERE "id" = ${userId}::uuid`;
+    }
+}
+
 /**
  * Replaces the user's languages. One that some e-book still has cannot be
  * removed.

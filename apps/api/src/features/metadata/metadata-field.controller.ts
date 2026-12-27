@@ -23,8 +23,11 @@ import { ZodResponse } from 'nestjs-zod';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FieldValueService } from './field-value.service';
+import { FieldValueRemovalService } from './field-value-removal.service';
 import {
     CreateMetadataFieldDto,
+    DeleteFieldValuesDto,
+    MergeFieldValuesDto,
     MetadataFieldKeyParamsDto,
     MetadataFieldListResponseDto,
     MetadataFieldResponseDto,
@@ -42,6 +45,7 @@ export class MetadataFieldController {
     public constructor(
         private readonly fields: MetadataFieldService,
         private readonly values: FieldValueService,
+        private readonly valueRemovals: FieldValueRemovalService,
     ) {}
 
     @Get()
@@ -116,5 +120,26 @@ export class MetadataFieldController {
         @CurrentUser() user: User,
     ): Promise<void> {
         return this.values.replace(user.id, params.key, body);
+    }
+
+    @Post(':key/values/merge')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    public mergeValues(
+        @Param() params: MetadataFieldKeyParamsDto,
+        @Body() body: MergeFieldValuesDto,
+        @CurrentUser() user: User,
+    ): Promise<void> {
+        return this.values.merge(user.id, params.key, body);
+    }
+
+    /** A POST, as not everything on the way passes on the body of a DELETE. */
+    @Post(':key/values/delete')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    public removeValues(
+        @Param() params: MetadataFieldKeyParamsDto,
+        @Body() body: DeleteFieldValuesDto,
+        @CurrentUser() user: User,
+    ): Promise<void> {
+        return this.valueRemovals.remove(user.id, params.key, body.values);
     }
 }

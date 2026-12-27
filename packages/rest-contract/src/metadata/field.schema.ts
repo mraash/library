@@ -245,6 +245,41 @@ export function fieldItemSchema(
     }
 }
 
+/** One value of a field, as the list of its values has it, of any type. */
+export function listedValueSchemaOf(
+    key: MetadataFieldKey,
+    type: MetadataFieldType,
+): z.ZodType<string | number | boolean> {
+    switch (key) {
+        case 'title':
+            return ebookTitleSchema;
+        case 'year':
+            return yearSchema;
+        case 'isbn':
+            return isbnInputSchema;
+        case 'series':
+            return seriesSchema;
+        case 'seriesNumber':
+            return seriesNumberSchema;
+    }
+
+    switch (type) {
+        case 'text':
+            return customTextValueSchema;
+        case 'longText':
+            return customLongTextValueSchema;
+        case 'number':
+            return customNumberValueSchema;
+        case 'date':
+            return customDateValueSchema;
+        case 'boolean':
+            return customBooleanValueSchema;
+        case 'select':
+        case 'list':
+            return fieldItemSchema(key);
+    }
+}
+
 /**
  * Other names of one value of a field. A default field's list may hold longer
  * items than a custom one's, so its limit is the one here.
@@ -253,20 +288,31 @@ export const valueAliasesSchema = z
     .array(shortTextSchema)
     .max(VALUE_ALIASES_MAX_ITEMS);
 
-/** Whether values of the field can be changed: those of a select or a list. */
-export function canEditValues(type: MetadataFieldType): boolean {
+/**
+ * Whether values of the field are names it knows, which can have aliases and
+ * exist with no e-book: those of a select or a list.
+ */
+export function hasNamedValues(type: MetadataFieldType): boolean {
     return type === 'select' || type === 'list';
 }
 
 /**
- * Whether values of the field have aliases: those that can be changed, except
- * the languages, as each has one code only.
+ * Whether values of the field can be edited and deleted from their list. A
+ * title is the e-book's own, and each has one.
+ */
+export function canChangeValues(key: MetadataFieldKey): boolean {
+    return key !== 'title';
+}
+
+/**
+ * Whether values of the field have aliases: the named ones, except the
+ * languages, as each has one code only.
  */
 export function canHaveAliases(
     key: MetadataFieldKey,
     type: MetadataFieldType,
 ): boolean {
-    return canEditValues(type) && key !== 'language';
+    return hasNamedValues(type) && key !== 'language';
 }
 
 /* ---------------------------------------------------------------------------
