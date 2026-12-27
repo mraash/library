@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FieldValueInput } from '../src/features/metadata/components/FieldValueInput';
 import type { DraftValue } from '../src/features/metadata/field-values';
+import { COMMON_LANGUAGE_CODES } from '../src/features/metadata/language';
+import { languageName, loadLanguageNames } from '../src/lib/language-names';
 
 /** The empty option stands before the languages. */
 const NO_VALUE = '—';
@@ -28,6 +30,7 @@ describe('the language select', () => {
                             type: 'select',
                             options: ['ru', 'en'],
                         },
+                        id: 'book-language',
                         value,
                         offersAllLanguages,
                         onChange,
@@ -59,7 +62,19 @@ describe('the language select', () => {
         );
     }
 
-    beforeEach(() => {
+    function isLineBetween(
+        before: HTMLElement | undefined,
+        after: HTMLElement | undefined,
+    ): boolean {
+        const line = before?.nextElementSibling;
+
+        return (
+            line?.getAttribute('role') !== 'option' &&
+            line?.nextElementSibling === after
+        );
+    }
+
+    beforeEach(async () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         // What Radix needs and jsdom lacks.
         vi.stubGlobal(
@@ -71,6 +86,7 @@ describe('the language select', () => {
             },
         );
         Element.prototype.scrollIntoView = vi.fn();
+        await loadLanguageNames('lv');
         i18n.loadAndActivate({ locale: 'lv', messages: {} });
         onChange = vi.fn<(value: DraftValue) => void>();
         container = document.body.appendChild(document.createElement('div'));
@@ -93,6 +109,14 @@ describe('the language select', () => {
         ).toBe('ru');
     });
 
+    it('gives the control the id that its label points to', () => {
+        render('ru', true);
+
+        expect(container.querySelector('[role=combobox]')?.id).toBe(
+            'book-language',
+        );
+    });
+
     it("lists the user's languages by name and code", () => {
         render('ru', false);
         open();
@@ -100,30 +124,62 @@ describe('the language select', () => {
         expect(labels()).toEqual([NO_VALUE, 'krievu (ru)', 'angļu (en)']);
     });
 
-    it('stays open to show every other language, and takes one', () => {
+    it('stays open to show the common languages, then all the others', () => {
         render('', true);
         open();
-        expect(labels()).toHaveLength(4);
-
-        press(items()[3] ?? null, 'Enter');
-        expect(onChange).not.toHaveBeenCalled();
-        expect(labels()).toHaveLength(LANGUAGE_CODES.length + 1);
-        expect(labels().slice(0, 3)).toEqual([
+        expect(labels()).toEqual([
             NO_VALUE,
             'krievu (ru)',
             'angļu (en)',
+            'More languages',
         ]);
+
+        press(items()[3] ?? null, 'Enter');
+
+        // The user's two are common ones, so the empty option and the button
+        // make up for them.
+        const buttonIndex = COMMON_LANGUAGE_CODES.length + 1;
+
+        expect(labels()).toHaveLength(buttonIndex + 1);
+        expect(labels()[3]).toBe('albāņu (sq)');
+        expect(labels()).toContain('sengrieķu (grc)');
+        expect(labels()).not.toContain('afāru (aa)');
+        expect(labels()[buttonIndex]).toBe('All languages');
         expect(document.activeElement).toBe(items()[3]);
-        // The line stands between the user's languages and the others.
-        expect(items()[2]?.nextElementSibling?.nextElementSibling).toBe(
-            items()[3],
+        expect(isLineBetween(items()[2], items()[3])).toBe(true);
+
+        press(items()[buttonIndex] ?? null, 'Enter');
+
+        const named = LANGUAGE_CODES.filter(
+            (code) => languageName(code) !== undefined,
         );
 
-        const latvian = labels().indexOf('latviešu (lv)');
+        expect(labels()).toHaveLength(named.length + 1);
+        expect(new Set(labels()).size).toBe(named.length + 1);
+        expect(labels()).toContain('afāru (aa)');
+        expect(document.activeElement).toBe(items()[buttonIndex]);
+        expect(
+            isLineBetween(items()[buttonIndex - 1], items()[buttonIndex]),
+        ).toBe(true);
+        expect(onChange).not.toHaveBeenCalled();
+    });
 
-        press(items()[latvian] ?? null, 'Enter');
+    it('takes a language of an opened group', () => {
+        render('', true);
+        open();
+        press(items()[3] ?? null, 'Enter');
+        press(items()[labels().indexOf('latviešu (lv)')] ?? null, 'Enter');
+
         expect(onChange).toHaveBeenCalledExactlyOnceWith('lv');
         expect(items()).toHaveLength(0);
+    });
+
+    it('has a name for every common language', () => {
+        expect(
+            COMMON_LANGUAGE_CODES.filter(
+                (code) => languageName(code) === undefined,
+            ),
+        ).toEqual([]);
     });
 
     it('starts with the first languages again, the chosen one among them', () => {

@@ -235,7 +235,7 @@ msgid "field.aliases"
 msgstr "Nomina altera"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:71
+#: src/features/metadata/components/FieldValueInput.tsx:81
 msgid "language.showAll"
 msgstr "Omnes linguae"
 
@@ -958,6 +958,11 @@ msgid "common.moreActions"
 msgstr "Plures actiones"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/components/FieldValueInput.tsx:73
+msgid "language.showMore"
+msgstr "Plures linguae"
+
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookTree.tsx:255
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Ad summum gradum movere"
@@ -996,7 +1001,7 @@ msgid "auth.newPassword.title"
 msgstr "Tessera nova"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:111
+#: src/features/metadata/components/FieldValueInput.tsx:124
 #: src/features/metadata/field-values.ts:216
 msgid "common.no"
 msgstr "Non"
@@ -1582,7 +1587,7 @@ msgid "field.year"
 msgstr "Annus"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:107
+#: src/features/metadata/components/FieldValueInput.tsx:120
 #: src/features/metadata/field-values.ts:215
 msgid "common.yes"
 msgstr "Ita"

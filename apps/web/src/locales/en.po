@@ -235,7 +235,7 @@ msgid "field.aliases"
 msgstr "Aliases"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:71
+#: src/features/metadata/components/FieldValueInput.tsx:81
 msgid "language.showAll"
 msgstr "All languages"
 
@@ -958,6 +958,11 @@ msgid "common.moreActions"
 msgstr "More actions"
 
 #. js-lingui-explicit-id
+#: src/features/metadata/components/FieldValueInput.tsx:73
+msgid "language.showMore"
+msgstr "More languages"
+
+#. js-lingui-explicit-id
 #: src/features/ebook/components/EbookTree.tsx:255
 msgid "catalog.tree.moveToTopLevel"
 msgstr "Move to top level"
@@ -996,7 +1001,7 @@ msgid "auth.newPassword.title"
 msgstr "New password"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:111
+#: src/features/metadata/components/FieldValueInput.tsx:124
 #: src/features/metadata/field-values.ts:216
 msgid "common.no"
 msgstr "No"
@@ -1582,7 +1587,7 @@ msgid "field.year"
 msgstr "Year"
 
 #. js-lingui-explicit-id
-#: src/features/metadata/components/FieldValueInput.tsx:107
+#: src/features/metadata/components/FieldValueInput.tsx:120
 #: src/features/metadata/field-values.ts:215
 msgid "common.yes"
 msgstr "Yes"

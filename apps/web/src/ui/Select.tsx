@@ -2,6 +2,7 @@ import { useLingui } from '@lingui/react/macro';
 import * as RadixSelect from '@radix-ui/react-select';
 import {
     type CSSProperties,
+    Fragment,
     type ReactElement,
     type Ref,
     useLayoutEffect,
@@ -21,7 +22,7 @@ const LIST_OFFSET = 4;
 /** The gap kept between the list and the edges of the window. */
 const WINDOW_PADDING = 8;
 
-/** The item that shows the further options; no option has such a value. */
+/** The item that shows further options; no option has such a value. */
 const MORE_ITEM_VALUE = 'more';
 
 export interface SelectOption<Value extends string = string> {
@@ -37,10 +38,10 @@ export interface SelectOption<Value extends string = string> {
     readonly lang?: string;
 }
 
-/** Further options, under a line and behind a button at the end of the list. */
+/** A group of options under a line, behind a button at the end of the list. */
 interface MoreOptions<Value extends string> {
     readonly label: string;
-    /** Called once they are to be shown; none may be among the first ones. */
+    /** Called once they are to be shown; no other group may have any of them. */
     readonly options: () => readonly SelectOption<Value>[];
 }
 
@@ -48,8 +49,11 @@ interface SelectProps<Value extends string> {
     readonly id?: string | undefined;
     readonly options: readonly SelectOption<Value>[];
     readonly value: Value;
-    /** Shown until the list closes; a chosen one has to join the options. */
-    readonly more?: MoreOptions<Value> | undefined;
+    /**
+     * Opened one after another, and shown until the list closes; a chosen
+     * option has to join the first ones.
+     */
+    readonly more?: readonly MoreOptions<Value>[] | undefined;
     readonly onChange: (value: Value) => void;
     readonly disabled?: boolean;
     /** The feature behind it does not exist yet: drawn as designed, inert. */
@@ -64,7 +68,7 @@ export function Select<Value extends string>({
     id,
     options: firstOptions,
     value,
-    more,
+    more = [],
     onChange,
     disabled = false,
     unavailable = false,
@@ -74,22 +78,22 @@ export function Select<Value extends string>({
 }: SelectProps<Value>): ReactElement {
     const { t } = useLingui();
     const [open, setOpen] = useState(false);
-    /** The further options; null while they are behind their button. */
-    const [moreOptions, setMoreOptions] = useState<
-        readonly SelectOption<Value>[] | null
-    >(null);
+    /** The groups of further options that are no longer behind a button. */
+    const [openedGroups, setOpenedGroups] = useState<
+        readonly (readonly SelectOption<Value>[])[]
+    >([]);
     const keepsOpen = useRef(false);
-    const firstMoreItem = useRef<HTMLDivElement>(null);
-    const options =
-        moreOptions === null ? firstOptions : [...firstOptions, ...moreOptions];
+    const firstOpenedItem = useRef<HTMLDivElement>(null);
+    const nextGroup = more[openedGroups.length];
+    const options = [...firstOptions, ...openedGroups.flat()];
     const selected = options.find((option) => option.value === value);
 
     // The focus goes on from the button, which is gone.
     useLayoutEffect(() => {
-        if (moreOptions !== null) {
-            firstMoreItem.current?.focus();
+        if (openedGroups.length > 0) {
+            firstOpenedItem.current?.focus();
         }
-    }, [moreOptions]);
+    }, [openedGroups]);
 
     return (
         <span className={classNames(styles.wrapper, className)}>
@@ -106,12 +110,15 @@ export function Select<Value extends string>({
                     }
 
                     setOpen(next);
-                    setMoreOptions(null);
+                    setOpenedGroups([]);
                 }}
                 onValueChange={(itemValue) => {
-                    if (itemValue === MORE_ITEM_VALUE && more !== undefined) {
+                    if (
+                        itemValue === MORE_ITEM_VALUE &&
+                        nextGroup !== undefined
+                    ) {
                         keepsOpen.current = true;
-                        setMoreOptions(more.options());
+                        setOpenedGroups([...openedGroups, nextGroup.options()]);
 
                         return;
                     }
@@ -159,37 +166,48 @@ export function Select<Value extends string>({
                                     option={option}
                                 />
                             ))}
-                            {more === undefined ? null : (
-                                <RadixSelect.Separator
-                                    className={overlayStyles.separator}
-                                />
-                            )}
-                            {moreOptions?.map((option, index) => (
-                                <SelectItem
-                                    key={option.value}
-                                    ref={
-                                        index === 0 ? firstMoreItem : undefined
-                                    }
-                                    option={option}
-                                />
+                            {openedGroups.map((group, groupIndex) => (
+                                <Fragment key={groupIndex}>
+                                    <RadixSelect.Separator
+                                        className={overlayStyles.separator}
+                                    />
+                                    {group.map((option, index) => (
+                                        <SelectItem
+                                            key={option.value}
+                                            ref={
+                                                index === 0 &&
+                                                groupIndex ===
+                                                    openedGroups.length - 1
+                                                    ? firstOpenedItem
+                                                    : undefined
+                                            }
+                                            option={option}
+                                        />
+                                    ))}
+                                </Fragment>
                             ))}
-                            {more === undefined ||
-                            moreOptions !== null ? null : (
-                                <RadixSelect.Item
-                                    value={MORE_ITEM_VALUE}
-                                    className={classNames(
-                                        overlayStyles.option,
-                                        styles.option,
-                                        styles.more,
-                                    )}
-                                >
-                                    <span className={styles.label}>
-                                        <RadixSelect.ItemText>
-                                            {more.label}
-                                        </RadixSelect.ItemText>
-                                    </span>
-                                    <Icon name="expand_more" />
-                                </RadixSelect.Item>
+                            {nextGroup === undefined ? null : (
+                                // Keyed, as Radix keeps the text of an item.
+                                <Fragment key={openedGroups.length}>
+                                    <RadixSelect.Separator
+                                        className={overlayStyles.separator}
+                                    />
+                                    <RadixSelect.Item
+                                        value={MORE_ITEM_VALUE}
+                                        className={classNames(
+                                            overlayStyles.option,
+                                            styles.option,
+                                            styles.more,
+                                        )}
+                                    >
+                                        <span className={styles.label}>
+                                            <RadixSelect.ItemText>
+                                                {nextGroup.label}
+                                            </RadixSelect.ItemText>
+                                        </span>
+                                        <Icon name="expand_more" />
+                                    </RadixSelect.Item>
+                                </Fragment>
                             )}
                         </RadixSelect.Viewport>
                     </RadixSelect.Content>

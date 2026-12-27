@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "i18n:extract": "lingui extract --clean --overwrite",
+    "i18n:languages": "node scripts/generate-language-names.js",
     "test": "vitest run"
   },
   "dependencies": {

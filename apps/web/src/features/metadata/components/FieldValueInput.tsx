@@ -6,7 +6,7 @@ import { Select, type SelectOption } from '../../../ui/Select';
 import { TextArea } from '../../../ui/TextArea';
 import { TextInput } from '../../../ui/TextInput';
 import type { DraftValue, FieldShape } from '../field-values';
-import { languageLabel, otherLanguages } from '../language';
+import { commonLanguages, languageLabel, rareLanguages } from '../language';
 
 const NO_VALUE_OPTION: SelectOption = { value: '', label: '—' };
 
@@ -59,6 +59,7 @@ export function FieldValueInput({
 
     if (field.key === 'language') {
         const languages = selectableValues(field.options, text);
+        const commonCodes = commonLanguages(languages);
 
         return (
             <Select
@@ -67,14 +68,26 @@ export function FieldValueInput({
                 options={[NO_VALUE_OPTION, ...languages.map(languageOption)]}
                 more={
                     offersAllLanguages
-                        ? {
-                              label: t({
-                                  id: 'language.showAll',
-                                  message: 'All languages',
-                              }),
-                              options: () =>
-                                  otherLanguages(languages).map(languageOption),
-                          }
+                        ? [
+                              {
+                                  label: t({
+                                      id: 'language.showMore',
+                                      message: 'More languages',
+                                  }),
+                                  options: () =>
+                                      commonCodes.map(languageOption),
+                              },
+                              {
+                                  label: t({
+                                      id: 'language.showAll',
+                                      message: 'All languages',
+                                  }),
+                                  options: () =>
+                                      rareLanguages(languages).map(
+                                          languageOption,
+                                      ),
+                              },
+                          ].slice(commonCodes.length === 0 ? 1 : 0)
                         : undefined
                 }
                 onChange={onChange}

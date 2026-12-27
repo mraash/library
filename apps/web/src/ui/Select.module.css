@@ -56,7 +56,7 @@
 
 .option {
     flex: none;
-    padding-left: calc(8px + var(--depth) * 16px);
+    padding-left: calc(8px + var(--depth, 0) * 16px);
     user-select: none;
 }
 
