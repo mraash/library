@@ -159,8 +159,8 @@ msgstr "Libros addere"
 #. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:67
 #: src/features/organization/components/CategoryDialog.tsx:209
-#: src/features/organization/pages/CategoriesPage.tsx:71
-#: src/features/organization/pages/CategoriesPage.tsx:77
+#: src/features/organization/pages/CategoriesPage.tsx:69
+#: src/features/organization/pages/CategoriesPage.tsx:75
 msgid "categories.add"
 msgstr "Categoriam addere"
 
@@ -213,8 +213,8 @@ msgstr "Seriem adde"
 #. js-lingui-explicit-id
 #: src/features/organization/components/StatusDialog.tsx:58
 #: src/features/organization/components/StatusDialog.tsx:138
-#: src/features/organization/pages/StatusesPage.tsx:79
-#: src/features/organization/pages/StatusesPage.tsx:85
+#: src/features/organization/pages/StatusesPage.tsx:77
+#: src/features/organization/pages/StatusesPage.tsx:83
 msgid "statuses.add"
 msgstr "Statum addere"
 
@@ -310,7 +310,6 @@ msgstr "Ad introitum redire"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:131
 #: src/features/metadata/components/FieldActions.tsx:146
-#: src/features/organization/components/OrganizationFieldActions.tsx:27
 msgid "field.block"
 msgstr "Obstruere"
 
@@ -327,7 +326,7 @@ msgstr "Obstructa"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldTable.tsx:53
 #: src/features/metadata/pages/FieldValuesPage.tsx:140
-#: src/features/organization/pages/StatusesPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:118
 msgid "common.ebooks"
 msgstr "Libri"
 
@@ -360,7 +359,7 @@ msgid "common.cancel"
 msgstr "Abrogare"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:65
+#: src/features/organization/pages/CategoriesPage.tsx:64
 msgid "nav.categories"
 msgstr "Categoriae"
 
@@ -484,7 +483,7 @@ msgid "sort.dateAdded"
 msgstr "Dies additionis"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:219
+#: src/features/organization/pages/StatusesPage.tsx:217
 msgid "statuses.default"
 msgstr "Status praefinitus"
 
@@ -496,8 +495,8 @@ msgstr "Status praefinitus"
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:127
 #: src/features/metadata/components/FieldActions.tsx:128
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:53
-#: src/features/organization/pages/CategoriesPage.tsx:239
-#: src/features/organization/pages/StatusesPage.tsx:201
+#: src/features/organization/pages/CategoriesPage.tsx:237
+#: src/features/organization/pages/StatusesPage.tsx:199
 msgid "common.delete"
 msgstr "Delere"
 
@@ -518,12 +517,12 @@ msgstr "Delerene “{title}”?"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:191
+#: src/features/organization/pages/StatusesPage.tsx:189
 msgid "common.deleteNamed"
 msgstr "Delere “{0}”"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:233
+#: src/features/organization/pages/CategoriesPage.tsx:231
 msgid "categories.deleteNamed"
 msgstr "Delere “{name}”"
 
@@ -545,7 +544,6 @@ msgstr "Fasciculi PDF digitaliter subsignati non sustentantur"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:129
 #: src/features/metadata/components/FieldActions.tsx:137
-#: src/features/organization/components/OrganizationFieldActions.tsx:22
 msgid "field.disable"
 msgstr "Inactivum reddere"
 
@@ -591,20 +589,19 @@ msgstr "Quisque campus semel tantum mutari potest"
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
 #: src/features/metadata/components/FieldActions.tsx:119
-#: src/features/organization/components/OrganizationFieldActions.tsx:17
-#: src/features/organization/pages/CategoriesPage.tsx:225
-#: src/features/organization/pages/StatusesPage.tsx:175
+#: src/features/organization/pages/CategoriesPage.tsx:223
+#: src/features/organization/pages/StatusesPage.tsx:173
 msgid "common.edit"
 msgstr "Recensere"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:171
+#: src/features/organization/pages/StatusesPage.tsx:169
 msgid "common.editNamed"
 msgstr "Recensere “{0}”"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:221
+#: src/features/organization/pages/CategoriesPage.tsx:219
 msgid "categories.editNamed"
 msgstr "Recensere “{name}”"
 
@@ -769,12 +766,12 @@ msgid "catalog.viewOption.grid"
 msgstr "Craticula"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:189
+#: src/features/organization/pages/CategoriesPage.tsx:187
 msgid "categories.deleteBlocked.hasEbooks"
 msgstr "Libros habet"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:182
+#: src/features/organization/pages/CategoriesPage.tsx:180
 msgid "categories.deleteBlocked.hasSubcategories"
 msgstr "Subcategorias habet"
 
@@ -794,7 +791,7 @@ msgid "fields.global"
 msgstr "In omnibus libris"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:197
+#: src/features/organization/pages/StatusesPage.tsx:195
 msgid "statuses.inUse"
 msgstr "In usu"
 
@@ -912,8 +909,8 @@ msgstr "Index"
 #: src/features/ebook/pages/EbookListPage.tsx:308
 #: src/features/metadata/pages/FieldListPage.tsx:100
 #: src/features/metadata/pages/FieldValuesPage.tsx:68
-#: src/features/organization/pages/CategoriesPage.tsx:89
-#: src/features/organization/pages/StatusesPage.tsx:94
+#: src/features/organization/pages/CategoriesPage.tsx:87
+#: src/features/organization/pages/StatusesPage.tsx:92
 #: src/features/settings/components/SidebarFields.tsx:48
 #: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
@@ -1022,7 +1019,7 @@ msgid "ebookCount.none"
 msgstr "Nulli libri."
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:104
+#: src/features/organization/pages/CategoriesPage.tsx:102
 msgid "categories.empty"
 msgstr "Nullae categoriae adhuc."
 
@@ -1097,7 +1094,7 @@ msgid "fields.local"
 msgstr "Tantum ubi impletum est"
 
 #. js-lingui-explicit-id
-#: src/layout/PageHeader.tsx:130
+#: src/layout/PageHeader.tsx:125
 msgid "nav.open"
 msgstr "Navigationem aperire"
 
@@ -1428,7 +1425,7 @@ msgstr "Directio ordinis"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:33
-#: src/features/organization/pages/StatusesPage.tsx:73
+#: src/features/organization/pages/StatusesPage.tsx:72
 msgid "field.status"
 msgstr "Status"
 
@@ -1549,8 +1546,8 @@ msgstr "Usor"
 #: src/features/ebook/components/FilterConditions.tsx:179
 #: src/features/metadata/components/EditValueDialog.tsx:168
 #: src/features/metadata/pages/FieldValuesPage.tsx:119
-#: src/features/organization/pages/CategoriesPage.tsx:110
-#: src/features/organization/pages/StatusesPage.tsx:112
+#: src/features/organization/pages/CategoriesPage.tsx:108
+#: src/features/organization/pages/StatusesPage.tsx:110
 msgid "common.value"
 msgstr "Valor"
 

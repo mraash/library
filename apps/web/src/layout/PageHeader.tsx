@@ -80,8 +80,6 @@ interface HeaderActionButtonProps {
     readonly icon: IconName;
     readonly label: string;
     readonly disabled?: boolean;
-    /** The feature behind it does not exist yet: drawn as designed, inert. */
-    readonly unavailable?: boolean;
     readonly onClick?: () => void;
 }
 
@@ -90,7 +88,6 @@ export function HeaderActionButton({
     icon,
     label,
     disabled = false,
-    unavailable = false,
     onClick,
 }: HeaderActionButtonProps): ReactElement {
     return (
@@ -100,7 +97,6 @@ export function HeaderActionButton({
                     variant="secondary"
                     leadingIcon={icon}
                     disabled={disabled}
-                    unavailable={unavailable}
                     onClick={onClick}
                 >
                     {label}
@@ -111,7 +107,6 @@ export function HeaderActionButton({
                     icon={icon}
                     label={label}
                     disabled={disabled}
-                    unavailable={unavailable}
                     onClick={onClick}
                 />
             </span>

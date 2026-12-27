@@ -21,7 +21,6 @@ import {
     type CategoryDialogTarget,
 } from '../components/CategoryDialog';
 import { ConfirmDeleteDialog } from '../components/ConfirmDeleteDialog';
-import { OrganizationFieldActions } from '../components/OrganizationFieldActions';
 import { deleteCategory } from '../organization.api';
 import { CATEGORIES_QUERY_KEY, useCategories } from '../organization.queries';
 import styles from './OrganizationPages.module.css';
@@ -65,7 +64,6 @@ export function CategoriesPage(): ReactElement {
                     <Trans id="nav.categories">Categories</Trans>
                 </PageTitle>
                 <PageHeaderSpacer />
-                <OrganizationFieldActions />
                 <span className={responsiveStyles.desktopOnly}>
                     <Button leadingIcon="add" onClick={add}>
                         <Trans id="categories.add">Add category</Trans>

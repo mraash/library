@@ -159,8 +159,8 @@ msgstr "Pievienot grāmatas"
 #. js-lingui-explicit-id
 #: src/features/organization/components/CategoryDialog.tsx:67
 #: src/features/organization/components/CategoryDialog.tsx:209
-#: src/features/organization/pages/CategoriesPage.tsx:71
-#: src/features/organization/pages/CategoriesPage.tsx:77
+#: src/features/organization/pages/CategoriesPage.tsx:69
+#: src/features/organization/pages/CategoriesPage.tsx:75
 msgid "categories.add"
 msgstr "Pievienot kategoriju"
 
@@ -213,8 +213,8 @@ msgstr "Pievienojiet sēriju"
 #. js-lingui-explicit-id
 #: src/features/organization/components/StatusDialog.tsx:58
 #: src/features/organization/components/StatusDialog.tsx:138
-#: src/features/organization/pages/StatusesPage.tsx:79
-#: src/features/organization/pages/StatusesPage.tsx:85
+#: src/features/organization/pages/StatusesPage.tsx:77
+#: src/features/organization/pages/StatusesPage.tsx:83
 msgid "statuses.add"
 msgstr "Pievienot statusu"
 
@@ -310,7 +310,6 @@ msgstr "Atpakaļ uz pieteikšanos"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:131
 #: src/features/metadata/components/FieldActions.tsx:146
-#: src/features/organization/components/OrganizationFieldActions.tsx:27
 msgid "field.block"
 msgstr "Bloķēt"
 
@@ -327,7 +326,7 @@ msgstr "Bloķētie"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/FieldTable.tsx:53
 #: src/features/metadata/pages/FieldValuesPage.tsx:140
-#: src/features/organization/pages/StatusesPage.tsx:120
+#: src/features/organization/pages/StatusesPage.tsx:118
 msgid "common.ebooks"
 msgstr "Grāmatas"
 
@@ -360,7 +359,7 @@ msgid "common.cancel"
 msgstr "Atcelt"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:65
+#: src/features/organization/pages/CategoriesPage.tsx:64
 msgid "nav.categories"
 msgstr "Kategorijas"
 
@@ -484,7 +483,7 @@ msgid "sort.dateAdded"
 msgstr "Pievienošanas datums"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:219
+#: src/features/organization/pages/StatusesPage.tsx:217
 msgid "statuses.default"
 msgstr "Noklusējuma statuss"
 
@@ -496,8 +495,8 @@ msgstr "Noklusējuma statuss"
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:127
 #: src/features/metadata/components/FieldActions.tsx:128
 #: src/features/organization/components/ConfirmDeleteDialog.tsx:53
-#: src/features/organization/pages/CategoriesPage.tsx:239
-#: src/features/organization/pages/StatusesPage.tsx:201
+#: src/features/organization/pages/CategoriesPage.tsx:237
+#: src/features/organization/pages/StatusesPage.tsx:199
 msgid "common.delete"
 msgstr "Dzēst"
 
@@ -518,12 +517,12 @@ msgstr "Dzēst “{title}”?"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:191
+#: src/features/organization/pages/StatusesPage.tsx:189
 msgid "common.deleteNamed"
 msgstr "Dzēst “{0}”"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:233
+#: src/features/organization/pages/CategoriesPage.tsx:231
 msgid "categories.deleteNamed"
 msgstr "Dzēst “{name}”"
 
@@ -545,7 +544,6 @@ msgstr "Digitāli parakstīti PDF faili netiek atbalstīti"
 #. js-lingui-explicit-id
 #: src/features/metadata/components/ConfirmFieldDialog.tsx:129
 #: src/features/metadata/components/FieldActions.tsx:137
-#: src/features/organization/components/OrganizationFieldActions.tsx:22
 msgid "field.disable"
 msgstr "Atspējot"
 
@@ -591,20 +589,19 @@ msgstr "Katru lauku var mainīt tikai vienreiz"
 #: src/features/ebook/pages/EbookDetailPage.tsx:152
 #: src/features/ebook/pages/EbookDetailPage.tsx:209
 #: src/features/metadata/components/FieldActions.tsx:119
-#: src/features/organization/components/OrganizationFieldActions.tsx:17
-#: src/features/organization/pages/CategoriesPage.tsx:225
-#: src/features/organization/pages/StatusesPage.tsx:175
+#: src/features/organization/pages/CategoriesPage.tsx:223
+#: src/features/organization/pages/StatusesPage.tsx:173
 msgid "common.edit"
 msgstr "Rediģēt"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: status.name
-#: src/features/organization/pages/StatusesPage.tsx:171
+#: src/features/organization/pages/StatusesPage.tsx:169
 msgid "common.editNamed"
 msgstr "Rediģēt “{0}”"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:221
+#: src/features/organization/pages/CategoriesPage.tsx:219
 msgid "categories.editNamed"
 msgstr "Rediģēt “{name}”"
 
@@ -769,12 +766,12 @@ msgid "catalog.viewOption.grid"
 msgstr "Režģis"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:189
+#: src/features/organization/pages/CategoriesPage.tsx:187
 msgid "categories.deleteBlocked.hasEbooks"
 msgstr "Ir grāmatas"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:182
+#: src/features/organization/pages/CategoriesPage.tsx:180
 msgid "categories.deleteBlocked.hasSubcategories"
 msgstr "Ir apakškategorijas"
 
@@ -794,7 +791,7 @@ msgid "fields.global"
 msgstr "Visās grāmatās"
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/StatusesPage.tsx:197
+#: src/features/organization/pages/StatusesPage.tsx:195
 msgid "statuses.inUse"
 msgstr "Tiek lietots"
 
@@ -912,8 +909,8 @@ msgstr "Saraksts"
 #: src/features/ebook/pages/EbookListPage.tsx:308
 #: src/features/metadata/pages/FieldListPage.tsx:100
 #: src/features/metadata/pages/FieldValuesPage.tsx:68
-#: src/features/organization/pages/CategoriesPage.tsx:89
-#: src/features/organization/pages/StatusesPage.tsx:94
+#: src/features/organization/pages/CategoriesPage.tsx:87
+#: src/features/organization/pages/StatusesPage.tsx:92
 #: src/features/settings/components/SidebarFields.tsx:48
 #: src/features/settings/components/StorageUsage.tsx:25
 msgid "common.loading"
@@ -1022,7 +1019,7 @@ msgid "ebookCount.none"
 msgstr "Nav grāmatu."
 
 #. js-lingui-explicit-id
-#: src/features/organization/pages/CategoriesPage.tsx:104
+#: src/features/organization/pages/CategoriesPage.tsx:102
 msgid "categories.empty"
 msgstr "Kategoriju vēl nav."
 
@@ -1097,7 +1094,7 @@ msgid "fields.local"
 msgstr "Tikai aizpildītajās"
 
 #. js-lingui-explicit-id
-#: src/layout/PageHeader.tsx:130
+#: src/layout/PageHeader.tsx:125
 msgid "nav.open"
 msgstr "Atvērt navigāciju"
 
@@ -1428,7 +1425,7 @@ msgstr "Kārtošanas virziens"
 
 #. js-lingui-explicit-id
 #: src/features/metadata/field-names.ts:33
-#: src/features/organization/pages/StatusesPage.tsx:73
+#: src/features/organization/pages/StatusesPage.tsx:72
 msgid "field.status"
 msgstr "Statuss"
 
@@ -1549,8 +1546,8 @@ msgstr "Lietotājs"
 #: src/features/ebook/components/FilterConditions.tsx:179
 #: src/features/metadata/components/EditValueDialog.tsx:168
 #: src/features/metadata/pages/FieldValuesPage.tsx:119
-#: src/features/organization/pages/CategoriesPage.tsx:110
-#: src/features/organization/pages/StatusesPage.tsx:112
+#: src/features/organization/pages/CategoriesPage.tsx:108
+#: src/features/organization/pages/StatusesPage.tsx:110
 msgid "common.value"
 msgstr "Vērtība"
 
