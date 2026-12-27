@@ -44,7 +44,7 @@ Learning resources end up scattered across unrelated places: e-books spread over
 
 #### Synchronization
 - **E-18. Synchronize settings, plugins, themes**
-- **E-19. Synchronize books**
+- **E-19. Synchronize e-books**
 - **E-20. Synchronize reading progress**
 
 #### Integrations
@@ -81,10 +81,9 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - Works only with the books synchronized to the application's server
 
 #### E-04. Interface settings
-- Choose the mode: light, dark, or system
+- Choose the base color scheme: light, dark, or system
 - Choose the interface language: system, English, Russian, Latvian or Latin
 - Pin fields for quick access
-- Settings are not synchronized between devices (NOTE: revise later and move to E-18)
 
 
 #### E-05. Themes
@@ -174,11 +173,15 @@ Learning resources end up scattered across unrelated places: e-books spread over
 
 
 #### E-18. Synchronize settings, plugins, themes
-- ...
+- Requires an account
+- All installed plugins and themes, and their settings, are synchronized
+- All settings are synchronized, except those of a specific device, e.g. language, active theme, base color scheme
 
-#### E-19. Synchronize books
+#### E-19. Synchronize e-books
+- Requires an account
+- All e-books are synchronized, with their files, fields etc.
+- Works offline; the changes are synchronized when the device is online again
 - Each user has a storage limit: 15 GB for now
-- ...
 
 #### E-20. Synchronize reading progress
 - ...
@@ -196,7 +199,11 @@ Learning resources end up scattered across unrelated places: e-books spread over
 - View the connected AI applications and disconnect any of them
 
 #### E-23. Synchronize with external cloud storage
-- ...
+- Supports Google Drive, Dropbox and OneDrive
+- Does not require an account in the application
+- Synchronizes e-book files
+- Synchronizes e-book fields etc., if enabled
+- Synchronizes reading progress, if enabled
 
 
 #### E-24. E-book change history
